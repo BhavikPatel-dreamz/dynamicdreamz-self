@@ -161,16 +161,22 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
           />
 
           {visibleItems.length === 0 ? <div className="rounded-[20px] bg-white p-12 text-center text-lg text-[#535353]">{caseStudiesUiCopy.empty}</div> : <div className="cs-listing-main -mb-5 flex flex-wrap justify-between max-[992px]:mb-0">{visibleItems.map((item) => <CaseStudyCard key={item.slug} item={item} />)}</div>}
-          {loadingMore && ( 
-            <div ref={sentinelRef} className="flex min-h-14 items-center justify-center pt-8 pb-4" aria-live="polite">
-              <div className="case-study-loading flex items-center justify-center">
-                <div
-                  id="cs-loading"
-                  className="size-14 animate-spin rounded-full border-[6px] border-[rgba(173,81,81,0.2)] border-t-[#ad5151]"
-                  aria-label={caseStudiesUiCopy.loadingMore}
-                />
-              </div>
-          </div>
+          {hasMore && (
+            <div
+              ref={sentinelRef}
+              className={loadingMore ? "flex min-h-14 items-center justify-center pt-8 pb-4" : undefined}
+              aria-live="polite"
+            >
+              {loadingMore && (
+                <div className="case-study-loading flex items-center justify-center">
+                  <div
+                    id="cs-loading"
+                    className="size-14 animate-spin rounded-full border-[6px] border-[rgba(173,81,81,0.2)] border-t-[#ad5151]"
+                    aria-label={caseStudiesUiCopy.loadingMore}
+                  />
+                </div>
+              )}
+            </div>
           )}
         </Container>
       </div>

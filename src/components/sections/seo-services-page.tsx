@@ -33,6 +33,7 @@ export function SeoServicesPage() {
         content={seoServicesWhyChoose}
         id="why-choose-seo"
         variant="green"
+        isRoundedNumber
       />
       <AgencyServicesSection
         columns={2}

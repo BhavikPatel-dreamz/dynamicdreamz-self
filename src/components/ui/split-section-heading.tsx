@@ -48,7 +48,8 @@ export function SplitSectionHeading({
 }: SplitSectionHeadingProps) {
   const shouldPreserve = preserveBreaks ?? Array.isArray(heading);
   const brClass = headingBrClassName ?? (shouldPreserve ? (preserveBreaks ? "max-[389px]:hidden" : "max-[1200px]:hidden") : "max-[1200px]:hidden");
-  const body = paragraphs ?? (description ? (Array.isArray(description) ? description : [description]) : []);
+   const rawBody = paragraphs ?? (description ? (Array.isArray(description) ? description : [description]) : []);
+  const body = rawBody.filter((item) => item.trim().length > 0);
   const services = variant === "services";
   const portfolio = variant === "portfolio";
   const leftAligned = variant === "left";
@@ -121,7 +122,7 @@ export function SplitSectionHeading({
           // inline-flex `.eyebrow` aligns to, which produces the live 4px gap
           // between the title box and the eyebrow.
           "text-[14px] leading-6",
-          "w-[44%] max-[992px]:w-full",
+          body.length > 0 ? "w-[44%] max-[992px]:w-full" : "w-full",
           titleClassName,
         )}
       >
