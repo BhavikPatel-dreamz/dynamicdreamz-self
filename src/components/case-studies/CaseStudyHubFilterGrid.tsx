@@ -200,7 +200,7 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
             <>
               <SplitSectionHeading
                 className="cs-section-title mt-[54px] border-t border-black/10 pt-[54px] max-[992px]:mt-5 max-[992px]:pt-5"
-                pClassName="font-semibold text-[16px] leading-[30.4px] max-[1200px]:leading-[30.4px] max-[768px]:leading-[30.4px]"
+                pClassName="!font-semibold !text-[16px] !leading-[30.4px] max-[1200px]:!text-[16px] max-[1200px]:!leading-[30.4px] max-[768px]:!text-[16px] max-[768px]:!leading-[30.4px]"
                 description={sectionTitle.description}
                 eyebrow={sectionTitle.eyebrow}
                 heading={sectionTitle.heading}
@@ -280,9 +280,18 @@ function CaseStudyCard({ item }: { item: CaseStudyItem }) {
                   {item.title}
                 </h2>
               </Link>
-              <p className="m-0 font-sans text-sm font-normal leading-[1.75] text-[#535353] max-[768px]:text-sm max-[768px]:leading-[26.6px]">
-                {item.excerpt}
-              </p>
+              {item.excerpt
+                .split(/\n{2,}/)
+                .map((paragraph) => paragraph.trim())
+                .filter(Boolean)
+                .map((paragraph, index) => (
+                  <p
+                    key={`${item.slug}-excerpt-${index}`}
+                    className="mb-[15px] last:mb-0 font-sans font-normal leading-[1.75] text-[#535353]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               {item.tags.length > 0 && (
                 <div className="cs-meta mt-4 flex flex-wrap gap-2">
                   {item.tags.map((tag) => (

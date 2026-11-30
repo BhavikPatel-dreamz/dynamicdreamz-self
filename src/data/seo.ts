@@ -63,6 +63,19 @@ export const rootMetadata: Metadata = {
   robots: isSearchIndexingEnabled() ? indexableRobots : blockedSearchRobots,
 };
 
+export const notFoundMetadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    absolute: "Page Not Found | Dynamic Dreamz",
+  },
+  description:
+    "The page you are looking for does not exist. Explore Dynamic Dreamz Shopify Plus, ecommerce, web, and mobile app development services.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
 export const pageSeo = {
   home: {
     path: "/",
@@ -1421,7 +1434,7 @@ export const pageSeo = {
   },
   caseStudies: {
     path: "/case-studies/",
-    title: "Case Studies & Client Success Stories | Dynamic Dreamz",
+    title: "Shopify, Web & Mobile App Case Studies | Dynamic Dreamz",
     description:
       "Explore every Shopify mobile app development case study from Dynamic Dreamz, and see how custom apps have helped boost engagement, retention, and growth.",
     keywords: [

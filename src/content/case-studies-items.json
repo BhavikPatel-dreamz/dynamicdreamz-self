@@ -18,7 +18,7 @@
     "title": "Inner Grandma: Shopify CRO Case Study – 34% Higher Conversions",
     "technology": "Shopify / Shopify Plus",
     "industry": "Fashion & Apparel",
-    "excerpt": "Inner Grandma is a US lifestyle brand selling clothing, home goods and craft-inspired pieces. Its strong community and more than 50,000 monthly visits should have supported a smooth shopping journey—but customers were disappearing before checkout.",
+    "excerpt": "Inner Grandma is a US lifestyle brand selling clothing, home goods and craft-inspired pieces. Its strong community and more than 50,000 monthly visits should have supported a smooth shopping journey—but customers were disappearing before checkout.\n\nOur CRO investigation found the issue: product pages were loading as a blank screen for some Android visitors coming from Instagram. We reproduced the fault, upgraded the Shopify theme and verified the purchase journey on real devices.",
     "image": "/assets/case-studies/inner-grandma.webp",
     "alt": "innergrandma",
     "href": "/case-studies/inner-grandma/",
@@ -46,7 +46,7 @@
     "title": "DONJ Jewellery: Medusa + Next.js Headless Rebuild with a 100K+ Diamond Marketplace & Custom Ring Builder",
     "technology": "Medusa v2 · Next.js 16",
     "industry": "Jewellery & Luxury Retail",
-    "excerpt": "A full ecommerce rebuild for DONJ Jewellery, replacing the legacy WordPress and WooCommerce storefront with a modular headless platform using Medusa v2 and Next.js 16.",
+    "excerpt": "A full ecommerce rebuild for DONJ Jewellery, replacing the legacy WordPress and WooCommerce storefront with a modular headless platform using Medusa v2 and Next.js 16.\n\nThe new platform brings the ring builder, live diamond inventory, multi-currency pricing, deposits, payments, search, content and customer accounts under one backend pricing authority—so the price shown to the customer stays aligned from diamond selection through payment.",
     "image": "/assets/case-studies/don-j.webp",
     "alt": "DONJ Jewellery headless commerce case study by Dynamic Dreamz",
     "href": "/case-studies/don-j/",
@@ -713,20 +713,6 @@
     "tags": [
       "Colour-Variant Swatches",
       "Fashion & Apparel"
-    ]
-  },
-  {
-    "slug": "e2ip-technologies",
-    "title": "E2IP Technologies: B2B Shopify Trade Theme Store with Persistent ‘Buy Product’ Header",
-    "technology": "Shopify / Shopify Plus",
-    "industry": "Manufacturing",
-    "excerpt": "See how Dynamic Dreamz created a B2B Shopify storefront for E2IP Technologies with a customized Trade theme and streamlined product purchasing.",
-    "image": "/assets/case-studies/e2ip-technologies.webp",
-    "alt": "e2ip-technologies case study hero preview",
-    "href": "/case-studies/e2ip-technologies/",
-    "tags": [
-      "B2B Ecommerce",
-      "Trade Theme Customization"
     ]
   },
   {

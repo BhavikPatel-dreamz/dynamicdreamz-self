@@ -56,6 +56,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
     useTypeScriptCli: false,
+    globalNotFound: true,
   },
   reactCompiler: true,
   // Next.js always bundles `polyfill-module` (Array.flat, Object.hasOwn, …)
