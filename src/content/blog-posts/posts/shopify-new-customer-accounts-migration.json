@@ -1,0 +1,633 @@
+{
+  "slug": "shopify-new-customer-accounts-migration",
+  "title": "Shopify New Customer Accounts Migration: Legacy vs New, Steps and Pitfalls",
+  "date": "2026-11-16",
+  "displayDate": "November 16, 2026",
+  "modified": "2026-11-17T04:42:02+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Legacy customer accounts are deprecated, and a routine theme update can now push your store off them without a separate decision. Shopify hasn’t published a final shutdown date, but waiting for one means choosing the timing for your customers’ login experience by accident. This guide explains the Shopify new customer accounts migration: how legacy and [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Legacy customer accounts are deprecated, and a routine theme update can now push your store off them without a separate decision. Shopify hasn’t published a final shutdown date, but waiting for one means choosing the timing for your customers’ login experience by accident."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide explains the Shopify new customer accounts migration: how legacy and new accounts differ, what the upgrade involves, what breaks and how to plan it without disrupting your store."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Where_Things_Stand",
+      "text": "Where Things Stand"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify deprecated legacy customer accounts on February 26, 2026. They’re no longer available to new stores, and Shopify has said a final sunset date will be announced later in 2026. As of this writing, none has been published. Check Shopify’s changelog for the latest before you plan around a date. For the wider picture, see our guide to Shopify’s 2026 deadlines."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The practical risk is the theme. If your store is on legacy accounts and you switch to a theme that doesn’t include the legacy files, Shopify upgrades you to the new accounts automatically. Dawn 16.0.0 removed the legacy templates, and Shopify’s release notes say stores on legacy accounts must upgrade before publishing it. In other words, a theme update can make the decision for you."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Legacy_vs_New_Customer_Accounts",
+      "text": "Legacy vs New Customer Accounts"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            ""
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Legacy accounts",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "New customer accounts",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "Sign-in"
+          ],
+          [
+            "Password-based"
+          ],
+          [
+            "Email and a one-time code, with optional Google or Facebook sign-in"
+          ]
+        ],
+        [
+          [
+            "Where it lives"
+          ],
+          [
+            "Theme templates, edited in the theme editor or Liquid"
+          ],
+          [
+            "Managed separately from your theme"
+          ]
+        ],
+        [
+          [
+            "Customization"
+          ],
+          [
+            "Theme code"
+          ],
+          [
+            "App blocks in the checkout and accounts editor, with options for your own identity provider or the Customer Account API"
+          ]
+        ],
+        [
+          [
+            "Built-in features"
+          ],
+          [
+            "Limited"
+          ],
+          [
+            "Returns, store credit, subscription management, order tracking, reordering and profile management"
+          ]
+        ],
+        [
+          [
+            "Theme updates"
+          ],
+          [
+            "Can affect account pages"
+          ],
+          [
+            "Don’t affect the account experience"
+          ]
+        ],
+        [
+          [
+            "Status"
+          ],
+          [
+            "Deprecated"
+          ],
+          [
+            "Current, with all new features"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The legacy templates are customer account, activate account, addresses, login, order, register and reset password. If you’ve edited any of them, you’ve made legacy customizations that won’t transfer."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Customers_Notice",
+      "text": "What Customers Notice"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Customers sign in once and get access to every account feature and app customization. Passwordless sign-in means no password resets. After you upgrade, Shopify redirects legacy account URLs such as /account/login to the new accounts automatically, including hard-coded links in your theme."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Plan_Before_You_Flip_the_Switch",
+      "text": "Plan Before You Flip the Switch"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Here’s the most useful fact in Shopify’s guide: your online store and checkout keep linking to legacy accounts until you complete the final step. You can build and test the new setup without customers seeing any change. That lets you prepare now and choose when to switch."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Upgrade_in_Nine_Steps",
+      "text": "The Upgrade in Nine Steps"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify’s Help Center lists these steps. Your admin menus may vary slightly."
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Review your legacy customizations. ",
+              "bold": true
+            },
+            "In the theme editor, open the Legacy customer accounts templates. In the code editor, check the templates > customers folder. Note anything important, such as subscription or loyalty links."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Duplicate your configuration. ",
+              "bold": true
+            },
+            "Go to Settings > Checkout and duplicate your configuration, so you have a safe copy to work on."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Replace customizations with apps. ",
+              "bold": true
+            },
+            "Open the checkout and accounts editor on your copy, go to Apps and add app blocks from installed apps that support customer accounts. To find new ones, filter the Shopify App Store by “Works with” and choose Customer accounts. Shopify says apps are available for loyalty, wishlists, reviews, returns, subscriptions and more."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Check your brand settings. ",
+              "bold": true
+            },
+            "Checkout and customer accounts share them, so confirm your logo and styling on every page."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Connect a subdomain. ",
+              "bold": true
+            },
+            "By default, account pages use a shopify.com address. A subdomain such as account.your-store.com keeps them on your brand."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Check your sender email. ",
+              "bold": true
+            },
+            "Customers sign in with a verification code sent from this address, so make sure you can access it."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Publish your configuration. ",
+              "bold": true
+            },
+            "This makes it live in checkout and customer accounts, but your store still links to legacy accounts."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Preview and test. ",
+              "bold": true
+            },
+            "Open your new customer accounts URL in a separate tab and test every sign-in option you offer."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Upgrade. ",
+              "bold": true
+            },
+            "Go to Settings > Customer accounts and click Upgrade in the banner. Shopify says you can revert within 30 days."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Let_Sidekick_Plan_It",
+      "text": "Let Sidekick Plan It"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify’s Help Center describes a Sidekick upgrade flow. In Settings > Customer accounts, click Help me upgrade, and Sidekick analyzes your published theme and installed apps for legacy customizations. For each one, it recommends an app or a built-in feature, or tells you when it can’t find a replacement. It also saves a to-do list your team can come back to."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "You still make the changes yourself, and Sidekick doesn’t check your Flow workflows or customer segments, so review those manually. Our guide on how to use Shopify Sidekick covers the basics."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Breaks_or_Changes",
+      "text": "What Breaks or Changes"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify lists several limitations. Review each before you upgrade:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Custom sign-in or registration pages. ",
+              "bold": true
+            },
+            "A modal or separate page you built outside the legacy templates may need to be removed from your theme."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Flow workflows. ",
+              "bold": true
+            },
+            "The “Customer account enabled” trigger starts when a customer signs in to the new accounts for the first time, and doesn’t start for people who already had a legacy account. The “Customer account disabled” trigger isn’t supported."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Customer segments. ",
+              "bold": true
+            },
+            "A customer’s account status changes to enabled at first sign-in. Segments using the disabled, invited or declined values will shift as customers sign in."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "One domain for all markets. ",
+              "bold": true
+            },
+            "You can’t set a custom accounts domain per market."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "The sign-in page. ",
+              "bold": true
+            },
+            "You can change the logo, colors, fonts and a brand image, but you can’t add blocks to it."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Multipass. ",
+              "bold": true
+            },
+            "On Plus, an existing integration keeps working. If the setting isn’t shown after you upgrade, contact Shopify Support."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Testing_Checklist",
+      "text": "Testing Checklist"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Sign in with each method you offer, including a guest-to-account flow"
+          ]
+        },
+        {
+          "content": [
+            "Check order history, returns and any subscription or loyalty features"
+          ]
+        },
+        {
+          "content": [
+            "Test on a real phone"
+          ]
+        },
+        {
+          "content": [
+            "Confirm the verification email arrives and comes from the right address"
+          ]
+        },
+        {
+          "content": [
+            "Check every link to account pages from your theme, footer and emails"
+          ]
+        },
+        {
+          "content": [
+            "Review Flow workflows and segments against the limitations above"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Timing_Prepare_Now_Switch_Carefully",
+      "text": "Timing: Prepare Now, Switch Carefully"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Black Friday is November 27. Changing how customers sign in at peak traffic carries risk, so this is guidance, not a Shopify rule: do the audit and build your draft configuration now, since customers won’t see it, and pick a quiet window to upgrade."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The exception is a theme update that would force it, so check that before you publish a new theme. If you run a code freeze, see our guide to a Shopify code freeze for what to lock and when."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "When_to_Bring_in_a_Developer",
+      "text": "When to Bring in a Developer"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Apps cover many customizations. A developer helps if you built custom sign-in flows, rely on Multipass, use a headless storefront, have heavy theme code in the customer templates or can’t find a replacement app. If you’d like a second opinion before you switch, our ",
+        {
+          "type": "link",
+          "href": "/shopify-development-agency/",
+          "text": "Shopify development agency"
+        },
+        " team can audit your customizations and handle the upgrade."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "You don’t need to rush, but you shouldn’t leave the timing to a theme update or a deadline. Audit your customizations, build the new configuration while customers still see the old one and switch when you can test properly. If you want help, ask for it before the sale, not during it."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Are legacy customer accounts being shut down?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify deprecated them on February 26, 2026 and said a final date will be announced later in 2026."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "2. Will a theme update upgrade me automatically?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Yes. A store on legacy accounts that switches to a theme without the legacy files is upgraded automatically."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "3. Can I undo the upgrade?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify says you can revert within 30 days."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "4. Do my customers need new passwords?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The new accounts use email and a one-time code, so there are no passwords to reset."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "5. Where do I start the upgrade?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "In your Shopify admin, go to Settings > Customer accounts."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "Where Things Stand",
+      "href": "#Where_Things_Stand",
+      "level": 2
+    },
+    {
+      "label": "Legacy vs New Customer Accounts",
+      "href": "#Legacy_vs_New_Customer_Accounts",
+      "level": 2
+    },
+    {
+      "label": "What Customers Notice",
+      "href": "#What_Customers_Notice",
+      "level": 2
+    },
+    {
+      "label": "Plan Before You Flip the Switch",
+      "href": "#Plan_Before_You_Flip_the_Switch",
+      "level": 2
+    },
+    {
+      "label": "The Upgrade in Nine Steps",
+      "href": "#The_Upgrade_in_Nine_Steps",
+      "level": 2
+    },
+    {
+      "label": "Let Sidekick Plan It",
+      "href": "#Let_Sidekick_Plan_It",
+      "level": 2
+    },
+    {
+      "label": "What Breaks or Changes",
+      "href": "#What_Breaks_or_Changes",
+      "level": 2
+    },
+    {
+      "label": "Testing Checklist",
+      "href": "#Testing_Checklist",
+      "level": 2
+    },
+    {
+      "label": "Timing: Prepare Now, Switch Carefully",
+      "href": "#Timing_Prepare_Now_Switch_Carefully",
+      "level": 2
+    },
+    {
+      "label": "When to Bring in a Developer",
+      "href": "#When_to_Bring_in_a_Developer",
+      "level": 2
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are legacy customer accounts being shut down?",
+      "answer": "Shopify deprecated them on February 26, 2026 and said a final date will be announced later in 2026."
+    },
+    {
+      "question": "Will a theme update upgrade me automatically?",
+      "answer": "Yes. A store on legacy accounts that switches to a theme without the legacy files is upgraded automatically."
+    },
+    {
+      "question": "Can I undo the upgrade?",
+      "answer": "Shopify says you can revert within 30 days."
+    },
+    {
+      "question": "Do my customers need new passwords?",
+      "answer": "The new accounts use email and a one-time code, so there are no passwords to reset."
+    },
+    {
+      "question": "Where do I start the upgrade?",
+      "answer": "In your Shopify admin, go to Settings > Customer accounts."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Shopify New Customer Accounts Migration: Legacy vs New Guide",
+    "description": "Planning a Shopify new customer accounts migration? See how legacy and new differ, what to test and how Sidekick can plan the upgrade for you."
+  },
+  "wordCount": 1296
+}

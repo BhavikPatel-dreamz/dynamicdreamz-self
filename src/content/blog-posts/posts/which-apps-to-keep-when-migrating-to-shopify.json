@@ -1,0 +1,581 @@
+{
+  "slug": "which-apps-to-keep-when-migrating-to-shopify",
+  "title": "Moving to Shopify: Which Apps and Systems to Keep, Replace or Retire",
+  "date": "2026-11-19",
+  "displayDate": "November 19, 2026",
+  "modified": "2026-11-19T13:35:35+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Every store accumulates tools. A plugin added for one campaign, an integration nobody remembers setting up, an ERP connection that quietly runs the business. When you move platforms, all of it comes under review. The mistake most teams make is treating the question as “what can we move?” The better question is “what do we [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Every store accumulates tools. A plugin added for one campaign, an integration nobody remembers setting up, an ERP connection that quietly runs the business. When you move platforms, all of it comes under review."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The mistake most teams make is treating the question as “what can we move?” The better question is “what do we still need?” This guide gives you a simple way to sort every app and system into keep, replace or retire before you start building."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Start_with_an_audit_not_a_wish_list",
+      "text": "Start with an audit, not a wish list"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Before anyone chooses a theme, list everything connected to your current store:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Apps, plugins and extensions."
+          ]
+        },
+        {
+          "content": [
+            "Back-office systems (ERP, OMS, WMS, PIM, CRM)."
+          ]
+        },
+        {
+          "content": [
+            "Fulfillment and shipping services."
+          ]
+        },
+        {
+          "content": [
+            "Email, SMS and marketing tools."
+          ]
+        },
+        {
+          "content": [
+            "Analytics, tracking tags and scripts."
+          ]
+        },
+        {
+          "content": [
+            "Custom code and one-off integrations."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "For each item, note what it does, who owns it, what data it holds, what it costs and how often anyone uses it. The result is the base of your migration plan, and it shows where the risk is."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Five_questions_that_decide_keep_replace_or_retire",
+      "text": "Five questions that decide keep, replace or retire"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Is it tied to the old platform? ",
+              "bold": true
+            },
+            "Extensions and plugins built for your current platform’s code can’t be carried over. Apps are platform-specific, so plan on reinstalling and reconfiguring, or replacing."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Does it live outside the storefront? ",
+              "bold": true
+            },
+            "A system that talks to your store through an API, like an ERP or a 3PL, can usually stay. The work is reconnecting it."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Does Shopify already cover it? ",
+              "bold": true
+            },
+            "Check before you shop for a replacement. Some features may not need an app at all."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Whose data is it, and can it move? ",
+              "bold": true
+            },
+            "Reviews, subscriptions and loyalty balances often depend on the tool that holds them. Find out whether you can export that data before you commit."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "What does it cost you? ",
+              "bold": true
+            },
+            "Count subscription fees, page-speed impact and the effort of keeping it working."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Keep_systems_that_live_outside_the_storefront",
+      "text": "Keep: systems that live outside the storefront"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "ERP, OMS, WMS, PIM, CRM, email and analytics platforms usually survive a replatform, because they don’t depend on your storefront’s code. That doesn’t mean they come across untouched. Each connection needs to be rebuilt or reconfigured against Shopify, with decisions on which system is the source of truth for inventory, orders and customers."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Test these with realistic data. A sync that works with ten test orders can fail with a thousand. For the technical side, see [our guide to Shopify integration architecture: link when published]."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Replace_platform-specific_features",
+      "text": "Replace: platform-specific features"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Anything built as an extension or plugin for your current platform needs a Shopify equivalent, and sometimes custom work. Common candidates are reviews, subscriptions, loyalty programs, product bundles, search and merchandising tools."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Start from the job to be done, not the brand name. Write down what the feature must do, then shortlist options that do it on Shopify. Check each shortlist item for reliability, support and how it affects page speed."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Plan the data move for each one. Whether reviews, subscription records or loyalty points can transfer depends on the specific tools on both sides. Don’t assume."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Retire_what_nobody_needs",
+      "text": "Retire: what nobody needs"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A migration is the cheapest moment to cut. If an app has no clear owner, no recent usage or duplicates another tool, retire it. Every app adds code, cost and a place for things to break. As our own migration guide puts it, install only the apps you genuinely need, because too many apps slow your store down."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "A_quick_decision_table",
+      "text": "A quick decision table"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "Category",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Typical call",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Watch out for",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "ERP, OMS, WMS"
+          ],
+          [
+            "Keep and reconnect"
+          ],
+          [
+            "Sync direction, source of truth, live-volume testing"
+          ]
+        ],
+        [
+          [
+            "3PL and shipping services"
+          ],
+          [
+            "Keep and reconnect"
+          ],
+          [
+            "Rate and label setup, order status feedback"
+          ]
+        ],
+        [
+          [
+            "Email, SMS, CRM"
+          ],
+          [
+            "Keep and reconnect"
+          ],
+          [
+            "List sync, consent data, tracking"
+          ]
+        ],
+        [
+          [
+            "Analytics and tags"
+          ],
+          [
+            "Keep, re-implement"
+          ],
+          [
+            "Tags that break silently after launch"
+          ]
+        ],
+        [
+          [
+            "Reviews, loyalty, subscriptions"
+          ],
+          [
+            "Replace or migrate"
+          ],
+          [
+            "Data portability depends on the tool"
+          ]
+        ],
+        [
+          [
+            "Platform-specific extensions"
+          ],
+          [
+            "Replace"
+          ],
+          [
+            "No direct equivalent; possible custom work"
+          ]
+        ],
+        [
+          [
+            "Search and merchandising"
+          ],
+          [
+            "Decide case by case"
+          ],
+          [
+            "Native vs app, speed impact"
+          ]
+        ],
+        [
+          [
+            "Unused or duplicate tools"
+          ],
+          [
+            "Retire"
+          ],
+          [
+            "Confirm nobody depends on them"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Common_mistakes",
+      "text": "Common mistakes"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Auditing after design starts. Apps change how pages work, so audit first."
+          ]
+        },
+        {
+          "content": [
+            "Assuming the data comes with the app. It often doesn’t."
+          ]
+        },
+        {
+          "content": [
+            "Keeping everything “just in case.” That’s how a slow store gets built."
+          ]
+        },
+        {
+          "content": [
+            "Skipping the back-office owners. The ERP owner knows what breaks."
+          ]
+        },
+        {
+          "content": [
+            "Not testing integrations end to end. Place real test orders through every connected system."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_sequence_it",
+      "text": "How to sequence it"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Audit and classify every app and system."
+          ]
+        },
+        {
+          "content": [
+            "Decide to keep, replace or retire each."
+          ]
+        },
+        {
+          "content": [
+            "Install the critical apps before importing data, especially those that change how product data is stored or displayed, so the import maps correctly."
+          ]
+        },
+        {
+          "content": [
+            "Rebuild and test integrations with realistic volumes."
+          ]
+        },
+        {
+          "content": [
+            "Plan the cutover. See [our Shopify cutover strategy guide: ",
+            {
+              "type": "link",
+              "href": "/blogs/shopify-cutover-strategy/",
+              "text": "https://www.dynamicdreamz.com/blogs/shopify-cutover-strategy/"
+            },
+            " (link when published)] and, for the wider project, [our migration checklist: link when published]."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "For data risks beyond apps, read our guide to Shopify data migration challenges, and for rankings, our Shopify SEO migration checklist."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Make_the_decision_once_then_build",
+      "text": "Make the decision once, then build"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Good migrations aren’t about moving everything. They’re about moving what earns its place. If you’d like a second pair of eyes on your audit, ",
+        {
+          "type": "link",
+          "href": "/",
+          "text": "Dynamic Dreamz"
+        },
+        " can help you find Shopify alternatives for your current apps or build custom ones."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Do my apps transfer when I migrate to Shopify?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Usually not. Apps are platform-specific, so most need to be reinstalled and reconfigured, and some replaced. Whether their data moves depends on the tool."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "2. Can I keep my ERP when I move to Shopify?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Typically yes. The ERP stays, but the connection to your store is rebuilt and tested against Shopify."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "3. How do I find Shopify alternatives for my current plugins?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Describe what the plugin does, search the Shopify App Store for that function, shortlist a few options and test them. An agency can speed this up for complex cases."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "4. Should I install apps before or after importing data?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Install the apps that affect how product data is stored or displayed first, so the import maps to the right fields."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "5. How many apps is too many?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "There’s no fixed number. Judge each app by its value, cost and effect on page speed, and remove the ones that don’t earn their place."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "Start with an audit, not a wish list",
+      "href": "#Start_with_an_audit_not_a_wish_list",
+      "level": 2
+    },
+    {
+      "label": "Five questions that decide keep, replace or retire",
+      "href": "#Five_questions_that_decide_keep_replace_or_retire",
+      "level": 2
+    },
+    {
+      "label": "Keep: systems that live outside the storefront",
+      "href": "#Keep_systems_that_live_outside_the_storefront",
+      "level": 2
+    },
+    {
+      "label": "Replace: platform-specific features",
+      "href": "#Replace_platform-specific_features",
+      "level": 3
+    },
+    {
+      "label": "Retire: what nobody needs",
+      "href": "#Retire_what_nobody_needs",
+      "level": 3
+    },
+    {
+      "label": "A quick decision table",
+      "href": "#A_quick_decision_table",
+      "level": 2
+    },
+    {
+      "label": "Common mistakes",
+      "href": "#Common_mistakes",
+      "level": 2
+    },
+    {
+      "label": "How to sequence it",
+      "href": "#How_to_sequence_it",
+      "level": 2
+    },
+    {
+      "label": "Make the decision once, then build",
+      "href": "#Make_the_decision_once_then_build",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do my apps transfer when I migrate to Shopify?",
+      "answer": "Usually not. Apps are platform-specific, so most need to be reinstalled and reconfigured, and some replaced. Whether their data moves depends on the tool."
+    },
+    {
+      "question": "Can I keep my ERP when I move to Shopify?",
+      "answer": "Typically yes. The ERP stays, but the connection to your store is rebuilt and tested against Shopify."
+    },
+    {
+      "question": "How do I find Shopify alternatives for my current plugins?",
+      "answer": "Describe what the plugin does, search the Shopify App Store for that function, shortlist a few options and test them. An agency can speed this up for complex cases."
+    },
+    {
+      "question": "Should I install apps before or after importing data?",
+      "answer": "Install the apps that affect how product data is stored or displayed first, so the import maps to the right fields."
+    },
+    {
+      "question": "How many apps is too many?",
+      "answer": "There’s no fixed number. Judge each app by its value, cost and effect on page speed, and remove the ones that don’t earn their place."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Which Apps to Keep When Migrating to Shopify",
+    "description": "Moving to Shopify? Use this keep, replace or retire framework to decide which apps and systems come with you, and which stay behind."
+  },
+  "wordCount": 1027
+}

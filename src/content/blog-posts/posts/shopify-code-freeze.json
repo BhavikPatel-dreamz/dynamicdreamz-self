@@ -1,0 +1,393 @@
+{
+  "slug": "shopify-code-freeze",
+  "title": "Shopify Code Freeze 2026: What to Lock Before Black Friday",
+  "date": "2026-11-06",
+  "displayDate": "November 6, 2026",
+  "modified": "2026-11-17T04:21:38+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Black Friday is Friday, November 27, and Cyber Monday is November 30. That leaves about three and a half weeks, and most BFCM outages come from late changes, not Shopify. A last-minute theme tweak, a new app or an edited discount rule is how a stable store breaks at peak traffic. A Black Friday code [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Black Friday is Friday, November 27, and Cyber Monday is November 30. That leaves about three and a half weeks, and most BFCM outages come from late changes, not Shopify. A last-minute theme tweak, a new app or an edited discount rule is how a stable store breaks at peak traffic. A Black Friday code freeze is the simple rule that prevents it."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_a_Shopify_Code_Freeze_Is_and_Isnt",
+      "text": "What a Shopify Code Freeze Is (and Isn’t)"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A code freeze is a fixed window when your team stops shipping non-essential changes to the store. Only fixes for things that are broken or unsafe get through. Shopify has described using the same approach for its own platform before BFCM, combining a feature freeze with a code freeze so that only critical fixes deploy."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A BFCM code freeze is a discipline your team follows. It doesn’t stop your apps from shipping updates, which we cover below."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "When_to_Start",
+      "text": "When to Start"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Many stores freeze one to two weeks before Black Friday. A practical 2026 calendar:"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "Dates",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "What Happens",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "Now to Fri Nov 13"
+          ],
+          [
+            "Finish projects, app installs, and fixes"
+          ]
+        ],
+        [
+          [
+            "Nov 13 to 19"
+          ],
+          [
+            "Final testing and rollback rehearsal"
+          ]
+        ],
+        [
+          [
+            "Fri Nov 20"
+          ],
+          [
+            "Freeze starts"
+          ]
+        ],
+        [
+          [
+            "Fri Nov 27 to Mon Nov 30"
+          ],
+          [
+            "Black Friday to Cyber Monday: monitor only"
+          ]
+        ],
+        [
+          [
+            "From Tue Dec 1"
+          ],
+          [
+            "Lift the freeze in stages"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If your store has complex checkout logic, start earlier. The more custom code you run, the longer you need the testing window."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "What_to_Lock_Before_BFCM",
+      "text": "What to Lock Before BFCM"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Theme files. No layout, section or code edits on the live theme."
+          ]
+        },
+        {
+          "content": [
+            "New apps. No installs and no changes to app settings that affect the storefront or cart."
+          ]
+        },
+        {
+          "content": [
+            "Checkout. No edits to checkout extensions, Functions or branding."
+          ]
+        },
+        {
+          "content": [
+            "Discounts, shipping and tax rules. Set them before the freeze, then leave them alone."
+          ]
+        },
+        {
+          "content": [
+            "Tracking and pixels. A broken analytics tag is hard to spot until the sale is over."
+          ]
+        },
+        {
+          "content": [
+            "Integrations. Don’t touch ERP, inventory or fulfillment syncs without a tested change plan."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Code_Freeze_Checklist_Do_This_Before_the_Freeze",
+      "text": "Code Freeze Checklist: Do This Before the Freeze"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Place real test orders. ",
+              "bold": true
+            },
+            "Run every discount code, bundle and market you’ll promote on desktop and mobile."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Save a restore point. ",
+              "bold": true
+            },
+            "Duplicate the live theme, name it clearly, and export your key app settings."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Clean up old apps. ",
+              "bold": true
+            },
+            "Removed apps can leave code behind in your theme, so check and remove it now."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Review staff access. ",
+              "bold": true
+            },
+            "Fewer people with edit rights means fewer accidental changes."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Agree who is on call. ",
+              "bold": true
+            },
+            "Name one person for fixes and one who decides."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "For the wider list of work to finish before the freeze starts, see our Shopify BFCM checklist."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Your_Freeze_Doesnt_Cover_Your_Apps",
+      "text": "Your Freeze Doesn’t Cover Your Apps"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Your apps will keep releasing updates during your freeze. Ask the vendors of anything on your product page, cart or checkout path whether they pause releases over BFCM and for which dates. Also, don’t try new platform features on the live store. Shopify’s Fall ‘26 Edition (released October 28) adds tools like Canvas, which is in early access. Test it on a copy of your theme, not the live one."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Handling_Emergencies",
+      "text": "Handling Emergencies"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A freeze needs an exception route, or people will quietly break it. Allow only changes that fix something broken or unsafe: a failing checkout, a bad discount, a payment error or a security problem. Require a short record for each one:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "What’s broken and the evidence"
+          ]
+        },
+        {
+          "content": [
+            "Who approved it"
+          ]
+        },
+        {
+          "content": [
+            "The backup taken and the rollback steps"
+          ]
+        },
+        {
+          "content": [
+            "The test that confirms the fix"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Everything else waits until December."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Plan_Your_Rollback",
+      "text": "Plan Your Rollback"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Practice it before you need it. Restoring a duplicated theme should take minutes, not an hour. Write down what triggers a rollback, such as checkout errors above an agreed rate, and who is allowed to do it. Test the steps once during the pre-freeze week."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "During_the_Freeze",
+      "text": "During the Freeze"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Watch, don’t tinker. Check checkout completion, order flow, stock levels and your support inbox through the weekend. Keep your on-call person reachable, and log every issue so you can fix it in December."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A good BFCM code freeze is boring by design. It protects the sale you’ve spent months preparing, and it works only if everyone follows it, including the founder with a last-minute idea. Finish your changes in the next two weeks, then stop."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Want someone watching your store during the peak? Our ",
+        {
+          "type": "link",
+          "href": "/shopify-maintenance-services/",
+          "text": "Shopify maintenance services"
+        },
+        " team can handle monitoring and emergency fixes through Cyber Monday."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "What a Shopify Code Freeze Is (and Isn’t)",
+      "href": "#What_a_Shopify_Code_Freeze_Is_and_Isnt",
+      "level": 2
+    },
+    {
+      "label": "When to Start",
+      "href": "#When_to_Start",
+      "level": 2
+    },
+    {
+      "label": "What to Lock Before BFCM",
+      "href": "#What_to_Lock_Before_BFCM",
+      "level": 3
+    },
+    {
+      "label": "Code Freeze Checklist: Do This Before the Freeze",
+      "href": "#Code_Freeze_Checklist_Do_This_Before_the_Freeze",
+      "level": 2
+    },
+    {
+      "label": "Your Freeze Doesn’t Cover Your Apps",
+      "href": "#Your_Freeze_Doesnt_Cover_Your_Apps",
+      "level": 2
+    },
+    {
+      "label": "Handling Emergencies",
+      "href": "#Handling_Emergencies",
+      "level": 2
+    },
+    {
+      "label": "Plan Your Rollback",
+      "href": "#Plan_Your_Rollback",
+      "level": 2
+    },
+    {
+      "label": "During the Freeze",
+      "href": "#During_the_Freeze",
+      "level": 2
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    }
+  ],
+  "faqs": [],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Shopify Code Freeze: Black Friday 2026 Checklist",
+    "description": "Plan your Shopify code freeze before Black Friday 2026. See what to lock, when to start, how to handle emergencies, and how to roll back fast."
+  },
+  "wordCount": 723
+}

@@ -1,0 +1,621 @@
+{
+  "slug": "sidekick-limitations",
+  "title": "Shopify Sidekick Limitations: What It Can’t Do and When You Need Custom Development",
+  "date": "2026-11-02",
+  "displayDate": "November 2, 2026",
+  "modified": "2026-11-03T07:02:45+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Sidekick saves real time on routine admin work, but it isn’t a replacement for everything else on your store. Knowing Shopify Sidekick limitations before you plan around it avoids wasted effort, from features that need a higher plan to jobs it was never built for. This guide covers what Sidekick can’t do, the plan and [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick saves real time on routine admin work, but it isn’t a replacement for everything else on your store. Knowing Shopify Sidekick limitations before you plan around it avoids wasted effort, from features that need a higher plan to jobs it was never built for."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide covers what Sidekick can’t do, the plan and usage limits, the limits of its app generator, and when a project needs custom development."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Short_Version",
+      "text": "The Short Version"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Sidekick can’t change your store without your approval."
+          ]
+        },
+        {
+          "content": [
+            "It can’t talk to your customers."
+          ]
+        },
+        {
+          "content": [
+            "It works inside your Shopify admin, not across your other tools."
+          ]
+        },
+        {
+          "content": [
+            "Features and usage limits vary by plan, and Shopify Sidekick app generation needs a higher one."
+          ]
+        },
+        {
+          "content": [
+            "Apps it generates run only in the admin, so customer-facing features need another route."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Sidekick_Limitations_at_a_Glance",
+      "text": "Sidekick Limitations at a Glance"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "Limitation",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "What it means for you",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "Needs your approval"
+          ],
+          [
+            "Changes are proposed, and you review them before they apply"
+          ]
+        ],
+        [
+          [
+            "No customer conversations"
+          ],
+          [
+            "It can’t reply to shoppers or handle support for you"
+          ]
+        ],
+        [
+          [
+            "No image edits in themes or product lists"
+          ],
+          [
+            "Images still need to be handled manually"
+          ]
+        ],
+        [
+          [
+            "Admin only"
+          ],
+          [
+            "It isn’t available in a mobile browser, so use the Shopify app on a phone"
+          ]
+        ],
+        [
+          [
+            "Third-party apps"
+          ],
+          [
+            "They work only after you approve each one for a conversation"
+          ]
+        ],
+        [
+          [
+            "Plan-dependent features"
+          ],
+          [
+            "App generation needs Grow, Advanced, or Plus"
+          ]
+        ],
+        [
+          [
+            "Usage limits"
+          ],
+          [
+            "Limits apply and vary by plan"
+          ]
+        ],
+        [
+          [
+            "Review required"
+          ],
+          [
+            "AI output can contain errors, so check it before publishing"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Limits_on_What_It_Can_Change",
+      "text": "Limits on What It Can Change"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick proposes changes and waits for you. It fills in forms, highlights what it touched, and opens edit pages, but it doesn’t apply changes behind your back. That’s a safety feature, though it also means you stay in the loop for every action. It doesn’t talk to your customers, and it can’t edit images inside your theme or product list."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Limits_on_Where_It_Works",
+      "text": "Limits on Where It Works"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick lives in your Shopify admin and works with your store’s data. It isn’t available when you open the admin in a mobile browser, so on a phone you need the Shopify app. Third-party apps can be used with it only after you approve each one for the conversation."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Third-party reviews also note that it doesn’t pull data from outside tools such as email platforms, CRMs, or ad accounts, so questions that depend on those systems need to be answered elsewhere."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If you rely on Pulse, remember it has its own requirements: recent sales, the right access, and Network Intelligence turned on. Our guide to Sidekick Pulse explains them."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Plan_and_Usage_Limits",
+      "text": "Plan and Usage Limits"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick is included with your Shopify plan, and Shopify says features and usage limits vary by plan. A few specific limits to know:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Saved skills. ",
+              "bold": true
+            },
+            "You can create up to 50, or 25 in some stores."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Exports. ",
+              "bold": true
+            },
+            "Download links for exported reports expire after 10 minutes."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "App generation. ",
+              "bold": true
+            },
+            "It’s available only on the Grow, Advanced, and Shopify Plus plans."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify doesn’t publish exact usage caps in its Help Center, so plan around the usage meter you see in your admin, not around numbers you read elsewhere."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Limits_of_App_Generation",
+      "text": "Limits of App Generation"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick can generate small Sidekick custom apps for your own store from a plain-language description. It’s useful for internal tools, but Shopify documents clear limits:"
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Plan. ",
+              "bold": true
+            },
+            "Only Grow, Advanced, and Plus stores can use it."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Permission. ",
+              "bold": true
+            },
+            "Staff need the App development > Develop permission to generate or edit an app."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Desktop only. ",
+              "bold": true
+            },
+            "You can’t generate an app from the Shopify mobile app or a mobile browser."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Admin only. ",
+              "bold": true
+            },
+            "Generated apps work only inside your Shopify admin."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Usage limits. ",
+              "bold": true
+            },
+            "Limits apply, and your current usage shows in the Sidekick chat window."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The admin-only rule matters most. A generated app is a back-office tool, so it can help your team, but it won’t add features to your storefront, checkout, or customer accounts. Be careful with advice that says Sidekick “can’t touch themes.” Sidekick can make changes in the theme editor, and the limit applies to the apps it generates."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Accuracy_Limits",
+      "text": "Accuracy Limits"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Like any AI tool, Sidekick can make mistakes. Shopify’s own help documentation warns that AI output may contain errors, so check anything it writes, from product copy to policy pages, before it goes live. Treat it as a fast first draft, not a final answer."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "When_You_Need_Custom_Development",
+      "text": "When You Need Custom Development"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick covers a lot of everyday work, but some jobs call for a developer’s judgment:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Customer-facing features. ",
+              "bold": true
+            },
+            "Anything shoppers see or use, such as storefront behavior, custom product pages, or account features, sits outside what generated apps can do."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Checkout customization. ",
+              "bold": true
+            },
+            "Checkout changes need purpose-built development."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Integrations with outside systems. ",
+              "bold": true
+            },
+            "Connecting your store to an ERP, CRM, or fulfilment system isn’t something Shopify documents Sidekick doing."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Apps beyond one store’s admin. ",
+              "bold": true
+            },
+            "If you want a tool that works outside the admin, on mobile, or across several stores, you need a properly built app. Our guide on how to build a custom Shopify app explains the difference."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Complex or business-critical logic. ",
+              "bold": true
+            },
+            "Pricing rules, inventory logic, and anything that affects revenue deserve testing and ownership."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Making your own app work with Sidekick. ",
+              "bold": true
+            },
+            "Shopify documents app extensions that let Sidekick take merchants to the right page in an app, and one extension type that lets Sidekick search an app’s data, are in limited early access."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_Work_Within_the_Limits",
+      "text": "How to Work Within the Limits"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Use Sidekick for reports, drafts, form-filling, and finding settings, where review is quick."
+          ]
+        },
+        {
+          "content": [
+            "Check your plan before building a workflow around app generation."
+          ]
+        },
+        {
+          "content": [
+            "Review every change before approving it."
+          ]
+        },
+        {
+          "content": [
+            "Keep customer conversations and storefront work out of its scope."
+          ]
+        },
+        {
+          "content": [
+            "When a task needs something Sidekick can’t do, scope it as a project instead of forcing a workaround."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick is strongest as a fast, approval-based helper inside your admin. Its limits are mostly about scope: it won’t talk to customers, reach outside Shopify, or build storefront features. When your plans go beyond that, our ",
+        {
+          "type": "link",
+          "href": "/shopify-development-agency/",
+          "text": "Shopify development agency"
+        },
+        " team can scope the work and build it properly."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Can Sidekick change my store without asking?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No. It proposes changes, and you approve them."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Can Sidekick build any app I describe?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No. It generates small apps that run inside your admin, and it’s limited by plan, permission, desktop use, and usage caps."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Can Sidekick edit my theme?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It can make changes in the theme editor, but the apps it generates can’t change your storefront."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Is Sidekick available on mobile?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Use the Shopify app on mobile. It isn’t available in a mobile browser admin, and app generation is desktop-only."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "The Short Version",
+      "href": "#The_Short_Version",
+      "level": 2
+    },
+    {
+      "label": "Sidekick Limitations at a Glance",
+      "href": "#Sidekick_Limitations_at_a_Glance",
+      "level": 2
+    },
+    {
+      "label": "Limits on What It Can Change",
+      "href": "#Limits_on_What_It_Can_Change",
+      "level": 2
+    },
+    {
+      "label": "Limits on Where It Works",
+      "href": "#Limits_on_Where_It_Works",
+      "level": 2
+    },
+    {
+      "label": "Plan and Usage Limits",
+      "href": "#Plan_and_Usage_Limits",
+      "level": 2
+    },
+    {
+      "label": "Limits of App Generation",
+      "href": "#Limits_of_App_Generation",
+      "level": 2
+    },
+    {
+      "label": "Accuracy Limits",
+      "href": "#Accuracy_Limits",
+      "level": 2
+    },
+    {
+      "label": "When You Need Custom Development",
+      "href": "#When_You_Need_Custom_Development",
+      "level": 3
+    },
+    {
+      "label": "How to Work Within the Limits",
+      "href": "#How_to_Work_Within_the_Limits",
+      "level": 2
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can Sidekick change my store without asking?",
+      "answer": "No. It proposes changes, and you approve them."
+    },
+    {
+      "question": "Can Sidekick build any app I describe?",
+      "answer": "No. It generates small apps that run inside your admin, and it’s limited by plan, permission, desktop use, and usage caps."
+    },
+    {
+      "question": "Can Sidekick edit my theme?",
+      "answer": "It can make changes in the theme editor, but the apps it generates can’t change your storefront."
+    },
+    {
+      "question": "Is Sidekick available on mobile?",
+      "answer": "Use the Shopify app on mobile. It isn’t available in a mobile browser admin, and app generation is desktop-only."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Shopify Sidekick Limitations: What It Can’t Do in Shopify",
+    "description": "Before relying on it, know Sidekick limitations, including plan and usage caps, admin-only apps, no customer chat, and when you need custom development."
+  },
+  "wordCount": 1078
+}

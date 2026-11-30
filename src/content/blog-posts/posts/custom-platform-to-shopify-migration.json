@@ -1,0 +1,662 @@
+{
+  "slug": "custom-platform-to-shopify-migration",
+  "title": "Custom Platform to Shopify Migration: What to Keep, Rebuild and Retire",
+  "date": "2026-11-17",
+  "displayDate": "November 17, 2026",
+  "modified": "2026-11-17T13:30:26+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "A custom platform to Shopify migration has no import button. There’s no standard export format, no ready-made importer and no way to see everything the old system does until you start taking it apart. Years of in-house rules, admin tools and integrations live in code that nobody has fully documented. This guide to custom website [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "A custom platform to Shopify migration has no import button. There’s no standard export format, no ready-made importer and no way to see everything the old system does until you start taking it apart. Years of in-house rules, admin tools and integrations live in code that nobody has fully documented."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide to custom website to Shopify migration shows how to approach a custom platform to Shopify migration: inventory what you have, decide what to keep, rebuild or retire, and move the data without breaking the business around it. For the general Plus process, see our step-by-step guide to migrating to Shopify Plus."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Why_Custom_Platforms_Are_Different",
+      "text": "Why Custom Platforms Are Different"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "With WooCommerce or Magento, the data model is known and tools exist. A custom platform is shaped by one company’s decisions, so you have to answer three questions yourself:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Where does the data live, and how clean is it?",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "What does the system do that isn’t visible to customers? ",
+              "bold": true
+            },
+            "Pricing rules, approval workflows, inventory logic and reports are typical."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Who depends on the internal tools? ",
+              "bold": true
+            },
+            "Customer service, finance and warehouse teams often use admin screens nobody lists."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Start_with_an_Inventory_Keep_Rebuild_Retire",
+      "text": "Start with an Inventory: Keep, Rebuild, Retire"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Before you extract anything, list every function the platform performs and decide its fate."
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "What you have",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Typical Shopify equivalent",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "Products, variants and collections"
+          ],
+          [
+            "Products, variants (up to 2,048 per product, with three options) and collections"
+          ]
+        ],
+        [
+          [
+            "Custom product fields"
+          ],
+          [
+            "Metafields"
+          ]
+        ],
+        [
+          [
+            "Repeating or structured data, such as size guides or specifications"
+          ],
+          [
+            "Metaobjects"
+          ]
+        ],
+        [
+          [
+            "Customers"
+          ],
+          [
+            "Customer records"
+          ]
+        ],
+        [
+          [
+            "Order history"
+          ],
+          [
+            "Orders imported through an app or the Admin API"
+          ]
+        ],
+        [
+          [
+            "Custom discount rules"
+          ],
+          [
+            "Native discounts or Shopify Functions"
+          ]
+        ],
+        [
+          [
+            "Custom shipping and payment rules"
+          ],
+          [
+            "Shopify Functions"
+          ]
+        ],
+        [
+          [
+            "Custom checkout changes"
+          ],
+          [
+            "Checkout Extensibility"
+          ]
+        ],
+        [
+          [
+            "Internal admin tools"
+          ],
+          [
+            "The Shopify admin, an app or a custom app"
+          ]
+        ],
+        [
+          [
+            "ERP, CRM or OMS connections"
+          ],
+          [
+            "Apps or custom integrations built on Shopify’s APIs"
+          ]
+        ],
+        [
+          [
+            "Page and blog content"
+          ],
+          [
+            "Pages, blogs and metaobjects"
+          ]
+        ],
+        [
+          [
+            "Old URLs"
+          ],
+          [
+            "Redirects"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Mark each row keep (move as is), rebuild (recreate in Shopify’s way) or retire (nobody uses it). Retiring is the cheapest outcome, so push for it. Ask the people who use the system daily, not just the developers."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Migration_Steps",
+      "text": "The Migration Steps"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Inventory and decide. ",
+              "bold": true
+            },
+            "Interview customer service, finance, warehouse and marketing teams, and list every function with an owner."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Extract the data.",
+              "bold": true
+            },
+            " Export from the database, an API or CSV files, whichever the platform supports. Check encoding, duplicates, missing values and orphaned records. A custom platform’s data is often less consistent than it looks."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Write a field-mapping document. ",
+              "bold": true
+            },
+            "For each source field, record the Shopify destination: a standard field, a metafield, a metaobject or nothing. Decisions made here prevent surprises later."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Choose an import approach. ",
+              "bold": true
+            },
+            "Smaller catalogs can use CSV imports or a migration app. For large volumes, a developer can script the import with Shopify’s GraphQL Admin API. Its bulk import mutation runs an operation across a file of records asynchronously, and bulk operations aren’t subject to the usual API rate limits. Check the documentation for current concurrency limits."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Rebuild business logic. ",
+              "bold": true
+            },
+            "Recreate discount, shipping and payment rules with native features or Shopify Functions, and move custom data into metafields or metaobjects. Our guide on Shopify Scripts to Functions covers the rules side."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Rebuild integrations. ",
+              "bold": true
+            },
+            "Reconnect your ERP, CRM, OMS and marketing tools, using apps where they exist and custom integrations where they don’t."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Map URLs and redirects. ",
+              "bold": true
+            },
+            "Custom platforms often use unusual URL patterns, so crawl the old site, map every URL that has traffic or links, and load redirects before launch. Our Shopify SEO migration checklist explains how."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Run in parallel and test. ",
+              "bold": true
+            },
+            "Keep the old platform live. Reconcile counts of products, customers and orders against the source, place test orders and have the teams who use the internal tools try the replacements."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Cut over. ",
+              "bold": true
+            },
+            "Freeze changes on the old platform, import the final changes, switch your domain, and monitor orders, errors and Search Console closely afterwards."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Steps 8 and 9 are our recommendations when you have to migrate custom ecommerce platform to Shopify, since every custom platform needs its own cutover plan."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Customer_Accounts_and_Passwords",
+      "text": "Customer Accounts and Passwords"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify can’t import customer passwords, because they’re encrypted outside Shopify and a CSV can’t carry them. A custom platform’s own hashing makes this just as true. What customers see depends on your account setup. With Shopify’s newer customer accounts, they sign in with an email and a one-time code, while legacy accounts require a new password."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Our guide to Shopify’s customer accounts migration explains the difference."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Where_Custom_Logic_Usually_Hides",
+      "text": "Where Custom Logic Usually Hides"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Pricing. ",
+              "bold": true
+            },
+            "Customer-specific prices, tiered pricing and contract rates."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Approvals. ",
+              "bold": true
+            },
+            "Quote requests, credit limits or manual order review."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Inventory. ",
+              "bold": true
+            },
+            "Reservations, allocation rules and multi-warehouse logic."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Reports. ",
+              "bold": true
+            },
+            "Custom dashboards that finance relies on."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Notifications.",
+              "bold": true
+            },
+            " Emails and alerts triggered by internal events."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Each of these needs a decision: a native Shopify feature, an app, a Function, a custom app or retirement."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Common_Pitfalls",
+      "text": "Common Pitfalls"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Hidden business rules. ",
+              "bold": true
+            },
+            "The rule nobody mentioned is the one that fails after launch."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Poor data quality. ",
+              "bold": true
+            },
+            "Cleaning the data is usually slower than moving it."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Orders that don’t link. ",
+              "bold": true
+            },
+            "Import products and customers first, so orders can reference them."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Forgetting internal tools. ",
+              "bold": true
+            },
+            "Teams that can’t work on launch day will make the migration look like a failure."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "No rollback plan. ",
+              "bold": true
+            },
+            "Decide beforehand what you’ll do if something breaks."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "SEO as an afterthought. ",
+              "bold": true
+            },
+            "Redirects belong in the plan from step one."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "When_to_Bring_in_Help",
+      "text": "When to Bring in Help"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A small custom store can use apps and CSV imports. Get help when you have heavy custom logic, B2B pricing, several integrations, large order history or a store whose revenue can’t afford a bad launch. Our ",
+        {
+          "type": "link",
+          "href": "/shopify-plus-migration-agency/",
+          "text": "Shopify Plus migration"
+        },
+        " team plans custom migrations from the data model out, including mapping, rebuilds, redirects and launch support."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A custom platform to Shopify migration is as much an audit as a data transfer. Inventory what the old system does, decide what to keep, rebuild or retire, and test with the people who rely on it. The data is the visible part. The hidden rules are what decide whether the launch goes smoothly."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Can I migrate a custom-built store to Shopify?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Yes. There’s no standard importer, so the data is exported, mapped and imported with scripts, apps or the Shopify API."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "2. How do I move custom fields?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Map them to metafields or to metaobjects for structured, repeating data."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "3. What happens to my custom pricing and discount rules?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Rebuild them with native discounts or Shopify Functions, depending on how complex they are."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "4. Will I lose SEO rankings?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Not if you map and load redirects for every important URL before launch. No migration can guarantee unchanged rankings."
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Do I need Shopify Plus?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It depends on your requirements, such as B2B, multiple storefronts or advanced checkout needs. Check what your plan allows before you design the rebuild."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "Why Custom Platforms Are Different",
+      "href": "#Why_Custom_Platforms_Are_Different",
+      "level": 2
+    },
+    {
+      "label": "Start with an Inventory: Keep, Rebuild, Retire",
+      "href": "#Start_with_an_Inventory_Keep_Rebuild_Retire",
+      "level": 2
+    },
+    {
+      "label": "The Migration Steps",
+      "href": "#The_Migration_Steps",
+      "level": 2
+    },
+    {
+      "label": "Customer Accounts and Passwords",
+      "href": "#Customer_Accounts_and_Passwords",
+      "level": 2
+    },
+    {
+      "label": "Where Custom Logic Usually Hides",
+      "href": "#Where_Custom_Logic_Usually_Hides",
+      "level": 2
+    },
+    {
+      "label": "Common Pitfalls",
+      "href": "#Common_Pitfalls",
+      "level": 2
+    },
+    {
+      "label": "When to Bring in Help",
+      "href": "#When_to_Bring_in_Help",
+      "level": 2
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I migrate a custom-built store to Shopify?",
+      "answer": "Yes. There’s no standard importer, so the data is exported, mapped and imported with scripts, apps or the Shopify API."
+    },
+    {
+      "question": "How do I move custom fields?",
+      "answer": "Map them to metafields or to metaobjects for structured, repeating data."
+    },
+    {
+      "question": "What happens to my custom pricing and discount rules?",
+      "answer": "Rebuild them with native discounts or Shopify Functions, depending on how complex they are."
+    },
+    {
+      "question": "Will I lose SEO rankings?",
+      "answer": "Not if you map and load redirects for every important URL before launch. No migration can guarantee unchanged rankings."
+    },
+    {
+      "question": "Do I need Shopify Plus?",
+      "answer": "It depends on your requirements, such as B2B, multiple storefronts or advanced checkout needs. Check what your plan allows before you design the rebuild."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Custom Platform to Shopify Migration: A Practical Guide",
+    "description": "Hidden pricing rules, internal tools and integrations dictate a custom platform to Shopify migration. Here’s a 9-step plan for moving to Shopify safely."
+  },
+  "wordCount": 1127
+}

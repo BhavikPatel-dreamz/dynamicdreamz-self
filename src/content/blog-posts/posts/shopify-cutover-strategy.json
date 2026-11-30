@@ -1,0 +1,592 @@
+{
+  "slug": "shopify-cutover-strategy",
+  "title": "Parallel Run vs Big Bang: Choosing a Shopify Cutover Strategy",
+  "date": "2026-11-18",
+  "displayDate": "November 18, 2026",
+  "modified": "2026-11-18T14:43:43+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Most of a Shopify migration happens out of sight: data moves, themes get built, apps get tested. The cutover is the one moment customers actually feel it. It’s the day your domain starts pointing at the new store, and everything before it is rehearsal. Pick the wrong approach, and you risk missed orders, broken redirects [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Most of a Shopify migration happens out of sight: data moves, themes get built, apps get tested. The cutover is the one moment customers actually feel it. It’s the day your domain starts pointing at the new store, and everything before it is rehearsal."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Pick the wrong approach, and you risk missed orders, broken redirects and a ranking wobble. This guide compares the two main options: a big bang cutover and a parallel run. It includes a decision table and a runbook you can adapt, so your Shopify cutover strategy fits your catalog, your team and your calendar."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_a_cutover_actually_is",
+      "text": "What a cutover actually is"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A cutover is the switch from your old platform to the new Shopify store as the live, customer-facing site. It covers the final data sync, the redirects, the DNS change and the monitoring that follows. Migration is the whole project. Cutover is the moment of switching."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Big_bang_vs_parallel_run_the_definitions",
+      "text": "Big bang vs parallel run: the definitions"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Terminology varies between guides, so here’s how we use it."
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Big bang: ",
+              "bold": true
+            },
+            "one switch, on one date. At a set time, the old store stops taking orders, the final data syncs, and the domain points to Shopify."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Parallel run: ",
+              "bold": true
+            },
+            "the old platform stays live for a period after the new store exists. Traffic, markets or customer groups move over in stages, or the new store is fully tested before anyone sees it."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Four_ways_to_run_in_parallel_on_Shopify",
+      "text": "Four ways to run in parallel on Shopify"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Phased by market or domain. Launch one country or regional domain first, then the rest. This suits multi-market brands."
+          ]
+        },
+        {
+          "content": [
+            "Phased by catalog or brand. Move one product line or brand at a time. This works when parts of the business run on separate systems."
+          ]
+        },
+        {
+          "content": [
+            "Soft launch to a limited audience. Open the Shopify store to a defined group first, such as B2B accounts or loyalty customers, before the public."
+          ]
+        },
+        {
+          "content": [
+            "Shadow run. The Shopify store is complete and tested with real data but not public. The team places test orders and checks integrations while the old store keeps trading."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_decide",
+      "text": "How to decide"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Weigh these factors:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Catalog size. Larger catalogs mean more data to verify."
+          ]
+        },
+        {
+          "content": [
+            "Order volume and seasonality. Busy periods raise the cost of a mistake."
+          ]
+        },
+        {
+          "content": [
+            "Integrations. ERP, OMS, WMS and 3PL connections need testing under real orders."
+          ]
+        },
+        {
+          "content": [
+            "Number of markets. More markets mean more places for a problem to hide."
+          ]
+        },
+        {
+          "content": [
+            "SEO equity. Strong organic traffic means redirects and metadata need extra care."
+          ]
+        },
+        {
+          "content": [
+            "Team capacity. Running two live systems costs people time."
+          ]
+        },
+        {
+          "content": [
+            "Rollback ability. Can you realistically go back if something breaks?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            "Your situation"
+          ],
+          [
+            "Lean toward"
+          ]
+        ],
+        [
+          [
+            "Small catalog, simple stack, modest order volume"
+          ],
+          [
+            "Big bang, with a tight freeze and thorough rehearsal"
+          ]
+        ],
+        [
+          [
+            "Large catalog and ERP/OMS integrations"
+          ],
+          [
+            "Shadow run, then a planned cutover"
+          ]
+        ],
+        [
+          [
+            "Several markets or domains"
+          ],
+          [
+            "Phased by market"
+          ]
+        ],
+        [
+          [
+            "B2B and DTC on one platform"
+          ],
+          [
+            "Soft launch to B2B accounts first"
+          ]
+        ],
+        [
+          [
+            "Heavy organic traffic"
+          ],
+          [
+            "Either, but test the redirect map before launch"
+          ]
+        ],
+        [
+          [
+            "Small team with little spare capacity"
+          ],
+          [
+            "Big bang, since two live systems double the workload"
+          ]
+        ],
+        [
+          [
+            "Peak season within a few weeks"
+          ],
+          [
+            "Delay the cutover (see below)"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No row is a rule. Treat the table as a starting point for the conversation."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "The_cutover_runbook",
+      "text": "The cutover runbook"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Adapt this to your stack:"
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Freeze changes. ",
+              "bold": true
+            },
+            "Stop catalog, content and theme changes on the old store ahead of the switch, and agree on the freeze window with every team."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Test the new store end to end. ",
+              "bold": true
+            },
+            "Place real test orders, covering payments, shipping, taxes, discount codes and customer emails. Test integrations with live-like data."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Prepare redirects. ",
+              "bold": true
+            },
+            "Every old URL that matters needs a single-step 301 to its new equivalent. Test the map before launch, not after. See our guide on [Shopify SEO migration: link to /blogs/shopify-seo-migration/]."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Lower your DNS TTL. ",
+              "bold": true
+            },
+            "Many practitioners drop it to a few minutes beforehand so changes propagate faster. This is common practice, not a Shopify requirement."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Run the final data sync. ",
+              "bold": true
+            },
+            "Move orders and customers created since your last migration run, then check counts."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Switch DNS. ",
+              "bold": true
+            },
+            "In Shopify admin, go to Settings > Domains and connect your domain. Point the root domain’s A record and the www CNAME to Shopify’s values, and remove conflicting A records. Always check Shopify’s current domain documentation for the exact values."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Monitor closely. ",
+              "bold": true
+            },
+            "Watch orders, checkout completion, 404s, analytics tags and Search Console for the first days."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Keep a rollback plan. ",
+              "bold": true
+            },
+            "Record the old DNS values before changing anything, and keep the old platform available for a defined period."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_to_expect_at_the_switch",
+      "text": "What to expect at the switch"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Don’t promise zero downtime. DNS changes can take up to 48 hours to propagate, and Shopify issues the security certificate once the domain connects. During that window, some visitors may see “SSL pending” errors or an intermittent outage. Many changes land much sooner, but plan for the long end and schedule the switch at your quietest hour."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Risks_of_a_parallel_run",
+      "text": "Risks of a parallel run"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Inventory and order sync. ",
+              "bold": true
+            },
+            "Two live systems selling the same stock invite overselling unless you have a clear source of truth."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Duplicate content. ",
+              "bold": true
+            },
+            "If both stores are indexed with similar content, search engines have to choose. Plan canonical tags and indexing rules."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Customer confusion. ",
+              "bold": true
+            },
+            "Different accounts, order histories or prices on two sites erode trust."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Team load. ",
+              "bold": true
+            },
+            "Support and operations handle two systems for the duration."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Timing_mind_Black_Friday",
+      "text": "Timing: mind Black Friday"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Black Friday is 27 November 2026. Many teams avoid cutovers from late October through early January because the cost of a mistake is highest then. That’s industry guidance, not a Shopify rule. If your launch date falls near BFCM, consider a shadow run now and a cutover in January. If you’re already live, use a code freeze instead. See [our Shopify code freeze guide: link when published]."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Which_strategy_should_you_choose",
+      "text": "Which strategy should you choose?"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Big bang is simpler and cheaper when your stack is small, and your rehearsal is thorough. A parallel run buys safety when integrations, markets or revenue make mistakes expensive, at the price of more coordination. Whichever you choose, the same three things decide the outcome: tested redirects, a clear freeze and a rehearsed rollback."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Not sure which fits your store? The team at ",
+        {
+          "type": "link",
+          "href": "/",
+          "text": "Dynamic Dreamz"
+        },
+        " can help you plan the cutover and the migration around it."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "What is a cutover in a Shopify migration?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It’s the switch from the old platform to the new Shopify store as your live site, including the final data sync, redirects and DNS change."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "2. Is a parallel run better than a big bang cutover?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Not always. A parallel run lowers risk for complex or high-revenue stores but adds coordination work. A big bang can be the better choice for small, simple stores."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "3. How long does a Shopify DNS cutover take?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Propagation can take up to 48 hours, though many changes are visible sooner. Plan for the longer window."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "4. Can a Shopify migration have zero downtime?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "You can keep the old store running until the switch, but propagation and certificate issuance can cause brief, intermittent issues. Plan for minimal disruption, not zero."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "5. Should I migrate to Shopify before Black Friday?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Only if you’ve tested thoroughly and have capacity to react. For many stores, waiting until January is the safer call."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "What a cutover actually is",
+      "href": "#What_a_cutover_actually_is",
+      "level": 2
+    },
+    {
+      "label": "Big bang vs parallel run: the definitions",
+      "href": "#Big_bang_vs_parallel_run_the_definitions",
+      "level": 2
+    },
+    {
+      "label": "Four ways to run in parallel on Shopify",
+      "href": "#Four_ways_to_run_in_parallel_on_Shopify",
+      "level": 2
+    },
+    {
+      "label": "How to decide",
+      "href": "#How_to_decide",
+      "level": 2
+    },
+    {
+      "label": "The cutover runbook",
+      "href": "#The_cutover_runbook",
+      "level": 3
+    },
+    {
+      "label": "What to expect at the switch",
+      "href": "#What_to_expect_at_the_switch",
+      "level": 2
+    },
+    {
+      "label": "Risks of a parallel run",
+      "href": "#Risks_of_a_parallel_run",
+      "level": 2
+    },
+    {
+      "label": "Timing: mind Black Friday",
+      "href": "#Timing_mind_Black_Friday",
+      "level": 2
+    },
+    {
+      "label": "Which strategy should you choose?",
+      "href": "#Which_strategy_should_you_choose",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is a cutover in a Shopify migration?",
+      "answer": "It’s the switch from the old platform to the new Shopify store as your live site, including the final data sync, redirects and DNS change."
+    },
+    {
+      "question": "Is a parallel run better than a big bang cutover?",
+      "answer": "Not always. A parallel run lowers risk for complex or high-revenue stores but adds coordination work. A big bang can be the better choice for small, simple stores."
+    },
+    {
+      "question": "How long does a Shopify DNS cutover take?",
+      "answer": "Propagation can take up to 48 hours, though many changes are visible sooner. Plan for the longer window."
+    },
+    {
+      "question": "Can a Shopify migration have zero downtime?",
+      "answer": "You can keep the old store running until the switch, but propagation and certificate issuance can cause brief, intermittent issues. Plan for minimal disruption, not zero."
+    },
+    {
+      "question": "Should I migrate to Shopify before Black Friday?",
+      "answer": "Only if you’ve tested thoroughly and have capacity to react. For many stores, waiting until January is the safer call."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Shopify Cutover Strategy: Parallel Run vs Big Bang",
+    "description": "Choosing between a big bang and a parallel run? See how each Shopify cutover strategy works, when to use it and the runbook to follow."
+  },
+  "wordCount": 1181
+}

@@ -354,6 +354,26 @@
             },
             " Write descriptions highlighting each item’s unique features and benefits. Keep sentences short and use simple language. A good product description helps customers make buying decisions, so include details that matter to them, like materials, uses, and unique selling points."
           ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Add High Quality Images:",
+              "bold": true
+            },
+            " Upload clear images of your product from multiple angles. Good photos help customers visualize the product and boost sales."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Set Inventory and Variants:",
+              "bold": true
+            },
+            " Shopify lets you manage inventory and product variants, like sizes or colors. Specify your stock levels so customers can see availability."
+          ]
         }
       ]
     },
@@ -1129,5 +1149,5 @@
     "title": "How to Use Shopify: A Beginner's Guide",
     "description": "Learn how to use Shopify to manage your online store. This beginner guide covers setup, customization, adding products, and optimizing for sales success."
   },
-  "wordCount": 2373
+  "wordCount": 2337
 }

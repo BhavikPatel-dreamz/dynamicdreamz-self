@@ -1,0 +1,581 @@
+{
+  "slug": "theme-editor",
+  "title": "Using Sidekick in the Shopify Theme Editor: Settings, Text and Custom Blocks",
+  "date": "2026-11-03",
+  "displayDate": "November 3, 2026",
+  "modified": "2026-11-04T12:39:34+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Changing a theme used to mean hunting through settings or writing code. With the Sidekick theme editor tools, you can describe a change in plain language, such as “make the store feel more premium,” and review the result before it goes live. This guide covers what Sidekick can do in the theme editor, how to [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Changing a theme used to mean hunting through settings or writing code. With the Sidekick theme editor tools, you can describe a change in plain language, such as “make the store feel more premium,” and review the result before it goes live."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide covers what Sidekick can do in the theme editor, how to ask for settings changes, how to generate text and custom blocks, and how to check the results before you publish."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Sidekick_Can_Do_in_the_Theme_Editor",
+      "text": "What Sidekick Can Do in the Theme Editor"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick can make suggestions or changes to a theme only when you’re in the theme editor or in Canvas. Inside the editor, Shopify says it can:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Search for and apply changes to global theme settings."
+          ]
+        },
+        {
+          "content": [
+            "Change the settings of sections and blocks, including text, number, range, and color settings, and switch options on or off."
+          ]
+        },
+        {
+          "content": [
+            "Add sections and blocks that your theme already includes, and set them up."
+          ]
+        },
+        {
+          "content": [
+            "Move, remove, or hide sections and blocks on the page you’re editing."
+          ]
+        },
+        {
+          "content": [
+            "Add color schemes and palette colors on themes that support them."
+          ]
+        },
+        {
+          "content": [
+            "Work toward a look, adjusting colors, roundness, typography, spacing, shadows, and cart position."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "You can also click a section or block in the preview and ask Sidekick to customize it directly. [Screenshot: clicking a block and asking Sidekick]"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Important_Boundary",
+      "text": "The Important Boundary"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick can add only the sections and blocks your theme already includes. For anything the theme doesn’t have, you generate a new block, which the next sections cover. For a wider look at what Sidekick can’t do, see our guide to Sidekick limitations."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_Change_Theme_Settings_with_Sidekick",
+      "text": "How to Change Theme Settings with Sidekick"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "From your Shopify admin, go to Online Store > Themes and open the theme editor."
+          ]
+        },
+        {
+          "content": [
+            "Open Sidekick from the editor."
+          ]
+        },
+        {
+          "content": [
+            "Describe the change in plain language."
+          ]
+        },
+        {
+          "content": [
+            "Review the change in the preview."
+          ]
+        },
+        {
+          "content": [
+            "Save when you’re happy with it, as you would with any theme editor change."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Specific requests work better than vague ones. Some examples:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "“Change the heading font to a serif and increase the spacing between sections.”"
+          ]
+        },
+        {
+          "content": [
+            "“Add a new color scheme with a dark background and light text.”"
+          ]
+        },
+        {
+          "content": [
+            "“Hide the announcement bar on the product page.”"
+          ]
+        },
+        {
+          "content": [
+            "“Make the buttons more rounded and use our brand green.”"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify’s own example for a broader request is asking Sidekick to make the store feel more premium, with elegant typography and generous spacing. For wide changes like that, review the whole page, because a theme setting can affect many templates and blocks at once."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_Generate_Text",
+      "text": "How to Generate Text"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "For headings, titles, and announcements, you don’t need to open a chat. In a text box in the editor, click the Generate text icon, describe what you want, then edit the suggestion to match your brand voice. [Screenshot: the Generate text icon]"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify’s guidance is to review all generated text before you publish it. Check claims, product details, and tone, and make sure nothing contradicts your policies."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "How_to_Generate_a_Custom_Theme_Block",
+      "text": "How to Generate a Custom Theme Block"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This is the biggest feature. A theme block is a reusable piece of a page, such as a testimonial card, a banner with a button, or a feature grid. You can ask Sidekick to create one without writing code."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "In the theme editor, click the section you want to add a block to."
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Click Generate in order to generate theme blocks Shopify."
+          ]
+        },
+        {
+          "content": [
+            "Describe the block you want, then click Generate again."
+          ]
+        },
+        {
+          "content": [
+            "Preview it in the editor, on both desktop and mobile."
+          ]
+        },
+        {
+          "content": [
+            "If you keep it, the block is added to your block picker, and you can add it to any compatible section that accepts theme blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Two details from Shopify matter here:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "It creates real code. ",
+              "bold": true
+            },
+            "After you generate a block, a new Liquid file is added to the blocks folder in your theme’s code."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "It isn’t on every plan. ",
+              "bold": true
+            },
+            "Block generation isn’t available on the Starter plan because the Spotlight theme it uses doesn’t support custom sections or blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Writing_Better_Block_Prompts",
+      "text": "Writing Better Block Prompts"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify’s tip is to include customization settings in your prompt. If you want to change the image, text, or button link later in the theme editor, say so up front. A weak prompt is “add a testimonial section.” A stronger one is:"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "“Create a testimonial block with a customer photo, a quote, the customer’s name, and a star rating. Let me edit the photo, quote, name, and rating in the theme editor, and keep the layout clean on mobile.”"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If you don’t like the result, you can delete a generated block from your theme and start again."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "A_Short_Note_on_Canvas",
+      "text": "A Short Note on Canvas"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Canvas is a separate workspace for themes. In Canvas, you can create a new theme with Sidekick or duplicate a supported theme, then customize it three ways: ask Sidekick to make a change in the Work with Sidekick field, change a block’s settings, or change theme settings."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify says that if your store has access to Canvas, you can also ask Sidekick there to build blocks your theme doesn’t include, or to redesign whole templates. Access depends on your store, so check whether it’s available in your admin before planning around it."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Review_Before_You_Publish",
+      "text": "Review Before You Publish"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick makes changes quickly, and that’s exactly why a review step matters. Before anything goes live:"
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Work on a duplicate. ",
+              "bold": true
+            },
+            "Try bigger changes on a copy of your theme, not the live one."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Check desktop and mobile.",
+              "bold": true
+            },
+            " Look at every template a global setting could touch, not just the page you were on."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Read all generated text. ",
+              "bold": true
+            },
+            "Confirm that every claim and detail is correct."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Test each generated block. ",
+              "bold": true
+            },
+            "Check that its settings appear in the editor and work as you expect."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Check speed and accessibility. ",
+              "bold": true
+            },
+            "Look at page speed, keyboard use, and color contrast after adding anything new."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Have the code reviewed. ",
+              "bold": true
+            },
+            "A generated block is Liquid code, so for a busy store it’s worth having someone who writes Liquid look at it before launch."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "When_to_Bring_in_a_Developer",
+      "text": "When to Bring in a Developer"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick is good for adjusting what your theme already supports and for adding simple blocks. A developer is the better choice when a change touches the whole experience: a custom product page layout, complex logic, performance problems, or anything that needs to behave consistently across devices."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Treat Sidekick as a fast way to prototype, and bring in expert help when the result has to be robust."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The Sidekick theme editor tools for Sidekick theme customization are best for quick, reviewable improvements: changing settings, drafting text, and adding simple Sidekick custom blocks. Test on a copy, check every device, and have the code reviewed on important stores."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If you want a theme change built and tested properly, our ",
+        {
+          "type": "link",
+          "href": "/shopify-theme-customization/",
+          "text": "Shopify theme customization"
+        },
+        " team can take it from there."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Can Sidekick edit my theme outside the theme editor?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No. Shopify says it can make suggestions or changes to a theme only in the theme editor or in Canvas."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Can Sidekick add a block my theme doesn’t have?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It can add only blocks your theme already includes. To add one it doesn’t, generate a theme block."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Does block generation work on every plan?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No. It isn’t available on the Starter plan."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Does Sidekick write code?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "When you generate a block, a new Liquid file is added to your theme’s blocks folder. Review it before you publish."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "What Sidekick Can Do in the Theme Editor",
+      "href": "#What_Sidekick_Can_Do_in_the_Theme_Editor",
+      "level": 2
+    },
+    {
+      "label": "The Important Boundary",
+      "href": "#The_Important_Boundary",
+      "level": 2
+    },
+    {
+      "label": "How to Change Theme Settings with Sidekick",
+      "href": "#How_to_Change_Theme_Settings_with_Sidekick",
+      "level": 2
+    },
+    {
+      "label": "How to Generate Text",
+      "href": "#How_to_Generate_Text",
+      "level": 2
+    },
+    {
+      "label": "How to Generate a Custom Theme Block",
+      "href": "#How_to_Generate_a_Custom_Theme_Block",
+      "level": 3
+    },
+    {
+      "label": "Writing Better Block Prompts",
+      "href": "#Writing_Better_Block_Prompts",
+      "level": 2
+    },
+    {
+      "label": "A Short Note on Canvas",
+      "href": "#A_Short_Note_on_Canvas",
+      "level": 2
+    },
+    {
+      "label": "Review Before You Publish",
+      "href": "#Review_Before_You_Publish",
+      "level": 3
+    },
+    {
+      "label": "When to Bring in a Developer",
+      "href": "#When_to_Bring_in_a_Developer",
+      "level": 2
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can Sidekick edit my theme outside the theme editor?",
+      "answer": "No. Shopify says it can make suggestions or changes to a theme only in the theme editor or in Canvas."
+    },
+    {
+      "question": "Can Sidekick add a block my theme doesn’t have?",
+      "answer": "It can add only blocks your theme already includes. To add one it doesn’t, generate a theme block."
+    },
+    {
+      "question": "Does block generation work on every plan?",
+      "answer": "No. It isn’t available on the Starter plan."
+    },
+    {
+      "question": "Does Sidekick write code?",
+      "answer": "When you generate a block, a new Liquid file is added to your theme’s blocks folder. Review it before you publish."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "How to Use the Sidekick Theme Editor in Shopify",
+    "description": "Learn how to use the Sidekick theme editor tools: change theme settings, generate text and build custom blocks, plus how to review before publishing."
+  },
+  "wordCount": 1205
+}

@@ -1,0 +1,413 @@
+{
+  "slug": "shopify-2026-deadlines",
+  "title": "Shopify’s 2026 Deadlines: What Changed and What to Fix Now",
+  "date": "2026-11-11",
+  "displayDate": "November 11, 2026",
+  "modified": "2026-11-17T04:39:02+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Shopify has spent 2026 retiring the old ways of customizing checkout and customer accounts. Most of the dates have now passed, but the effects often don’t show up until something quietly stops working, such as a discount rule, a tracking tag or a login page. This guide lists the Shopify 2026 deadlines, what already happened, [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify has spent 2026 retiring the old ways of customizing checkout and customer accounts. Most of the dates have now passed, but the effects often don’t show up until something quietly stops working, such as a discount rule, a tracking tag or a login page."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide lists the Shopify 2026 deadlines, what already happened, what’s still open as of November 2026 and what to check before the holiday rush."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Dates_at_a_Glance",
+      "text": "The Dates at a Glance"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "Change",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Date",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Status",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "Shopify Scripts: editing and publishing ended"
+          ],
+          [
+            "April 15, 2026"
+          ],
+          [
+            "Passed"
+          ]
+        ],
+        [
+          [
+            "Shopify Scripts: stopped running"
+          ],
+          [
+            "June 30, 2026"
+          ],
+          [
+            "Passed"
+          ]
+        ],
+        [
+          [
+            "Legacy customer accounts deprecated"
+          ],
+          [
+            "February 26, 2026"
+          ],
+          [
+            "Deprecated, final shutdown date not yet announced"
+          ]
+        ],
+        [
+          [
+            "Thank you and Order status page upgrade, non-Plus stores"
+          ],
+          [
+            "August 26, 2026"
+          ],
+          [
+            "Passed"
+          ]
+        ],
+        [
+          [
+            "Script tag writes end for apps"
+          ],
+          [
+            "October 1, 2026"
+          ],
+          [
+            "Passed"
+          ]
+        ],
+        [
+          [
+            "Script tags stop loading on storefronts"
+          ],
+          [
+            "March 1, 2027"
+          ],
+          [
+            "Open"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "For Shopify Plus stores, checkout.liquid and additional scripts on the Thank you and Order status pages were sunset earlier, on August 28, 2025."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Shopify_Scripts_Stopped_on_June_30",
+      "text": "Shopify Scripts Stopped on June 30"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify Scripts handled custom discount, shipping and payment logic, mostly on Plus stores. Editing and publishing ended on April 15, and on June 30 all Scripts stopped executing. Shopify Functions replace them. If you relied on a Script for something like tiered discounts or hiding a shipping rate, check that the replacement is live and behaves the same. [#6 title and link] covers the migration step by step."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "checkoutliquid_Is_Gone",
+      "text": "checkout.liquid Is Gone"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "checkout.liquid is unsupported for the Information, Shipping and Payment steps of checkout. For the Thank you and Order status pages, Plus stores lost it in August 2025, and Shopify set August 26, 2026 as the date script tags stopped running on the Order status page for everyone else."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Customization now happens through Checkout Extensibility: the checkout and accounts editor, apps, web pixels and extensions. [#7 title and link] explains how to rebuild what you had."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Tracking is the part most often missed. Tags that used to sit in additional scripts have to be rebuilt as pixels or app blocks, and nothing warns you when they stop. Orders still go through. What breaks is reporting."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Legacy_Customer_Accounts_Deprecated_Not_Yet_Shut_Down",
+      "text": "Legacy Customer Accounts: Deprecated, Not Yet Shut Down"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify deprecated legacy customer accounts on February 26, 2026. They’re no longer available to new stores, and Shopify has stopped feature updates and technical support. Shopify said a final sunset date would be announced later in 2026, and as of mid-October, none had been published. Check Shopify’s changelog for the latest status before you plan around a specific date."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Stores on legacy accounts are in maintenance mode. Shopify also says a store that upgrades to a theme without the legacy files is moved to the latest customer accounts automatically. [#8 title and link] covers the upgrade and what customers see."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Script_Tags_The_Next_Deadline",
+      "text": "Script Tags: The Next Deadline"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This is the item still ahead of you. Shopify has deprecated online store script tags on a two-step schedule. From October 1, 2026, apps can no longer create or update them, and on March 1, 2027, Shopify stops injecting them into storefronts entirely."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Older apps that load JavaScript this way, such as widgets, popups and tracking tools, stop working unless the developer has moved to app embeds or web pixels. Ask the vendors of your oldest apps for their migration date before you renew an annual plan."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_to_Audit_This_Week",
+      "text": "What to Audit This Week"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Test a real order. Place one and confirm the conversion shows in every ad platform you pay for, not just in Shopify."
+          ]
+        },
+        {
+          "content": [
+            "Find your tracking. List every tag that used to sit in additional scripts or checkout code, and check each one now runs as a pixel or app block."
+          ]
+        },
+        {
+          "content": [
+            "Check your discounts. If a Script handled discount, shipping or payment rules, confirm a Function now does the same job and test a real basket."
+          ]
+        },
+        {
+          "content": [
+            "Check your customer accounts. See whether your store is on legacy or current accounts, and what your theme still depends on."
+          ]
+        },
+        {
+          "content": [
+            "List apps that use script tags. Anything that shows something on your storefront without an app embed deserves a question to its vendor."
+          ]
+        },
+        {
+          "content": [
+            "Write down who owns each fix. An unowned item is the one that fails in November."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "A_Note_on_Timing",
+      "text": "A Note on Timing"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Black Friday is November 27. Do these audits and any fixes before your freeze starts, since only emergency changes should go live once it does. Our guide to a Shopify code freeze explains what to lock and when. If you’re still reading Shopify’s feature updates rather than its deprecations, our Shopify Winter Edition 2026 roundup covers what’s new."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Most of Shopify’s 2026 deadlines are behind you, but the failures are quiet: a missing conversion, a discount that no longer applies, a widget that vanishes. Spend a day this week testing the basics, then plan for the two items still open."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If you’d rather have specialists check checkout, tracking and accounts for you, our ",
+        {
+          "type": "link",
+          "href": "/shopify-development-agency/",
+          "text": "Shopify development agency"
+        },
+        " team can run the audit."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Did Shopify Scripts stop working?"
+          ]
+        },
+        {
+          "content": [
+            "Is checkout.liquid still supported?"
+          ]
+        },
+        {
+          "content": [
+            "When do legacy customer accounts end?"
+          ]
+        },
+        {
+          "content": [
+            "Do these changes affect stores that aren’t on Plus?"
+          ]
+        },
+        {
+          "content": [
+            "What’s the next deadline?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Yes. All Scripts stopped executing on June 30, 2026. Shopify Functions replace them."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No. It’s unsupported for the Information, Shipping and Payment steps, and the Thank you and Order status pages moved to Checkout Extensibility."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify deprecated them on February 26, 2026 and said a final date would be announced later in 2026. Check its changelog for the latest."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Yes. The Thank you and Order status page upgrade and the script tag changes apply to non-Plus stores as well."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "March 1, 2027, when script tags stop loading on storefronts, plus the still-unannounced legacy accounts date."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "The Dates at a Glance",
+      "href": "#The_Dates_at_a_Glance",
+      "level": 2
+    },
+    {
+      "label": "Shopify Scripts Stopped on June 30",
+      "href": "#Shopify_Scripts_Stopped_on_June_30",
+      "level": 2
+    },
+    {
+      "label": "checkout.liquid Is Gone",
+      "href": "#checkoutliquid_Is_Gone",
+      "level": 2
+    },
+    {
+      "label": "Legacy Customer Accounts: Deprecated, Not Yet Shut Down",
+      "href": "#Legacy_Customer_Accounts_Deprecated_Not_Yet_Shut_Down",
+      "level": 2
+    },
+    {
+      "label": "Script Tags: The Next Deadline",
+      "href": "#Script_Tags_The_Next_Deadline",
+      "level": 2
+    },
+    {
+      "label": "What to Audit This Week",
+      "href": "#What_to_Audit_This_Week",
+      "level": 2
+    },
+    {
+      "label": "A Note on Timing",
+      "href": "#A_Note_on_Timing",
+      "level": 2
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Shopify 2026 Deadlines: Scripts, Checkout & Accounts",
+    "description": "Know which Shopify 2026 deadlines have passed and which are still ahead of you. A dated list of what changed and a checklist of what to test this week."
+  },
+  "wordCount": 949
+}

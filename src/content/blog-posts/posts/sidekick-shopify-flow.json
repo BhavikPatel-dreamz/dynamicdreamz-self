@@ -1,0 +1,627 @@
+{
+  "slug": "sidekick-shopify-flow",
+  "title": "Sidekick Shopify Flow: Setup Guide, Prompts and Testing Tips",
+  "date": "2026-11-05",
+  "displayDate": "November 5, 2026",
+  "modified": "2026-11-05T13:36:24+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Most Shopify merchants know Flow could save them hours. Fewer open it because the editor looks like a flowchart tool, and building one from scratch feels like a developer’s job. Sidekick changes the starting point. Instead of dragging triggers, conditions and actions onto a canvas, you describe what you want in a sentence. Sidekick builds [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Most Shopify merchants know Flow could save them hours. Fewer open it because the editor looks like a flowchart tool, and building one from scratch feels like a developer’s job."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick changes the starting point. Instead of dragging triggers, conditions and actions onto a canvas, you describe what you want in a sentence. Sidekick builds the first version, and you review it."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide covers what that actually looks like, how to create flow workflow with Sidekick, what you need before you start, how to write prompts that work, and where it still needs a human."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_can_Sidekick_build_in_Flow",
+      "text": "What can Sidekick build in Flow?"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick turns a plain-language description into a Flow workflow. Shopify says it works well for:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Tagging orders, customers, or products"
+          ]
+        },
+        {
+          "content": [
+            "Email and Slack notifications"
+          ]
+        },
+        {
+          "content": [
+            "Inventory alerts"
+          ]
+        },
+        {
+          "content": [
+            "Scheduled automations"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It’s less reliable for anything needing advanced Liquid or custom code. Those workflows may need manual editing, which we cover below."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_You_Need_Before_You_Start",
+      "text": "What You Need Before You Start"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Check these first, because most “it didn’t work” moments trace back to one of them:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Shopify Flow AI installed and open. Sidekick builds into Flow, so the app has to be there."
+          ]
+        },
+        {
+          "content": [
+            "Desktop only. This feature isn’t available on mobile."
+          ]
+        },
+        {
+          "content": [
+            "A supported plan. Shopify’s Sidekick documentation lists Basic, Shopify, Advanced and Plus. Shopify’s own pages show slightly different plan lists for Flow itself, so confirm yours in the Help Center."
+          ]
+        },
+        {
+          "content": [
+            "English. Flow is currently available only in English."
+          ]
+        },
+        {
+          "content": [
+            "Manual activation. Sidekick never switches a workflow on for you. You click Turn on workflow yourself."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_To_Create_A_Flow_Workflow_With_Sidekick",
+      "text": "How To Create A Flow Workflow With Sidekick"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Open Flow from your Shopify admin."
+          ]
+        },
+        {
+          "content": [
+            "Open Sidekick and describe the workflow in plain language."
+          ]
+        },
+        {
+          "content": [
+            "Read Sidekick’s summary. It explains how the workflow works. Check the trigger, the conditions, and the actions against what you meant."
+          ]
+        },
+        {
+          "content": [
+            "Refine it. Keep chatting to change it (“only for orders over a certain value”), or edit the steps manually in the Flow editor."
+          ]
+        },
+        {
+          "content": [
+            "Test it (see below)."
+          ]
+        },
+        {
+          "content": [
+            "Click Turn on workflow when you’re happy."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Step 3 is the one people skip, and it matters most. Sidekick gives you a draft, not a verified automation."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_To_Write_A_Good_Prompt_Trigger_Condition_Action",
+      "text": "How To Write A Good Prompt: Trigger, Condition, Action"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Every Flow workflow has the same three parts, and your prompt should name all of them."
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Trigger: ",
+              "bold": true
+            },
+            "what starts it (an order is created, inventory changes, a customer signs up)"
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Condition: ",
+              "bold": true
+            },
+            "the rule that filters it (order total above a number, a product tag, a location)"
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action: ",
+              "bold": true
+            },
+            "what happens (add a tag, send an email, post to Slack)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Weak prompt: ",
+          "bold": true
+        },
+        "“Help me with VIP customers.”"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Better prompt: ",
+          "bold": true
+        },
+        "“When an order is created and the total is above [amount], tag the customer VIP and send a Slack message to our sales channel.”"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The better version gives Sidekick one trigger, one condition, and two actions, with nothing left to guess. Replace the bracketed amount with your own number."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Starter_Workflows_To_Try",
+      "text": "Starter Workflows To Try"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "These are common patterns that fit Shopify’s described strengths. Adjust the details to your store."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "1_Tag_High-Value_Orders",
+      "text": "1. Tag High-Value Orders"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "“When an order is created and the total is above [amount], add the tag ‘high-value’ to the order.”"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Useful for routing orders to priority fulfillment or flagging them for a personal thank-you."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "2_Low-Stock_Alert",
+      "text": "2. Low-Stock Alert"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "“When inventory for any product drops below [number], send an email to [address] with the product name and remaining quantity.”"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Stops you from finding out about stockouts from a customer."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "3_Slack_Notification_For_Risky_Orders",
+      "text": "3. Slack Notification For Risky Orders"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "“When an order is flagged as high risk, post the order number and customer email to our #orders Slack channel.”"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Gets the right eyes on an order before it ships."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "4_Scheduled_Tagging",
+      "text": "4. Scheduled Tagging"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "“Every [day/week], find products with no sales and add the tag ‘review’.”"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A light way to keep a catalog tidy. Check how your own Flow version handles scheduled runs."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Start with one workflow and watch it for a few days. Several half-checked automations are harder to debug than one well-understood one."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Test_Before_You_Turn_It_On",
+      "text": "Test Before You Turn It On"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A workflow that acts on live orders can tag the wrong customers or fire hundreds of emails if the condition is off. Before clicking Turn on workflow:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Re-read each step in the editor, not just Sidekick’s summary."
+          ]
+        },
+        {
+          "content": [
+            "Use Flow’s test-run option if it’s available in your editor. Shopify has described a test run that shows what a workflow will do before activation."
+          ]
+        },
+        {
+          "content": [
+            "For anything that sends email or messages, point it at yourself first."
+          ]
+        },
+        {
+          "content": [
+            "Check the conditions on edge cases: zero values, missing tags, draft orders."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Still_Needs_Manual_Editing",
+      "text": "What Still Needs Manual Editing"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick handles the common patterns well, but expect to step in when:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "The workflow needs advanced Liquid or custom code"
+          ]
+        },
+        {
+          "content": [
+            "You need multiple branches with complicated logic"
+          ]
+        },
+        {
+          "content": [
+            "The logic depends on data from other apps that isn’t exposed in a standard Flow step"
+          ]
+        },
+        {
+          "content": [
+            "Sidekick’s draft is close but uses the wrong trigger or field"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "In these cases, treat Sidekick’s output as a starting skeleton and finish it in the editor. That still saves the blank-canvas time. For a broader view of where Sidekick helps and where it doesn’t, see our guide on AI automation for Shopify stores."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "When_You_Need_Custom_Automation_Instead",
+      "text": "When You Need Custom Automation Instead"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Flow plus Sidekick covers a lot, but some automations outgrow it: syncing with an ERP, custom B2B pricing logic, multi-system order routing, or anything that needs reliability guarantees beyond a no-code workflow. At that point you’re looking at a custom app or integration, and Flow becomes one piece of a bigger system."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Conclusion",
+      "text": "Conclusion"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick doesn’t replace understanding your own processes. It removes the hardest part of starting: translating “I want this to happen automatically” into a working Flow draft. Describe the trigger, condition, and action clearly, review what Sidekick built, test it, and then turn it on."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If your needs have moved beyond what Flow can handle, or you’d rather have an expert design the automation layer for your store, the team at ",
+        {
+          "type": "link",
+          "href": "/",
+          "text": "Dynamic Dreamz"
+        },
+        " can help."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Can Sidekick create Shopify Flow workflows automatically?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick can build a workflow from your description, but it won’t activate it. You review it and click Turn on workflow yourself."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "2. Do I need to install Shopify Flow first?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Yes. Flow must be installed and open for Sidekick to build into it."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "3. Does this work on the Shopify mobile app?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No. Creating Flow workflows with Sidekick is desktop only."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "4. Which Shopify plans support it?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify’s Sidekick documentation lists Basic, Shopify, Advanced and Plus. Shopify’s own pages show slightly different plan lists for Flow, so check the Help Center for your plan."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "5. Can Sidekick build any workflow I describe?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No. It handles common patterns like tagging, notifications and inventory alerts well. Workflows needing advanced Liquid or custom code may need manual editing."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "What can Sidekick build in Flow?",
+      "href": "#What_can_Sidekick_build_in_Flow",
+      "level": 2
+    },
+    {
+      "label": "What You Need Before You Start",
+      "href": "#What_You_Need_Before_You_Start",
+      "level": 2
+    },
+    {
+      "label": "How To Create A Flow Workflow With Sidekick",
+      "href": "#How_To_Create_A_Flow_Workflow_With_Sidekick",
+      "level": 2
+    },
+    {
+      "label": "How To Write A Good Prompt: Trigger, Condition, Action",
+      "href": "#How_To_Write_A_Good_Prompt_Trigger_Condition_Action",
+      "level": 2
+    },
+    {
+      "label": "Starter Workflows To Try",
+      "href": "#Starter_Workflows_To_Try",
+      "level": 2
+    },
+    {
+      "label": "1. Tag High-Value Orders",
+      "href": "#1_Tag_High-Value_Orders",
+      "level": 3
+    },
+    {
+      "label": "2. Low-Stock Alert",
+      "href": "#2_Low-Stock_Alert",
+      "level": 3
+    },
+    {
+      "label": "3. Slack Notification For Risky Orders",
+      "href": "#3_Slack_Notification_For_Risky_Orders",
+      "level": 3
+    },
+    {
+      "label": "4. Scheduled Tagging",
+      "href": "#4_Scheduled_Tagging",
+      "level": 3
+    },
+    {
+      "label": "Test Before You Turn It On",
+      "href": "#Test_Before_You_Turn_It_On",
+      "level": 2
+    },
+    {
+      "label": "What Still Needs Manual Editing",
+      "href": "#What_Still_Needs_Manual_Editing",
+      "level": 2
+    },
+    {
+      "label": "When You Need Custom Automation Instead",
+      "href": "#When_You_Need_Custom_Automation_Instead",
+      "level": 2
+    },
+    {
+      "label": "Conclusion",
+      "href": "#Conclusion",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can Sidekick create Shopify Flow workflows automatically?",
+      "answer": "Sidekick can build a workflow from your description, but it won’t activate it. You review it and click Turn on workflow yourself."
+    },
+    {
+      "question": "Do I need to install Shopify Flow first?",
+      "answer": "Yes. Flow must be installed and open for Sidekick to build into it."
+    },
+    {
+      "question": "Does this work on the Shopify mobile app?",
+      "answer": "No. Creating Flow workflows with Sidekick is desktop only."
+    },
+    {
+      "question": "Which Shopify plans support it?",
+      "answer": "Shopify’s Sidekick documentation lists Basic, Shopify, Advanced and Plus. Shopify’s own pages show slightly different plan lists for Flow, so check the Help Center for your plan."
+    },
+    {
+      "question": "Can Sidekick build any workflow I describe?",
+      "answer": "No. It handles common patterns like tagging, notifications and inventory alerts well. Workflows needing advanced Liquid or custom code may need manual editing."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Sidekick Shopify Flow: Build Workflows by Describing Them",
+    "description": "Learn how to use Sidekick with Shopify Flow to create workflows in plain language, write better prompts, test them, and know when manual edits are needed."
+  },
+  "wordCount": 1113
+}

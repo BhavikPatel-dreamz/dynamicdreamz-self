@@ -1,0 +1,579 @@
+{
+  "slug": "shopify-scripts-to-functions",
+  "title": "Shopify Scripts to Functions: Rebuild Your Discounts and Rules",
+  "date": "2026-11-13",
+  "displayDate": "November 13, 2026",
+  "modified": "2026-11-17T04:41:21+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Shopify Scripts stopped running on June 30, 2026. If your store used them for discounts, shipping rules or payment logic, that logic has been off since July, and nothing in your admin said so. Black Friday is November 27, so this is the week to find out what’s missing. This guide covers how Shopify Scripts [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify Scripts stopped running on June 30, 2026. If your store used them for discounts, shipping rules or payment logic, that logic has been off since July, and nothing in your admin said so. Black Friday is November 27, so this is the week to find out what’s missing."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide covers how Shopify Scripts to Functions works now: how to see what stopped, what replaces each type of Script, and how to rebuild and test it before the sale."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Stopped_and_When",
+      "text": "What Stopped, and When"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify ended Script editing and publishing on April 15, 2026. On June 30, it deactivated every Script still published on a store. Shopify’s guidance is to recreate those customizations with Shopify Functions, the replacement for custom discount, shipping and payment logic. For the wider timeline, see our guide to ",
+        {
+          "type": "link",
+          "href": "/blogs/shopify-2026-deadlines/",
+          "text": "Shopify’s 2026 deadlines"
+        },
+        "."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The change is easy to miss. Orders still go through, so a missing volume discount, a hidden shipping option or a payment method that should have been blocked won’t trigger an error. You’ll only notice when margins or customer messages look wrong."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_Tell_If_You_Were_Affected",
+      "text": "How to Tell If You Were Affected"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Open your Shopify admin and go to Apps > Script Editor. Shopify’s Scripts customizations report shows the Scripts that were active before they were deprecated. Depending on what you had, it has sections for Payment gateways, Shipping and Product discounts, with the name, description and source file link for each Script."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It also links to recommended apps built on Shopify Functions and to Functions tutorials. [Screenshot: the customizations report]"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If the report lists anything, you had Script-based customizations that need replacing. Then check recent orders for discounts that didn’t apply and shipping or payment options that behaved differently."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Replaces_Each_Type_of_Script",
+      "text": "What Replaces Each Type of Script"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "Old Script type",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "What it did",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Replacement",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "Line item scripts"
+          ],
+          [
+            "Discounts such as tiered pricing, buy X get Y or customer-specific offers"
+          ],
+          [
+            "Discount Functions or Shopify’s native discounts"
+          ]
+        ],
+        [
+          [
+            "Shipping scripts"
+          ],
+          [
+            "Hide, rename or reorder shipping options"
+          ],
+          [
+            "Delivery customization Functions"
+          ]
+        ],
+        [
+          [
+            "Payment scripts"
+          ],
+          [
+            "Hide, rename or reorder payment methods"
+          ],
+          [
+            "Payment customization Functions"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "One developer guide notes that bundle-style discounts may need a Cart Transform Function instead of a discount Function. If your Script combined several behaviors, expect to split it into more than one Function."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Three_Ways_to_Rebuild",
+      "text": "Three Ways to Rebuild"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Use a native Shopify feature. Shopify’s built-in discounts have grown, so some Scripts may no longer be needed. Check this first, because it’s the simplest option."
+          ]
+        },
+        {
+          "content": [
+            "Install an app built on Functions. Shopify’s report recommends apps for each Script it finds. Many handle common discount, shipping and payment rules without code. Functions-based apps need Shopify App Bridge."
+          ]
+        },
+        {
+          "content": [
+            "Build a custom Function. For unusual logic, a developer can write a Function. Shopify says only Plus stores can use custom apps that contain Functions, and some Function capabilities are Plus-only. If you’re on Plus and no app fits, this is the route."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Pick the lightest option that reproduces the behavior you actually need, not necessarily every quirk of the old code."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_Rebuild_Step_by_Step",
+      "text": "How to Rebuild, Step by Step"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Open the customizations report ",
+              "bold": true
+            },
+            "and list every Script it found, with its name and what it did."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the old code. ",
+              "bold": true
+            },
+            "If anyone saved your Script source, keep it. It’s the best record of the edge cases the business relied on."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Rank each item by revenue. ",
+              "bold": true
+            },
+            "Put discount rules that drive conversion and payment rules that control which gateways appear first."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Choose a route for each item: ",
+              "bold": true
+            },
+            "native feature, app or custom Function."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Rebuild it ",
+              "bold": true
+            },
+            "and apply it in your Shopify admin, using a discount or customization linked to the new Function."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Test every scenario ",
+              "bold": true
+            },
+            "(see below)."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Go live and watch. ",
+              "bold": true
+            },
+            "Check orders for the first few days, especially discounts and shipping options."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Write down what you did. ",
+              "bold": true
+            },
+            "A short list of each rule and where it lives saves hours the next time something changes."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_to_Test",
+      "text": "What to Test"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "A single item and a mixed basket"
+          ]
+        },
+        {
+          "content": [
+            "The minimum and maximum quantities for each discount tier"
+          ]
+        },
+        {
+          "content": [
+            "Stacking with other discount codes and automatic discounts"
+          ]
+        },
+        {
+          "content": [
+            "Free-shipping thresholds and every shipping option you offer"
+          ]
+        },
+        {
+          "content": [
+            "Each payment method, including the wallets"
+          ]
+        },
+        {
+          "content": [
+            "Different countries and currencies, if you sell internationally"
+          ]
+        },
+        {
+          "content": [
+            "Logged-in and guest customers, if your old rules depended on customer data"
+          ]
+        },
+        {
+          "content": [
+            "Desktop and a real phone"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Test the awkward cases first. Old Scripts often contained rules nobody remembered writing."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Common_Pitfalls",
+      "text": "Common Pitfalls"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Combination rules. New discounts follow Shopify’s own combination settings, so a rule that used to stack may now conflict."
+          ]
+        },
+        {
+          "content": [
+            "Copying bugs. Don’t rebuild a rule that was wrong. Confirm the business still wants it."
+          ]
+        },
+        {
+          "content": [
+            "Underestimating scope. One Script can contain several behaviors, and each may need its own Function."
+          ]
+        },
+        {
+          "content": [
+            "Leaving it until the sale. Rebuilding while traffic is high means testing on real customers."
+          ]
+        },
+        {
+          "content": [
+            "No owner. Decide who watches discounts and shipping rules after launch."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Do_It_Before_Your_Freeze",
+      "text": "Do It Before Your Freeze"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If you plan a code freeze for Black Friday, finish this before it starts. Once the freeze is on, only emergency changes should go live. Our Shopify code freeze guide explains what to lock and when. Rebuilding a discount rule shouldn’t be the emergency."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "When_to_Bring_in_a_Developer",
+      "text": "When to Bring in a Developer"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Apps and native discounts cover many cases. A developer is the better choice if your Scripts held complex stacking, customer-specific pricing, B2B rules or logic that combined discounts, shipping and payments, or if you’re on Plus and need a custom Function."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Our ",
+        {
+          "type": "link",
+          "href": "/shopify-plus-agency/",
+          "text": "Shopify Plus agency"
+        },
+        " team can audit your report, rebuild what’s missing and test it against real baskets. If your checkout also relied on checkout.liquid, see our guide to the Shopify checkout extensibility migration."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Moving from Shopify Scripts to Functions is now a recovery job: find what stopped, rebuild it the simplest way that works, and test it against real baskets. Start with the report, rank by revenue and finish before your freeze. If you’re short on time, get help before the sale, not during it."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Did Shopify Scripts stop working?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Yes. Shopify deactivated all Scripts on June 30, 2026."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "2. What replaces Shopify Scripts?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify Functions, plus native discounts and apps built on Functions."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "3. Where is the Scripts customizations report?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "In your Shopify admin, go to Apps > Script Editor."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "4. Do I need Shopify Plus to use Functions?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Custom apps that contain Functions need Plus. Apps built on Functions from the App Store are a separate route, so check what your plan allows."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "5. Do I need to write code?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Not always. Many stores can use native discounts or Functions-based apps. Custom logic needs a developer."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "What Stopped, and When",
+      "href": "#What_Stopped_and_When",
+      "level": 2
+    },
+    {
+      "label": "How to Tell If You Were Affected",
+      "href": "#How_to_Tell_If_You_Were_Affected",
+      "level": 2
+    },
+    {
+      "label": "What Replaces Each Type of Script",
+      "href": "#What_Replaces_Each_Type_of_Script",
+      "level": 2
+    },
+    {
+      "label": "Three Ways to Rebuild",
+      "href": "#Three_Ways_to_Rebuild",
+      "level": 2
+    },
+    {
+      "label": "How to Rebuild, Step by Step",
+      "href": "#How_to_Rebuild_Step_by_Step",
+      "level": 2
+    },
+    {
+      "label": "What to Test",
+      "href": "#What_to_Test",
+      "level": 2
+    },
+    {
+      "label": "Common Pitfalls",
+      "href": "#Common_Pitfalls",
+      "level": 3
+    },
+    {
+      "label": "Do It Before Your Freeze",
+      "href": "#Do_It_Before_Your_Freeze",
+      "level": 2
+    },
+    {
+      "label": "When to Bring in a Developer",
+      "href": "#When_to_Bring_in_a_Developer",
+      "level": 2
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Did Shopify Scripts stop working?",
+      "answer": "Yes. Shopify deactivated all Scripts on June 30, 2026."
+    },
+    {
+      "question": "What replaces Shopify Scripts?",
+      "answer": "Shopify Functions, plus native discounts and apps built on Functions."
+    },
+    {
+      "question": "Where is the Scripts customizations report?",
+      "answer": "In your Shopify admin, go to Apps > Script Editor."
+    },
+    {
+      "question": "Do I need Shopify Plus to use Functions?",
+      "answer": "Custom apps that contain Functions need Plus. Apps built on Functions from the App Store are a separate route, so check what your plan allows."
+    },
+    {
+      "question": "Do I need to write code?",
+      "answer": "Not always. Many stores can use native discounts or Functions-based apps. Custom logic needs a developer."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Shopify Scripts to Functions: What Stopped & How to Fix",
+    "description": "Moving from Shopify Scripts to Functions? Use Shopify’s report to find what stopped, choose an app or custom Function, and test every basket scenario."
+  },
+  "wordCount": 1082
+}

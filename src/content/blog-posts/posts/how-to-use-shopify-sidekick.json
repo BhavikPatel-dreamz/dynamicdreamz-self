@@ -1,0 +1,317 @@
+{
+  "slug": "how-to-use-shopify-sidekick",
+  "title": "How to Use Shopify Sidekick: A Practical Guide for Merchants",
+  "date": "2026-10-28",
+  "displayDate": "October 28, 2026",
+  "modified": "2026-10-29T06:10:17+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Most Shopify admins hold more than any one person can remember: reports, discounts, policies, themes, settings buried three menus deep. Sidekick is Shopify’s built-in AI assistant, and it exists to cut that hunting. This guide shows how to use Shopify Sidekick day to day: how to open it, what to ask it, how to get [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Most Shopify admins hold more than any one person can remember: reports, discounts, policies, themes, settings buried three menus deep. Sidekick is Shopify’s built-in AI assistant, and it exists to cut that hunting."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide shows how to use Shopify Sidekick day to day: how to open it, what to ask it, how to get better answers, details about Shopify Sidekick features, and where it stops. But first, let’s start with “What is Shopify Sidekick”, and what it really does."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Shopify_Sidekick_Does",
+      "text": "What Shopify Sidekick Does"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick is a chat assistant inside your admin that works with your store’s own data. You ask in plain language, and it answers questions, drafts content, fills in forms, or walks you to the right page. It uses the page you’re on as context, so a question asked from Analytics can draw on that page’s data."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It can only propose changes. Nothing is applied until you review and approve it."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_Open_Sidekick",
+      "text": "How to Open Sidekick"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "On desktop, click the Sidekick icon in the admin or go to the Sidekick page. In the refreshed admin design, which Shopify is rolling out gradually, you type into a Sidekick field on most pages, and it opens in a panel beside your work, so you can chat and keep editing. [Screenshot: both layouts]"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "On a phone or tablet, use the Shopify app. Sidekick isn’t available when you open the admin in a mobile browser. You can also speak to it with voice mode or share your screen, and Apple Watch supports quick voice questions about orders, sales, and low stock."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_to_Ask_It_to_Do",
+      "text": "What to Ask It to Do"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Reports. ",
+              "bold": true
+            },
+            "Sidekick writes ShopifyQL queries, draws line, bar, or donut charts, and exports reports to CSV and other formats. Name the exact metrics and columns you want. A request like “show sales, returns and discounts for my top 100 products” works better than “how are sales?” Download exports within 10 minutes, because the link expires."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Products, discounts, and collections. ",
+              "bold": true
+            },
+            "It fills in the form from your instructions, and every field it touches is highlighted so you can check it before saving."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Orders and draft orders. ",
+              "bold": true
+            },
+            "It can add items, change quantities, and apply discounts. It opens the edit page and proposes the changes, and you click to confirm. Some details, such as deposits, depend on your plan and permissions."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Store policies. ",
+              "bold": true
+            },
+            "It can insert Shopify’s template and fill in blanks such as your address. It can’t edit your privacy policy, and it can’t touch a policy that uses automation until you turn that off. Review anything it writes. You’re responsible for your published policies."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "SEO. ",
+              "bold": true
+            },
+            "It reviews a product’s title and meta description and suggests wording. Ask for a character limit if you need one."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Themes. ",
+              "bold": true
+            },
+            "In the theme editor, it changes settings, adds sections your theme already has, and can adjust colors and typography to match a mood. [Screenshot: theme editor example]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "For a wider view of what AI can do around the store, see our guide to AI automation for Shopify stores."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Get_Better_Results",
+      "text": "Get Better Results"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Use @mentions. Type @ followed by a product, order, collection, customer, discount, or page, so Sidekick knows exactly which one you mean."
+          ]
+        },
+        {
+          "content": [
+            "Try Target mode. Click an element in the admin instead of describing it."
+          ]
+        },
+        {
+          "content": [
+            "Attach files. Add context from your admin or your device."
+          ]
+        },
+        {
+          "content": [
+            "Be specific. Name the metric, date range, and format. Vague questions get vague answers."
+          ]
+        },
+        {
+          "content": [
+            "Save repeat jobs as skills. A skill is a reusable instruction you run with a slash shortcut. You can create up to 50, or 25 in some stores. Good candidates are a weekly sales snapshot or a standard product description format."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Sidekick_Pulse",
+      "text": "Sidekick Pulse"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick also works without being asked. Pulse puts up to five suggested actions on your Home page, and choosing one opens a conversation with a to-do list. It needs recent sales activity, admin-level access, and Shopify Network Intelligence turned on."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If a card isn’t relevant, dismiss it, and future suggestions will adjust."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Sidekick_Cant_Do",
+      "text": "What Sidekick Can’t Do"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It can’t talk to your customers or handle support on your behalf. It can’t make changes without your approval. It can’t edit images inside your theme or product list. It can only add theme sections your theme already includes, unless you generate a custom block. And it only works with third-party apps that support it, after you approve each one for the conversation."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Cost_and_Plan_Limits",
+      "text": "Cost and Plan Limits"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick is included with your Shopify plan. Features and usage limits vary by plan, and custom app generation in particular is limited to higher plans. Check what your plan allows before you build a workflow around any one feature."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Where_to_Start",
+      "text": "Where to Start"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Pick three jobs this week: ",
+          "bold": true
+        },
+        "one report, one product or discount edit, and one saved skill. Review everything before approving. You’ll quickly learn which tasks it handles in a sentence and which still need a person."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick saves the most time on routine admin work: reports, form-filling, and finding settings. It won’t replace a developer for custom builds, integrations, or complex themes. When your store needs that, our ",
+        {
+          "type": "link",
+          "href": "/shopify-development-agency/",
+          "text": "Shopify development agency"
+        },
+        " can take it from there."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "What Shopify Sidekick Does",
+      "href": "#What_Shopify_Sidekick_Does",
+      "level": 2
+    },
+    {
+      "label": "How to Open Sidekick",
+      "href": "#How_to_Open_Sidekick",
+      "level": 2
+    },
+    {
+      "label": "What to Ask It to Do",
+      "href": "#What_to_Ask_It_to_Do",
+      "level": 2
+    },
+    {
+      "label": "Get Better Results",
+      "href": "#Get_Better_Results",
+      "level": 2
+    },
+    {
+      "label": "Sidekick Pulse",
+      "href": "#Sidekick_Pulse",
+      "level": 2
+    },
+    {
+      "label": "What Sidekick Can’t Do",
+      "href": "#What_Sidekick_Cant_Do",
+      "level": 2
+    },
+    {
+      "label": "Cost and Plan Limits",
+      "href": "#Cost_and_Plan_Limits",
+      "level": 2
+    },
+    {
+      "label": "Where to Start",
+      "href": "#Where_to_Start",
+      "level": 2
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    }
+  ],
+  "faqs": [],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "How to Use Shopify Sidekick: A Practical Guide",
+    "description": "Learn how to use Shopify Sidekick: open it, ask better questions, save skills, and know what it can’t do. A detailed practical guide for merchants."
+  },
+  "wordCount": 848
+}

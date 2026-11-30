@@ -3,7 +3,7 @@
   "title": "Why Responsive Design is Important for eCommerce",
   "date": "2025-08-19",
   "displayDate": "August 19, 2025",
-  "modified": "2025-12-26T10:38:45+00:00",
+  "modified": "2026-10-14T05:51:46+00:00",
   "category": "eCommerce",
   "categoryValue": "ecommerce",
   "categoryHref": "/blogs/?category=ecommerce",
@@ -763,35 +763,6 @@
     },
     {
       "type": "image",
-      "src": "/assets/blog/inline/brand-mention-img6.webp",
-      "alt": "Banchharams Img",
-      "width": 1504,
-      "height": 756
-    },
-    {
-      "type": "heading",
-      "level": 3,
-      "id": "Banchharams",
-      "text": "Banchharams"
-    },
-    {
-      "type": "paragraph",
-      "children": [
-        "An Indian sweets and snacks brand, Banchharams boosted its website to be responsive, making it easier for users across all age groups to order positive treats via mobile."
-      ]
-    },
-    {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "link",
-          "href": "/case-studies/",
-          "text": "Read More:"
-        }
-      ]
-    },
-    {
-      "type": "image",
       "src": "/assets/blog/inline/brand-mention-img7.webp",
       "alt": "Quite Events Img",
       "width": 1504,
@@ -1193,11 +1164,6 @@
       "level": 3
     },
     {
-      "label": "Banchharams",
-      "href": "#Banchharams",
-      "level": 3
-    },
-    {
       "label": "Quite Events",
       "href": "#Quite_Events",
       "level": 3
@@ -1261,5 +1227,5 @@
     "title": "Responsive Design for eCommerce: Why It Matters",
     "description": "Learn why Responsive Design for eCommerce is key to mobile sales, SEO, and a better user experience. Why it's key to staying competitive in today’s market."
   },
-  "wordCount": 1952
+  "wordCount": 1929
 }

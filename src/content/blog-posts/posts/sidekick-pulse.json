@@ -1,0 +1,477 @@
+{
+  "slug": "sidekick-pulse",
+  "title": "Sidekick Pulse: How Shopify’s Proactive AI Recommendations Work",
+  "date": "2026-10-29",
+  "displayDate": "October 29, 2026",
+  "modified": "2026-10-30T10:08:54+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Most AI assistants wait for you to ask a question, but Shopify Sidekick Pulse doesn’t. It looks at your store’s data ahead of time and puts suggested actions on your Shopify Home page, so you start the day with a short list of what to look at instead of an empty chat box. This guide [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Most AI assistants wait for you to ask a question, but Shopify Sidekick Pulse doesn’t. It looks at your store’s data ahead of time and puts suggested actions on your Shopify Home page, so you start the day with a short list of what to look at instead of an empty chat box."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide explains what Sidekick Pulse is, who can use it, how to turn it on, what happens when you act on a recommendation, and how to decide which suggestions are worth following."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Sidekick_Pulse_Is",
+      "text": "What Sidekick Pulse Is"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick works in two modes. In chat, you ask for something, and it responds. With Pulse, Sidekick researches your store’s data on its own and generates personalized recommendations. Shopify describes these as next steps based on market trends and data from your store."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The recommendations appear as cards on the Home page of your admin, each with a suggested action. You can see up to five at a time. [Screenshot: Pulse cards on Home]"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "In short, chat is reactive, and Pulse is proactive. If you haven’t used the chat side yet, our guide on how to use Sidekick Pulse covers it. Shopify introduced Pulse as part of its Winter ‘26 Edition, which we summarized in our Shopify Winter Edition 2026 overview."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Who_Can_Use_Sidekick_Pulse",
+      "text": "Who Can Use Sidekick Pulse"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Pulse isn’t available to every store by default. Shopify lists three conditions:"
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Recent sales activity. ",
+              "bold": true
+            },
+            "Pulse is for stores that have been selling recently. A new store, or one with no recent orders, may not see any cards."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "The right access. ",
+              "bold": true
+            },
+            "You need to be the store owner or a staff member with admin access."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Shopify Network Intelligence activated. ",
+              "bold": true
+            },
+            "This is a data-sharing setting, and Pulse needs it."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If you can’t find Pulse cards, check these three conditions in order before assuming anything is broken."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_Turn_It_On",
+      "text": "How to Turn It On"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The setting that matters is Shopify Network Intelligence. Shopify’s Terms FAQ says you can change your Network Intelligence preferences in Settings > Customer Privacy. [Screenshot: the setting in your admin]"
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "In your Shopify admin, open Settings, then Customer Privacy."
+          ]
+        },
+        {
+          "content": [
+            "Find the Network Intelligence setting and make sure it’s on."
+          ]
+        },
+        {
+          "content": [
+            "Go back to Home and look for Pulse cards."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Menus change, so if the wording differs in your admin, search Settings for “Network Intelligence.” Also confirm that your store meets the sales and access conditions above."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Happens_When_You_Act_on_a_Card",
+      "text": "What Happens When You Act on a Card"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Selecting a recommendation doesn’t change anything in your store by itself. This is the flow:"
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "From your Shopify admin, go to Home."
+          ]
+        },
+        {
+          "content": [
+            "Select the action on a Pulse card."
+          ]
+        },
+        {
+          "content": [
+            "Sidekick opens a conversation and builds a to-do list based on that recommendation."
+          ]
+        },
+        {
+          "content": [
+            "Review the list, then follow the prompts to complete each task."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick never makes changes to your store without your approval. You review and approve each change before it’s applied. The conversations you start this way appear in your Sidekick conversation history, so you can return to a half-finished task later. [Screenshot: a to-do list inside a Pulse conversation]"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Because the work continues as an ordinary Sidekick conversation, you can ask follow-up questions along the way, such as why it suggested something or which data it used."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Dismissing_a_Recommendation",
+      "text": "Dismissing a Recommendation"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Not every card will fit your store. To dismiss one, click the X on the Pulse card. Shopify says Sidekick uses this feedback to personalize future recommendations, so dismissing a card that doesn’t apply is useful, not wasteful."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_Judge_a_Recommendation",
+      "text": "How to Judge a Recommendation"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Pulse tells you where to look. You still decide what to do. A few habits help:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Check the numbers yourself. ",
+              "bold": true
+            },
+            "Before acting on a card, open the report it relies on and confirm the trend. If you can’t reproduce it, don’t act on it."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Ask Sidekick to explain. ",
+              "bold": true
+            },
+            "In the conversation, ask what data led to the suggestion and over what time period."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Prefer reversible changes. ",
+              "bold": true
+            },
+            "An email draft or a short-term discount is easy to undo. A permanent change deserves more checking."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Match it to your plans. ",
+              "bold": true
+            },
+            "A suggestion can make sense for the average store and be wrong for yours. If you’ve just launched a premium range or changed pricing, a recommendation built on older patterns may not apply."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Don’t treat the cards as a to-do list. ",
+              "bold": true
+            },
+            "Five cards a day isn’t five tasks a day. Pick the one or two that matter."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Privacy_What_Network_Intelligence_Means",
+      "text": "Privacy: What Network Intelligence Means"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Turning on Network Intelligence is a data-sharing decision, so it’s worth a conscious yes. Shopify says your customer data isn’t shared with any other merchant, and that you can change your preferences at any time in Settings > Customer Privacy. Still, if you sell in regulated markets or work with a compliance or privacy lead, check with them before enabling it."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If you decide against it, Pulse won’t be available, but the chat side of Sidekick still works."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Sidekick_Pulse_Doesnt_Do",
+      "text": "What Sidekick Pulse Doesn’t Do"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Pulse doesn’t change your store on its own, doesn’t talk to your customers, and doesn’t replace a developer for custom work. It suggests tasks that can be handled inside the admin. Anything involving custom features, integrations, or a slow theme is a development job."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Use Pulse to decide where to look, and bring in a developer when the answer needs one."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The Bottom Line"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Sidekick Pulse is most useful if you don’t have time to dig through reports every day. It points to what deserves a look and keeps you in control of every change. Treat it as a prompt for your attention, not as an instruction. And if a recommendation grows into a project beyond routine admin work, our ",
+        {
+          "type": "link",
+          "href": "/shopify-development-agency/",
+          "text": "Shopify development agency"
+        },
+        " can help you scope it."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Does Sidekick Pulse cost extra?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify says Sidekick is included with your plan, and that features and usage limits vary by plan. The Pulse help page doesn’t mention a separate charge, but check your plan’s details in your admin."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Can Pulse make changes automatically?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No. Sidekick doesn’t change your store without your approval, and you review each change before it’s applied."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Why can’t I see any Pulse cards?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Check three things: recent sales activity, owner or admin access, and Network Intelligence being on. If all three are in place and cards still don’t appear, check back after a day or two of normal store activity."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Is Pulse the same as asking Sidekick a question?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No. Chat starts when you ask. Pulse starts from the cards on Home, and then continues as a normal Sidekick conversation."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "What Sidekick Pulse Is",
+      "href": "#What_Sidekick_Pulse_Is",
+      "level": 2
+    },
+    {
+      "label": "Who Can Use Sidekick Pulse",
+      "href": "#Who_Can_Use_Sidekick_Pulse",
+      "level": 2
+    },
+    {
+      "label": "How to Turn It On",
+      "href": "#How_to_Turn_It_On",
+      "level": 2
+    },
+    {
+      "label": "What Happens When You Act on a Card",
+      "href": "#What_Happens_When_You_Act_on_a_Card",
+      "level": 2
+    },
+    {
+      "label": "Dismissing a Recommendation",
+      "href": "#Dismissing_a_Recommendation",
+      "level": 2
+    },
+    {
+      "label": "How to Judge a Recommendation",
+      "href": "#How_to_Judge_a_Recommendation",
+      "level": 2
+    },
+    {
+      "label": "Privacy: What Network Intelligence Means",
+      "href": "#Privacy_What_Network_Intelligence_Means",
+      "level": 2
+    },
+    {
+      "label": "What Sidekick Pulse Doesn’t Do",
+      "href": "#What_Sidekick_Pulse_Doesnt_Do",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Sidekick Pulse cost extra?",
+      "answer": "Shopify says Sidekick is included with your plan, and that features and usage limits vary by plan. The Pulse help page doesn’t mention a separate charge, but check your plan’s details in your admin."
+    },
+    {
+      "question": "Can Pulse make changes automatically?",
+      "answer": "No. Sidekick doesn’t change your store without your approval, and you review each change before it’s applied."
+    },
+    {
+      "question": "Why can’t I see any Pulse cards?",
+      "answer": "Check three things: recent sales activity, owner or admin access, and Network Intelligence being on. If all three are in place and cards still don’t appear, check back after a day or two of normal store activity."
+    },
+    {
+      "question": "Is Pulse the same as asking Sidekick a question?",
+      "answer": "No. Chat starts when you ask. Pulse starts from the cards on Home, and then continues as a normal Sidekick conversation."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Sidekick Pulse: How Shopify’s AI Recommendations Work",
+    "description": "How does Sidekick Pulse work? Learn the requirements, how to enable it, how to act on its suggestions, and what to check before you approve."
+  },
+  "wordCount": 1071
+}

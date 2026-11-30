@@ -1,0 +1,492 @@
+{
+  "slug": "sidekick-vs-chatgpt",
+  "title": "Shopify Sidekick vs ChatGPT: Which One Should Run Your Store?",
+  "date": "2026-10-30",
+  "displayDate": "October 30, 2026",
+  "modified": "2026-11-02T12:35:33+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "“Should I use Sidekick or ChatGPT?” sounds like a simple either/or. It isn’t anymore. ChatGPT can now be connected to your Shopify store, which means you’re really choosing between three setups, not two. This guide, Sidekick vs ChatGPT, explains each one, what changes in terms of data and control, and how to pick the right [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "“Should I use Sidekick or ChatGPT?” sounds like a simple either/or. It isn’t anymore. ChatGPT can now be connected to your Shopify store, which means you’re really choosing between three setups, not two."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide, Sidekick vs ChatGPT, explains each one, what changes in terms of data and control, and how to pick the right tool for the job in front of you."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Three_Setups",
+      "text": "The Three Setups"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": " Sidekick, built into your admin. ",
+              "bold": true
+            },
+            "Sidekick is an AI assistant inside your Shopify admin. You can chat with it to get guidance, generate content, build custom apps, and complete tasks in everyday language. It works where your store already lives. (New to it? Start with our guide on ",
+            {
+              "type": "link",
+              "href": "/blogs/how-to-use-shopify-sidekick/",
+              "text": "how to use Shopify Sidekick"
+            },
+            ".)"
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": " ChatGPT connected to your store. ",
+              "bold": true
+            },
+            "Shopify now lets you connect a store to third-party AI tools such as ChatGPT, Claude, or Perplexity. From inside those tools, you can ask questions and manage store data like products, orders, and customers. You choose what data is shared and what access each tool gets."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": " ChatGPT on its own. ",
+              "bold": true
+            },
+            "No connection, no store data. ChatGPT only knows what you paste or describe. This is still useful for plenty of work, but it can’t see your numbers or touch your admin."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Many comparisons online still treat setup 3 as the only version of ChatGPT. That’s out of date. The real question is whether you want an AI that sits inside Shopify, one you connect to Shopify, or one that stays outside it."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Actually_Differs",
+      "text": "What Actually Differs"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The differences between ChatGPT vs Sidekick come down to four things."
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Where it works. ",
+              "bold": true
+            },
+            "Sidekick lives in your admin. A connected ChatGPT works from inside ChatGPT. A standalone ChatGPT works from a blank chat."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "What it can see. ",
+              "bold": true
+            },
+            "Sidekick has context from your store. A connected ChatGPT can read the store data you authorize. A standalone ChatGPT sees nothing unless you paste it in."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Who processes your data. ",
+              "bold": true
+            },
+            "This is the biggest difference, and the one people skip. Shopify says that once you authorize a third-party AI tool, the data you selected is processed by that tool’s company under its own terms and privacy policy, and Shopify can’t control how that company uses or retains it afterward."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "What it can change. ",
+              "bold": true
+            },
+            "Shopify warns that some connected AI tools can make changes to your store, including updating product listings, changing prices, and modifying settings. Treat that as real access, not a demo."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "[Screenshot: the permissions screen when connecting a store to ChatGPT]"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Choosing_by_Task",
+      "text": "Choosing by Task"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Here’s a practical way to decide, using only what’s documented."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Everyday admin work (reports, product edits, store questions). ",
+          "bold": true
+        },
+        "Sidekick is the natural first stop because it’s already inside the admin, and Shopify says it’s included with your plan. A connected ChatGPT can also manage products, orders, and customers, so it’s an option if your team already lives in ChatGPT."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Writing copy. ",
+          "bold": true
+        },
+        "Product descriptions, emails, and campaign ideas don’t need store access to start. A standalone ChatGPT works fine, and so do Shopify’s own free AI features. Shopify describes Magic as a free suite for tasks like writing product descriptions and emails. Connect a tool only if you want it working against live store data."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Research and brainstorming. ",
+          "bold": true
+        },
+        "Competitor angles, content outlines, positioning ideas. None of this needs your store. A standalone chat keeps your data out of it entirely."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Anything that edits live data. Prices, listings, settings. Whichever tool you use, keep a human in the approval step. Shopify’s own guidance is to review changes before you apply them."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Customer data work. Pause here. If a task involves customer details, think about where that data goes before you pick a tool (more on that below)."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "One honest caveat: ",
+          "bold": true
+        },
+        "we haven’t found Shopify documentation that compares Sidekick and a connected ChatGPT task by task, for example on theme edits. We won’t claim one is better at a task without a source. Test both on a development store and judge them on your own work."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_About_Claude_and_Perplexity",
+      "text": "What About Claude and Perplexity?"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "They’re in the same category as ChatGPT: third-party tools you can connect to a store. Shopify says its plugin for ChatGPT and its connector for Claude can build a store from a storefront preview and manage a store you own, while the Perplexity connector manages an existing store only. The trade-offs in this post apply to all of them."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Risks_of_Connecting_an_AI_Tool_to_a_Live_Store",
+      "text": "The Risks of Connecting an AI Tool to a Live Store"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Connecting a tool is convenient, and it’s also a decision. A few things to settle first."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Data leaves Shopify. After you authorize access, the data is no longer processed by Shopify, and the third party’s terms apply."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "You carry the responsibility. Under Shopify’s Terms of Service, you’re responsible for your use of third-party services, including the data you share, and for meeting your obligations to your customers under applicable laws. If you sell to customers in the EU, UK, California, or India, that can bring GDPR, UK GDPR, CCPA, or the India DPDP Act into play. Check with whoever handles privacy for your business."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Access can be too broad. Start with the most limited access that gets the job done. Shopify lets you control what each tool can access, so use that."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Changes can be hard to undo. A rewritten description is easy to restore. A price change that ran across hundreds of products isn’t. Test on a development store first."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Keep it revocable. Shopify says you can disconnect a tool and revoke its access at any time. Know where that setting is before you need it."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "A_Quick_Decision_Guide",
+      "text": "A Quick Decision Guide"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "You want help inside Shopify with minimal setup: start with Sidekick."
+          ]
+        },
+        {
+          "content": [
+            "You already work in ChatGPT all day and want it to reach your store: connect it, with limited access, ideally on a development store first."
+          ]
+        },
+        {
+          "content": [
+            "You need writing or research and no store data: use ChatGPT standalone or Shopify’s free AI features."
+          ]
+        },
+        {
+          "content": [
+            "You handle sensitive customer data or work in a regulated market: keep it inside Shopify or get sign-off before connecting anything."
+          ]
+        },
+        {
+          "content": [
+            "You want customers to find and buy from you inside AI assistants: that’s a different topic. It’s about selling through AI, not running your store with it. See our guide to Shopify agentic commerce."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Most stores will end up with a mix. That’s fine, as long as you know which tool is allowed to touch what."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The best tool is the one that fits the task and the risk. Use Sidekick when you want help inside the admin, use ChatGPT when you want flexible writing and research, and connect ChatGPT to your store only when you’ve decided what it should see and change."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If you’re weighing how AI fits into your store operations, or want a development partner to set it up safely, the team at Dynamic Dreamz is happy to help."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Is Sidekick free?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify says Sidekick is included with your plan, and that features and usage limits vary by plan. Check your plan details in your admin."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Can ChatGPT access my Shopify store?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Yes, if you connect it. Shopify lets you link a store to ChatGPT, Claude, or Perplexity and choose what data and access to share. Without that connection, ChatGPT has no access to your store."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Is it safe to connect ChatGPT to Shopify?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It depends on what you share and how you set it up. Shopify says data shared with a connected tool is processed by that company under its own terms, and you’re responsible for that use. Limit access, test on a development store, and review every change."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Can I use Sidekick and ChatGPT together?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Yes. Many merchants use Sidekick for admin tasks and ChatGPT for writing and research. Just keep track of which tool has access to what, whether it’s Sidekick vs. ChatGPT."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Which one is better for product descriptions?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Either can draft them, and Shopify also offers free Magic features for this. Pick the one that fits your workflow, and edit the output so it sounds like your brand."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "The Three Setups",
+      "href": "#The_Three_Setups",
+      "level": 2
+    },
+    {
+      "label": "What Actually Differs",
+      "href": "#What_Actually_Differs",
+      "level": 2
+    },
+    {
+      "label": "Choosing by Task",
+      "href": "#Choosing_by_Task",
+      "level": 2
+    },
+    {
+      "label": "What About Claude and Perplexity?",
+      "href": "#What_About_Claude_and_Perplexity",
+      "level": 2
+    },
+    {
+      "label": "The Risks of Connecting an AI Tool to a Live Store",
+      "href": "#The_Risks_of_Connecting_an_AI_Tool_to_a_Live_Store",
+      "level": 2
+    },
+    {
+      "label": "A Quick Decision Guide",
+      "href": "#A_Quick_Decision_Guide",
+      "level": 2
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Sidekick free?",
+      "answer": "Shopify says Sidekick is included with your plan, and that features and usage limits vary by plan. Check your plan details in your admin."
+    },
+    {
+      "question": "Can ChatGPT access my Shopify store?",
+      "answer": "Yes, if you connect it. Shopify lets you link a store to ChatGPT, Claude, or Perplexity and choose what data and access to share. Without that connection, ChatGPT has no access to your store."
+    },
+    {
+      "question": "Is it safe to connect ChatGPT to Shopify?",
+      "answer": "It depends on what you share and how you set it up. Shopify says data shared with a connected tool is processed by that company under its own terms, and you’re responsible for that use. Limit access, test on a development store, and review every change."
+    },
+    {
+      "question": "Can I use Sidekick and ChatGPT together?",
+      "answer": "Yes. Many merchants use Sidekick for admin tasks and ChatGPT for writing and research. Just keep track of which tool has access to what, whether it’s Sidekick vs. ChatGPT."
+    },
+    {
+      "question": "Which one is better for product descriptions?",
+      "answer": "Either can draft them, and Shopify also offers free Magic features for this. Pick the one that fits your workflow, and edit the output so it sounds like your brand."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Shopify Sidekick vs ChatGPT: Which Should You Use?",
+    "description": "Let's compare Shopify Sidekick vs ChatGPT task by task, from reports to product copy, and learn when connecting ChatGPT to your store is worth it."
+  },
+  "wordCount": 1327
+}

@@ -287,7 +287,7 @@ export const blogPostChronologicalNavItems: readonly BlogPostNavigationItem[] = 
   },
   {
     "slug": "what-is-ai-marketing",
-    "title": "What is AI marketing? And Why New Ecommerce Stores Need It?"
+    "title": "What is AI marketing? And Why New Ecommerce Stores Need It"
   },
   {
     "slug": "shopify-development-cost",
@@ -476,6 +476,146 @@ export const blogPostChronologicalNavItems: readonly BlogPostNavigationItem[] = 
   {
     "slug": "shopify-chatgpt-seo",
     "title": "How to Optimize Shopify Product Pages for ChatGPT and Gemini"
+  },
+  {
+    "slug": "shopify-generative-engine-optimization",
+    "title": "Shopify Generative Engine Optimization: A Practical GEO Guide"
+  },
+  {
+    "slug": "ai-shopping",
+    "title": "How AI Shopping Is Changing Shopify Ecommerce in 2026"
+  },
+  {
+    "slug": "product-data",
+    "title": "How to Make Shopify Product Data AI-Ready? Get Details Now!"
+  },
+  {
+    "slug": "shopify-product-schema",
+    "title": "Shopify Product Schema: What Structured Data Should Ecommerce Stores Use?"
+  },
+  {
+    "slug": "magento-to-shopify-migration-checklist",
+    "title": "Magento to Shopify Migration Checklist: What Businesses Should Plan Before Switching"
+  },
+  {
+    "slug": "woocommerce-to-shopify-migration-guide",
+    "title": "WooCommerce to Shopify Migration Guide: Cost, Process, SEO and Risks"
+  },
+  {
+    "slug": "shopify-subscription-migration",
+    "title": "Shopify Subscription Migration: Risks, Downtime, and a Complete Checklist"
+  },
+  {
+    "slug": "etsy-to-shopify-migration-guide",
+    "title": "Etsy to Shopify Migration Guide: What to Know Before You Switch"
+  },
+  {
+    "slug": "wix-to-shopify-migration-guide",
+    "title": "Wix to Shopify Migration Guide: What Changes When You Switch"
+  },
+  {
+    "slug": "squarespace-to-shopify-migration-guide",
+    "title": "Squarespace to Shopify Migration Guide: What Changes When You Switch"
+  },
+  {
+    "slug": "how-long-does-it-take-to-build-a-shopify-website",
+    "title": "How Long Does It Take to Build a Shopify Website? Timelines by Project Type"
+  },
+  {
+    "slug": "how-much-to-charge-for-a-shopify-website",
+    "title": "How Much to Charge for a Shopify Website: A Pricing Guide for Freelancers and Agencies"
+  },
+  {
+    "slug": "how-to-become-a-shopify-expert",
+    "title": "How to Become a Shopify Expert: Skills, Certifications and Career Path"
+  },
+  {
+    "slug": "how-to-use-shopify-sidekick",
+    "title": "How to Use Shopify Sidekick: A Practical Guide for Merchants"
+  },
+  {
+    "slug": "sidekick-pulse",
+    "title": "Sidekick Pulse: How Shopify’s Proactive AI Recommendations Work"
+  },
+  {
+    "slug": "sidekick-vs-chatgpt",
+    "title": "Shopify Sidekick vs ChatGPT: Which One Should Run Your Store?"
+  },
+  {
+    "slug": "sidekick-limitations",
+    "title": "Shopify Sidekick Limitations: What It Can’t Do and When You Need Custom Development"
+  },
+  {
+    "slug": "theme-editor",
+    "title": "Using Sidekick in the Shopify Theme Editor: Settings, Text and Custom Blocks"
+  },
+  {
+    "slug": "sidekick-shopify-flow",
+    "title": "Sidekick Shopify Flow: Setup Guide, Prompts and Testing Tips"
+  },
+  {
+    "slug": "shopify-code-freeze",
+    "title": "Shopify Code Freeze 2026: What to Lock Before Black Friday"
+  },
+  {
+    "slug": "black-friday-checklist",
+    "title": "Shopify Black Friday Checklist: 12 Fixes Before BFCM"
+  },
+  {
+    "slug": "shopify-checkout-ux",
+    "title": "Shopify Checkout UX: 8 Steps to a Checkout That Converts"
+  },
+  {
+    "slug": "shopify-2026-deadlines",
+    "title": "Shopify’s 2026 Deadlines: What Changed and What to Fix Now"
+  },
+  {
+    "slug": "shopify-checkout-extensibility-migration",
+    "title": "Shopify Checkout Extensibility Migration: Moving Off checkout.liquid"
+  },
+  {
+    "slug": "shopify-scripts-to-functions",
+    "title": "Shopify Scripts to Functions: Rebuild Your Discounts and Rules"
+  },
+  {
+    "slug": "shopify-new-customer-accounts-migration",
+    "title": "Shopify New Customer Accounts Migration: Legacy vs New, Steps and Pitfalls"
+  },
+  {
+    "slug": "custom-platform-to-shopify-migration",
+    "title": "Custom Platform to Shopify Migration: What to Keep, Rebuild and Retire"
+  },
+  {
+    "slug": "shopify-cutover-strategy",
+    "title": "Parallel Run vs Big Bang: Choosing a Shopify Cutover Strategy"
+  },
+  {
+    "slug": "which-apps-to-keep-when-migrating-to-shopify",
+    "title": "Moving to Shopify: Which Apps and Systems to Keep, Replace or Retire"
+  },
+  {
+    "slug": "shopify-erp-integration-cost",
+    "title": "Shopify ERP Integration Cost: What You’re Really Paying For"
+  },
+  {
+    "slug": "shopify-netsuite-integration",
+    "title": "Shopify NetSuite Integration: What Syncs, What Breaks, and How to Stay Sane"
+  },
+  {
+    "slug": "shopify-3pl-integration",
+    "title": "Shopify 3PL Integration: Fulfillment at Scale Without the Chaos"
+  },
+  {
+    "slug": "shopify-integration-architecture",
+    "title": "Shopify Integration Architecture: Point-to-Point, iPaaS or Custom Middleware?"
+  },
+  {
+    "slug": "enterprise-shopify-integrations",
+    "title": "Enterprise Shopify Integrations: ERP, OMS, WMS and PIM Explained"
+  },
+  {
+    "slug": "shopify-tech-stack",
+    "title": "The Best Shopify Tech Stack for Growing Brands: What to Add, and When"
   }
 ] as const;
 

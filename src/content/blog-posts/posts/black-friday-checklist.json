@@ -1,0 +1,311 @@
+{
+  "slug": "black-friday-checklist",
+  "title": "Shopify Black Friday Checklist: 12 Fixes Before BFCM",
+  "date": "2026-11-09",
+  "displayDate": "November 9, 2026",
+  "modified": "2026-11-17T04:24:07+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Shopify merchants sold a record $14.6 billion over BFCM weekend in 2025, and sales peaked at $5.1 million per minute at 12:01 pm ET on Black Friday. Your store doesn’t need to handle numbers like that. It needs to work for every customer who arrives. Black Friday is November 27, and Cyber Monday is November [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify merchants sold a record $14.6 billion over BFCM weekend in 2025, and sales peaked at $5.1 million per minute at 12:01 pm ET on Black Friday. Your store doesn’t need to handle numbers like that. It needs to work for every customer who arrives."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Black Friday is November 27, and Cyber Monday is November 30, so you have about three and a half weeks. This Shopify Black Friday checklist covers twelve fixes you can finish in that time."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_Use_This_Shopify_BFCM_Checklist",
+      "text": "How to Use This Shopify BFCM Checklist"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Everything here is specific to the sale. It’s not a redesign plan, and it won’t replace year-round conversion work, which our ",
+        {
+          "type": "link",
+          "href": "/blogs/shopify-cro-checklist/",
+          "text": "Shopify CRO checklist"
+        },
+        " covers. Work through the items in order, finish them before your freeze starts, and assign each one an owner."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "1_Check_Speed_on_the_Pages_Youll_Promote",
+      "text": "1. Check Speed on the Pages You’ll Promote"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Don’t audit the whole site. Test your offer page, top collections and your ten best sellers on a mid-range phone. Compress hero images and remove scripts you don’t need."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "2_Set_Stock_and_Oversell_Rules",
+      "text": "2. Set Stock and Oversell Rules"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Check inventory counts for every promoted product. Decide which items may keep selling when stock runs out, and which must stop. Set low-stock alerts, and confirm your ERP or 3PL sync updates stock correctly."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "3_Test_Every_Discount_Combination",
+      "text": "3. Test Every Discount Combination"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Test each code and automatic discount on its own, then in the combinations you intend. Also test the combinations you don’t, so customers can’t stack offers by accident. Check minimums, exclusions and expiry times, including the time zone."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "4_Prepare_Offer_Pages_and_Banners",
+      "text": "4. Prepare Offer Pages and Banners"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Every offer needs one clear landing page that matches your ad copy. Schedule go-live and end times, and decide what customers see when the offer expires."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "5_Publish_Shipping_Cut-Off_Dates",
+      "text": "5. Publish Shipping Cut-Off Dates"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Ask your carriers for their holiday cut-offs, then show last-order dates for delivery before Christmas. Test shipping rates for your main destinations, and check your free-shipping threshold displays correctly."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "6_Confirm_Payments_and_Fraud_Rules",
+      "text": "6. Confirm Payments and Fraud Rules"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Make sure your payment provider is active and fully verified. Check Shop Pay, Apple Pay and Google Pay are on. Review fraud rules so you aren’t cancelling good orders in bulk at your busiest hour."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "7_Schedule_Email_and_SMS",
+      "text": "7. Schedule Email and SMS"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Pre-schedule your campaigns and segment early access for your best customers. Test your welcome and abandoned-cart flows with a real test order. For flow design, see our guide to Shopify cart abandonment."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "8_Verify_Tracking_and_Pixels",
+      "text": "8. Verify Tracking and Pixels"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Place a test purchase and confirm it shows in GA4 and in your ad platforms. Check UTM tags on campaign links. A missing conversion event is hard to notice until the sale is over."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "9_Get_Support_and_Policies_Ready",
+      "text": "9. Get Support and Policies Ready"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Update shipping, returns and holiday return-window pages. Add a short shipping-times FAQ, write canned replies, and confirm who answers the inbox and chat each day."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "10_Test_Checkout_on_Real_Phones",
+      "text": "10. Test Checkout on Real Phones"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Complete orders on an iPhone and an Android phone, on mobile data. Use guest checkout, Shop Pay and a discount code. Emulators miss problems that real devices catch."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "11_Clean_Up_Apps_and_Scripts",
+      "text": "11. Clean Up Apps and Scripts"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Remove apps you no longer use and check your theme for leftover code. Ask vendors of apps on your cart and checkout whether they pause releases over BFCM. Stop new installs once your freeze begins; our Shopify code freeze guide explains what to lock and when."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "12_Plan_Monitoring_and_the_Post-BFCM_Review",
+      "text": "12. Plan Monitoring and the Post-BFCM Review"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Decide who watches sales, orders and errors, and how often. Black Friday sales peaked around midday Eastern time last year, so check your store before noon. After the weekend, log what went wrong and plan for the returns that follow."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Most Black Friday Shopify prep isn’t glamorous. It’s testing discounts, confirming stock and checking that a real phone can complete an order. Do those twelve things, and your store is far less likely to fail when traffic peaks."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Short on time or developers to finish the list?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Our ",
+        {
+          "type": "link",
+          "href": "/buy-shopify-development-hours/",
+          "text": "Buy Shopify Development Hours"
+        },
+        " option gives you flexible hours for fixes before the freeze."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "How to Use This Shopify BFCM Checklist",
+      "href": "#How_to_Use_This_Shopify_BFCM_Checklist",
+      "level": 2
+    },
+    {
+      "label": "1. Check Speed on the Pages You’ll Promote",
+      "href": "#1_Check_Speed_on_the_Pages_Youll_Promote",
+      "level": 3
+    },
+    {
+      "label": "2. Set Stock and Oversell Rules",
+      "href": "#2_Set_Stock_and_Oversell_Rules",
+      "level": 3
+    },
+    {
+      "label": "3. Test Every Discount Combination",
+      "href": "#3_Test_Every_Discount_Combination",
+      "level": 3
+    },
+    {
+      "label": "4. Prepare Offer Pages and Banners",
+      "href": "#4_Prepare_Offer_Pages_and_Banners",
+      "level": 3
+    },
+    {
+      "label": "5. Publish Shipping Cut-Off Dates",
+      "href": "#5_Publish_Shipping_Cut-Off_Dates",
+      "level": 3
+    },
+    {
+      "label": "6. Confirm Payments and Fraud Rules",
+      "href": "#6_Confirm_Payments_and_Fraud_Rules",
+      "level": 3
+    },
+    {
+      "label": "7. Schedule Email and SMS",
+      "href": "#7_Schedule_Email_and_SMS",
+      "level": 3
+    },
+    {
+      "label": "8. Verify Tracking and Pixels",
+      "href": "#8_Verify_Tracking_and_Pixels",
+      "level": 3
+    },
+    {
+      "label": "9. Get Support and Policies Ready",
+      "href": "#9_Get_Support_and_Policies_Ready",
+      "level": 3
+    },
+    {
+      "label": "10. Test Checkout on Real Phones",
+      "href": "#10_Test_Checkout_on_Real_Phones",
+      "level": 3
+    },
+    {
+      "label": "11. Clean Up Apps and Scripts",
+      "href": "#11_Clean_Up_Apps_and_Scripts",
+      "level": 3
+    },
+    {
+      "label": "12. Plan Monitoring and the Post-BFCM Review",
+      "href": "#12_Plan_Monitoring_and_the_Post-BFCM_Review",
+      "level": 3
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    }
+  ],
+  "faqs": [],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Shopify Black Friday Checklist: 12 Fixes Before BFCM",
+    "description": "Work through 12 Shopify Black Friday checklist fixes: stock, discounts, shipping cut-offs, payments, tracking and mobile checkout. Black Friday is Nov 27."
+  },
+  "wordCount": 661
+}

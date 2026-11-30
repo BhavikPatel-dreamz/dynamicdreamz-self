@@ -1,0 +1,616 @@
+{
+  "slug": "enterprise-shopify-integrations",
+  "title": "Enterprise Shopify Integrations: ERP, OMS, WMS and PIM Explained",
+  "date": "2026-11-26",
+  "displayDate": "November 26, 2026",
+  "modified": "2026-11-27T13:20:45+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Shopify is the part of your business customers see. Behind it sits a quiet cast of systems that decide whether the order actually ships, the invoice actually posts and the product page actually says the right thing. ERP, OMS, WMS, PIM. The acronyms pile up fast. This guide is a plain-English map: what each system [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify is the part of your business customers see. Behind it sits a quiet cast of systems that decide whether the order actually ships, the invoice actually posts and the product page actually says the right thing."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "ERP, OMS, WMS, PIM. The acronyms pile up fast. This guide is a plain-English map: what each system does, who should own which piece of data, how they connect to Shopify and where to start. Think of it as the hub, with a reading list for going deeper."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Meet_the_cast",
+      "text": "Meet the cast"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "System",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "What it does",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "What it knows best",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "ERP (enterprise resource planning)"
+          ],
+          [
+            "Runs finance, purchasing, inventory records and reporting"
+          ],
+          [
+            "The money and the master records"
+          ]
+        ],
+        [
+          [
+            "OMS (order management system)"
+          ],
+          [
+            "Coordinates orders across channels: routing, splitting, status"
+          ],
+          [
+            "Where every order is and what happens next"
+          ]
+        ],
+        [
+          [
+            "WMS (warehouse management system)"
+          ],
+          [
+            "Runs the warehouse: receiving, picking, packing, stock locations"
+          ],
+          [
+            "How many units are physically on the shelf"
+          ]
+        ],
+        [
+          [
+            "PIM (product information management)"
+          ],
+          [
+            "Holds rich product content: descriptions, attributes, images"
+          ],
+          [
+            "What each product is"
+          ]
+        ],
+        [
+          [
+            "CRM (customer relationship management)"
+          ],
+          [
+            "Tracks customer relationships, sales and service history"
+          ],
+          [
+            "Who your customers are and what you’ve told them"
+          ]
+        ],
+        [
+          [
+            "3PL (third-party logistics)"
+          ],
+          [
+            "An outside partner that stores and ships for you"
+          ],
+          [
+            "Fulfillment, on your behalf"
+          ]
+        ],
+        [
+          [
+            "Shopify"
+          ],
+          [
+            "The storefront, checkout and B2B buying experience"
+          ],
+          [
+            "What the customer saw and paid"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "You don’t need all of these. A brand with one warehouse and a simple catalog might run Shopify, an accounting tool and a 3PL. The list grows as the business does."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Who_should_own_what",
+      "text": "Who should own what"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The trick to a calm integration is deciding, system by system, who is the source of truth. In an enterprise setup, there’s rarely one database that knows everything. Your warehouse system knows what’s on the shelf, and Shopify knows what the customer saw at checkout."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Here’s a common starting point:"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "Data",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Usually owned by",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Shopify’s role",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "Orders at the moment of purchase"
+          ],
+          [
+            "Shopify"
+          ],
+          [
+            "Captures and passes them on"
+          ]
+        ],
+        [
+          [
+            "Order status and routing"
+          ],
+          [
+            "OMS (or ERP in simpler setups)"
+          ],
+          [
+            "Displays status to the customer"
+          ]
+        ],
+        [
+          [
+            "Physical inventory"
+          ],
+          [
+            "WMS or 3PL"
+          ],
+          [
+            "Shows availability"
+          ]
+        ],
+        [
+          [
+            "Product content and attributes"
+          ],
+          [
+            "PIM"
+          ],
+          [
+            "Receives and publishes it"
+          ]
+        ],
+        [
+          [
+            "Pricing and price lists"
+          ],
+          [
+            "ERP (or a pricing tool)"
+          ],
+          [
+            "Applies them at checkout"
+          ]
+        ],
+        [
+          [
+            "Customers and accounts"
+          ],
+          [
+            "CRM or ERP"
+          ],
+          [
+            "Holds the storefront account"
+          ]
+        ],
+        [
+          [
+            "Financial records"
+          ],
+          [
+            "ERP"
+          ],
+          [
+            "Sends order and payment data"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Treat this as a starting draft. Your business may split ownership differently, and that’s fine, as long as everyone agrees and it’s written down."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_the_systems_connect",
+      "text": "How the systems connect"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify exposes your store’s data and events through its APIs, and the other systems on the table connect to it. You can wire them together directly, through an integration platform, with custom middleware, or with a mix. The trade-offs are covered in [our Shopify integration architecture guide: link when published]."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Where_it_tends_to_go_wrong",
+      "text": "Where it tends to go wrong"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Integrations rarely fail loudly. They fail by quietly drifting out of sync. These are the usual culprits:"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Inventory that doesn’t match. The warehouse says 40, the storefront says 52. See [our Shopify 3PL integration guide: link when published]."
+          ]
+        },
+        {
+          "content": [
+            "Orders that fail to land. A missing customer, a mismatched SKU or an unmapped discount stops an order at the door. See [our Shopify NetSuite integration guide: link when published]."
+          ]
+        },
+        {
+          "content": [
+            "Pricing that disagrees. A wholesale price looks right at checkout and wrong in the ERP."
+          ]
+        },
+        {
+          "content": [
+            "Silent failures. No alerts, so the first sign is a customer email."
+          ]
+        },
+        {
+          "content": [
+            "Budget surprises. Connectors, platforms, testing and maintenance all cost money. See [our Shopify ERP integration cost guide: link when published]."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Where_to_start",
+      "text": "Where to start"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "You don’t have to connect everything at once. A sensible order:"
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Orders and inventory. ",
+              "bold": true
+            },
+            "This is the heart of it. Get orders flowing to the ERP, OMS or 3PL, and stock flowing back."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Fulfillment and tracking.",
+              "bold": true
+            },
+            " Close the loop so customers get shipping updates without anyone typing."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Product content. ",
+              "bold": true
+            },
+            "Bring in the PIM once your catalog is large or complex enough to need it."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Customers and pricing. ",
+              "bold": true
+            },
+            "Especially if you sell B2B, where price lists and accounts are tricky."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Everything else. ",
+              "bold": true
+            },
+            "Reporting, marketing and analytics can follow."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "At each step, write down the source of truth, test the messy cases (cancellations, split shipments, refunds) and decide who gets the alert when something breaks."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_reading_list",
+      "text": "The reading list"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "link",
+              "href": "/blogs/shopify-3pl-integration/",
+              "text": "Shopify integration architecture"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "link",
+              "href": "/blogs/shopify-3pl-integration/",
+              "text": "Shopify 3PL integration"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "link",
+              "href": "/blogs/shopify-erp-integration-cost/",
+              "text": "Shopify ERP integration cost"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "link",
+              "href": "/blogs/shopify-netsuite-integration/",
+              "text": "Shopify NetSuite integration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_takeaway",
+      "text": "The takeaway"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Great enterprise integrations feel boring. Orders flow, stock is right, finance agrees with the storefront. Getting there comes down to clarity: which system owns what, how they talk and who is watching. If you want a second opinion on yours, ",
+        {
+          "type": "link",
+          "href": "/",
+          "text": "Dynamic Dreamz"
+        },
+        " can help you map your stack before you build."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "What are the main systems that integrate with Shopify?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Commonly an ERP, OMS, WMS, PIM, CRM and a 3PL, plus marketing and analytics tools. Which ones you need depends on your size and complexity."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "2. What’s the difference between an OMS and a WMS?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "An OMS coordinates orders: where they go and what happens next. A WMS runs the physical warehouse, including picking, packing and stock locations."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "3. Do I need a PIM?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Not always. A PIM becomes useful when you have a large or complex catalog, many channels or lots of product content to manage in one place."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "4. Which system should own inventory?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Usually the system closest to the stock, meaning the WMS or your 3PL. Shopify then displays availability based on that."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "5. Where should I start integrating?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "With orders and inventory. Then add fulfillment and tracking, product content, and customers and pricing."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "Meet the cast",
+      "href": "#Meet_the_cast",
+      "level": 2
+    },
+    {
+      "label": "Who should own what",
+      "href": "#Who_should_own_what",
+      "level": 2
+    },
+    {
+      "label": "How the systems connect",
+      "href": "#How_the_systems_connect",
+      "level": 2
+    },
+    {
+      "label": "Where it tends to go wrong",
+      "href": "#Where_it_tends_to_go_wrong",
+      "level": 2
+    },
+    {
+      "label": "Where to start",
+      "href": "#Where_to_start",
+      "level": 2
+    },
+    {
+      "label": "The reading list",
+      "href": "#The_reading_list",
+      "level": 2
+    },
+    {
+      "label": "The takeaway",
+      "href": "#The_takeaway",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are the main systems that integrate with Shopify?",
+      "answer": "Commonly an ERP, OMS, WMS, PIM, CRM and a 3PL, plus marketing and analytics tools. Which ones you need depends on your size and complexity."
+    },
+    {
+      "question": "What’s the difference between an OMS and a WMS?",
+      "answer": "An OMS coordinates orders: where they go and what happens next. A WMS runs the physical warehouse, including picking, packing and stock locations."
+    },
+    {
+      "question": "Do I need a PIM?",
+      "answer": "Not always. A PIM becomes useful when you have a large or complex catalog, many channels or lots of product content to manage in one place."
+    },
+    {
+      "question": "Which system should own inventory?",
+      "answer": "Usually the system closest to the stock, meaning the WMS or your 3PL. Shopify then displays availability based on that."
+    },
+    {
+      "question": "Where should I start integrating?",
+      "answer": "With orders and inventory. Then add fulfillment and tracking, product content, and customers and pricing."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Enterprise Shopify Integrations: ERP, OMS, WMS, PIM",
+    "description": "ERP, OMS, WMS, PIM: what each does, who owns which data and where to start. A plain-English guide to enterprise Shopify integrations."
+  },
+  "wordCount": 913
+}

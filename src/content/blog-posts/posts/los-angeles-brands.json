@@ -415,6 +415,10 @@
     {
       "question": "How does Shopify POS help DTC brands move into physical retail?",
       "answer": "It keeps inventory, customer data, and loyalty programs unified across online and in-person sales, so a brand expanding into pop-ups or retail locations doesn't end up managing disconnected systems."
+    },
+    {
+      "question": "What's the difference between a Shopify Plus Partner and a regular Shopify Partner?",
+      "answer": "A Shopify Plus Partner has been specifically vetted by Shopify to handle enterprise-level builds and complex migrations, while a standard Partner typically works on smaller, less technically demanding projects."
     }
   ],
   "previous": {

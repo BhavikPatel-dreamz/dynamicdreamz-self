@@ -1,0 +1,566 @@
+{
+  "slug": "shopify-checkout-extensibility-migration",
+  "title": "Shopify Checkout Extensibility Migration: Moving Off checkout.liquid",
+  "date": "2026-11-12",
+  "displayDate": "November 12, 2026",
+  "modified": "2026-11-17T04:40:32+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "If your store relied on checkout.liquid, additional scripts or script tags, the old way of customizing checkout is gone. The time has passed, so this guide isn’t a warning. It’s a way to see what changed, check what you lost and rebuild it. Here’s how a Shopify Checkout Extensibility migration works, what replaced what, and [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "If your store relied on checkout.liquid, additional scripts or script tags, the old way of customizing checkout is gone. The time has passed, so this guide isn’t a warning. It’s a way to see what changed, check what you lost and rebuild it. Here’s how a Shopify Checkout Extensibility migration works, what replaced what, and where stores most often go wrong."
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Already_Happened",
+      "text": "What Already Happened"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "Store type",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Change",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Date",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "Plus"
+          ],
+          [
+            "checkout.liquid unsupported for Information, Shipping and Payment steps"
+          ],
+          [
+            "Already in effect"
+          ]
+        ],
+        [
+          [
+            "Plus"
+          ],
+          [
+            "checkout.liquid and additional scripts sunset on Thank you and Order status pages"
+          ],
+          [
+            "August 28, 2025"
+          ]
+        ],
+        [
+          [
+            "Non-Plus"
+          ],
+          [
+            "Script tags stop running on the Order status page"
+          ],
+          [
+            "August 26, 2026"
+          ]
+        ],
+        [
+          [
+            "Plus"
+          ],
+          [
+            "Shopify Scripts stop running"
+          ],
+          [
+            "June 30, 2026"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "For the full timeline, including what’s still ahead, see our guide to Shopify’s 2026 deadlines."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_Replaced_What",
+      "text": "What Replaced What"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Checkout.liquid did several jobs in one file. Checkout Extensibility splits them across separate tools:"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "What you used to do",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "What replaces it",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "Style the checkout with CSS"
+          ],
+          [
+            "Branding settings in the checkout and accounts editor, with advanced branding on Plus"
+          ]
+        ],
+        [
+          [
+            "Add custom content or fields"
+          ],
+          [
+            "Apps and checkout UI extensions, placed in the editor"
+          ]
+        ],
+        [
+          [
+            "Add tracking in additional scripts or script tags"
+          ],
+          [
+            "Web pixels and app pixels"
+          ]
+        ],
+        [
+          [
+            "Change discounts, shipping or payment rules with Scripts"
+          ],
+          [
+            "Shopify Functions, covered in [Scripts-to-Functions post title]"
+          ]
+        ],
+        [
+          [
+            "Customize Thank you and Order status pages"
+          ],
+          [
+            "Extensions and app blocks in the checkout and accounts editor"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify describes Checkout Extensibility as upgrade-safe, meaning your customizations survive platform updates, and says it works with Shop Pay."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "How_to_Rebuild_Your_Checkout",
+      "text": "How to Rebuild Your Checkout"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Step 1: Run the customizations report. ",
+              "bold": true
+            },
+            "In your Shopify admin, go to Settings > Checkout and click Review customizations. The report lists each customization with its category (such as conversion pixels or order tracking), its name and description, where it came from, and guidance for recreating it in the checkout and accounts editor."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Step 2: ",
+              "bold": true
+            },
+            "Review your apps. Check which installed apps customize your Thank you and Order status pages. Many have moved to the new system, but an older version may not have."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Step 3: ",
+              "bold": true
+            },
+            "Sort every item. For each line in the report, decide whether to rebuild it, replace it with an app, or drop it. Be ruthless. Old customizations that nobody can explain usually aren’t worth rebuilding."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Step 4: ",
+              "bold": true
+            },
+            "Rebuild tracking first. Reporting is what breaks silently, so restore it before anything cosmetic. Move conversion tags to web pixels or the app’s own pixel, then confirm each ad platform records a test conversion."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Step 5: ",
+              "bold": true
+            },
+            "Rebuild logic and content. Recreate discount, shipping and payment rules as Functions, and add content or fields through apps or checkout UI extensions. Start with the simplest items."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Step 6: ",
+              "bold": true
+            },
+            "Test with real orders. Place orders with each payment method you offer, on desktop and a real phone, with and without a discount code. Check the confirmation page, the email and every tracking platform."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Step 7: Write down what you built. ",
+              "bold": true
+            },
+            "A short list of what each extension or app does saves a lot of confusion the next time something changes."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "On Plus, Shopify also makes the report available as a CSV download. [Screenshot: the customizations report]"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify’s guide described an option to revert after upgrading, but only until the sunset dates. Don’t plan around it."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_You_Can_Do_Now_That_You_Couldnt_Before",
+      "text": "What You Can Do Now That You Couldn’t Before"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify notes that some features are available only on Checkout Extensibility and are incompatible with checkout.liquid, including checkout UI extensions, B2B, Shop Cash, try-before-you-buy, preorders, Shopify Functions and product bundles."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "For many stores, the checkout.liquid migration is a chance to use features that were never possible on the old checkout."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Where_Stores_Go_Wrong",
+      "text": "Where Stores Go Wrong"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Silent tracking loss. ",
+              "bold": true
+            },
+            "Orders still arrive, but ad platforms report fewer conversions. Check them against the admin."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Missing fields or messages. ",
+              "bold": true
+            },
+            "Custom notes or gift options built into the old code disappear without notice."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Changed discount behavior. ",
+              "bold": true
+            },
+            "If a Script handled stacking or exclusions, test every combination again."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Apps that didn’t move. ",
+              "bold": true
+            },
+            "An app that injected code the old way simply stops working."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "No owner. ",
+              "bold": true
+            },
+            "If nobody is responsible for the new setup, nobody notices when it breaks."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "A_Note_on_Plans",
+      "text": "A Note on Plans"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify’s guidance differs by store. For Plus stores, the Help Center describes using Checkout Extensibility to add apps and advanced branding across the checkout, Thank you and Order status pages. For other stores, Shopify publishes a separate guide covering the Thank you and Order status page upgrade."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Some capabilities, such as extensions on the Information, Shipping and Payment steps, depend on your plan, and sources disagree on the details, so confirm what yours allows in Shopify’s current Help Center before you plan the rebuild."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "When_to_Bring_in_a_Developer",
+      "text": "When to Bring in a Developer"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No-code tools and apps handle many rebuilds. A developer is the better choice when you have custom logic in Scripts, several customizations with no app equivalent, B2B or multi-market complexity, or a store where lost tracking is costing real money."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If you want a second pair of eyes before the holiday rush, our ",
+        {
+          "type": "link",
+          "href": "/shopify-plus-agency/",
+          "text": "Shopify Plus agency"
+        },
+        " team can audit your checkout and rebuild what’s missing. Our guide to a Shopify code freeze also explains why you should finish this before November 27."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_Bottom_Line",
+      "text": "The Bottom Line"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The Shopify Checkout Extensibility migration isn’t a single switch. It’s an audit, a rebuild and a round of testing. Start with the report, restore tracking first and test with real orders. If checkout is too important to leave to trial and error, get expert help."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Is checkout.liquid still supported?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "No. It’s unsupported for the Information, Shipping and Payment steps, and it was sunset on the Thank you and Order status pages."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "2. What replaced additional scripts?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Web pixels and app pixels, plus extensions and app blocks for content."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "3. Can I still revert to checkout.liquid?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify described a revert option only until the sunset dates, so don’t rely on it."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "4. How do I find out what I need to rebuild?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Run the customizations report in Settings > Checkout."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "5. Do I need Shopify Plus?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It depends on what you’re customizing. Check Shopify’s current guidance for your plan."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "What Already Happened",
+      "href": "#What_Already_Happened",
+      "level": 2
+    },
+    {
+      "label": "What Replaced What",
+      "href": "#What_Replaced_What",
+      "level": 2
+    },
+    {
+      "label": "How to Rebuild Your Checkout",
+      "href": "#How_to_Rebuild_Your_Checkout",
+      "level": 2
+    },
+    {
+      "label": "What You Can Do Now That You Couldn’t Before",
+      "href": "#What_You_Can_Do_Now_That_You_Couldnt_Before",
+      "level": 2
+    },
+    {
+      "label": "Where Stores Go Wrong",
+      "href": "#Where_Stores_Go_Wrong",
+      "level": 2
+    },
+    {
+      "label": "A Note on Plans",
+      "href": "#A_Note_on_Plans",
+      "level": 2
+    },
+    {
+      "label": "When to Bring in a Developer",
+      "href": "#When_to_Bring_in_a_Developer",
+      "level": 2
+    },
+    {
+      "label": "The Bottom Line",
+      "href": "#The_Bottom_Line",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is checkout.liquid still supported?",
+      "answer": "No. It’s unsupported for the Information, Shipping and Payment steps, and it was sunset on the Thank you and Order status pages."
+    },
+    {
+      "question": "What replaced additional scripts?",
+      "answer": "Web pixels and app pixels, plus extensions and app blocks for content."
+    },
+    {
+      "question": "Can I still revert to checkout.liquid?",
+      "answer": "Shopify described a revert option only until the sunset dates, so don’t rely on it."
+    },
+    {
+      "question": "How do I find out what I need to rebuild?",
+      "answer": "Run the customizations report in Settings > Checkout."
+    },
+    {
+      "question": "Do I need Shopify Plus?",
+      "answer": "It depends on what you’re customizing. Check Shopify’s current guidance for your plan."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Shopify Checkout Extensibility Migration: What to Rebuild",
+    "description": "A Shopify checkout extensibility migration guide: what replaced checkout.liquid and additional scripts, how to rebuild step by step, and where stores go wrong."
+  },
+  "wordCount": 1011
+}
