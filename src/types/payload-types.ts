@@ -1188,6 +1188,9 @@ export interface Page {
             lastColFull?: boolean | null;
             isRoundedNumber?: boolean | null;
             bottomNote?: string | null;
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
             preserveBreaks?: boolean | null;
             banner?: {
               badge?: string | null;
@@ -1381,6 +1384,9 @@ export interface Page {
                   title: string;
                   secondaryTitle?: string | null;
                   description?: string | null;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
                   bullets?:
                     | {
                         text: string;
@@ -2347,6 +2353,17 @@ export interface Page {
                   title: string;
                   description: string;
                   showBadges?: boolean | null;
+                  badges?:
+                    | {
+                        logo?: (number | null) | Media;
+                        src?: string | null;
+                        alt?: string | null;
+                        href?: string | null;
+                        width?: number | null;
+                        height?: number | null;
+                        id?: string | null;
+                      }[]
+                    | null;
                   id?: string | null;
                 }[]
               | null;
@@ -2390,6 +2407,10 @@ export interface Page {
               href?: string | null;
               ariaLabel?: string | null;
             };
+            androidIcon?: (number | null) | Media;
+            androidIconSrc?: string | null;
+            iosIcon?: (number | null) | Media;
+            iosIconSrc?: string | null;
             items?:
               | {
                   name: string;
@@ -4564,6 +4585,9 @@ export interface PagesSelect<T extends boolean = true> {
               lastColFull?: T;
               isRoundedNumber?: T;
               bottomNote?: T;
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
               preserveBreaks?: T;
               banner?:
                 | T
@@ -4752,6 +4776,9 @@ export interface PagesSelect<T extends boolean = true> {
                     title?: T;
                     secondaryTitle?: T;
                     description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
                     bullets?:
                       | T
                       | {
@@ -5755,6 +5782,17 @@ export interface PagesSelect<T extends boolean = true> {
                     title?: T;
                     description?: T;
                     showBadges?: T;
+                    badges?:
+                      | T
+                      | {
+                          logo?: T;
+                          src?: T;
+                          alt?: T;
+                          href?: T;
+                          width?: T;
+                          height?: T;
+                          id?: T;
+                        };
                     id?: T;
                   };
               id?: T;
@@ -5801,6 +5839,10 @@ export interface PagesSelect<T extends boolean = true> {
                     href?: T;
                     ariaLabel?: T;
                   };
+              androidIcon?: T;
+              androidIconSrc?: T;
+              iosIcon?: T;
+              iosIconSrc?: T;
               items?:
                 | T
                 | {

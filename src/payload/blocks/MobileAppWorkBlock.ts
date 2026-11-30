@@ -52,6 +52,28 @@ export const MobileAppWorkBlock: Block = {
       ],
     },
     {
+      name: "androidIcon",
+      type: "upload",
+      relationTo: "media",
+      label: "Google Play / Android Store Button Icon",
+    },
+    {
+      name: "androidIconSrc",
+      type: "text",
+      label: "Static Android Icon Fallback Path",
+    },
+    {
+      name: "iosIcon",
+      type: "upload",
+      relationTo: "media",
+      label: "Apple App Store / iOS Button Icon",
+    },
+    {
+      name: "iosIconSrc",
+      type: "text",
+      label: "Static iOS Icon Fallback Path",
+    },
+    {
       name: "items",
       type: "array",
       dbName: "maw_items",

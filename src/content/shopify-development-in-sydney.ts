@@ -357,13 +357,6 @@ export const shopifyDevelopmentSydneyContent = {
         category: "Shopify / Shopify Plus",
       },
       {
-        name: "Mr Supplement",
-        href: "https://www.mrsupplement.com.au/",
-        image: "/assets/our-work/projects/mr-supplement.webp",
-        imageAlt: "Mr Supplement Sports Nutrition Shopify Storefront by Dynamic Dreamz",
-        category: "Shopify / Shopify Plus",
-      },
-      {
         name: "The Somewhere Co.",
         href: "https://thesomewhereco.com/",
         image: "/assets/fashion/portfolio/somewhereco-fashion.webp",

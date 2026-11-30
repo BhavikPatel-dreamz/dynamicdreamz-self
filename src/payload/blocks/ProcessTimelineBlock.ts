@@ -130,6 +130,22 @@ export const ProcessTimelineBlock: Block = {
           label: "Step Description",
         },
         {
+          name: "icon",
+          type: "upload",
+          relationTo: "media",
+          label: "Step Icon (App Process)",
+        },
+        {
+          name: "iconSrc",
+          type: "text",
+          label: "Static Icon Fallback Path",
+        },
+        {
+          name: "iconAlt",
+          type: "text",
+          label: "Icon Alt Text",
+        },
+        {
           name: "bullets",
           type: "array",
           dbName: "pt_blts",

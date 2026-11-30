@@ -163,6 +163,31 @@ export const ServicesGridBlock: Block = {
       label: "Bottom Note / Clarification Text",
     },
     {
+      name: "image",
+      type: "upload",
+      relationTo: "media",
+      label: "Center Feature Image (App Features)",
+      admin: {
+        condition: (_, siblingData) => siblingData?.variant === "app-features",
+      },
+    },
+    {
+      name: "imageSrc",
+      type: "text",
+      label: "Static Center Image Fallback Path",
+      admin: {
+        condition: (_, siblingData) => siblingData?.variant === "app-features",
+      },
+    },
+    {
+      name: "imageAlt",
+      type: "text",
+      label: "Center Image Alt Text",
+      admin: {
+        condition: (_, siblingData) => siblingData?.variant === "app-features",
+      },
+    },
+    {
       name: "preserveBreaks",
       type: "checkbox",
       defaultValue: false,

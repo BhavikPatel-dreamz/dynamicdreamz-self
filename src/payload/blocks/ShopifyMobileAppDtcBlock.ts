@@ -51,7 +51,46 @@ export const ShopifyMobileAppDtcBlock: Block = {
           name: "showBadges",
           type: "checkbox",
           defaultValue: true,
-          label: "Show App Store & Google Play Badges",
+          label: "Show Proof / Rating Badges",
+        },
+        {
+          name: "badges",
+          type: "array",
+          dbName: "smd_badges",
+          label: "Proof / Rating Badges",
+          fields: [
+            {
+              name: "logo",
+              type: "upload",
+              relationTo: "media",
+              label: "Badge Logo",
+            },
+            {
+              name: "src",
+              type: "text",
+              label: "Static Badge Fallback Path",
+            },
+            {
+              name: "alt",
+              type: "text",
+              label: "Badge Alt Text",
+            },
+            {
+              name: "href",
+              type: "text",
+              label: "Badge Link URL",
+            },
+            {
+              name: "width",
+              type: "number",
+              defaultValue: 120,
+            },
+            {
+              name: "height",
+              type: "number",
+              defaultValue: 44,
+            },
+          ],
         },
       ],
     },

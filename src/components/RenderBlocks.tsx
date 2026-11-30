@@ -672,6 +672,9 @@ export interface BlockServicesGrid {
   lastColFull?: boolean;
   isRoundedNumber?: boolean;
   bottomNote?: string;
+  image?: CmsMedia;
+  imageSrc?: string;
+  imageAlt?: string;
   banner?: {
     badge?: string;
     title?: string;
@@ -826,6 +829,9 @@ export interface BlockProcessTimeline {
     title: string;
     secondaryTitle?: string;
     description?: string;
+    icon?: CmsMedia;
+    iconSrc?: string;
+    iconAlt?: string;
     bullets?: readonly (string | { text?: string })[];
   }[];
 }
@@ -1458,6 +1464,14 @@ export interface BlockShopifyMobileAppDtc {
     title: string;
     description: string;
     showBadges?: boolean;
+    badges?: readonly {
+      logo?: CmsMedia;
+      src?: string;
+      alt?: string;
+      href?: string;
+      width?: number;
+      height?: number;
+    }[];
   }[];
 }
 
@@ -1493,6 +1507,10 @@ export interface BlockMobileAppWork {
     href?: string;
     ariaLabel?: string;
   };
+  androidIcon?: CmsMedia;
+  androidIconSrc?: string;
+  iosIcon?: CmsMedia;
+  iosIconSrc?: string;
   items?: readonly {
     name: string;
     category?: string;
@@ -3616,8 +3634,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                 description: s.description || "",
               }));
               const centerImageSrc =
-                resolveMediaUrl((sgBlock as { image?: CmsMedia }).image) ||
-                (sgBlock as { imageSrc?: string }).imageSrc ||
+                resolveMediaUrl(sgBlock.image) ||
+                sgBlock.imageSrc ||
                 (sgBlock.heading?.includes("App Maker")
                   ? "/assets/services/shopify-mobile-app-development/features/app-features-img.webp"
                   : "/assets/services/shopify-mobile-app-development/features/center_phone_img.webp");
@@ -3630,7 +3648,9 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                     heading: sgBlock.heading,
                     centerImage: {
                       src: centerImageSrc,
-                      alt: (sgBlock as { imageAlt?: string }).imageAlt || "App Features",
+                      alt:
+                        sgBlock.imageAlt ||
+                        resolveMediaAlt(sgBlock.image, "App Features"),
                       width: isAppmakerImg ? 374 : 388,
                       height: isAppmakerImg ? 518 : 600,
                     },
@@ -4263,12 +4283,11 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                       title: s.title,
                       description: s.description || "",
                       icon:
-                        resolveMediaUrl((s as { icon?: CmsMedia }).icon) ||
-                        (s as { iconSrc?: string }).iconSrc ||
-                        (s as { imageSrc?: string }).imageSrc ||
+                        resolveMediaUrl(s.icon) ||
+                        s.iconSrc ||
                         appProcessDefaultIcons[idx] ||
                         appProcessDefaultIcons[0],
-                      iconAlt: (s as { iconAlt?: string }).iconAlt || s.title,
+                      iconAlt: s.iconAlt || resolveMediaAlt(s.icon, s.title),
                     })),
                   }}
                 />
@@ -5424,29 +5443,46 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             const paragraphs = smdBlock.description
               ? smdBlock.description.split("\n\n").map((p) => p.trim()).filter(Boolean)
               : undefined;
-            const cards = (smdBlock.cards ?? []).map((card, idx) => ({
-              tag: card.tag,
-              title: card.title,
-              description: card.description,
-              badges: card.showBadges && (idx === 1 || card.tag?.includes("Proof"))
-                ? [
-                    {
-                      src: "/assets/proof/clutch-rating.svg",
-                      alt: "Dynamic Dreamz on Clutch — 4.9 rating",
-                      href: "https://clutch.co/profile/dynamic-dreamz",
-                      width: 111,
-                      height: 44,
-                    },
-                    {
-                      src: "/assets/proof/trustpilot-rating.svg",
-                      alt: "Dynamic Dreamz on Trustpilot — 4.9 TrustScore",
-                      href: "https://www.trustpilot.com/review/dynamicdreamz.com",
-                      width: 148,
-                      height: 50,
-                    },
-                  ]
-                : undefined,
-            }));
+            const cards = (smdBlock.cards ?? []).map((card, idx) => {
+              const cmsBadges = (card.badges ?? [])
+                .map((b) => ({
+                  src: resolveMediaUrl(b.logo) || b.src || "",
+                  alt: b.alt || resolveMediaAlt(b.logo, ""),
+                  href: b.href || undefined,
+                  width: b.width || 120,
+                  height: b.height || 44,
+                }))
+                .filter((b) => Boolean(b.src));
+
+              const badges =
+                cmsBadges.length > 0
+                  ? cmsBadges
+                  : card.showBadges && (idx === 1 || card.tag?.includes("Proof"))
+                    ? [
+                        {
+                          src: "/assets/proof/clutch-rating.svg",
+                          alt: "Dynamic Dreamz on Clutch — 4.9 rating",
+                          href: "https://clutch.co/profile/dynamic-dreamz",
+                          width: 111,
+                          height: 44,
+                        },
+                        {
+                          src: "/assets/proof/trustpilot-rating.svg",
+                          alt: "Dynamic Dreamz on Trustpilot — 4.9 TrustScore",
+                          href: "https://www.trustpilot.com/review/dynamicdreamz.com",
+                          width: 148,
+                          height: 50,
+                        },
+                      ]
+                    : undefined;
+
+              return {
+                tag: card.tag,
+                title: card.title,
+                description: card.description,
+                badges,
+              };
+            });
 
             return (
               <ShopifyMobileAppDtcSection
@@ -5489,6 +5525,15 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
 
           case "mobile-app-work": {
             const mawBlock = block as BlockMobileAppWork;
+            const androidIconUrl =
+              resolveMediaUrl(mawBlock.androidIcon) ||
+              mawBlock.androidIconSrc ||
+              "/assets/our-work/platforms/android-icon.svg";
+            const iosIconUrl =
+              resolveMediaUrl(mawBlock.iosIcon) ||
+              mawBlock.iosIconSrc ||
+              "/assets/our-work/platforms/app-store-ios.svg";
+
             const items = (mawBlock.items ?? []).map((item) => {
               const appLinks = [];
               if (item.playStoreUrl) {
@@ -5497,8 +5542,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                   label: mobileAppSharedCopy.androidApp,
                   url: item.playStoreUrl,
                   href: item.playStoreUrl,
-                  icon: "/assets/our-work/platforms/android-icon.svg",
-                  iconAlt: "Android",
+                  icon: androidIconUrl,
+                  iconAlt: resolveMediaAlt(mawBlock.androidIcon, "Android"),
                 });
               }
               if (item.appStoreUrl) {
@@ -5507,8 +5552,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                   label: mobileAppSharedCopy.iosApp,
                   url: item.appStoreUrl,
                   href: item.appStoreUrl,
-                  icon: "/assets/our-work/platforms/app-store-ios.svg",
-                  iconAlt: "iOS",
+                  icon: iosIconUrl,
+                  iconAlt: resolveMediaAlt(mawBlock.iosIcon, "iOS"),
                 });
               }
 

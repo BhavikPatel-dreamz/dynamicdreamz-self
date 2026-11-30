@@ -876,7 +876,7 @@ export const pageSeo = {
     publishedTime: "2024-05-02T09:34:33+00:00",
     modifiedTime: "2026-08-19T00:00:00+05:30",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/shopify-migration.png",
       width: 1200,
       height: 630,
       alt: "Seamless Shopify Migration Services by Dynamic Dreamz",
@@ -905,7 +905,7 @@ export const pageSeo = {
     publishedTime: "2024-10-24T10:13:32+00:00",
     modifiedTime: "2026-08-20T00:00:00+05:30",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/prestashop-to-shopify-migration.png",
       width: 1200,
       height: 630,
       alt: "PrestaShop to Shopify Migration by Dynamic Dreamz",
@@ -932,7 +932,7 @@ export const pageSeo = {
     openGraphType: "article",
     modifiedTime: "2026-08-20T00:00:00+05:30",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/square-to-shopify-migration.png",
       width: 1200,
       height: 630,
       alt: "Square to Shopify Migration by Dynamic Dreamz",
@@ -1006,7 +1006,7 @@ export const pageSeo = {
     openGraphType: "article",
     modifiedTime: "2025-03-27T03:29:20+00:00",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/magento-to-shopify-plus-migration.png",
       width: 1200,
       height: 630,
       alt: "Magento to Shopify Plus Migration by Dynamic Dreamz",
@@ -1052,7 +1052,7 @@ export const pageSeo = {
     openGraphType: "article",
     modifiedTime: "2026-08-05T13:38:54+00:00",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/bigcommerce-to-shopify-migration.png",
       width: 1200,
       height: 630,
       alt: "BigCommerce to Shopify Migration by Dynamic Dreamz",
@@ -1075,7 +1075,7 @@ export const pageSeo = {
     openGraphType: "article",
     modifiedTime: "2025-02-25T10:39:37+00:00",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/woocommerce-to-shopify-migration.png",
       width: 1200,
       height: 630,
       alt: "WooCommerce to Shopify Migration by Dynamic Dreamz",
@@ -1098,7 +1098,7 @@ export const pageSeo = {
     openGraphType: "article",
     modifiedTime: "2026-09-15T09:36:46+00:00",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/squarespace-to-shopify-migration.png",
       width: 1200,
       height: 630,
       alt: "Squarespace to Shopify Migration by Dynamic Dreamz",
@@ -1121,7 +1121,7 @@ export const pageSeo = {
     openGraphType: "article",
     modifiedTime: "2025-02-25T10:09:20+00:00",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/ecwid-to-shopify-migration.png",
       width: 1200,
       height: 630,
       alt: "Ecwid to Shopify Migration by Dynamic Dreamz",
@@ -1172,7 +1172,7 @@ export const pageSeo = {
     openGraphType: "article",
     modifiedTime: "2026-08-20T00:00:00+05:30",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/salesforce-to-shopify-migration.png",
       width: 1200,
       height: 630,
       alt: "Salesforce to Shopify Migration by Dynamic Dreamz",
@@ -1195,7 +1195,7 @@ export const pageSeo = {
     openGraphType: "article",
     modifiedTime: "2026-08-20T00:00:00+05:30",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/etsy-to-shopify-migration.png",
       width: 1200,
       height: 630,
       alt: "Etsy to Shopify Migration by Dynamic Dreamz",
@@ -1218,7 +1218,7 @@ export const pageSeo = {
     openGraphType: "article",
     modifiedTime: "2026-08-20T00:00:00+05:30",
     image: {
-      path: "/assets/og/dynamic-dreamz-company.png",
+      path: "/assets/og/wix-to-shopify-migration.png",
       width: 1200,
       height: 630,
       alt: "Wix to Shopify Migration by Dynamic Dreamz",
@@ -3637,7 +3637,7 @@ export const pageSeo = {
     publishedTime: "2024-11-20T00:00:00+00:00",
     modifiedTime: "2026-09-02T00:00:00+05:30",
     image: {
-      path: "/assets/og/homepage.png",
+      path: "/assets/og/shopify-development-in-melbourne.webp",
       width: 1200,
       height: 630,
       alt: "Shopify Development in Melbourne | Dynamic Dreamz",
@@ -3664,7 +3664,7 @@ export const pageSeo = {
     publishedTime: "2024-11-20T00:00:00+00:00",
     modifiedTime: "2026-09-02T00:00:00+05:30",
     image: {
-      path: "/assets/og/homepage.png",
+      path: "/assets/og/shopify-development-in-brisbane.webp",
       width: 1200,
       height: 630,
       alt: "Shopify Development in Brisbane | Dynamic Dreamz",
@@ -3691,7 +3691,7 @@ export const pageSeo = {
     publishedTime: "2024-11-20T00:00:00+00:00",
     modifiedTime: "2026-09-02T00:00:00+05:30",
     image: {
-      path: "/assets/og/homepage.png",
+      path: "/assets/og/shopify-development-in-london.webp",
       width: 1200,
       height: 630,
       alt: "Shopify Development in London | Dynamic Dreamz",
@@ -3718,7 +3718,7 @@ export const pageSeo = {
     publishedTime: "2024-11-20T00:00:00+00:00",
     modifiedTime: "2026-09-02T00:00:00+05:30",
     image: {
-      path: "/assets/og/homepage.png",
+      path: "/assets/og/shopify-development-in-perth.webp",
       width: 1200,
       height: 630,
       alt: "Shopify Development in Perth | Dynamic Dreamz",
@@ -3745,7 +3745,7 @@ export const pageSeo = {
     publishedTime: "2024-11-20T00:00:00+00:00",
     modifiedTime: "2026-09-02T00:00:00+05:30",
     image: {
-      path: "/assets/og/homepage.png",
+      path: "/assets/og/shopify-development-in-sydney.webp",
       width: 1200,
       height: 630,
       alt: "Shopify Development in Sydney | Dynamic Dreamz",
