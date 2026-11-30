@@ -11,6 +11,10 @@ export const caseStudiesUiCopy = {
   colors: "Colors",
   typeface: "Typeface",
   visitWebsite: "Visit Website",
+  downloadAppStore: "Download on the App Store",
+  downloadGooglePlay: "Get it on Google Play",
+  appStoreBadgeSrc: "/assets/icons/download-app-store.svg",
+  playStoreBadgeSrc: "/assets/icons/download-google-play.svg",
   exploreCaseStudy: "explore case study",
   exploreCaseStudyAriaLabel: "View Our Work",
   facts: {

@@ -4298,7 +4298,8 @@
     "industry": "Lifestyle",
     "technology": "Shopify Mobile App Development",
     "location": "India",
-    "websiteUrl": "https://apps.apple.com/us/app/house-of-good-vibes/id6794209635",
+    "appStoreUrl": "https://apps.apple.com/us/app/house-of-good-vibes/id6794209635",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=app.houseofgoodvibes",
     "heroEyebrows": [
       "Shopify Mobile App Development",
       "Lifestyle"
@@ -5329,7 +5330,8 @@
     "industry": "Beauty & Cosmetics",
     "technology": "Shopify Mobile App Development",
     "location": "India",
-    "websiteUrl": "https://apps.apple.com/in/app/renee-cosmetics/id6449245534",
+    "appStoreUrl": "https://apps.apple.com/in/app/renee-cosmetics/id6449245534",
+    "playStoreUrl": "https://play.google.com/store/search?q=renee+cosmetics&c=apps",
     "heroEyebrows": [
       "Shopify Mobile App Development",
       "Beauty & Cosmetics"
@@ -7739,7 +7741,8 @@
     "industry": "Social Networking",
     "technology": "Mobile Apps",
     "location": "India",
-    "websiteUrl": "https://apps.apple.com/in/app/llama-an-app-by-cwrb/id1635297358",
+    "appStoreUrl": "https://apps.apple.com/in/app/llama-an-app-by-cwrb/id1635297358",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.cwrb.app&hl=en_IN",
     "heroEyebrows": [
       "Mobile Apps",
       "Social Networking"

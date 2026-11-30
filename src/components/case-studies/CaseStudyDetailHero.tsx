@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { SmartLink } from "@/components/ui/smart-link";
 import { caseStudiesUiCopy } from "@/content/case-studies-ui";
 import type { CaseStudyDetail } from "@/types/case-study";
 
@@ -37,6 +38,7 @@ export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
+  const hasStoreLinks = Boolean(caseStudy.appStoreUrl || caseStudy.playStoreUrl);
 
   return (
     <section
@@ -69,13 +71,47 @@ export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
                   {paragraph}
                 </p>
               ))}
-              <div className="btns_group flex flex-wrap items-center gap-2.5 pt-2.5 max-[576px]:w-full max-[576px]:flex-col [&_a]:max-[576px]:w-full [&_a]:text-center">
-                {caseStudy.websiteUrl ? (
+              <div className="btns_group flex flex-wrap items-center gap-2.5 pt-2.5 max-[576px]:w-full max-[576px]:flex-col max-[576px]:items-start">
+                {hasStoreLinks ? (
+                  <>
+                    {caseStudy.appStoreUrl ? (
+                      <SmartLink
+                        href={caseStudy.appStoreUrl}
+                        external
+                        className="platform-logo inline-flex"
+                      >
+                        <Image
+                          src={caseStudiesUiCopy.appStoreBadgeSrc}
+                          alt={caseStudiesUiCopy.downloadAppStore}
+                          width={123}
+                          height={41}
+                          className="h-[41px] w-[123px]"
+                        />
+                      </SmartLink>
+                    ) : null}
+                    {caseStudy.playStoreUrl ? (
+                      <SmartLink
+                        href={caseStudy.playStoreUrl}
+                        external
+                        className="platform-logo inline-flex"
+                      >
+                        <Image
+                          src={caseStudiesUiCopy.playStoreBadgeSrc}
+                          alt={caseStudiesUiCopy.downloadGooglePlay}
+                          width={130}
+                          height={41}
+                          className="h-[41px] w-[130px]"
+                        />
+                      </SmartLink>
+                    ) : null}
+                  </>
+                ) : caseStudy.websiteUrl ? (
                   <ButtonLink
                     href={caseStudy.websiteUrl}
                     external
                     variant="primary"
                     aria-label={caseStudiesUiCopy.visitWebsite}
+                    className="max-[576px]:w-full"
                   >
                     {caseStudiesUiCopy.visitWebsite}
                   </ButtonLink>
@@ -84,6 +120,7 @@ export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
                   href="#explore"
                   variant="outline"
                   aria-label={caseStudiesUiCopy.exploreCaseStudyAriaLabel}
+                  className="max-[576px]:w-full"
                 >
                   {caseStudiesUiCopy.exploreCaseStudy}
                 </ButtonLink>
@@ -92,7 +129,7 @@ export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
           </div>
 
           <div className="right-col w-[46%] max-[1200px]:w-[47%] max-[992px]:w-full">
-            <div className="case-study-img relative flex w-full overflow-hidden rounded-[28px] pb-[68%] shadow-[0_28px_65px_rgba(40,40,40,0.11)]">
+            <div className="case-study-img relative flex w-full overflow-hidden rounded-[28px] pb-[68%]">
               <Image
                 src={caseStudy.hero.image.src}
                 alt={caseStudy.hero.image.alt}

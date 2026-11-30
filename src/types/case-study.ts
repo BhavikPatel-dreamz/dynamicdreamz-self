@@ -203,6 +203,8 @@ export type CaseStudyDetail = {
   technology: string;
   location: string;
   websiteUrl?: string;
+  appStoreUrl?: string;
+  playStoreUrl?: string;
   heroEyebrows?: string[];
   archive: CaseStudyArchiveContent;
   hero: {

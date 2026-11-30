@@ -59,6 +59,8 @@ export const CaseStudies: CollectionConfig = {
     { name: "technology", type: "text", defaultValue: "Shopify Plus" },
     { name: "location", type: "text", defaultValue: "Surat, Gujarat, India" },
     { name: "websiteUrl", type: "text" },
+    { name: "appStoreUrl", type: "text" },
+    { name: "playStoreUrl", type: "text" },
     { name: "summary", type: "textarea" },
     { name: "heroImage", type: "upload", relationTo: "media" },
     {

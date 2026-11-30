@@ -560,6 +560,8 @@ export interface CaseStudy {
   technology?: string | null;
   location?: string | null;
   websiteUrl?: string | null;
+  appStoreUrl?: string | null;
+  playStoreUrl?: string | null;
   summary?: string | null;
   heroImage?: (number | null) | Media;
   heroEyebrows?:
@@ -3940,6 +3942,8 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   technology?: T;
   location?: T;
   websiteUrl?: T;
+  appStoreUrl?: T;
+  playStoreUrl?: T;
   summary?: T;
   heroImage?: T;
   heroEyebrows?:

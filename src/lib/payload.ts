@@ -1188,6 +1188,8 @@ export function adaptPayloadCaseStudyToDetail(
     technology: cs.technology || fallbackDetail?.technology || "Shopify Plus",
     location: cs.location || fallbackDetail?.location || "Surat, Gujarat, India",
     websiteUrl: cs.websiteUrl || fallbackDetail?.websiteUrl || undefined,
+    appStoreUrl: cs.appStoreUrl || fallbackDetail?.appStoreUrl || undefined,
+    playStoreUrl: cs.playStoreUrl || fallbackDetail?.playStoreUrl || undefined,
     heroEyebrows,
     archive: {
       title: cs.archive?.title || cs.title,
