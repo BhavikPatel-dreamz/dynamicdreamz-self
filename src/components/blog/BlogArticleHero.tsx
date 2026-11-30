@@ -4,6 +4,7 @@ import React from "react";
 import { Container } from "@/components/ui/container";
 import { blogDetailUiCopy, getRelatedBlogPosts } from "@/content/blog-post-details";
 import { siteConfig } from "@/data/site";
+import { normalizeIsoDateOnly } from "@/lib/date";
 import { absoluteUrl } from "@/lib/seo";
 import type { BlogPostDetail, BlogPostNavigationItem } from "@/types/blog-post";
 import type { BlogCardItem } from "./RelatedBlogPostsGrid";
@@ -79,6 +80,8 @@ function GooglePreferredBadge() {
 }
 
 export function BlogArticleHero({ post }: { post: BlogPostDetail }) {
+  const formattedDate = normalizeIsoDateOnly(post.date, post.date);
+
   return (
     <>
       <Container>
@@ -103,16 +106,16 @@ export function BlogArticleHero({ post }: { post: BlogPostDetail }) {
               </h1>
               <div className="flex flex-wrap items-center gap-1.5 text-[14px] font-medium leading-[21px] tracking-[0.28px] uppercase text-[#090909]">
                 <Link
-                  className="relative pr-2 transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red after:absolute after:right-0 after:content-['.']"
+                  className="transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red"
                   href={post.categoryHref}
                 >
                   <span>{post.category}</span>
                 </Link>{" "}
                 <time
                   className={`relative pr-2 ${post.author ? "after:absolute after:right-0 after:content-['.']" : ""}`}
-                  dateTime={post.date}
+                  dateTime={formattedDate}
                 >
-                  {post.date}
+                  {formattedDate}
                 </time>
                 {post.author ? <span> {post.author.name}</span> : null}
               </div>

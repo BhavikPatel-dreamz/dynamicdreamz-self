@@ -1,4 +1,5 @@
 import { seoServicesFaqs, seoServicesWhatWeProvide } from "@/content/seo-services";
+import { toIsoUtcTimestamp } from "@/lib/date";
 import { bigcommerceFaqs, bigcommerceProcessContent } from "@/content/bigcommerce-to-shopify-migration";
 import { ecwidFaqs, ecwidProcessContent } from "@/content/ecwid-to-shopify-migration";
 import { migratingThemeToOnlineStore20Content } from "@/content/migrating-a-theme-to-online-store-2-0";
@@ -3075,6 +3076,7 @@ export function createBlogPostDetailPageSchema(post: BlogPostDetail) {
   const hasImage = Boolean(post.featuredImage);
   const imageUrl = post.featuredImage ? absoluteUrl(post.featuredImage.src) : null;
   const authorId = `${siteConfig.url}#author-${post.author?.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "dynamic-dreamz"}`;
+  const publishedTimestamp = toIsoUtcTimestamp(post.date);
   const graph: Record<string, unknown>[] = [
     organizationSchema(),
     {
@@ -3091,7 +3093,7 @@ export function createBlogPostDetailPageSchema(post: BlogPostDetail) {
       url: pageUrl,
       name: post.seo.title,
       description: post.seo.description,
-      datePublished: `${post.date}T00:00:00+00:00`,
+      datePublished: publishedTimestamp,
       dateModified: post.modified,
       isPartOf: { "@id": websiteId },
       about: { "@id": articleId },
@@ -3108,7 +3110,7 @@ export function createBlogPostDetailPageSchema(post: BlogPostDetail) {
       name: post.title,
       description: post.seo.description,
       ...(hasImage ? { image: { "@id": imageId } } : {}),
-      datePublished: `${post.date}T00:00:00+00:00`,
+      datePublished: publishedTimestamp,
       dateModified: post.modified,
       author: { "@id": authorId },
       publisher: { "@id": organizationId },

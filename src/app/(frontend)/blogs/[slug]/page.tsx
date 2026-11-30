@@ -6,6 +6,7 @@ import { BlogDetailPage } from "@/components/blog/BlogArticleHero";
 import { RefreshRouteOnSave } from "@/components/preview";
 import { blogPostIndex, getBlogPostBySlug, getRelatedBlogPosts } from "@/content/blog-post-details";
 import { createPageMetadata, type PageSeoConfig } from "@/data/seo";
+import { toIsoUtcTimestamp } from "@/lib/date";
 import {
   adaptPayloadPostToBlogPostDetail,
   getPayloadPostBySlug,
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: BlogRouteProps): Promise<Meta
       "Dynamic Dreamz blog",
     ],
     openGraphType: "article",
-    publishedTime: `${post.date}T00:00:00+00:00`,
+    publishedTime: toIsoUtcTimestamp(post.date),
     modifiedTime: post.modified,
     image: post.featuredImage
       ? {

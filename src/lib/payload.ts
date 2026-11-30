@@ -29,6 +29,7 @@ import type {
   BlogListItem,
 } from "@/types/blog-post";
 import { resolveBlogPostNavigation } from "@/content/blog-post-navigation";
+import { formatLongDisplayDate, normalizeIsoDateOnly } from "@/lib/date";
 import type { CaseStudyDetail, CaseStudyItem } from "@/types/case-study";
 import type { HappyClientTestimonialItem } from "@/components/sections/happy-client-card";
 import caseStudiesItemsJson from "@/content/case-studies-items.json";
@@ -596,15 +597,8 @@ export function adaptPayloadPostToArchive(
     }
   }
 
-  const displayDate =
-    post.displayDate ||
-    (post.date
-      ? new Date(post.date).toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
-        })
-      : "");
+  const normalizedDate = normalizeIsoDateOnly(post.date);
+  const displayDate = post.displayDate || formatLongDisplayDate(normalizedDate);
 
   return {
     title: post.title,
@@ -612,7 +606,7 @@ export function adaptPayloadPostToArchive(
     image: resolveMediaUrl(featured) || null,
     width: resolveMediaWidth(featured) || null,
     height: resolveMediaHeight(featured) || null,
-    date: post.date,
+    date: normalizedDate,
     displayDate,
     category: categoryLabel,
     categoryHref,
@@ -647,10 +641,15 @@ export function adaptPayloadPostToBlogPostDetail(
     }
   }
 
+  const normalizedDate = normalizeIsoDateOnly(post.date, fallbackDetail?.date || "");
   const displayDate =
-    post.displayDate || fallbackDetail?.displayDate || post.date;
+    post.displayDate ||
+    fallbackDetail?.displayDate ||
+    formatLongDisplayDate(normalizedDate);
   const modified =
-    post.updatedAt || fallbackDetail?.modified || post.date;
+    post.updatedAt ||
+    fallbackDetail?.modified ||
+    (normalizedDate ? `${normalizedDate}T00:00:00+00:00` : "");
 
   const author =
     (typeof post.author === "object" && post.author !== null
@@ -726,7 +725,7 @@ export function adaptPayloadPostToBlogPostDetail(
   return {
     slug: post.slug,
     title: post.title,
-    date: post.date,
+    date: normalizedDate,
     displayDate,
     modified,
     category: categoryName,
