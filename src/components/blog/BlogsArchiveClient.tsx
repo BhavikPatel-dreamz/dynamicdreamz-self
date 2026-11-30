@@ -218,12 +218,12 @@ export function BlogsArchiveSection({
   return (
     <section
       ref={sectionRef}
-      className="blog-sec blog-listing-sec overflow-hidden py-15 max-[992px]:py-10"
+      className="blog-sec blog-listing-sec overflow-hidden py-15 max-[992px]:py-[50px]"
       aria-label={categoriesLabel}
       data-blogs-listing
     >
       <Container>
-        <div className="blog-filter-main mb-10 max-[992px]:mb-7">
+        <div className="blog-filter-main mb-10">
           <div className="search-form">
             <form
               action={search.action}
@@ -433,9 +433,13 @@ export function BlogsArchiveSection({
             ) : null}
           </div>
         ) : (
-          <p className="mt-20 text-center text-xl font-medium leading-6 text-ink max-[768px]:text-lg">
-            {search.noResults}
-          </p>
+          <div className="blog-wrapper -mx-3.5 flex flex-wrap gap-y-8 max-[768px]:mx-0 max-[768px]:gap-y-6">
+            <div className="posts_not_found mt-[85px] w-full text-center max-[992px]:mt-[55px]">
+              <p className="font-sans text-[20px] leading-6 font-medium text-[#535353] max-[768px]:text-[18px]">
+                {search.noResults}
+              </p>
+            </div>
+          </div>
         )}
       </Container>
     </section>
