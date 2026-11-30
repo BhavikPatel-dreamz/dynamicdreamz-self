@@ -122,7 +122,7 @@ export function SplitSectionHeading({
           // inline-flex `.eyebrow` aligns to, which produces the live 4px gap
           // between the title box and the eyebrow.
           "text-[14px] leading-6",
-          body.length > 0 ? "w-[44%] max-[992px]:w-full" : "w-full",
+          body.length > 0 ? "w-[44%] max-[992px]:w-full" : "w-[44%] max-[1200px]:w-full",
           titleClassName,
         )}
       >

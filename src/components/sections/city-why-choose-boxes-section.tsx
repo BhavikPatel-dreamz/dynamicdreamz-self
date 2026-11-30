@@ -69,7 +69,6 @@ export function CityWhyChooseBoxesSection({
           description={content.description}
           eyebrow={content.eyebrow}
           heading={content.heading}
-          titleColumnClassName={!content.description ? "w-full max-w-[800px]" : undefined}
           variant="left"
         />
 

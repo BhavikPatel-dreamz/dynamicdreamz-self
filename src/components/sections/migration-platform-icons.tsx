@@ -142,7 +142,7 @@ export function MigrationPlatformIcon({
       );
     case "powerful-app-ecosystem-2":
       return (
-        <svg aria-hidden="true" fill="none" height="42" viewBox="0 0 42 42" width="42" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" fill="none" height="24" viewBox="0 0 42 42" width="24" xmlns="http://www.w3.org/2000/svg">
 <path d="M37.8031 16.7992H29.4031V4.19922L15.4033 25.1992H23.8033V37.7992L37.8031 16.7992ZM20.6339 22.3991L26.603 13.4468V19.5994H32.5708L26.603 28.5512V22.3991H20.6339ZM4.20312 22.3991H12.6031V25.1992H4.20312V22.3991ZM7.00326 16.7992H16.8031V19.5994H7.00326V16.7992ZM12.6031 11.1994H19.6033V13.9995H12.6031V11.1994Z" fill="#AD5151"></path>
 <path d="M7 28H20.9999V30.7997H7V28Z" fill="#AD5151"></path>
 </svg>
