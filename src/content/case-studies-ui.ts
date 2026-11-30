@@ -1,5 +1,5 @@
 export const caseStudiesUiCopy = {
-  empty: "No case studies match your search criteria. Try adjusting your search or filter.",
+  empty: "No Case Study Found!",
   loadingMore: "Loading more case studies…",
   searchLabel: "Search case studies",
   searchPlaceholder: "Search case studies…",

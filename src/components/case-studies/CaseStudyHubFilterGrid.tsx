@@ -34,6 +34,30 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
   const industryId = useId();
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const casestudy = params.get("casestudy")?.trim() ?? "";
+    const services = params.get("services")?.trim() ?? "";
+    const industries = params.get("industries")?.trim() ?? "";
+    if (!casestudy && !services && !industries) return;
+
+    Promise.resolve().then(() => {
+      if (casestudy) setSearchQuery(casestudy);
+      if (services) {
+        const matchedTech = filter.technologies.find(
+          (t) => t.toLowerCase() === services.toLowerCase(),
+        );
+        if (matchedTech) setSelectedTech(matchedTech);
+      }
+      if (industries) {
+        const matchedIndustry = filter.industries.find(
+          (i) => i.toLowerCase() === industries.toLowerCase(),
+        );
+        if (matchedIndustry) setSelectedIndustry(matchedIndustry);
+      }
+    });
+  }, [filter.industries, filter.technologies]);
+
+  useEffect(() => {
     function handleOutside(event: MouseEvent) {
       if (!filterRef.current?.contains(event.target as Node)) setOpenMenu(null);
     }
@@ -128,6 +152,9 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
     setSelectedIndustry("");
     setVisibleCount(BATCH_SIZE);
     setOpenMenu(null);
+    if (typeof window !== "undefined" && window.location.search) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
   }
 
   return (
@@ -145,22 +172,47 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
                 <FilterMenu id={techId} label={caseStudiesUiCopy.allTechnologies} value={selectedTech} options={filter.technologies} open={openMenu === "technology"} onToggle={() => setOpenMenu(openMenu === "technology" ? null : "technology")} onSelect={(value) => { setSelectedTech(value); setVisibleCount(BATCH_SIZE); setOpenMenu(null); }} />
                 <FilterMenu id={industryId} label={caseStudiesUiCopy.allIndustries} value={selectedIndustry} options={filter.industries} open={openMenu === "industry"} onToggle={() => setOpenMenu(openMenu === "industry" ? null : "industry")} onSelect={(value) => { setSelectedIndustry(value); setVisibleCount(BATCH_SIZE); setOpenMenu(null); }} />
               </div>
-              {hasFilters && <button type="button" onClick={clearFilters} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#ad5151] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ad5151]"><svg aria-hidden="true" viewBox="0 0 32 32" className="size-5" fill="none"><path d="M5.33 10.67A12 12 0 1 1 4 16V4m0 0h8" stroke="currentColor" strokeWidth="2.67" strokeLinecap="round" strokeLinejoin="round" /></svg>{caseStudiesUiCopy.clearFilters}</button>}
+              {hasFilters && (
+                <div className="clear_filter text-right">
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="mt-[15px] ml-auto flex w-fit cursor-pointer items-center gap-[5px] text-base font-semibold text-[#ad5151] transition-colors hover:text-[#282828] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ad5151]"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 32 32" className="size-5 shrink-0" fill="none"><path d="M5.33333 10.6667C7.204 6.72 11.284 4 16 4C17.5759 4 19.1363 4.31039 20.5922 4.91345C22.0481 5.5165 23.371 6.40042 24.4853 7.51472C25.5996 8.62902 26.4835 9.95189 27.0866 11.4078C27.6896 12.8637 28 14.4241 28 16C28 17.5759 27.6896 19.1363 27.0866 20.5922C26.4835 22.0481 25.5996 23.371 24.4853 24.4853C23.371 25.5996 22.0481 26.4835 20.5922 27.0866C19.1363 27.6896 17.5759 28 16 28C12.8174 28 9.76516 26.7357 7.51472 24.4853C5.26428 22.2348 4 19.1826 4 16M4 4V12H12" stroke="currentColor" strokeWidth="2.66667" /></svg>
+                    {caseStudiesUiCopy.clearFilters}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
-          <SplitSectionHeading
-            className="cs-section-title mt-[54px] border-t border-black/10 pt-[54px] max-[992px]:mt-5 max-[992px]:pt-5"
-            pClassName="font-semibold text-[16px] leading-[30.4px] max-[1200px]:leading-[30.4px] max-[768px]:leading-[30.4px]"
-            description={sectionTitle.description}
-            eyebrow={sectionTitle.eyebrow}
-            heading={sectionTitle.heading}
-            titleColumnClassName="w-[44%] max-[1400px]:w-[35%] max-[1200px]:w-[36%] max-[992px]:w-full"
-            textColumnClassName="w-[49%] max-[1400px]:w-[56%] max-[1200px]:w-[51%] max-[992px]:w-full"
-            variant="left"
-          />
-
-          {visibleItems.length === 0 ? <div className="rounded-[20px] bg-white p-12 text-center text-lg text-[#535353]">{caseStudiesUiCopy.empty}</div> : <div className="cs-listing-main -mb-5 flex flex-wrap justify-between max-[992px]:mb-0">{visibleItems.map((item) => <CaseStudyCard key={item.slug} item={item} />)}</div>}
+          {visibleItems.length === 0 ? (
+            <>
+              <div className="section_title_with_eyebrow cs-section-title mt-[54px] mb-0 border-t border-black/10 pt-[54px] max-[992px]:mt-5 max-[992px]:pt-5" />
+              <div className="cs-listing-main m-0 flex flex-wrap justify-between">
+                <h2 className="not-found m-0 w-full text-center font-montreal-medium text-[20px] leading-normal font-normal text-[#282828] max-[1200px]:text-[16px]">
+                  {caseStudiesUiCopy.empty}
+                </h2>
+              </div>
+            </>
+          ) : (
+            <>
+              <SplitSectionHeading
+                className="cs-section-title mt-[54px] border-t border-black/10 pt-[54px] max-[992px]:mt-5 max-[992px]:pt-5"
+                pClassName="font-semibold text-[16px] leading-[30.4px] max-[1200px]:leading-[30.4px] max-[768px]:leading-[30.4px]"
+                description={sectionTitle.description}
+                eyebrow={sectionTitle.eyebrow}
+                heading={sectionTitle.heading}
+                titleColumnClassName="w-[44%] max-[1400px]:w-[35%] max-[1200px]:w-[36%] max-[992px]:w-full"
+                textColumnClassName="w-[49%] max-[1400px]:w-[56%] max-[1200px]:w-[51%] max-[992px]:w-full"
+                variant="left"
+              />
+              <div className="cs-listing-main -mb-5 flex flex-wrap justify-between max-[992px]:mb-0">
+                {visibleItems.map((item) => <CaseStudyCard key={item.slug} item={item} />)}
+              </div>
+            </>
+          )}
           {hasMore && (
             <div
               ref={sentinelRef}
@@ -224,7 +276,7 @@ function CaseStudyCard({ item }: { item: CaseStudyItem }) {
                     {item.industry}
                   </span>
                 </div>
-                <h2 className="h3 mb-2.5 font-montreal-medium text-[24px] font-normal leading-8 tracking-normal text-ink transition-colors group-hover/title:text-[#ad5151] max-[768px]:text-[20px] max-[768px]:leading-[28px]">
+                <h2 className="h3 mb-2.5 font-montreal-medium text-[24px] font-normal leading-8 tracking-normal text-ink transition-colors max-[768px]:text-[20px] max-[768px]:leading-[28px]">
                   {item.title}
                 </h2>
               </Link>

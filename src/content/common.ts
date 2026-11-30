@@ -64,11 +64,33 @@ export const siteChromeCopy = {
 } as const;
 
 export const notFoundCopy = {
-  eyebrow: "404 — Page not found",
-  title: "This page has moved or doesn't exist.",
-  description: "Return to the Dynamic Dreamz homepage or tell us what you're looking to build.",
-  homeCta: "Back to home",
-  contactCta: "Contact us",
+  heading: "Uh oh. That page doesn\u2019t exist.",
+  illustration: {
+    src: "/assets/thank-you/404-img.svg",
+    alt: "404 Not Found Image",
+    width: 450,
+    height: 114,
+  },
+  descriptionLine1: "Feel free to explore our diverse range of services.",
+  homeCta: {
+    label: "back home",
+    href: "/",
+  },
+  contactHeading: "Let\u2019s Get In Touch",
+  contact: {
+    phone: {
+      label: "+91 93276 42007",
+      href: "tel:+91 9327642007",
+      icon: "/assets/thank-you/call-icon.svg",
+      iconAlt: "Call Icon",
+    },
+    email: {
+      label: "info@dynamicdreamz.com",
+      href: "mailto:info@dynamicdreamz.com",
+      icon: "/assets/thank-you/mail-icon.svg",
+      iconAlt: "Mail Icon",
+    },
+  },
 } as const;
 
 export const revalidateApiCopy = {
