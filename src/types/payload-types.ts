@@ -316,19 +316,10 @@ export interface Post {
             blockType: 'blog-heading';
           }
         | {
+            /**
+             * Supports inline Markdown: **bold**, *italic*, ***bold italic***, [link text](https://...), and `code`. Use two trailing spaces + Enter for a line break.
+             */
             text?: string | null;
-            inlineNodes?:
-              | {
-                  type: 'text' | 'link' | 'break' | 'code';
-                  text?: string | null;
-                  bold?: boolean | null;
-                  italic?: boolean | null;
-                  href?: string | null;
-                  target?: ('_self' | '_blank') | null;
-                  rel?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'blog-paragraph';
@@ -337,22 +328,10 @@ export interface Post {
             ordered?: boolean | null;
             items?:
               | {
+                  /**
+                   * Supports inline Markdown: **bold**, *italic*, ***bold italic***, [link text](https://...), and `code`.
+                   */
                   text?: string | null;
-                  boldPrefix?: string | null;
-                  linkText?: string | null;
-                  linkHref?: string | null;
-                  inlineNodes?:
-                    | {
-                        type: 'text' | 'link' | 'break' | 'code';
-                        text?: string | null;
-                        bold?: boolean | null;
-                        italic?: boolean | null;
-                        href?: string | null;
-                        target?: ('_self' | '_blank') | null;
-                        rel?: string | null;
-                        id?: string | null;
-                      }[]
-                    | null;
                   id?: string | null;
                 }[]
               | null;
@@ -431,19 +410,10 @@ export interface Post {
             blockType: 'blog-heading';
           }
         | {
+            /**
+             * Supports inline Markdown: **bold**, *italic*, ***bold italic***, [link text](https://...), and `code`. Use two trailing spaces + Enter for a line break.
+             */
             text?: string | null;
-            inlineNodes?:
-              | {
-                  type: 'text' | 'link' | 'break' | 'code';
-                  text?: string | null;
-                  bold?: boolean | null;
-                  italic?: boolean | null;
-                  href?: string | null;
-                  target?: ('_self' | '_blank') | null;
-                  rel?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'blog-paragraph';
@@ -452,22 +422,10 @@ export interface Post {
             ordered?: boolean | null;
             items?:
               | {
+                  /**
+                   * Supports inline Markdown: **bold**, *italic*, ***bold italic***, [link text](https://...), and `code`.
+                   */
                   text?: string | null;
-                  boldPrefix?: string | null;
-                  linkText?: string | null;
-                  linkHref?: string | null;
-                  inlineNodes?:
-                    | {
-                        type: 'text' | 'link' | 'break' | 'code';
-                        text?: string | null;
-                        bold?: boolean | null;
-                        italic?: boolean | null;
-                        href?: string | null;
-                        target?: ('_self' | '_blank') | null;
-                        rel?: string | null;
-                        id?: string | null;
-                      }[]
-                    | null;
                   id?: string | null;
                 }[]
               | null;
@@ -3689,18 +3647,6 @@ export interface PostsSelect<T extends boolean = true> {
           | T
           | {
               text?: T;
-              inlineNodes?:
-                | T
-                | {
-                    type?: T;
-                    text?: T;
-                    bold?: T;
-                    italic?: T;
-                    href?: T;
-                    target?: T;
-                    rel?: T;
-                    id?: T;
-                  };
               id?: T;
               blockName?: T;
             };
@@ -3712,21 +3658,6 @@ export interface PostsSelect<T extends boolean = true> {
                 | T
                 | {
                     text?: T;
-                    boldPrefix?: T;
-                    linkText?: T;
-                    linkHref?: T;
-                    inlineNodes?:
-                      | T
-                      | {
-                          type?: T;
-                          text?: T;
-                          bold?: T;
-                          italic?: T;
-                          href?: T;
-                          target?: T;
-                          rel?: T;
-                          id?: T;
-                        };
                     id?: T;
                   };
               id?: T;
@@ -3812,18 +3743,6 @@ export interface PostsSelect<T extends boolean = true> {
           | T
           | {
               text?: T;
-              inlineNodes?:
-                | T
-                | {
-                    type?: T;
-                    text?: T;
-                    bold?: T;
-                    italic?: T;
-                    href?: T;
-                    target?: T;
-                    rel?: T;
-                    id?: T;
-                  };
               id?: T;
               blockName?: T;
             };
@@ -3835,21 +3754,6 @@ export interface PostsSelect<T extends boolean = true> {
                 | T
                 | {
                     text?: T;
-                    boldPrefix?: T;
-                    linkText?: T;
-                    linkHref?: T;
-                    inlineNodes?:
-                      | T
-                      | {
-                          type?: T;
-                          text?: T;
-                          bold?: T;
-                          italic?: T;
-                          href?: T;
-                          target?: T;
-                          rel?: T;
-                          id?: T;
-                        };
                     id?: T;
                   };
               id?: T;

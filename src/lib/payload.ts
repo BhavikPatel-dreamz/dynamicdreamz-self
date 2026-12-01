@@ -25,11 +25,10 @@ import type {
   BlogPostDetail,
   BlogPostNavigationItem,
   BlogContentBlock,
-  BlogInlineNode,
-  BlogListItem,
 } from "@/types/blog-post";
 import { resolveBlogPostNavigation } from "@/content/blog-post-navigation";
 import { formatLongDisplayDate, normalizeIsoDateOnly } from "@/lib/date";
+import { stripMarkdownFormatting } from "@/lib/text-formatting";
 import type { CaseStudyDetail, CaseStudyItem } from "@/types/case-study";
 import type { HappyClientTestimonialItem } from "@/components/sections/happy-client-card";
 import caseStudiesItemsJson from "@/content/case-studies-items.json";
@@ -451,43 +450,10 @@ export function adaptPayloadBlocksToBlogBlocks(blocks: unknown[]): BlogContentBl
         id: headingAnchorId ? String(headingAnchorId) : undefined,
       });
     } else if (blockType === "blog-paragraph" || blockType === "paragraph") {
-      const inlineNodes = Array.isArray(block.inlineNodes) ? block.inlineNodes : null;
-      if (inlineNodes && inlineNodes.length > 0) {
-        results.push({
-          type: "paragraph",
-          children: inlineNodes.map((n) => {
-            const node = n as Record<string, unknown>;
-            if (node.type === "break") return { type: "break" as const };
-            if (node.type === "link") {
-              return {
-                type: "link" as const,
-                href: String(node.href || ""),
-                text: String(node.text || ""),
-                bold: Boolean(node.bold),
-                italic: Boolean(node.italic),
-                target: node.target === "_blank" ? "_blank" : undefined,
-                rel: node.rel ? String(node.rel) : undefined,
-              };
-            }
-            return {
-              type: "text" as const,
-              text: String(node.text || ""),
-              bold: Boolean(node.bold),
-              italic: Boolean(node.italic),
-            };
-          }),
-        });
-      } else if (Array.isArray(block.children)) {
-        results.push({
-          type: "paragraph",
-          children: block.children as (string | BlogInlineNode)[],
-        });
-      } else {
-        results.push({
-          type: "paragraph",
-          children: [String(block.text || "")],
-        });
-      }
+      results.push({
+        type: "paragraph",
+        children: [String(block.text || "")],
+      });
     } else if (blockType === "blog-list" || blockType === "list") {
       const rawItems = Array.isArray(block.items) ? block.items : [];
       results.push({
@@ -495,32 +461,6 @@ export function adaptPayloadBlocksToBlogBlocks(blocks: unknown[]): BlogContentBl
         ordered: Boolean(block.ordered),
         items: rawItems.map((item) => {
           const it = item as Record<string, unknown>;
-          if (Array.isArray(it.content)) return it as unknown as BlogListItem;
-          const inlineNodes = Array.isArray(it.inlineNodes) ? it.inlineNodes : null;
-          if (inlineNodes && inlineNodes.length > 0) {
-            return {
-              content: inlineNodes.map((n) => {
-                const node = n as Record<string, unknown>;
-                if (node.type === "break") return { type: "break" as const };
-                if (node.type === "link") {
-                  return {
-                    type: "link" as const,
-                    href: String(node.href || ""),
-                    text: String(node.text || ""),
-                    bold: Boolean(node.bold),
-                    italic: Boolean(node.italic),
-                    target: node.target === "_blank" ? "_blank" : undefined,
-                  };
-                }
-                return {
-                  type: "text" as const,
-                  text: String(node.text || ""),
-                  bold: Boolean(node.bold),
-                  italic: Boolean(node.italic),
-                };
-              }),
-            };
-          }
           return { content: [String(it.text || "")] };
         }),
       });
@@ -709,11 +649,13 @@ export function adaptPayloadPostToBlogPostDetail(
   for (const b of [...contentBeforeToc, ...contentAfterToc]) {
     if (b.type === "paragraph") {
       for (const c of b.children) {
-        if (typeof c === "string") words += c.split(/\s+/).length;
-        else if (c.type === "text") words += c.text.split(/\s+/).length;
+        const plain = typeof c === "string" ? stripMarkdownFormatting(c) : c.type === "text" || c.type === "link" ? c.text : "";
+        const trimmed = plain.trim();
+        if (trimmed) words += trimmed.split(/\s+/).length;
       }
     } else if (b.type === "heading") {
-      words += b.text.split(/\s+/).length;
+      const trimmed = b.text.trim();
+      if (trimmed) words += trimmed.split(/\s+/).length;
     }
   }
 

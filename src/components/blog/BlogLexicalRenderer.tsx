@@ -4,6 +4,7 @@ import { Fragment } from "react";
 
 import { cn } from "@/lib/class-names";
 import { resolveLinkProps } from "@/lib/link-utils";
+import { normalizeInternalMarkdownHref, renderInlineMarkdown } from "@/lib/text-formatting";
 import type { BlogContentBlock, BlogInlineNode, BlogListItem } from "@/types/blog-post";
 
 type BlogContentRendererProps = {
@@ -13,7 +14,7 @@ type BlogContentRendererProps = {
 
 function renderInlineNode(node: BlogInlineNode, index: number) {
   if (typeof node === "string") {
-    return <Fragment key={index}>{node}</Fragment>;
+    return <Fragment key={index}>{renderInlineMarkdown(node)}</Fragment>;
   }
 
   if (node.type === "break") {
@@ -33,7 +34,7 @@ function renderInlineNode(node: BlogInlineNode, index: number) {
 
   if (node.type === "link") {
     const resolved = resolveLinkProps({
-      href: node.href,
+      href: normalizeInternalMarkdownHref(node.href),
       rel: node.rel,
       target: node.target,
     });
@@ -63,15 +64,10 @@ function renderInlineNode(node: BlogInlineNode, index: number) {
       );
     }
 
-    const slashlessHref =
-      resolved.normalizedHref.length > 1 && resolved.normalizedHref.endsWith("/")
-        ? resolved.normalizedHref.replace(/\/+$/, "")
-        : resolved.normalizedHref;
-
     return (
       <Link
         className={linkClasses}
-        href={slashlessHref}
+        href={resolved.normalizedHref}
         key={index}
         rel={resolved.rel}
         target={resolved.target}

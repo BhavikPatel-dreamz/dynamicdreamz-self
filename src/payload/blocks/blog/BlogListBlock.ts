@@ -17,41 +17,13 @@ export const BlogListBlock: Block = {
         plural: "List Items",
       },
       fields: [
-        { name: "text", type: "textarea" },
-        { name: "boldPrefix", type: "text" },
-        { name: "linkText", type: "text" },
-        { name: "linkHref", type: "text" },
         {
-          name: "inlineNodes",
-          type: "array",
-          dbName: "bli_in_nodes",
-          labels: {
-            singular: "Inline Node",
-            plural: "Inline Nodes",
+          name: "text",
+          type: "textarea",
+          admin: {
+            description:
+              "Supports inline Markdown: **bold**, *italic*, ***bold italic***, [link text](https://...), and `code`.",
           },
-          fields: [
-            {
-              name: "type",
-              type: "select",
-              options: ["text", "link", "break", "code"],
-              defaultValue: "text",
-              required: true,
-            },
-            { name: "text", type: "text" },
-            { name: "bold", type: "checkbox", defaultValue: false },
-            { name: "italic", type: "checkbox", defaultValue: false },
-            { name: "href", type: "text" },
-            {
-              name: "target",
-              type: "select",
-              options: [
-                { label: "Same Window (_self)", value: "_self" },
-                { label: "New Window (_blank)", value: "_blank" },
-              ],
-              defaultValue: "_self",
-            },
-            { name: "rel", type: "text" },
-          ],
         },
       ],
     },
