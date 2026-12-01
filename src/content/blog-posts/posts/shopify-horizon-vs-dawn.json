@@ -1,0 +1,779 @@
+{
+  "slug": "shopify-horizon-vs-dawn",
+  "title": "Shopify Horizon vs Dawn vs Custom Theme: How to Choose Your Base",
+  "date": "2026-11-30",
+  "displayDate": "November 30, 2026",
+  "modified": "2026-11-30T13:31:23+00:00",
+  "category": "Faqs",
+  "categoryValue": "faqs",
+  "categoryHref": "/blogs/?category=faqs",
+  "featuredImage": null,
+  "excerpt": "Few Shopify decisions feel as small and matter as much as the theme. It shapes how fast your team can launch a campaign, how much a redesign costs, and how painful the next big update has to be. For years, the default answer was Dawn. Then Shopify Horizon theme arrived, and now there’s a real [...]",
+  "author": {
+    "name": "Rizwan Shaikh",
+    "role": "Content Team Lead",
+    "bio": "I lead the content team at Dynamic Dreamz, shaping clear, purposeful narratives across blogs, landing pages, and brand communication. With a strong grasp of SEO, storytelling, and buyer intent, I focus on creating content that’s not just readable but also useful, relevant, and built to drive real business outcomes.",
+    "image": "/assets/blog/authors/rizwanshaikh.webp",
+    "linkedin": "https://in.linkedin.com/company/dynamic-dreamz-websolutions"
+  },
+  "contentBeforeToc": [
+    {
+      "type": "paragraph",
+      "children": [
+        "Few Shopify decisions feel as small and matter as much as the theme. It shapes how fast your team can launch a campaign, how much a redesign costs, and how painful the next big update has to be."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "For years, the default answer was Dawn. Then Shopify Horizon theme arrived, and now there’s a real question for every redesign and every new build: Horizon, Dawn or a custom theme?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "This guide doesn’t pick a winner. It gives you a way to choose for your own store. (We build on both Dawn and Horizon, so this isn’t a pitch for either.)"
+      ]
+    }
+  ],
+  "contentAfterToc": [
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "First_what_youre_actually_choosing",
+      "text": "First, what you’re actually choosing"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A theme is the foundation your storefront is built on: layout, sections, blocks and how much you can change without a developer. Choosing a base means choosing how much you’ll get out of the box, how much you’ll customize, and how that customization will age."
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Dawn: ",
+              "bold": true
+            },
+            "Shopify’s long-standing free theme, known for speed and simplicity. It introduced sections everywhere and the shift to Online Store 2.0."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Horizon: ",
+              "bold": true
+            },
+            "Shopify’s newer theme foundation, launched in 2025 and built around flexible, nested blocks. Shopify staff has described it as the theme new merchants get at signup."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Custom theme: ",
+              "bold": true
+            },
+            "a storefront built to your own spec, either from scratch or with heavy changes to an existing theme."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "The_short_version",
+      "text": "The short version"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "text": "If you’re…",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Lean toward",
+              "bold": true
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Why",
+              "bold": true
+            }
+          ]
+        ],
+        [
+          [
+            "Launching a new store"
+          ],
+          [
+            "Horizon"
+          ],
+          [
+            "It’s the current default, with more built into the theme editor"
+          ]
+        ],
+        [
+          [
+            "Stable, heavily customized, no redesign planned"
+          ],
+          [
+            "Stay on your current theme"
+          ],
+          [
+            "Switching for its own sake rarely pays back"
+          ]
+        ],
+        [
+          [
+            "Redesigning anyway"
+          ],
+          [
+            "Horizon, seriously considered"
+          ],
+          [
+            "The migration cost is already on the table"
+          ]
+        ],
+        [
+          [
+            "Running unusual UX, strict performance targets or complex B2B"
+          ],
+          [
+            "Custom, with eyes open"
+          ],
+          [
+            "You need control the standard themes don’t give"
+          ]
+        ],
+        [
+          [
+            "Running many markets or storefronts"
+          ],
+          [
+            "Whichever minimizes duplicated custom code"
+          ],
+          [
+            "Every custom change multiplies across stores"
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Treat this table as a starting point for a conversation, not a rule."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Horizon_when_it_makes_sense",
+      "text": "Horizon: when it makes sense"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Horizon’s pitch is flexibility without heavy code. Shopify describes it as offering that flexibility without cumbersome custom code, with nested blocks that let non-developers assemble richer layouts in the theme editor."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Its_a_strong_fit_when",
+      "text": "It’s a strong fit when:"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "You’re building new, so there’s no custom code to move."
+          ]
+        },
+        {
+          "content": [
+            "You’re due a redesign and want more control in the editor."
+          ]
+        },
+        {
+          "content": [
+            "Your team is waiting on developer tickets for things like banner layouts or page templates."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Be_careful_when",
+      "text": "Be careful when:"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "You have a lot of custom work on your current theme that you’d have to rebuild."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "You rely on apps or code that assume a particular theme structure. Test them first."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "A_real-world_example_with_a_caveat",
+      "text": "A real-world example, with a caveat"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Shopify published a case study on Dermalogica, which says its Dawn theme had grown to about 60% custom code and ran across dozens of implementations. After moving to Horizon, Shopify reports a 9% conversion lift, 40% less developer time on maintenance and 12% faster page loads."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "These are figures from Shopify’s own case study, so treat them as one brand’s reported experience, not a forecast for yours."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Dawn_when_it_still_makes_sense",
+      "text": "Dawn: when it still makes sense"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Dawn is familiar, light and well understood by developers. For a stable store that’s performing well, staying put is a legitimate choice."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Its_a_strong_fit_when-2",
+      "text": "It’s a strong fit when:"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Your store is working and heavily customized, and nothing is forcing a redesign."
+          ]
+        },
+        {
+          "content": [
+            "Your team knows the theme well."
+          ]
+        },
+        {
+          "content": [
+            "You’d rather spend this quarter’s budget on growth than on a rebuild."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Be_careful_when-2",
+      "text": "Be careful when:"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A growing share of your theme is custom code. Each update and fix then has to be reapplied by hand."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "You’d keep adding features that newer themes now offer natively."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "A useful rule: ",
+          "bold": true
+        },
+        "switch themes when you’re already redesigning, not just to switch. Check Shopify’s current guidance on theme support when you plan the move."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Custom_theme_when_its_worth_it",
+      "text": "Custom theme: when it’s worth it"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "A custom theme gives you full control over design, performance and behavior. That comes with a long-term price."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Its_worth_considering_when",
+      "text": "It’s worth considering when:"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "Your UX is genuinely unusual, such as complex product configurators or a distinctive buying journey."
+          ]
+        },
+        {
+          "content": [
+            "You have strict performance, accessibility or compliance requirements."
+          ]
+        },
+        {
+          "content": [
+            "Your B2B flows need more than the standard themes can deliver."
+          ]
+        },
+        {
+          "content": [
+            "You have the budget and engineering capacity to maintain it."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Think_twice_when",
+      "text": "Think twice when:"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            "The reason is mostly “we want it to look unique.” A well-configured standard theme can look distinctive."
+          ]
+        },
+        {
+          "content": [
+            "You’d be reinventing features the theme editor already offers."
+          ]
+        },
+        {
+          "content": [
+            "Nobody owns ongoing updates. Custom themes don’t maintain themselves."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_cost_nobody_budgets_moving_custom_code",
+      "text": "The cost nobody budgets: moving custom code"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Here’s the catch with every option. Custom code doesn’t carry over by itself. Shopify’s own team has acknowledged that code added to a theme has to be moved manually when you switch or update, which can mean paying a developer again for work already done. They’ve said they’re working on easing this, but plan for it today."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "The more custom code on your current theme, the more a switch costs, and the stronger the case for using a standard theme’s native features wherever you can."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "What_moves_when_you_switch_a_checklist",
+      "text": "What moves when you switch: a checklist"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Custom code: ",
+              "bold": true
+            },
+            "list every edit to theme files, snippets and templates."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Sections and blocks: ",
+              "bold": true
+            },
+            "check what has an equivalent in the new theme."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Apps: ",
+              "bold": true
+            },
+            "confirm each one works, and note any app embeds you’ll need to re-add."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Metafields and dynamic content: ",
+              "bold": true
+            },
+            "verify they connect to the right fields."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Navigation, collections and merchandising: ",
+              "bold": true
+            },
+            "rebuild or re-link as needed."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Tracking and analytics tags: ",
+              "bold": true
+            },
+            "re-implement and test them."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Checkout and cart behavior: ",
+              "bold": true
+            },
+            "test the full path on desktop and mobile."
+          ]
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "Speed: ",
+              "bold": true
+            },
+            "compare before and after on your key pages."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Test everything on an unpublished copy of the theme before it goes live."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Timing_matters",
+      "text": "Timing matters"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Avoid switching themes during your busiest weeks. If a peak season is close, either launch well before it or wait until it’s over. A theme change is a change to your whole storefront, so give yourself time to test and fix."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "id": "Five_questions_to_settle_the_decision",
+      "text": "Five questions to settle the decision"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "How much custom code do we have now, and how much would we rebuild?"
+          ]
+        },
+        {
+          "content": [
+            "Who updates the storefront day to day, developers or the marketing team?"
+          ]
+        },
+        {
+          "content": [
+            "Are we redesigning anyway? If yes, a base change is cheaper."
+          ]
+        },
+        {
+          "content": [
+            "What must the storefront do that standard themes can’t?"
+          ]
+        },
+        {
+          "content": [
+            "Who will maintain it in two years?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "The_takeaway",
+      "text": "The takeaway"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "There’s no universally right theme, only the right one for your store, your team and your timing. New builds and planned redesigns are natural moments to look at Horizon. Stable, working stores can stay put. And a custom theme should be a deliberate choice with a maintenance plan, not a default."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "If you’re weighing the options, ",
+        {
+          "type": "link",
+          "href": "/",
+          "text": "Dynamic Dreamz"
+        },
+        " can help you assess your current theme and plan the move. If you’re still deciding between free and paid themes, read our guide on ",
+        {
+          "type": "link",
+          "href": "/blogs/free-vs-paid-shopify-themes/",
+          "text": "free vs paid Shopify themes"
+        },
+        "."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "FAQ",
+      "text": "FAQ"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "content": [
+            "Should I switch from Dawn to Horizon?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Not just to switch. If your store is stable and performing, staying is reasonable. If you’re redesigning or starting new, Horizon deserves serious consideration."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "2. Is Horizon better than Dawn?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "It offers more flexible block-based building and more in the theme editor. Whether that’s better depends on your needs, your team and your existing customization."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "3. Can I migrate custom code from Dawn to Horizon?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Custom code usually has to be reviewed and moved manually while we migrate Dawn to Horizon, and some of it may no longer be needed because of native features. Plan for developer time."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "4. When is a custom theme worth it?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "When you have genuinely unusual UX, strict performance or compliance needs, or complex B2B flows, and the budget to maintain it."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "5. Can I test a new theme before going live?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        "Yes. Work on an unpublished copy of the theme and test it thoroughly before publishing."
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "label": "First, what you’re actually choosing",
+      "href": "#First_what_youre_actually_choosing",
+      "level": 2
+    },
+    {
+      "label": "The short version",
+      "href": "#The_short_version",
+      "level": 3
+    },
+    {
+      "label": "Horizon: when it makes sense",
+      "href": "#Horizon_when_it_makes_sense",
+      "level": 2
+    },
+    {
+      "label": "It’s a strong fit when:",
+      "href": "#Its_a_strong_fit_when",
+      "level": 3
+    },
+    {
+      "label": "Be careful when:",
+      "href": "#Be_careful_when",
+      "level": 3
+    },
+    {
+      "label": "A real-world example, with a caveat",
+      "href": "#A_real-world_example_with_a_caveat",
+      "level": 3
+    },
+    {
+      "label": "Dawn: when it still makes sense",
+      "href": "#Dawn_when_it_still_makes_sense",
+      "level": 2
+    },
+    {
+      "label": "It’s a strong fit when:",
+      "href": "#Its_a_strong_fit_when-2",
+      "level": 3
+    },
+    {
+      "label": "Be careful when:",
+      "href": "#Be_careful_when-2",
+      "level": 3
+    },
+    {
+      "label": "Custom theme: when it’s worth it",
+      "href": "#Custom_theme_when_its_worth_it",
+      "level": 2
+    },
+    {
+      "label": "It’s worth considering when:",
+      "href": "#Its_worth_considering_when",
+      "level": 3
+    },
+    {
+      "label": "Think twice when:",
+      "href": "#Think_twice_when",
+      "level": 3
+    },
+    {
+      "label": "The cost nobody budgets: moving custom code",
+      "href": "#The_cost_nobody_budgets_moving_custom_code",
+      "level": 2
+    },
+    {
+      "label": "What moves when you switch: a checklist",
+      "href": "#What_moves_when_you_switch_a_checklist",
+      "level": 2
+    },
+    {
+      "label": "Timing matters",
+      "href": "#Timing_matters",
+      "level": 3
+    },
+    {
+      "label": "Five questions to settle the decision",
+      "href": "#Five_questions_to_settle_the_decision",
+      "level": 3
+    },
+    {
+      "label": "The takeaway",
+      "href": "#The_takeaway",
+      "level": 2
+    },
+    {
+      "label": "FAQ",
+      "href": "#FAQ",
+      "level": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should I switch from Dawn to Horizon?",
+      "answer": "Not just to switch. If your store is stable and performing, staying is reasonable. If you’re redesigning or starting new, Horizon deserves serious consideration."
+    },
+    {
+      "question": "Is Horizon better than Dawn?",
+      "answer": "It offers more flexible block-based building and more in the theme editor. Whether that’s better depends on your needs, your team and your existing customization."
+    },
+    {
+      "question": "Can I migrate custom code from Dawn to Horizon?",
+      "answer": "Custom code usually has to be reviewed and moved manually while we migrate Dawn to Horizon, and some of it may no longer be needed because of native features. Plan for developer time."
+    },
+    {
+      "question": "When is a custom theme worth it?",
+      "answer": "When you have genuinely unusual UX, strict performance or compliance needs, or complex B2B flows, and the budget to maintain it."
+    },
+    {
+      "question": "Can I test a new theme before going live?",
+      "answer": "Yes. Work on an unpublished copy of the theme and test it thoroughly before publishing."
+    }
+  ],
+  "previous": null,
+  "next": null,
+  "seo": {
+    "title": "Shopify Horizon vs Dawn vs Custom Theme: How to Choose",
+    "description": "Shopify vs Horizon vs Dawn vs custom: which one? Compare Shopify themes, see when to switch, what to move and use a simple framework to choose your base."
+  },
+  "wordCount": 1342
+}

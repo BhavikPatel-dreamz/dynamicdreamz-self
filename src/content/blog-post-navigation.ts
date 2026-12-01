@@ -616,6 +616,10 @@ export const blogPostChronologicalNavItems: readonly BlogPostNavigationItem[] = 
   {
     "slug": "shopify-tech-stack",
     "title": "The Best Shopify Tech Stack for Growing Brands: What to Add, and When"
+  },
+  {
+    "slug": "shopify-horizon-vs-dawn",
+    "title": "Shopify Horizon vs Dawn vs Custom Theme: How to Choose Your Base"
   }
 ] as const;
 
