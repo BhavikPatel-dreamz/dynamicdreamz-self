@@ -27,6 +27,7 @@ import type {
   BlogContentBlock,
 } from "@/types/blog-post";
 import { resolveBlogPostNavigation } from "@/content/blog-post-navigation";
+import { resolveBlogContentTables } from "@/content/blog-table-styles";
 import { formatLongDisplayDate, normalizeIsoDateOnly } from "@/lib/date";
 import { stripMarkdownFormatting } from "@/lib/text-formatting";
 import type { CaseStudyDetail, CaseStudyItem } from "@/types/case-study";
@@ -630,15 +631,23 @@ export function adaptPayloadPostToBlogPostDetail(
   const dynamicBefore = adaptPayloadBlocksToBlogBlocks(post.contentBeforeToc as unknown[]);
   const dynamicAfter = adaptPayloadBlocksToBlogBlocks(post.content as unknown[]);
 
-  const contentBeforeToc =
+  const rawBefore =
     dynamicBefore.length > 0
       ? dynamicBefore
       : fallbackDetail?.contentBeforeToc || [];
 
-  const contentAfterToc =
+  const rawAfter =
     dynamicAfter.length > 0
       ? dynamicAfter
       : fallbackDetail?.contentAfterToc || [];
+
+  const { contentBeforeToc, contentAfterToc } = resolveBlogContentTables(
+    post.slug,
+    rawBefore,
+    rawAfter,
+    fallbackDetail?.contentBeforeToc,
+    fallbackDetail?.contentAfterToc,
+  );
 
   const toc =
     post.toc && post.toc.length > 0

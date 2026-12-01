@@ -53,12 +53,23 @@ export type BlogInlineNode =
     }
   | {
       type: "break";
+    }
+  | {
+      type: "br";
     };
 
 export type BlogListItem = {
   content: (string | BlogInlineNode)[];
   children?: BlogListItem[];
 };
+
+export type BlogTableTextAlign = "center" | "left";
+
+export type BlogTableWrapMode =
+  | "normal"
+  | "mobile-nowrap"
+  | "tablet-nowrap"
+  | "always-nowrap";
 
 export type BlogContentBlock =
   | {
@@ -88,6 +99,10 @@ export type BlogContentBlock =
       type: "table";
       headers?: (string | BlogInlineNode)[];
       rows: (string | BlogInlineNode)[][][];
+      textAlign?: BlogTableTextAlign;
+      boldFirstRow?: boolean;
+      boldFirstColumn?: boolean;
+      wrapMode?: BlogTableWrapMode;
     }
   | {
       type: "hr";

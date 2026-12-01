@@ -12,13 +12,17 @@ type BlogContentRendererProps = {
   className?: string;
 };
 
-function renderInlineNode(node: BlogInlineNode, index: number) {
+function renderInlineNode(node: BlogInlineNode, index: number, insideTable = false) {
   if (typeof node === "string") {
-    return <Fragment key={index}>{renderInlineMarkdown(node)}</Fragment>;
+    const normalized =
+      insideTable && node.includes("\n")
+        ? node.replace(/(?<!  |\\)\r?\n/g, "  \n")
+        : node;
+    return <Fragment key={index}>{renderInlineMarkdown(normalized)}</Fragment>;
   }
 
-  if (node.type === "break") {
-    return <br className="hidden" key={index} />;
+  if (node.type === "break" || node.type === "br") {
+    return insideTable ? <br key={index} /> : <br className="hidden" key={index} />;
   }
 
   if (node.type === "text") {
@@ -80,9 +84,15 @@ function renderInlineNode(node: BlogInlineNode, index: number) {
   return null;
 }
 
-function InlineNodes({ nodes }: { nodes: readonly BlogInlineNode[] }) {
+function InlineNodes({
+  nodes,
+  insideTable = false,
+}: {
+  nodes: readonly BlogInlineNode[];
+  insideTable?: boolean;
+}) {
   if (!nodes || nodes.length === 0) return null;
-  return <>{nodes.map((node, i) => renderInlineNode(node, i))}</>;
+  return <>{nodes.map((node, i) => renderInlineNode(node, i, insideTable))}</>;
 }
 
 function ListItems({ items, ordered }: { items: readonly BlogListItem[]; ordered?: boolean }) {
@@ -222,22 +232,35 @@ export function BlogContentRenderer({ blocks, className }: BlogContentRendererPr
               </figure>
             );
 
-          case "table":
+          case "table": {
+            const alignClass = block.textAlign === "left" ? "text-left" : "text-center";
+            const wrapMode = block.wrapMode ?? "normal";
+
             return (
               <div
-                className="tbl-reponsive my-6 w-full overflow-x-auto whitespace-nowrap"
+                className={cn(
+                  "mt-0 mb-[21px] w-full overflow-x-auto",
+                  wrapMode === "always-nowrap" && "whitespace-nowrap",
+                  wrapMode === "tablet-nowrap" && "max-[1199px]:whitespace-nowrap",
+                )}
                 key={index}
               >
-                <table className="w-full border-collapse text-left text-sm leading-6">
+                <table className={cn("w-full border-collapse text-sm leading-6", alignClass)}>
                   {block.headers && block.headers.length > 0 ? (
                     <thead>
                       <tr>
                         {block.headers.map((header, hIdx) => (
                           <th
-                            className="border border-[#000] px-5 py-3 text-left font-bold text-[#282828]"
+                            className={cn(
+                              "border border-[#000] px-5 py-3 text-sm font-normal leading-6 text-[#535353]",
+                              alignClass,
+                            )}
                             key={hIdx}
                           >
-                            <InlineNodes nodes={Array.isArray(header) ? header : [header]} />
+                            <InlineNodes
+                              insideTable
+                              nodes={Array.isArray(header) ? header : [header]}
+                            />
                           </th>
                         ))}
                       </tr>
@@ -246,24 +269,32 @@ export function BlogContentRenderer({ blocks, className }: BlogContentRendererPr
                   <tbody>
                     {block.rows.map((row, rIdx) => (
                       <tr key={rIdx}>
-                        {row.map((cell, cIdx) => (
-                          <td
-                            className={cn(
-                              "border border-[#000] px-5 py-3 text-left font-small text-[#535353]",
-                              rIdx === 0 && "font-bold text-[#282828]",
-                              cIdx === 0 && "font-bold text-[#282828]"
-                            )}
-                            key={cIdx}
-                          >
-                            <InlineNodes nodes={cell} />
-                          </td>
-                        ))}
+                        {row.map((cell, cIdx) => {
+                          const isBoldCell =
+                            (Boolean(block.boldFirstRow) && rIdx === 0) ||
+                            (Boolean(block.boldFirstColumn) && cIdx === 0);
+
+                          return (
+                            <td
+                              className={cn(
+                                "border border-[#000] px-5 py-3 text-sm leading-6 text-[#535353]",
+                                isBoldCell ? "font-bold" : "font-normal",
+                                alignClass,
+                                wrapMode === "mobile-nowrap" && "max-[767px]:whitespace-nowrap",
+                              )}
+                              key={cIdx}
+                            >
+                              <InlineNodes insideTable nodes={cell} />
+                            </td>
+                          );
+                        })}
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             );
+          }
 
           case "hr":
             return <hr className="my-6 border-t border-[#dfdfdf]" key={index} />;

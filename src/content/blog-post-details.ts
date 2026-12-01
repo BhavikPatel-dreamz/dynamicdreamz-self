@@ -1,5 +1,6 @@
 import blogPostIndexJson from "@/content/blog-posts/index.json";
 import { resolveBlogPostNavigation } from "@/content/blog-post-navigation";
+import { resolveBlogContentTables } from "@/content/blog-table-styles";
 import type { BlogPostDetail } from "@/types/blog-post";
 
 export const blogDetailUiCopy = {
@@ -43,8 +44,15 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPostDetail | 
     previous: rawPost.previous,
     next: rawPost.next,
   });
+  const { contentBeforeToc, contentAfterToc } = resolveBlogContentTables(
+    slug,
+    rawPost.contentBeforeToc,
+    rawPost.contentAfterToc,
+  );
   return {
     ...rawPost,
+    contentBeforeToc,
+    contentAfterToc,
     previous: nav.previous,
     next: nav.next,
   };
