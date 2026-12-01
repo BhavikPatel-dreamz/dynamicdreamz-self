@@ -47,7 +47,7 @@ function renderInlineNode(node: BlogInlineNode, index: number) {
     }
 
     const linkClasses =
-      "text-brand-red underline decoration-1 underline-offset-2 transition-colors duration-200 hover:no-underline";
+      "text-brand-red font-bold underline decoration-1 underline-offset-2 transition-colors duration-200 hover:no-underline";
 
     if (resolved.isNativeAnchor) {
       return (
@@ -218,11 +218,11 @@ export function BlogContentRenderer({ blocks, className }: BlogContentRendererPr
                   src={block.src}
                   width={block.width}
                 />
-                {block.caption ? (
+                {/* {block.caption ? (
                   <figcaption className="mt-2 text-center text-sm text-[#535353]">
                     {block.caption}
                   </figcaption>
-                ) : null}
+                ) : null} */}
               </figure>
             );
 

@@ -8,7 +8,7 @@ export const metadata: Metadata = notFoundMetadata;
 
 export default function NotFound() {
   return (
-    <main id="main-content">
+    <main id="main-content" data-page="not-found">
       <ThankYouPage content={notFoundCopy} variant="not-found" />
     </main>
   );

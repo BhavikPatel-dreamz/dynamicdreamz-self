@@ -63,8 +63,8 @@ export function ThankYouPage({
   return (
     <section
       className={cn(
-        "thankyou-sec flex min-h-screen items-center justify-center bg-[linear-gradient(97.18deg,#e8f9ef_28.5%,#e6fafd_91.82%)] pt-[90px] max-[992px]:pt-[70px]",
-        isNotFound ? "error-404 not-found pb-0" : "pb-10",
+        "thankyou-sec flex items-center justify-center bg-[linear-gradient(97.18deg,#e8f9ef_28.5%,#e6fafd_91.82%)] pt-[90px] max-[992px]:pt-[70px]",
+        isNotFound ? "error-404 not-found h-dvh pb-0" : "min-h-dvh pb-10",
         className,
       )}
       aria-labelledby="thank-you-title"
@@ -141,14 +141,14 @@ export function ThankYouPage({
             ) : null}
             <ul
               className={cn(
-                "flex flex-wrap items-center justify-center rounded-[20px] border border-[rgba(0,0,0,0.12)] px-4 py-[23px] max-[768px]:flex-col max-[768px]:items-center max-[768px]:gap-2.5",
+                "flex flex-wrap items-center justify-center rounded-[20px] border border-[rgba(0,0,0,0.12)] py-[23px] mx-auto max-[768px]:flex-col max-[768px]:items-center max-[768px]:gap-2.5",
                 isNotFound ? "max-[768px]:py-[23px]" : "max-[768px]:py-4",
               )}
             >
-              <li className="mr-[38px] last:mr-0 max-[768px]:mr-0 max-[768px]:min-w-[268px] max-[320px]:min-w-[250px]">
+              <li className="mr-[38px] last:mr-0 max-[768px]:mr-0 max-[768px]:min-w-[268px] max-[321px]:min-w-[250px]">
                 <a
                   href={contact.phone.href}
-                  className="flex items-center font-sans text-base font-bold leading-[23.28px] text-ink transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red max-[320px]:text-sm"
+                  className="flex items-center font-sans text-base font-bold leading-[23.28px] text-ink transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red max-[321px]:text-sm"
                 >
                   <Image
                     src={contact.phone.icon}
@@ -160,10 +160,10 @@ export function ThankYouPage({
                   {contact.phone.label}
                 </a>
               </li>
-              <li className="max-[768px]:min-w-[268px] max-[320px]:min-w-[250px]">
+              <li className="max-[768px]:min-w-[268px] max-[321px]:min-w-[250px]">
                 <a
                   href={contact.email.href}
-                  className="flex items-center font-sans text-base font-bold leading-[23.28px] text-ink transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red max-[320px]:text-sm"
+                  className="flex items-center font-sans text-base font-bold leading-[23.28px] text-ink transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red max-[321px]:text-sm"
                 >
                   <Image
                     src={contact.email.icon}

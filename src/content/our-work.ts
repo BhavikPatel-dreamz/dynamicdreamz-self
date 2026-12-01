@@ -7,7 +7,7 @@ export type WorkFilter = {
 
 export type WorkProject = {
   id: string;
-  platform: Exclude<WorkPlatform, "all">;
+  platform: Exclude<WorkPlatform, "all"> | "woocommerce" | "medusa";
   name: string;
   category: string;
   href: string | null;
@@ -110,6 +110,48 @@ export const ourWorkProjects = [
   {
     "id": "project-001",
     "platform": "shopify",
+    "name": "AdHOC Atelier",
+    "category": "Shopify",
+    "href": "https://adhocatelier.it/",
+    "image": "/assets/hire-shopify-developers/portfolio/adhoc-atler.webp",
+    "imageAlt": "AdHOC Atelier project preview",
+    "platformMark": {
+      "src": "/assets/platforms/shopify-white.svg",
+      "width": 89,
+      "height": 26
+    }
+  },
+  {
+    "id": "project-002",
+    "platform": "shopify",
+    "name": "Santosh Jewellers",
+    "category": "Shopify",
+    "href": "https://www.santoshjewellers.in/",
+    "image": "/assets/jewellery-accessories/portfolio/santosh-jewellers.webp",
+    "imageAlt": "Santosh Jewellers project preview",
+    "platformMark": {
+      "src": "/assets/platforms/shopify-white.svg",
+      "width": 89,
+      "height": 26
+    }
+  },
+  {
+    "id": "project-003",
+    "platform": "shopify",
+    "name": "First Aid Distributions",
+    "category": "Shopify / Shopify Plus",
+    "href": "https://www.firstaiddistributions.com.au/",
+    "image": "/assets/our-work/projects/first-aid-distributions.webp",
+    "imageAlt": "First Aid Distributions project preview",
+    "platformMark": {
+      "src": "/assets/platforms/shopify-plus-white.svg",
+      "width": 89,
+      "height": 26
+    }
+  },
+  {
+    "id": "project-004",
+    "platform": "shopify",
     "name": "Ranavat",
     "category": "shopify plus",
     "href": "https://www.ranavat.com/",
@@ -122,7 +164,77 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-002",
+    "id": "project-005",
+    "platform": "wordpress",
+    "name": "The Pole Room",
+    "category": "Woocommerce",
+    "href": "https://www.thepoleroom.com.au/",
+    "image": "/assets/woocommerce-development/portfolio/the-pole-room.webp",
+    "imageAlt": "The Pole Room project preview",
+    "platformMark": {
+      "src": "/assets/platforms/wordpress-woocommerce-white.svg",
+      "width": 113,
+      "height": 29
+    }
+  },
+  {
+    "id": "project-006",
+    "platform": "woocommerce",
+    "name": "Square Foot Homes",
+    "category": "Woocommerce",
+    "href": "https://www.squarefoothomes.com/",
+    "image": "/assets/woocommerce-development/portfolio/square-foot-homes.webp",
+    "imageAlt": "Square Foot Homes project preview",
+    "platformMark": {
+      "src": "/assets/platforms/wordpress-woocommerce-white.svg",
+      "width": 113,
+      "height": 29
+    }
+  },
+  {
+    "id": "project-007",
+    "platform": "shopify",
+    "name": "Perfect Locks",
+    "category": "SHOPIFY PLUS",
+    "href": "https://www.perfectlocks.com/",
+    "image": "/assets/shopify-plus-agency/portfolio/perfect-locks.webp",
+    "imageAlt": "Perfect Locks project preview",
+    "platformMark": {
+      "src": "/assets/platforms/shopify-plus-white.svg",
+      "width": 89,
+      "height": 26
+    }
+  },
+  {
+    "id": "project-008",
+    "platform": "woocommerce",
+    "name": "Ziniosa",
+    "category": "Woocommerce",
+    "href": "https://www.ziniosa.com/",
+    "image": "/assets/woocommerce-development/portfolio/ziniosa.webp",
+    "imageAlt": "Ziniosa project preview",
+    "platformMark": {
+      "src": "/assets/platforms/wordpress-woocommerce-white.svg",
+      "width": 113,
+      "height": 29
+    }
+  },
+  {
+    "id": "project-009",
+    "platform": "woocommerce",
+    "name": "Temple Day Spa",
+    "category": "Woocommerce",
+    "href": "https://templedayspa.com.au/",
+    "image": "/assets/woocommerce-development/portfolio/temple-day-spa.webp",
+    "imageAlt": "Temple Day Spa project preview",
+    "platformMark": {
+      "src": "/assets/platforms/wordpress-woocommerce-white.svg",
+      "width": 113,
+      "height": 29
+    }
+  },
+  {
+    "id": "project-010",
     "platform": "shopify",
     "name": "Atolea Jewelry",
     "category": "shopify plus",
@@ -136,7 +248,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-003",
+    "id": "project-011",
     "platform": "shopify",
     "name": "Naakbar",
     "category": "shopify plus",
@@ -150,7 +262,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-004",
+    "id": "project-012",
     "platform": "shopify",
     "name": "Tropicfeel",
     "category": "shopify plus",
@@ -164,7 +276,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-005",
+    "id": "project-013",
     "platform": "shopify",
     "name": "Bella Vita",
     "category": "shopify plus",
@@ -178,7 +290,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-006",
+    "id": "project-014",
     "platform": "shopify",
     "name": "Renee",
     "category": "shopify plus",
@@ -192,7 +304,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-007",
+    "id": "project-015",
     "platform": "shopify",
     "name": "Lilac ST.",
     "category": "shopify plus",
@@ -206,7 +318,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-008",
+    "id": "project-016",
     "platform": "shopify",
     "name": "nekter juice bar",
     "category": "shopify plus",
@@ -220,7 +332,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-009",
+    "id": "project-017",
     "platform": "shopify",
     "name": "Matcha Republic",
     "category": "shopify",
@@ -234,7 +346,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-010",
+    "id": "project-018",
     "platform": "wordpress",
     "name": "Awaken Media",
     "category": "WordPress (94+ Page Speed Score)",
@@ -248,7 +360,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-011",
+    "id": "project-019",
     "platform": "wordpress",
     "name": "Budget Maids",
     "category": "WordPress (99+ Page Speed Score)",
@@ -262,7 +374,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-012",
+    "id": "project-020",
     "platform": "wordpress",
     "name": "Daniel Center",
     "category": "Elementor + WordPress",
@@ -276,7 +388,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-013",
+    "id": "project-021",
     "platform": "shopify",
     "name": "Sri Sri Tatva",
     "category": "shopify plus",
@@ -290,7 +402,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-014",
+    "id": "project-022",
     "platform": "shopify",
     "name": "Rare Rabbit",
     "category": "shopify plus",
@@ -304,7 +416,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-015",
+    "id": "project-023",
     "platform": "shopify",
     "name": "Headsets",
     "category": "shopify plus",
@@ -318,7 +430,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-016",
+    "id": "project-024",
     "platform": "wordpress",
     "name": "Inthelia",
     "category": "WordPress (92+ Page Speed Score)",
@@ -332,7 +444,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-017",
+    "id": "project-025",
     "platform": "wordpress",
     "name": "Little Light Workers",
     "category": "WordPress (89+ Plus Page Speed Score)",
@@ -346,7 +458,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-018",
+    "id": "project-026",
     "platform": "shopify",
     "name": "Bombay Shirt Company",
     "category": "shopify",
@@ -360,7 +472,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-019",
+    "id": "project-027",
     "platform": "shopify",
     "name": "Holy Plantz",
     "category": "shopify",
@@ -374,7 +486,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-020",
+    "id": "project-028",
     "platform": "shopify",
     "name": "Midnight Cosmetics",
     "category": "shopify",
@@ -388,7 +500,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-021",
+    "id": "project-029",
     "platform": "apps",
     "name": "House of Rare",
     "category": "React Native",
@@ -409,7 +521,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-023",
+    "id": "project-030",
     "platform": "apps",
     "name": "Kalki India",
     "category": "React Native",
@@ -430,7 +542,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-024",
+    "id": "project-031",
     "platform": "apps",
     "name": "Bellavita Organic",
     "category": "React Native",
@@ -451,13 +563,13 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-025",
+    "id": "project-032",
     "platform": "shopify",
-    "name": "SomewhereCo",
+    "name": "The Somewhere Co.",
     "category": "shopify",
     "href": "https://thesomewhereco.com/",
     "image": "/assets/fashion/portfolio/somewhereco-fashion.webp",
-    "imageAlt": "SomewhereCo project preview",
+    "imageAlt": "The Somewhere Co. project preview",
     "platformMark": {
       "src": "/assets/platforms/shopify-plus-white.svg",
       "width": 89,
@@ -465,7 +577,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-026",
+    "id": "project-033",
     "platform": "shopify",
     "name": "Elavate",
     "category": "shopify",
@@ -479,7 +591,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-027",
+    "id": "project-034",
     "platform": "shopify",
     "name": "Ayu Sunless",
     "category": "Shopify",
@@ -493,7 +605,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-028",
+    "id": "project-035",
     "platform": "wordpress",
     "name": "The Huddle Sports Grill",
     "category": "WordPress (95+ Page Speed Score)",
@@ -507,7 +619,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-029",
+    "id": "project-036",
     "platform": "wordpress",
     "name": "Totum",
     "category": "WordPress",
@@ -521,7 +633,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-030",
+    "id": "project-037",
     "platform": "shopify",
     "name": "Capri Bikes",
     "category": "shopify",
@@ -535,7 +647,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-031",
+    "id": "project-038",
     "platform": "shopify",
     "name": "Sculpt Neon",
     "category": "shopify plus",
@@ -549,7 +661,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-032",
+    "id": "project-039",
     "platform": "shopify",
     "name": "Conserving Beauty",
     "category": "shopify",
@@ -563,10 +675,10 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-033",
-    "platform": "wordpress",
+    "id": "project-040",
+    "platform": "medusa",
     "name": "Donj Jewellery",
-    "category": "WordPress + Wocommerce",
+    "category": "Medusa v2 + Next.js 16",
     "href": "https://donjjewellery.com/",
     "image": "/assets/fashion/portfolio/donj-jewellery.webp",
     "imageAlt": "Donj Jewellery project preview",
@@ -577,7 +689,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-034",
+    "id": "project-041",
     "platform": "wordpress",
     "name": "brilliantpetcare",
     "category": "WordPress + Wocommerce",
@@ -591,7 +703,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-035",
+    "id": "project-042",
     "platform": "shopify",
     "name": "Js Associates",
     "category": "shopify plus",
@@ -605,7 +717,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-036",
+    "id": "project-043",
     "platform": "shopify",
     "name": "Try Nokt",
     "category": "shopify",
@@ -619,7 +731,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-037",
+    "id": "project-044",
     "platform": "shopify",
     "name": "Cool Flags",
     "category": "shopify",
@@ -633,7 +745,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-038",
+    "id": "project-045",
     "platform": "wordpress",
     "name": "Annacopping",
     "category": "Elementor + WordPress",
@@ -647,7 +759,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-039",
+    "id": "project-046",
     "platform": "wordpress",
     "name": "Fitzpatrick Hotels NYC",
     "category": "WordPress",
@@ -661,7 +773,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-040",
+    "id": "project-047",
     "platform": "shopify",
     "name": "Capital Tiles",
     "category": "shopify",
@@ -675,13 +787,13 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-041",
+    "id": "project-048",
     "platform": "shopify",
-    "name": "Adriatic",
+    "name": "Adriatic Furniture",
     "category": "shopify",
     "href": "https://adriatic.com.au/",
     "image": "/assets/our-work/projects/adriatic.webp",
-    "imageAlt": "Adriatic project preview",
+    "imageAlt": "Adriatic Furniture project preview",
     "platformMark": {
       "src": "/assets/platforms/shopify-white.svg",
       "width": 89,
@@ -689,7 +801,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-042",
+    "id": "project-049",
     "platform": "shopify",
     "name": "Blackopalbeauty",
     "category": "shopify",
@@ -703,7 +815,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-043",
+    "id": "project-050",
     "platform": "apps",
     "name": "Bombay Shirt Company",
     "category": "React Native",
@@ -724,7 +836,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-044",
+    "id": "project-051",
     "platform": "apps",
     "name": "Renee Cosmetics",
     "category": "React Native",
@@ -745,7 +857,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-045",
+    "id": "project-052",
     "platform": "apps",
     "name": "Supertails",
     "category": "React Native",
@@ -766,7 +878,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-046",
+    "id": "project-053",
     "platform": "shopify",
     "name": "Pagerie",
     "category": "shopify",
@@ -780,7 +892,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-047",
+    "id": "project-054",
     "platform": "shopify",
     "name": "Baked by Noon",
     "category": "shopify",
@@ -794,7 +906,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-048",
+    "id": "project-055",
     "platform": "shopify",
     "name": "Nyam Good Sauces",
     "category": "shopify",
@@ -808,7 +920,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-049",
+    "id": "project-056",
     "platform": "shopify",
     "name": "Daniel Walters Eyewear",
     "category": "BigCommerce to shopify Migration",
@@ -822,7 +934,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-050",
+    "id": "project-057",
     "platform": "wordpress",
     "name": "My Mortgage Planner",
     "category": "WordPress (91+ Page Speed Score)",
@@ -836,7 +948,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-051",
+    "id": "project-058",
     "platform": "wordpress",
     "name": "Piki Poki",
     "category": "Elementor + WordPress",
@@ -850,7 +962,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-052",
+    "id": "project-059",
     "platform": "magento",
     "name": "Maxi Cosi",
     "category": "magento",
@@ -864,13 +976,13 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-053",
+    "id": "project-060",
     "platform": "shopify",
-    "name": "Sims Direct",
+    "name": "SimsDirect / Simify",
     "category": "shopify+laravel",
     "href": "https://simsdirect.com.au/",
     "image": "/assets/our-work/projects/sims-direct.webp",
-    "imageAlt": "Sims Direct project preview",
+    "imageAlt": "SimsDirect / Simify project preview",
     "platformMark": {
       "src": "/assets/our-work/platforms/shopify-laravel-img.svg",
       "width": 204,
@@ -878,7 +990,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-054",
+    "id": "project-061",
     "platform": "shopify",
     "name": "Chinuki",
     "category": "shopify",
@@ -892,7 +1004,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-055",
+    "id": "project-062",
     "platform": "shopify",
     "name": "Royce Chocolate",
     "category": "shopify",
@@ -906,7 +1018,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-056",
+    "id": "project-063",
     "platform": "wordpress",
     "name": "Future Range",
     "category": "WordPress (89+ Plus Page Speed Score)",
@@ -920,7 +1032,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-057",
+    "id": "project-064",
     "platform": "wordpress",
     "name": "Banchharams",
     "category": "WordPress",
@@ -934,11 +1046,11 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-058",
+    "id": "project-065",
     "platform": "wordpress",
     "name": "Motion",
     "category": "WordPress",
-    "href": "https://motion.ie//",
+    "href": "https://motion.ie/",
     "image": "/assets/our-work/projects/motion.webp",
     "imageAlt": "Motion project preview",
     "platformMark": {
@@ -948,7 +1060,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-059",
+    "id": "project-066",
     "platform": "bigCommerce",
     "name": "Maple Syrup",
     "category": "bigcommerce",
@@ -962,7 +1074,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-060",
+    "id": "project-067",
     "platform": "bigCommerce",
     "name": "Knobs",
     "category": "bigcommerce",
@@ -976,7 +1088,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-061",
+    "id": "project-068",
     "platform": "magento",
     "name": "Caves Santa Cruz",
     "category": "magento",
@@ -990,7 +1102,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-062",
+    "id": "project-069",
     "platform": "shopify",
     "name": "Comfort First",
     "category": "shopify",
@@ -1004,7 +1116,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-063",
+    "id": "project-070",
     "platform": "shopify",
     "name": "Joburg Meats",
     "category": "shopify",
@@ -1018,7 +1130,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-064",
+    "id": "project-071",
     "platform": "shopify",
     "name": "11 11",
     "category": "shopify",
@@ -1032,7 +1144,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-065",
+    "id": "project-072",
     "platform": "wordpress",
     "name": "Kvaser",
     "category": "Wordpress + Woocommerce",
@@ -1046,7 +1158,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-066",
+    "id": "project-073",
     "platform": "wordpress",
     "name": "The Dark Essence",
     "category": "Elementor + WordPress",
@@ -1060,7 +1172,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-067",
+    "id": "project-074",
     "platform": "magento",
     "name": "Circuit City",
     "category": "magento",
@@ -1074,7 +1186,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-068",
+    "id": "project-075",
     "platform": "bigCommerce",
     "name": "Country & Stable",
     "category": "bigcommerce",
@@ -1088,13 +1200,13 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-069",
+    "id": "project-076",
     "platform": "bigCommerce",
-    "name": "Jolie Perfume",
+    "name": "Miles Stones Company",
     "category": "bigcommerce",
-    "href": "https://jolieprofumerie.net/",
-    "image": "/assets/our-work/projects/jolie-perfume.webp",
-    "imageAlt": "Jolie Perfume project preview",
+    "href": "https://milestonescompany.com/",
+    "image": "/assets/our-work/projects/milestones-company.webp",
+    "imageAlt": "Miles Stones Company project preview",
     "platformMark": {
       "src": "/assets/our-work/platforms/big-commerce-icon.svg",
       "width": 133,
@@ -1102,7 +1214,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-070",
+    "id": "project-077",
     "platform": "apps",
     "name": "Utsah",
     "category": "Flutter",
@@ -1123,7 +1235,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-071",
+    "id": "project-078",
     "platform": "apps",
     "name": "Llama – An App by CWRB",
     "category": "Flutter",
@@ -1144,7 +1256,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-072",
+    "id": "project-079",
     "platform": "apps",
     "name": "Tap Your Talents",
     "category": "Flutter",
@@ -1165,7 +1277,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-073",
+    "id": "project-080",
     "platform": "shopify",
     "name": "Luxxi nails",
     "category": "shopify",
@@ -1179,7 +1291,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-074",
+    "id": "project-081",
     "platform": "shopify",
     "name": "Nufyx",
     "category": "shopify",
@@ -1193,7 +1305,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-075",
+    "id": "project-082",
     "platform": "shopify",
     "name": "Parts Prime",
     "category": "shopify",
@@ -1207,7 +1319,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-076",
+    "id": "project-083",
     "platform": "wordpress",
     "name": "BMF Baking Company",
     "category": "WordPress",
@@ -1221,7 +1333,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-077",
+    "id": "project-084",
     "platform": "wordpress",
     "name": "TFI Marine",
     "category": "WordPress",
@@ -1235,7 +1347,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-078",
+    "id": "project-085",
     "platform": "wordpress",
     "name": "Cyber Cert Labs",
     "category": "WordPress",
@@ -1249,7 +1361,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-079",
+    "id": "project-086",
     "platform": "shopify",
     "name": "Zuluz Skincare",
     "category": "shopify",
@@ -1263,7 +1375,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-080",
+    "id": "project-087",
     "platform": "shopify",
     "name": "Wine Moments",
     "category": "shopify",
@@ -1277,7 +1389,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-081",
+    "id": "project-088",
     "platform": "shopify",
     "name": "Bonbon Lingerie",
     "category": "shopify",
@@ -1291,7 +1403,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-082",
+    "id": "project-089",
     "platform": "wordpress",
     "name": "Valents",
     "category": "WordPress",
@@ -1305,7 +1417,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-083",
+    "id": "project-090",
     "platform": "wordpress",
     "name": "Gama Professional",
     "category": "Elementor + WordPress",
@@ -1319,7 +1431,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-084",
+    "id": "project-091",
     "platform": "wordpress",
     "name": "Les Etoiles",
     "category": "WordPress",
@@ -1333,7 +1445,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-085",
+    "id": "project-092",
     "platform": "shopify",
     "name": "Pop Coin",
     "category": "shopify",
@@ -1347,7 +1459,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-086",
+    "id": "project-093",
     "platform": "shopify",
     "name": "Eco Soul",
     "category": "shopify",
@@ -1361,7 +1473,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-087",
+    "id": "project-094",
     "platform": "shopify",
     "name": "Supertails",
     "category": "shopify",
@@ -1375,7 +1487,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-088",
+    "id": "project-095",
     "platform": "wordpress",
     "name": "Get Sunsights",
     "category": "WordPress",
@@ -1389,7 +1501,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-089",
+    "id": "project-096",
     "platform": "wordpress",
     "name": "Dais",
     "category": "WordPress",
@@ -1403,7 +1515,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-090",
+    "id": "project-097",
     "platform": "wordpress",
     "name": "MCL Architecture",
     "category": "WordPress",
@@ -1417,7 +1529,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-091",
+    "id": "project-098",
     "platform": "shopify",
     "name": "Balticborn",
     "category": "shopify",
@@ -1431,7 +1543,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-092",
+    "id": "project-099",
     "platform": "shopify",
     "name": "TEGO Fit",
     "category": "shopify",
@@ -1445,7 +1557,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-093",
+    "id": "project-100",
     "platform": "shopify",
     "name": "Kentaur Australia",
     "category": "shopify",
@@ -1459,7 +1571,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-094",
+    "id": "project-101",
     "platform": "apps",
     "name": "GNC India",
     "category": "React Native",
@@ -1480,7 +1592,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-095",
+    "id": "project-102",
     "platform": "apps",
     "name": "Sri Sri Tattva",
     "category": "React Native",
@@ -1501,7 +1613,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-096",
+    "id": "project-103",
     "platform": "apps",
     "name": "Fashor",
     "category": "React Native",
@@ -1522,7 +1634,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-097",
+    "id": "project-104",
     "platform": "shopify",
     "name": "Raen",
     "category": "shopify plus",
@@ -1536,7 +1648,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-098",
+    "id": "project-105",
     "platform": "shopify",
     "name": "Paw Labs",
     "category": "shopify",
@@ -1550,7 +1662,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-099",
+    "id": "project-106",
     "platform": "shopify",
     "name": "My Pet Frame",
     "category": "shopify",
@@ -1564,7 +1676,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-100",
+    "id": "project-107",
     "platform": "wordpress",
     "name": "Lipari Design",
     "category": "WordPress",
@@ -1578,7 +1690,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-101",
+    "id": "project-108",
     "platform": "wordpress",
     "name": "Nexventur",
     "category": "WordPress",
@@ -1592,7 +1704,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-102",
+    "id": "project-109",
     "platform": "shopify",
     "name": "Neater Pets",
     "category": "shopify",
@@ -1606,7 +1718,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-103",
+    "id": "project-110",
     "platform": "shopify",
     "name": "Nordic Nutrition",
     "category": "shopify",
@@ -1620,7 +1732,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-104",
+    "id": "project-111",
     "platform": "shopify",
     "name": "Turmeric Vitality",
     "category": "shopify",
@@ -1634,7 +1746,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-105",
+    "id": "project-112",
     "platform": "apps",
     "name": "ThriveCo",
     "category": "React Native",
@@ -1655,7 +1767,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-106",
+    "id": "project-113",
     "platform": "apps",
     "name": "Vilvah",
     "category": "React Native",
@@ -1664,11 +1776,6 @@ export const ourWorkProjects = [
     "imageAlt": "Vilvah project preview",
     "appLinks": [
       {
-        "label": "Android App",
-        "href": "https://apps.apple.com/in/app/thriveco/id1635766051",
-        "icon": "/assets/our-work/platforms/android-icon.svg"
-      },
-      {
         "label": "IOS App",
         "href": "https://apps.apple.com/us/app/vilvah-store-skin-hair-care/id1635766051",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
@@ -1676,7 +1783,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-107",
+    "id": "project-114",
     "platform": "apps",
     "name": "Rentastic",
     "category": "React Native",
@@ -1692,7 +1799,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-108",
+    "id": "project-115",
     "platform": "shopify",
     "name": "Health co",
     "category": "shopify",
@@ -1706,7 +1813,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-109",
+    "id": "project-116",
     "platform": "shopify",
     "name": "Twojeys",
     "category": "shopify",
@@ -1720,7 +1827,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-110",
+    "id": "project-117",
     "platform": "shopify",
     "name": "Mygeeni",
     "category": "shopify",
@@ -1734,7 +1841,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-111",
+    "id": "project-118",
     "platform": "magento",
     "name": "Chers",
     "category": "magento",
@@ -1748,7 +1855,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-112",
+    "id": "project-119",
     "platform": "magento",
     "name": "United Cheer Apparel",
     "category": "magento",
@@ -1762,7 +1869,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-113",
+    "id": "project-120",
     "platform": "shopify",
     "name": "Lash Affair",
     "category": "shopify",
@@ -1776,7 +1883,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-114",
+    "id": "project-121",
     "platform": "shopify",
     "name": "Coco Dry",
     "category": "shopify",
@@ -1790,7 +1897,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-115",
+    "id": "project-122",
     "platform": "apps",
     "name": "Water Butlers",
     "category": "Flutter",
@@ -1806,7 +1913,7 @@ export const ourWorkProjects = [
     ]
   },
   {
-    "id": "project-116",
+    "id": "project-123",
     "platform": "shopify",
     "name": "Tropical Oasis",
     "category": "shopify",
@@ -1820,7 +1927,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-117",
+    "id": "project-124",
     "platform": "shopify",
     "name": "Nested Naturals",
     "category": "shopify",
@@ -1834,7 +1941,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-118",
+    "id": "project-125",
     "platform": "shopify",
     "name": "Weardiop",
     "category": "shopify",
@@ -1848,7 +1955,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-119",
+    "id": "project-126",
     "platform": "shopify",
     "name": "Lace Laboratory",
     "category": "shopify",
@@ -1862,7 +1969,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-120",
+    "id": "project-127",
     "platform": "shopify",
     "name": "Feners",
     "category": "shopify",
@@ -1876,7 +1983,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-121",
+    "id": "project-128",
     "platform": "shopify",
     "name": "Projectlobster",
     "category": "shopify",
@@ -1890,7 +1997,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-122",
+    "id": "project-129",
     "platform": "shopify",
     "name": "Pedromiralles",
     "category": "shopify",
@@ -1904,7 +2011,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-123",
+    "id": "project-130",
     "platform": "shopify",
     "name": "Purra Performance",
     "category": "shopify",
@@ -1918,7 +2025,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-124",
+    "id": "project-131",
     "platform": "shopify",
     "name": "Iridescent Sea",
     "category": "shopify",
@@ -1932,7 +2039,7 @@ export const ourWorkProjects = [
     }
   },
   {
-    "id": "project-125",
+    "id": "project-132",
     "platform": "shopify",
     "name": "Boutique Jacques",
     "category": "shopify",
@@ -1943,20 +2050,6 @@ export const ourWorkProjects = [
       "src": "/assets/platforms/shopify-white.svg",
       "width": 89,
       "height": 26
-    }
-  },
-  {
-    "id": "project-126",
-    "platform": "wordpress",
-    "name": "Quite Events",
-    "category": "WordPress",
-    "href": "https://www.quietevents.com/",
-    "image": "/assets/our-work/projects/quite-events.webp",
-    "imageAlt": "Quite Events project preview",
-    "platformMark": {
-      "src": "/assets/platforms/wordpress-woocommerce-white.svg",
-      "width": 113,
-      "height": 29
     }
   }
 ] satisfies readonly WorkProject[];

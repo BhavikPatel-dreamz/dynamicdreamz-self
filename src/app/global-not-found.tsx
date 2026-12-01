@@ -14,7 +14,7 @@ export const metadata: Metadata = notFoundMetadata;
 export default function GlobalNotFound() {
   return (
     <FrontendDocumentShell fontClassName={frontendFontClassName}>
-      <main id="main-content">
+      <main id="main-content" data-page="not-found">
         <ThankYouPage content={notFoundCopy} variant="not-found" />
       </main>
     </FrontendDocumentShell>

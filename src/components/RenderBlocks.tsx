@@ -921,7 +921,7 @@ export interface BlockOurWorkProjects {
   }[];
   projects?: readonly {
     projectId: string;
-    platform: "shopify" | "wordpress" | "apps" | "magento" | "bigCommerce";
+    platform: "shopify" | "wordpress" | "apps" | "magento" | "bigCommerce" | "woocommerce" | "medusa";
     name: string;
     category: string;
     href?: string | null;

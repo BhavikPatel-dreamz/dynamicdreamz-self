@@ -51,6 +51,8 @@ export const OurWorkProjectsBlock: Block = {
             { label: "Mobile Apps", value: "apps" },
             { label: "Magento", value: "magento" },
             { label: "BigCommerce", value: "bigCommerce" },
+            { label: "WooCommerce", value: "woocommerce" },
+            { label: "Medusa + Next.js", value: "medusa" },
           ],
         },
         { name: "name", type: "text", required: true, label: "Project Name" },
