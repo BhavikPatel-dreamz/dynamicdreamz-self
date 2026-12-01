@@ -274,7 +274,7 @@ export function BlogDetailPage({ post, relatedPosts }: BlogDetailPageProps) {
           <Container>
             <div className="pb-0 text-[14px] font-small leading-6 text-[#535353]">
               <span>{blogDetailUiCopy.postedInPrefix} </span>
-              <Link className="transition-colors duration-300 text-[#ad5151]" href={post.categoryHref}>{post.category}</Link>
+              <Link className="transition-colors duration-300 text-[#252c15] hover:text-[#ad5151]" href={post.categoryHref}>{post.category}</Link>
             </div>
           </Container>
         </footer>
