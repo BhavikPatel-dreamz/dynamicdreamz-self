@@ -487,20 +487,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "What is a Shopify 3PL integration?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_is_a_Shopify_3PL_integration",
+      "text": "What is a Shopify 3PL integration?"
     },
     {
       "type": "paragraph",
@@ -509,10 +504,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. How do I connect Shopify to a 3PL?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_do_I_connect_Shopify_to_a_3PL",
+      "text": "How do I connect Shopify to a 3PL?"
     },
     {
       "type": "paragraph",
@@ -521,10 +516,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. Why does my inventory not match my 3PL’s count?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Why_does_my_inventory_not_match_my_3PLs_count",
+      "text": "Why does my inventory not match my 3PL’s count?"
     },
     {
       "type": "paragraph",
@@ -533,10 +528,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. Can I use more than one 3PL?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_I_use_more_than_one_3PL",
+      "text": "Can I use more than one 3PL?"
     },
     {
       "type": "paragraph",
@@ -545,10 +540,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. Should I switch fulfillment providers during Black Friday?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Should_I_switch_fulfillment_providers_during_Black_Friday",
+      "text": "Should I switch fulfillment providers during Black Friday?"
     },
     {
       "type": "paragraph",
@@ -632,6 +627,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "What is a Shopify 3PL integration?",
+      "href": "#What_is_a_Shopify_3PL_integration",
+      "level": 3
+    },
+    {
+      "label": "How do I connect Shopify to a 3PL?",
+      "href": "#How_do_I_connect_Shopify_to_a_3PL",
+      "level": 3
+    },
+    {
+      "label": "Why does my inventory not match my 3PL’s count?",
+      "href": "#Why_does_my_inventory_not_match_my_3PLs_count",
+      "level": 3
+    },
+    {
+      "label": "Can I use more than one 3PL?",
+      "href": "#Can_I_use_more_than_one_3PL",
+      "level": 3
+    },
+    {
+      "label": "Should I switch fulfillment providers during Black Friday?",
+      "href": "#Should_I_switch_fulfillment_providers_during_Black_Friday",
+      "level": 3
     }
   ],
   "faqs": [

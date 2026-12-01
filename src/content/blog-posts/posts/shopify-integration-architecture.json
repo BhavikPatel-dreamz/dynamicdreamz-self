@@ -509,20 +509,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "What is Shopify integration architecture?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_is_Shopify_integration_architecture",
+      "text": "What is Shopify integration architecture?"
     },
     {
       "type": "paragraph",
@@ -531,10 +526,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. Is point-to-point or iPaaS better?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_point-to-point_or_iPaaS_better",
+      "text": "Is point-to-point or iPaaS better?"
     },
     {
       "type": "paragraph",
@@ -543,10 +538,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. Is Shopify Flow an iPaaS?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_Shopify_Flow_an_iPaaS",
+      "text": "Is Shopify Flow an iPaaS?"
     },
     {
       "type": "paragraph",
@@ -555,10 +550,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. When do I need custom middleware?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "When_do_I_need_custom_middleware",
+      "text": "When do I need custom middleware?"
     },
     {
       "type": "paragraph",
@@ -567,10 +562,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. Can I mix patterns?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_I_mix_patterns",
+      "text": "Can I mix patterns?"
     },
     {
       "type": "paragraph",
@@ -649,6 +644,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "What is Shopify integration architecture?",
+      "href": "#What_is_Shopify_integration_architecture",
+      "level": 3
+    },
+    {
+      "label": "Is point-to-point or iPaaS better?",
+      "href": "#Is_point-to-point_or_iPaaS_better",
+      "level": 3
+    },
+    {
+      "label": "Is Shopify Flow an iPaaS?",
+      "href": "#Is_Shopify_Flow_an_iPaaS",
+      "level": 3
+    },
+    {
+      "label": "When do I need custom middleware?",
+      "href": "#When_do_I_need_custom_middleware",
+      "level": 3
+    },
+    {
+      "label": "Can I mix patterns?",
+      "href": "#Can_I_mix_patterns",
+      "level": 3
     }
   ],
   "faqs": [

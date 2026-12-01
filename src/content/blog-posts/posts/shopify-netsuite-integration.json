@@ -436,20 +436,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "What data syncs between Shopify and NetSuite?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_data_syncs_between_Shopify_and_NetSuite",
+      "text": "What data syncs between Shopify and NetSuite?"
     },
     {
       "type": "paragraph",
@@ -458,10 +453,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. How do I connect Shopify to NetSuite?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_do_I_connect_Shopify_to_NetSuite",
+      "text": "How do I connect Shopify to NetSuite?"
     },
     {
       "type": "paragraph",
@@ -470,10 +465,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. Does inventory sync in real time?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Does_inventory_sync_in_real_time",
+      "text": "Does inventory sync in real time?"
     },
     {
       "type": "paragraph",
@@ -482,10 +477,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. Why do orders fail to sync?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Why_do_orders_fail_to_sync",
+      "text": "Why do orders fail to sync?"
     },
     {
       "type": "paragraph",
@@ -494,10 +489,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. Is the integration harder for B2B?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_the_integration_harder_for_B2B",
+      "text": "Is the integration harder for B2B?"
     },
     {
       "type": "paragraph",
@@ -586,6 +581,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "What data syncs between Shopify and NetSuite?",
+      "href": "#What_data_syncs_between_Shopify_and_NetSuite",
+      "level": 3
+    },
+    {
+      "label": "How do I connect Shopify to NetSuite?",
+      "href": "#How_do_I_connect_Shopify_to_NetSuite",
+      "level": 3
+    },
+    {
+      "label": "Does inventory sync in real time?",
+      "href": "#Does_inventory_sync_in_real_time",
+      "level": 3
+    },
+    {
+      "label": "Why do orders fail to sync?",
+      "href": "#Why_do_orders_fail_to_sync",
+      "level": 3
+    },
+    {
+      "label": "Is the integration harder for B2B?",
+      "href": "#Is_the_integration_harder_for_B2B",
+      "level": 3
     }
   ],
   "faqs": [

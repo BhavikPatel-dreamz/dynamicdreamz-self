@@ -390,7 +390,7 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "h-faq",
       "text": "FAQ"
     },
@@ -398,7 +398,7 @@
       "type": "heading",
       "level": 3,
       "id": "h-1-how-do-i-choose-an-ecommerce-agency",
-      "text": "1. How do I choose an eCommerce agency?"
+      "text": "How do I choose an eCommerce agency?"
     },
     {
       "type": "paragraph",
@@ -410,7 +410,7 @@
       "type": "heading",
       "level": 3,
       "id": "h-2-what-is-shopify-used-for",
-      "text": "2. What is Shopify used for?"
+      "text": "What is Shopify used for?"
     },
     {
       "type": "paragraph",
@@ -422,7 +422,7 @@
       "type": "heading",
       "level": 3,
       "id": "h-3-what-are-the-key-features-of-shopify-and-shopify-plus",
-      "text": "3. What are the key features of Shopify and Shopify Plus?"
+      "text": "What are the key features of Shopify and Shopify Plus?"
     },
     {
       "type": "paragraph",
@@ -434,7 +434,7 @@
       "type": "heading",
       "level": 3,
       "id": "h-4-what-is-a-dropshipping-business-and-why-shopify-is-used-for-such-a-business",
-      "text": "4. What is a Dropshipping business and why Shopify is used for such a business?"
+      "text": "What is a Dropshipping business and why Shopify is used for such a business?"
     },
     {
       "type": "paragraph",
@@ -446,7 +446,7 @@
       "type": "heading",
       "level": 3,
       "id": "h-5-are-shopify-websites-mobile-friendly",
-      "text": "5. Are Shopify websites mobile friendly?"
+      "text": "Are Shopify websites mobile friendly?"
     },
     {
       "type": "paragraph",
@@ -464,7 +464,7 @@
       "type": "heading",
       "level": 3,
       "id": "h-6-what-is-a-shopify-agency",
-      "text": "6. What is a Shopify agency?"
+      "text": "What is a Shopify agency?"
     },
     {
       "type": "paragraph",
@@ -533,35 +533,35 @@
     {
       "label": "FAQ",
       "href": "#h-faq",
-      "level": 3
+      "level": 2
     },
     {
-      "label": "1. How do I choose an eCommerce agency?",
+      "label": "How do I choose an eCommerce agency?",
       "href": "#h-1-how-do-i-choose-an-ecommerce-agency",
       "level": 3
     },
     {
-      "label": "2. What is Shopify used for?",
+      "label": "What is Shopify used for?",
       "href": "#h-2-what-is-shopify-used-for",
       "level": 3
     },
     {
-      "label": "3. What are the key features of Shopify and Shopify Plus?",
+      "label": "What are the key features of Shopify and Shopify Plus?",
       "href": "#h-3-what-are-the-key-features-of-shopify-and-shopify-plus",
       "level": 3
     },
     {
-      "label": "4. What is a Dropshipping business and why Shopify is used for such a business?",
+      "label": "What is a Dropshipping business and why Shopify is used for such a business?",
       "href": "#h-4-what-is-a-dropshipping-business-and-why-shopify-is-used-for-such-a-business",
       "level": 3
     },
     {
-      "label": "5. Are Shopify websites mobile friendly?",
+      "label": "Are Shopify websites mobile friendly?",
       "href": "#h-5-are-shopify-websites-mobile-friendly",
       "level": 3
     },
     {
-      "label": "6. What is a Shopify agency?",
+      "label": "What is a Shopify agency?",
       "href": "#h-6-what-is-a-shopify-agency",
       "level": 3
     }

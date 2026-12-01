@@ -791,15 +791,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "1_What_are_Shopify_development_services",
-      "text": "1. What are Shopify development services?"
+      "text": "What are Shopify development services?"
     },
     {
       "type": "paragraph",
@@ -809,9 +809,9 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "2_What_are_the_differences_between_Shopify_and_other_eCommerce_development_platform",
-      "text": "2. What are the differences between Shopify and other eCommerce development platform?"
+      "text": "What are the differences between Shopify and other eCommerce development platform?"
     },
     {
       "type": "list",
@@ -850,9 +850,9 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "3_What_are_the_types_of_Shopify_stores_available",
-      "text": "3. What are the types of Shopify stores available?"
+      "text": "What are the types of Shopify stores available?"
     },
     {
       "type": "paragraph",
@@ -898,9 +898,9 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "4_How_long_does_it_take_to_build_a_Shopify_store",
-      "text": "4. How long does it take to build a Shopify store?"
+      "text": "How long does it take to build a Shopify store?"
     },
     {
       "type": "paragraph",
@@ -1018,27 +1018,27 @@
     {
       "label": "FAQ",
       "href": "#FAQ",
+      "level": 2
+    },
+    {
+      "label": "What are Shopify development services?",
+      "href": "#1_What_are_Shopify_development_services",
       "level": 3
     },
     {
-      "label": "1. What are Shopify development services?",
-      "href": "#1_What_are_Shopify_development_services",
-      "level": 4
-    },
-    {
-      "label": "2. What are the differences between Shopify and other eCommerce development platform?",
+      "label": "What are the differences between Shopify and other eCommerce development platform?",
       "href": "#2_What_are_the_differences_between_Shopify_and_other_eCommerce_development_platform",
-      "level": 4
+      "level": 3
     },
     {
-      "label": "3. What are the types of Shopify stores available?",
+      "label": "What are the types of Shopify stores available?",
       "href": "#3_What_are_the_types_of_Shopify_stores_available",
-      "level": 4
+      "level": 3
     },
     {
-      "label": "4. How long does it take to build a Shopify store?",
+      "label": "How long does it take to build a Shopify store?",
       "href": "#4_How_long_does_it_take_to_build_a_Shopify_store",
-      "level": 4
+      "level": 3
     }
   ],
   "faqs": [],

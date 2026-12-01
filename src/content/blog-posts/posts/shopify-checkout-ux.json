@@ -291,20 +291,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "What’s the most important checkout fix?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Whats_the_most_important_checkout_fix",
+      "text": "What’s the most important checkout fix?"
     },
     {
       "type": "paragraph",
@@ -313,10 +308,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. Should I require an account to check out?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Should_I_require_an_account_to_check_out",
+      "text": "Should I require an account to check out?"
     },
     {
       "type": "paragraph",
@@ -325,10 +320,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. Which checkout fields can I edit in Shopify?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Which_checkout_fields_can_I_edit_in_Shopify",
+      "text": "Which checkout fields can I edit in Shopify?"
     },
     {
       "type": "paragraph",
@@ -337,10 +332,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. How long should a checkout be?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_long_should_a_checkout_be",
+      "text": "How long should a checkout be?"
     },
     {
       "type": "paragraph",
@@ -426,6 +421,26 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "What’s the most important checkout fix?",
+      "href": "#Whats_the_most_important_checkout_fix",
+      "level": 3
+    },
+    {
+      "label": "Should I require an account to check out?",
+      "href": "#Should_I_require_an_account_to_check_out",
+      "level": 3
+    },
+    {
+      "label": "Which checkout fields can I edit in Shopify?",
+      "href": "#Which_checkout_fields_can_I_edit_in_Shopify",
+      "level": 3
+    },
+    {
+      "label": "How long should a checkout be?",
+      "href": "#How_long_should_a_checkout_be",
+      "level": 3
     },
     {
       "label": "The Bottom Line",

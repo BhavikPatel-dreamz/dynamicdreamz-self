@@ -537,20 +537,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "How much does Shopify ERP integration cost?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_much_does_Shopify_ERP_integration_cost",
+      "text": "How much does Shopify ERP integration cost?"
     },
     {
       "type": "paragraph",
@@ -559,10 +554,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. Is a prebuilt connector cheaper than a custom integration?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_a_prebuilt_connector_cheaper_than_a_custom_integration",
+      "text": "Is a prebuilt connector cheaper than a custom integration?"
     },
     {
       "type": "paragraph",
@@ -571,10 +566,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. What are the ongoing costs of an ERP integration?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_are_the_ongoing_costs_of_an_ERP_integration",
+      "text": "What are the ongoing costs of an ERP integration?"
     },
     {
       "type": "paragraph",
@@ -583,10 +578,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. Why is B2B pricing harder to integrate?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Why_is_B2B_pricing_harder_to_integrate",
+      "text": "Why is B2B pricing harder to integrate?"
     },
     {
       "type": "paragraph",
@@ -595,10 +590,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. How long does an ERP integration take?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_long_does_an_ERP_integration_take",
+      "text": "How long does an ERP integration take?"
     },
     {
       "type": "paragraph",
@@ -682,6 +677,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "How much does Shopify ERP integration cost?",
+      "href": "#How_much_does_Shopify_ERP_integration_cost",
+      "level": 3
+    },
+    {
+      "label": "Is a prebuilt connector cheaper than a custom integration?",
+      "href": "#Is_a_prebuilt_connector_cheaper_than_a_custom_integration",
+      "level": 3
+    },
+    {
+      "label": "What are the ongoing costs of an ERP integration?",
+      "href": "#What_are_the_ongoing_costs_of_an_ERP_integration",
+      "level": 3
+    },
+    {
+      "label": "Why is B2B pricing harder to integrate?",
+      "href": "#Why_is_B2B_pricing_harder_to_integrate",
+      "level": 3
+    },
+    {
+      "label": "How long does an ERP integration take?",
+      "href": "#How_long_does_an_ERP_integration_take",
+      "level": 3
     }
   ],
   "faqs": [

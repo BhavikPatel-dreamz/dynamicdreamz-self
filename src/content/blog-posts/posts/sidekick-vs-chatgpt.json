@@ -333,19 +333,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Is Sidekick free?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_Sidekick_free",
+      "text": "Is Sidekick free?"
     },
     {
       "type": "paragraph",
@@ -354,14 +350,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Can ChatGPT access my Shopify store?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_ChatGPT_access_my_Shopify_store",
+      "text": "Can ChatGPT access my Shopify store?"
     },
     {
       "type": "paragraph",
@@ -370,14 +362,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Is it safe to connect ChatGPT to Shopify?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_it_safe_to_connect_ChatGPT_to_Shopify",
+      "text": "Is it safe to connect ChatGPT to Shopify?"
     },
     {
       "type": "paragraph",
@@ -386,14 +374,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Can I use Sidekick and ChatGPT together?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_I_use_Sidekick_and_ChatGPT_together",
+      "text": "Can I use Sidekick and ChatGPT together?"
     },
     {
       "type": "paragraph",
@@ -402,14 +386,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Which one is better for product descriptions?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Which_one_is_better_for_product_descriptions",
+      "text": "Which one is better for product descriptions?"
     },
     {
       "type": "paragraph",
@@ -458,6 +438,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Is Sidekick free?",
+      "href": "#Is_Sidekick_free",
+      "level": 3
+    },
+    {
+      "label": "Can ChatGPT access my Shopify store?",
+      "href": "#Can_ChatGPT_access_my_Shopify_store",
+      "level": 3
+    },
+    {
+      "label": "Is it safe to connect ChatGPT to Shopify?",
+      "href": "#Is_it_safe_to_connect_ChatGPT_to_Shopify",
+      "level": 3
+    },
+    {
+      "label": "Can I use Sidekick and ChatGPT together?",
+      "href": "#Can_I_use_Sidekick_and_ChatGPT_together",
+      "level": 3
+    },
+    {
+      "label": "Which one is better for product descriptions?",
+      "href": "#Which_one_is_better_for_product_descriptions",
+      "level": 3
     }
   ],
   "faqs": [

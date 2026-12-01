@@ -417,20 +417,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "Is checkout.liquid still supported?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_checkoutliquid_still_supported",
+      "text": "Is checkout.liquid still supported?"
     },
     {
       "type": "paragraph",
@@ -439,10 +434,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. What replaced additional scripts?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_replaced_additional_scripts",
+      "text": "What replaced additional scripts?"
     },
     {
       "type": "paragraph",
@@ -451,10 +446,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. Can I still revert to checkout.liquid?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_I_still_revert_to_checkoutliquid",
+      "text": "Can I still revert to checkout.liquid?"
     },
     {
       "type": "paragraph",
@@ -463,10 +458,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. How do I find out what I need to rebuild?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_do_I_find_out_what_I_need_to_rebuild",
+      "text": "How do I find out what I need to rebuild?"
     },
     {
       "type": "paragraph",
@@ -475,10 +470,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. Do I need Shopify Plus?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Do_I_need_Shopify_Plus",
+      "text": "Do I need Shopify Plus?"
     },
     {
       "type": "paragraph",
@@ -532,6 +527,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Is checkout.liquid still supported?",
+      "href": "#Is_checkoutliquid_still_supported",
+      "level": 3
+    },
+    {
+      "label": "What replaced additional scripts?",
+      "href": "#What_replaced_additional_scripts",
+      "level": 3
+    },
+    {
+      "label": "Can I still revert to checkout.liquid?",
+      "href": "#Can_I_still_revert_to_checkoutliquid",
+      "level": 3
+    },
+    {
+      "label": "How do I find out what I need to rebuild?",
+      "href": "#How_do_I_find_out_what_I_need_to_rebuild",
+      "level": 3
+    },
+    {
+      "label": "Do I need Shopify Plus?",
+      "href": "#Do_I_need_Shopify_Plus",
+      "level": 3
     }
   ],
   "faqs": [

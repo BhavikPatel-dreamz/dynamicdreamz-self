@@ -459,13 +459,13 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ_on_hiring_Shopify_Expert",
       "text": "FAQ on hiring Shopify Expert"
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "How_do_I_choose_an_eCommerce_agency",
       "text": "How do I choose an eCommerce agency?"
     },
@@ -477,7 +477,7 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "What_is_Shopify_used_for",
       "text": "What is Shopify used for?"
     },
@@ -489,7 +489,7 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "What_is_a_Dropshipping_business_and_why_Shopify_is_used_for_such_a_business",
       "text": "What is a Dropshipping business and why Shopify is used for such a business?"
     },
@@ -501,7 +501,7 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "Are_Shopify_websites_mobile_friendly",
       "text": "Are Shopify websites mobile friendly?"
     },
@@ -519,7 +519,7 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "What_is_a_Shopify_agency",
       "text": "What is a Shopify agency?"
     },
@@ -537,7 +537,7 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "How_much_does_it_cost_to_hire_a_Shopify_expert",
       "text": "How much does it cost to hire a Shopify expert?"
     },
@@ -555,7 +555,7 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "Which_type_of_specific_Shopify_expert_do_I_need",
       "text": "Which type of specific Shopify expert do I need?"
     },
@@ -625,42 +625,42 @@
     {
       "label": "FAQ on hiring Shopify Expert",
       "href": "#FAQ_on_hiring_Shopify_Expert",
-      "level": 3
+      "level": 2
     },
     {
       "label": "How do I choose an eCommerce agency?",
       "href": "#How_do_I_choose_an_eCommerce_agency",
-      "level": 4
+      "level": 3
     },
     {
       "label": "What is Shopify used for?",
       "href": "#What_is_Shopify_used_for",
-      "level": 4
+      "level": 3
     },
     {
       "label": "What is a Dropshipping business and why Shopify is used for such a business?",
       "href": "#What_is_a_Dropshipping_business_and_why_Shopify_is_used_for_such_a_business",
-      "level": 4
+      "level": 3
     },
     {
       "label": "Are Shopify websites mobile friendly?",
       "href": "#Are_Shopify_websites_mobile_friendly",
-      "level": 4
+      "level": 3
     },
     {
       "label": "What is a Shopify agency?",
       "href": "#What_is_a_Shopify_agency",
-      "level": 4
+      "level": 3
     },
     {
       "label": "How much does it cost to hire a Shopify expert?",
       "href": "#How_much_does_it_cost_to_hire_a_Shopify_expert",
-      "level": 4
+      "level": 3
     },
     {
       "label": "Which type of specific Shopify expert do I need?",
       "href": "#Which_type_of_specific_Shopify_expert_do_I_need",
-      "level": 4
+      "level": 3
     }
   ],
   "faqs": [],

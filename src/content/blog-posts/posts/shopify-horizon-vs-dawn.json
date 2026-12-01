@@ -590,15 +590,10 @@
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "Should I switch from Dawn to Horizon?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Should_I_switch_from_Dawn_to_Horizon",
+      "text": "Should I switch from Dawn to Horizon?"
     },
     {
       "type": "paragraph",
@@ -607,10 +602,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. Is Horizon better than Dawn?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_Horizon_better_than_Dawn",
+      "text": "Is Horizon better than Dawn?"
     },
     {
       "type": "paragraph",
@@ -619,10 +614,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. Can I migrate custom code from Dawn to Horizon?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_I_migrate_custom_code_from_Dawn_to_Horizon",
+      "text": "Can I migrate custom code from Dawn to Horizon?"
     },
     {
       "type": "paragraph",
@@ -631,10 +626,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. When is a custom theme worth it?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "When_is_a_custom_theme_worth_it",
+      "text": "When is a custom theme worth it?"
     },
     {
       "type": "paragraph",
@@ -643,10 +638,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. Can I test a new theme before going live?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_I_test_a_new_theme_before_going_live",
+      "text": "Can I test a new theme before going live?"
     },
     {
       "type": "paragraph",
@@ -745,6 +740,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Should I switch from Dawn to Horizon?",
+      "href": "#Should_I_switch_from_Dawn_to_Horizon",
+      "level": 3
+    },
+    {
+      "label": "Is Horizon better than Dawn?",
+      "href": "#Is_Horizon_better_than_Dawn",
+      "level": 3
+    },
+    {
+      "label": "Can I migrate custom code from Dawn to Horizon?",
+      "href": "#Can_I_migrate_custom_code_from_Dawn_to_Horizon",
+      "level": 3
+    },
+    {
+      "label": "When is a custom theme worth it?",
+      "href": "#When_is_a_custom_theme_worth_it",
+      "level": 3
+    },
+    {
+      "label": "Can I test a new theme before going live?",
+      "href": "#Can_I_test_a_new_theme_before_going_live",
+      "level": 3
     }
   ],
   "faqs": [

@@ -438,20 +438,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "What is a cutover in a Shopify migration?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_is_a_cutover_in_a_Shopify_migration",
+      "text": "What is a cutover in a Shopify migration?"
     },
     {
       "type": "paragraph",
@@ -460,10 +455,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. Is a parallel run better than a big bang cutover?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_a_parallel_run_better_than_a_big_bang_cutover",
+      "text": "Is a parallel run better than a big bang cutover?"
     },
     {
       "type": "paragraph",
@@ -472,10 +467,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. How long does a Shopify DNS cutover take?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_long_does_a_Shopify_DNS_cutover_take",
+      "text": "How long does a Shopify DNS cutover take?"
     },
     {
       "type": "paragraph",
@@ -484,10 +479,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. Can a Shopify migration have zero downtime?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_a_Shopify_migration_have_zero_downtime",
+      "text": "Can a Shopify migration have zero downtime?"
     },
     {
       "type": "paragraph",
@@ -496,10 +491,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. Should I migrate to Shopify before Black Friday?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Should_I_migrate_to_Shopify_before_Black_Friday",
+      "text": "Should I migrate to Shopify before Black Friday?"
     },
     {
       "type": "paragraph",
@@ -558,6 +553,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "What is a cutover in a Shopify migration?",
+      "href": "#What_is_a_cutover_in_a_Shopify_migration",
+      "level": 3
+    },
+    {
+      "label": "Is a parallel run better than a big bang cutover?",
+      "href": "#Is_a_parallel_run_better_than_a_big_bang_cutover",
+      "level": 3
+    },
+    {
+      "label": "How long does a Shopify DNS cutover take?",
+      "href": "#How_long_does_a_Shopify_DNS_cutover_take",
+      "level": 3
+    },
+    {
+      "label": "Can a Shopify migration have zero downtime?",
+      "href": "#Can_a_Shopify_migration_have_zero_downtime",
+      "level": 3
+    },
+    {
+      "label": "Should I migrate to Shopify before Black Friday?",
+      "href": "#Should_I_migrate_to_Shopify_before_Black_Friday",
+      "level": 3
     }
   ],
   "faqs": [

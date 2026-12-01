@@ -427,19 +427,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Can Sidekick edit my theme outside the theme editor?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_Sidekick_edit_my_theme_outside_the_theme_editor",
+      "text": "Can Sidekick edit my theme outside the theme editor?"
     },
     {
       "type": "paragraph",
@@ -448,14 +444,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Can Sidekick add a block my theme doesn’t have?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_Sidekick_add_a_block_my_theme_doesnt_have",
+      "text": "Can Sidekick add a block my theme doesn’t have?"
     },
     {
       "type": "paragraph",
@@ -464,14 +456,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Does block generation work on every plan?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Does_block_generation_work_on_every_plan",
+      "text": "Does block generation work on every plan?"
     },
     {
       "type": "paragraph",
@@ -480,14 +468,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Does Sidekick write code?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Does_Sidekick_write_code",
+      "text": "Does Sidekick write code?"
     },
     {
       "type": "paragraph",
@@ -551,6 +535,26 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Can Sidekick edit my theme outside the theme editor?",
+      "href": "#Can_Sidekick_edit_my_theme_outside_the_theme_editor",
+      "level": 3
+    },
+    {
+      "label": "Can Sidekick add a block my theme doesn’t have?",
+      "href": "#Can_Sidekick_add_a_block_my_theme_doesnt_have",
+      "level": 3
+    },
+    {
+      "label": "Does block generation work on every plan?",
+      "href": "#Does_block_generation_work_on_every_plan",
+      "level": 3
+    },
+    {
+      "label": "Does Sidekick write code?",
+      "href": "#Does_Sidekick_write_code",
+      "level": 3
     }
   ],
   "faqs": [

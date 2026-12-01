@@ -427,20 +427,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "Do my apps transfer when I migrate to Shopify?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Do_my_apps_transfer_when_I_migrate_to_Shopify",
+      "text": "Do my apps transfer when I migrate to Shopify?"
     },
     {
       "type": "paragraph",
@@ -449,10 +444,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. Can I keep my ERP when I move to Shopify?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_I_keep_my_ERP_when_I_move_to_Shopify",
+      "text": "Can I keep my ERP when I move to Shopify?"
     },
     {
       "type": "paragraph",
@@ -461,10 +456,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. How do I find Shopify alternatives for my current plugins?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_do_I_find_Shopify_alternatives_for_my_current_plugins",
+      "text": "How do I find Shopify alternatives for my current plugins?"
     },
     {
       "type": "paragraph",
@@ -473,10 +468,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. Should I install apps before or after importing data?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Should_I_install_apps_before_or_after_importing_data",
+      "text": "Should I install apps before or after importing data?"
     },
     {
       "type": "paragraph",
@@ -485,10 +480,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. How many apps is too many?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_many_apps_is_too_many",
+      "text": "How many apps is too many?"
     },
     {
       "type": "paragraph",
@@ -547,6 +542,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Do my apps transfer when I migrate to Shopify?",
+      "href": "#Do_my_apps_transfer_when_I_migrate_to_Shopify",
+      "level": 3
+    },
+    {
+      "label": "Can I keep my ERP when I move to Shopify?",
+      "href": "#Can_I_keep_my_ERP_when_I_move_to_Shopify",
+      "level": 3
+    },
+    {
+      "label": "How do I find Shopify alternatives for my current plugins?",
+      "href": "#How_do_I_find_Shopify_alternatives_for_my_current_plugins",
+      "level": 3
+    },
+    {
+      "label": "Should I install apps before or after importing data?",
+      "href": "#Should_I_install_apps_before_or_after_importing_data",
+      "level": 3
+    },
+    {
+      "label": "How many apps is too many?",
+      "href": "#How_many_apps_is_too_many",
+      "level": 3
     }
   ],
   "faqs": [

@@ -472,20 +472,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "What are the main systems that integrate with Shopify?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_are_the_main_systems_that_integrate_with_Shopify",
+      "text": "What are the main systems that integrate with Shopify?"
     },
     {
       "type": "paragraph",
@@ -494,10 +489,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. What’s the difference between an OMS and a WMS?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Whats_the_difference_between_an_OMS_and_a_WMS",
+      "text": "What’s the difference between an OMS and a WMS?"
     },
     {
       "type": "paragraph",
@@ -506,10 +501,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. Do I need a PIM?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Do_I_need_a_PIM",
+      "text": "Do I need a PIM?"
     },
     {
       "type": "paragraph",
@@ -518,10 +513,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. Which system should own inventory?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Which_system_should_own_inventory",
+      "text": "Which system should own inventory?"
     },
     {
       "type": "paragraph",
@@ -530,10 +525,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. Where should I start integrating?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Where_should_I_start_integrating",
+      "text": "Where should I start integrating?"
     },
     {
       "type": "paragraph",
@@ -582,6 +577,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "What are the main systems that integrate with Shopify?",
+      "href": "#What_are_the_main_systems_that_integrate_with_Shopify",
+      "level": 3
+    },
+    {
+      "label": "What’s the difference between an OMS and a WMS?",
+      "href": "#Whats_the_difference_between_an_OMS_and_a_WMS",
+      "level": 3
+    },
+    {
+      "label": "Do I need a PIM?",
+      "href": "#Do_I_need_a_PIM",
+      "level": 3
+    },
+    {
+      "label": "Which system should own inventory?",
+      "href": "#Which_system_should_own_inventory",
+      "level": 3
+    },
+    {
+      "label": "Where should I start integrating?",
+      "href": "#Where_should_I_start_integrating",
+      "level": 3
     }
   ],
   "faqs": [

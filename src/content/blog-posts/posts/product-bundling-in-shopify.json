@@ -758,9 +758,9 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "1What_is_a_bundling_strategy",
-      "text": "1.What is a bundling strategy?"
+      "text": "What is a bundling strategy?"
     },
     {
       "type": "paragraph",
@@ -770,9 +770,9 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "2_What_are_two_types_of_bundling",
-      "text": "2. What are two types of bundling?"
+      "text": "What are two types of bundling?"
     },
     {
       "type": "paragraph",
@@ -782,9 +782,9 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "3_What_are_some_examples_of_bundling",
-      "text": "3. What are some examples of bundling?"
+      "text": "What are some examples of bundling?"
     },
     {
       "type": "paragraph",
@@ -794,9 +794,9 @@
     },
     {
       "type": "heading",
-      "level": 4,
+      "level": 3,
       "id": "4_What_is_the_difference_between_a_product_bundle_and_a_package",
-      "text": "4.  What is the difference between a product bundle and a package?"
+      "text": "What is the difference between a product bundle and a package?"
     },
     {
       "type": "paragraph",
@@ -947,24 +947,24 @@
       "level": 2
     },
     {
-      "label": "1.What is a bundling strategy?",
+      "label": "What is a bundling strategy?",
       "href": "#1What_is_a_bundling_strategy",
-      "level": 4
+      "level": 3
     },
     {
-      "label": "2. What are two types of bundling?",
+      "label": "What are two types of bundling?",
       "href": "#2_What_are_two_types_of_bundling",
-      "level": 4
+      "level": 3
     },
     {
-      "label": "3. What are some examples of bundling?",
+      "label": "What are some examples of bundling?",
       "href": "#3_What_are_some_examples_of_bundling",
-      "level": 4
+      "level": 3
     },
     {
-      "label": "4. What is the difference between a product bundle and a package?",
+      "label": "What is the difference between a product bundle and a package?",
       "href": "#4_What_is_the_difference_between_a_product_bundle_and_a_package",
-      "level": 4
+      "level": 3
     }
   ],
   "faqs": [],

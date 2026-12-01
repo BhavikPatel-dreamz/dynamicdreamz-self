@@ -289,40 +289,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "Did Shopify Scripts stop working?"
-          ]
-        },
-        {
-          "content": [
-            "Is checkout.liquid still supported?"
-          ]
-        },
-        {
-          "content": [
-            "When do legacy customer accounts end?"
-          ]
-        },
-        {
-          "content": [
-            "Do these changes affect stores that aren’t on Plus?"
-          ]
-        },
-        {
-          "content": [
-            "What’s the next deadline?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Did_Shopify_Scripts_stop_working",
+      "text": "Did Shopify Scripts stop working?"
     },
     {
       "type": "paragraph",
@@ -331,10 +306,22 @@
       ]
     },
     {
+      "type": "heading",
+      "level": 3,
+      "id": "Is_checkoutliquid_still_supported",
+      "text": "Is checkout.liquid still supported?"
+    },
+    {
       "type": "paragraph",
       "children": [
         "No. It’s unsupported for the Information, Shipping and Payment steps, and the Thank you and Order status pages moved to Checkout Extensibility."
       ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "When_do_legacy_customer_accounts_end",
+      "text": "When do legacy customer accounts end?"
     },
     {
       "type": "paragraph",
@@ -343,10 +330,22 @@
       ]
     },
     {
+      "type": "heading",
+      "level": 3,
+      "id": "Do_these_changes_affect_stores_that_arent_on_Plus",
+      "text": "Do these changes affect stores that aren’t on Plus?"
+    },
+    {
       "type": "paragraph",
       "children": [
         "Yes. The Thank you and Order status page upgrade and the script tag changes apply to non-Plus stores as well."
       ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "Whats_the_next_deadline",
+      "text": "What’s the next deadline?"
     },
     {
       "type": "paragraph",
@@ -400,6 +399,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Did Shopify Scripts stop working?",
+      "href": "#Did_Shopify_Scripts_stop_working",
+      "level": 3
+    },
+    {
+      "label": "Is checkout.liquid still supported?",
+      "href": "#Is_checkoutliquid_still_supported",
+      "level": 3
+    },
+    {
+      "label": "When do legacy customer accounts end?",
+      "href": "#When_do_legacy_customer_accounts_end",
+      "level": 3
+    },
+    {
+      "label": "Do these changes affect stores that aren’t on Plus?",
+      "href": "#Do_these_changes_affect_stores_that_arent_on_Plus",
+      "level": 3
+    },
+    {
+      "label": "What’s the next deadline?",
+      "href": "#Whats_the_next_deadline",
+      "level": 3
     }
   ],
   "faqs": [],

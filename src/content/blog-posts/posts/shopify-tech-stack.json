@@ -540,20 +540,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "What is a Shopify tech stack?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_is_a_Shopify_tech_stack",
+      "text": "What is a Shopify tech stack?"
     },
     {
       "type": "paragraph",
@@ -562,10 +557,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. What should a small Shopify store include?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_should_a_small_Shopify_store_include",
+      "text": "What should a small Shopify store include?"
     },
     {
       "type": "paragraph",
@@ -574,10 +569,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. When should I add an ERP to my Shopify stack?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "When_should_I_add_an_ERP_to_my_Shopify_stack",
+      "text": "When should I add an ERP to my Shopify stack?"
     },
     {
       "type": "paragraph",
@@ -586,10 +581,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. How many apps are too many?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_many_apps_are_too_many",
+      "text": "How many apps are too many?"
     },
     {
       "type": "paragraph",
@@ -598,10 +593,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. How do I keep my tools from conflicting?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_do_I_keep_my_tools_from_conflicting",
+      "text": "How do I keep my tools from conflicting?"
     },
     {
       "type": "paragraph",
@@ -675,6 +670,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "What is a Shopify tech stack?",
+      "href": "#What_is_a_Shopify_tech_stack",
+      "level": 3
+    },
+    {
+      "label": "What should a small Shopify store include?",
+      "href": "#What_should_a_small_Shopify_store_include",
+      "level": 3
+    },
+    {
+      "label": "When should I add an ERP to my Shopify stack?",
+      "href": "#When_should_I_add_an_ERP_to_my_Shopify_stack",
+      "level": 3
+    },
+    {
+      "label": "How many apps are too many?",
+      "href": "#How_many_apps_are_too_many",
+      "level": 3
+    },
+    {
+      "label": "How do I keep my tools from conflicting?",
+      "href": "#How_do_I_keep_my_tools_from_conflicting",
+      "level": 3
     }
   ],
   "faqs": [

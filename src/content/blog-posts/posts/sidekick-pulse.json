@@ -333,19 +333,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Does Sidekick Pulse cost extra?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Does_Sidekick_Pulse_cost_extra",
+      "text": "Does Sidekick Pulse cost extra?"
     },
     {
       "type": "paragraph",
@@ -354,14 +350,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Can Pulse make changes automatically?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_Pulse_make_changes_automatically",
+      "text": "Can Pulse make changes automatically?"
     },
     {
       "type": "paragraph",
@@ -370,14 +362,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Why can’t I see any Pulse cards?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Why_cant_I_see_any_Pulse_cards",
+      "text": "Why can’t I see any Pulse cards?"
     },
     {
       "type": "paragraph",
@@ -386,14 +374,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Is Pulse the same as asking Sidekick a question?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_Pulse_the_same_as_asking_Sidekick_a_question",
+      "text": "Is Pulse the same as asking Sidekick a question?"
     },
     {
       "type": "paragraph",
@@ -447,6 +431,26 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Does Sidekick Pulse cost extra?",
+      "href": "#Does_Sidekick_Pulse_cost_extra",
+      "level": 3
+    },
+    {
+      "label": "Can Pulse make changes automatically?",
+      "href": "#Can_Pulse_make_changes_automatically",
+      "level": 3
+    },
+    {
+      "label": "Why can’t I see any Pulse cards?",
+      "href": "#Why_cant_I_see_any_Pulse_cards",
+      "level": 3
+    },
+    {
+      "label": "Is Pulse the same as asking Sidekick a question?",
+      "href": "#Is_Pulse_the_same_as_asking_Sidekick_a_question",
+      "level": 3
     }
   ],
   "faqs": [

@@ -469,20 +469,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "Are legacy customer accounts being shut down?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Are_legacy_customer_accounts_being_shut_down",
+      "text": "Are legacy customer accounts being shut down?"
     },
     {
       "type": "paragraph",
@@ -491,10 +486,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. Will a theme update upgrade me automatically?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Will_a_theme_update_upgrade_me_automatically",
+      "text": "Will a theme update upgrade me automatically?"
     },
     {
       "type": "paragraph",
@@ -503,10 +498,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. Can I undo the upgrade?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_I_undo_the_upgrade",
+      "text": "Can I undo the upgrade?"
     },
     {
       "type": "paragraph",
@@ -515,10 +510,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. Do my customers need new passwords?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Do_my_customers_need_new_passwords",
+      "text": "Do my customers need new passwords?"
     },
     {
       "type": "paragraph",
@@ -527,10 +522,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. Where do I start the upgrade?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Where_do_I_start_the_upgrade",
+      "text": "Where do I start the upgrade?"
     },
     {
       "type": "paragraph",
@@ -599,6 +594,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Are legacy customer accounts being shut down?",
+      "href": "#Are_legacy_customer_accounts_being_shut_down",
+      "level": 3
+    },
+    {
+      "label": "Will a theme update upgrade me automatically?",
+      "href": "#Will_a_theme_update_upgrade_me_automatically",
+      "level": 3
+    },
+    {
+      "label": "Can I undo the upgrade?",
+      "href": "#Can_I_undo_the_upgrade",
+      "level": 3
+    },
+    {
+      "label": "Do my customers need new passwords?",
+      "href": "#Do_my_customers_need_new_passwords",
+      "level": 3
+    },
+    {
+      "label": "Where do I start the upgrade?",
+      "href": "#Where_do_I_start_the_upgrade",
+      "level": 3
     }
   ],
   "faqs": [

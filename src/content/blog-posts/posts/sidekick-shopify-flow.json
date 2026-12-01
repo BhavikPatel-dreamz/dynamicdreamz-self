@@ -453,20 +453,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "Can Sidekick create Shopify Flow workflows automatically?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_Sidekick_create_Shopify_Flow_workflows_automatically",
+      "text": "Can Sidekick create Shopify Flow workflows automatically?"
     },
     {
       "type": "paragraph",
@@ -475,10 +470,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. Do I need to install Shopify Flow first?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Do_I_need_to_install_Shopify_Flow_first",
+      "text": "Do I need to install Shopify Flow first?"
     },
     {
       "type": "paragraph",
@@ -487,10 +482,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. Does this work on the Shopify mobile app?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Does_this_work_on_the_Shopify_mobile_app",
+      "text": "Does this work on the Shopify mobile app?"
     },
     {
       "type": "paragraph",
@@ -499,10 +494,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. Which Shopify plans support it?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Which_Shopify_plans_support_it",
+      "text": "Which Shopify plans support it?"
     },
     {
       "type": "paragraph",
@@ -511,10 +506,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. Can Sidekick build any workflow I describe?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_Sidekick_build_any_workflow_I_describe",
+      "text": "Can Sidekick build any workflow I describe?"
     },
     {
       "type": "paragraph",
@@ -593,6 +588,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Can Sidekick create Shopify Flow workflows automatically?",
+      "href": "#Can_Sidekick_create_Shopify_Flow_workflows_automatically",
+      "level": 3
+    },
+    {
+      "label": "Do I need to install Shopify Flow first?",
+      "href": "#Do_I_need_to_install_Shopify_Flow_first",
+      "level": 3
+    },
+    {
+      "label": "Does this work on the Shopify mobile app?",
+      "href": "#Does_this_work_on_the_Shopify_mobile_app",
+      "level": 3
+    },
+    {
+      "label": "Which Shopify plans support it?",
+      "href": "#Which_Shopify_plans_support_it",
+      "level": 3
+    },
+    {
+      "label": "Can Sidekick build any workflow I describe?",
+      "href": "#Can_Sidekick_build_any_workflow_I_describe",
+      "level": 3
     }
   ],
   "faqs": [

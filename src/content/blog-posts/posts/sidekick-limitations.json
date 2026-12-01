@@ -467,19 +467,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Can Sidekick change my store without asking?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_Sidekick_change_my_store_without_asking",
+      "text": "Can Sidekick change my store without asking?"
     },
     {
       "type": "paragraph",
@@ -488,14 +484,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Can Sidekick build any app I describe?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_Sidekick_build_any_app_I_describe",
+      "text": "Can Sidekick build any app I describe?"
     },
     {
       "type": "paragraph",
@@ -504,14 +496,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Can Sidekick edit my theme?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_Sidekick_edit_my_theme",
+      "text": "Can Sidekick edit my theme?"
     },
     {
       "type": "paragraph",
@@ -520,14 +508,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Is Sidekick available on mobile?",
-          "bold": true
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Is_Sidekick_available_on_mobile",
+      "text": "Is Sidekick available on mobile?"
     },
     {
       "type": "paragraph",
@@ -591,6 +575,26 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Can Sidekick change my store without asking?",
+      "href": "#Can_Sidekick_change_my_store_without_asking",
+      "level": 3
+    },
+    {
+      "label": "Can Sidekick build any app I describe?",
+      "href": "#Can_Sidekick_build_any_app_I_describe",
+      "level": 3
+    },
+    {
+      "label": "Can Sidekick edit my theme?",
+      "href": "#Can_Sidekick_edit_my_theme",
+      "level": 3
+    },
+    {
+      "label": "Is Sidekick available on mobile?",
+      "href": "#Is_Sidekick_available_on_mobile",
+      "level": 3
     }
   ],
   "faqs": [

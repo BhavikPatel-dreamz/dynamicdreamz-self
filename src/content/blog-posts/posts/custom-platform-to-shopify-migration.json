@@ -508,20 +508,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "Can I migrate a custom-built store to Shopify?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Can_I_migrate_a_custom-built_store_to_Shopify",
+      "text": "Can I migrate a custom-built store to Shopify?"
     },
     {
       "type": "paragraph",
@@ -530,10 +525,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. How do I move custom fields?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "How_do_I_move_custom_fields",
+      "text": "How do I move custom fields?"
     },
     {
       "type": "paragraph",
@@ -542,10 +537,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. What happens to my custom pricing and discount rules?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_happens_to_my_custom_pricing_and_discount_rules",
+      "text": "What happens to my custom pricing and discount rules?"
     },
     {
       "type": "paragraph",
@@ -554,10 +549,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. Will I lose SEO rankings?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Will_I_lose_SEO_rankings",
+      "text": "Will I lose SEO rankings?"
     },
     {
       "type": "paragraph",
@@ -566,15 +561,10 @@
       ]
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "Do I need Shopify Plus?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Do_I_need_Shopify_Plus",
+      "text": "Do I need Shopify Plus?"
     },
     {
       "type": "paragraph",
@@ -628,6 +618,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Can I migrate a custom-built store to Shopify?",
+      "href": "#Can_I_migrate_a_custom-built_store_to_Shopify",
+      "level": 3
+    },
+    {
+      "label": "How do I move custom fields?",
+      "href": "#How_do_I_move_custom_fields",
+      "level": 3
+    },
+    {
+      "label": "What happens to my custom pricing and discount rules?",
+      "href": "#What_happens_to_my_custom_pricing_and_discount_rules",
+      "level": 3
+    },
+    {
+      "label": "Will I lose SEO rankings?",
+      "href": "#Will_I_lose_SEO_rankings",
+      "level": 3
+    },
+    {
+      "label": "Do I need Shopify Plus?",
+      "href": "#Do_I_need_Shopify_Plus",
+      "level": 3
     }
   ],
   "faqs": [

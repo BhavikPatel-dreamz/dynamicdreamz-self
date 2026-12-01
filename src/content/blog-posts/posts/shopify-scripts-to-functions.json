@@ -420,20 +420,15 @@
     },
     {
       "type": "heading",
-      "level": 3,
+      "level": 2,
       "id": "FAQ",
       "text": "FAQ"
     },
     {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        {
-          "content": [
-            "Did Shopify Scripts stop working?"
-          ]
-        }
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Did_Shopify_Scripts_stop_working",
+      "text": "Did Shopify Scripts stop working?"
     },
     {
       "type": "paragraph",
@@ -442,10 +437,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "2. What replaces Shopify Scripts?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "What_replaces_Shopify_Scripts",
+      "text": "What replaces Shopify Scripts?"
     },
     {
       "type": "paragraph",
@@ -454,10 +449,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "3. Where is the Scripts customizations report?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Where_is_the_Scripts_customizations_report",
+      "text": "Where is the Scripts customizations report?"
     },
     {
       "type": "paragraph",
@@ -466,10 +461,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "4. Do I need Shopify Plus to use Functions?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Do_I_need_Shopify_Plus_to_use_Functions",
+      "text": "Do I need Shopify Plus to use Functions?"
     },
     {
       "type": "paragraph",
@@ -478,10 +473,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        "5. Do I need to write code?"
-      ]
+      "type": "heading",
+      "level": 3,
+      "id": "Do_I_need_to_write_code",
+      "text": "Do I need to write code?"
     },
     {
       "type": "paragraph",
@@ -545,6 +540,31 @@
       "label": "FAQ",
       "href": "#FAQ",
       "level": 2
+    },
+    {
+      "label": "Did Shopify Scripts stop working?",
+      "href": "#Did_Shopify_Scripts_stop_working",
+      "level": 3
+    },
+    {
+      "label": "What replaces Shopify Scripts?",
+      "href": "#What_replaces_Shopify_Scripts",
+      "level": 3
+    },
+    {
+      "label": "Where is the Scripts customizations report?",
+      "href": "#Where_is_the_Scripts_customizations_report",
+      "level": 3
+    },
+    {
+      "label": "Do I need Shopify Plus to use Functions?",
+      "href": "#Do_I_need_Shopify_Plus_to_use_Functions",
+      "level": 3
+    },
+    {
+      "label": "Do I need to write code?",
+      "href": "#Do_I_need_to_write_code",
+      "level": 3
     }
   ],
   "faqs": [
