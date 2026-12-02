@@ -5,12 +5,22 @@ import { notFound } from "next/navigation";
 import { RenderBlocks, type CmsSectionBlock } from "@/components/RenderBlocks";
 import { RefreshRouteOnSave } from "@/components/preview";
 import { siteConfig } from "@/data/site";
-import { getPayloadPageBySlug, getPayloadAdaptedTestimonials } from "@/lib/payload";
+import { getPayloadAdaptedTestimonials, getPayloadPageBySlug } from "@/lib/payload";
 import { createModularPageSchema, serializeJsonLd } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/seo";
-import { getAllServicePageSlugs, getServicePageEntry } from "@/lib/service-pages-registry";
+import { getServicePageEntry } from "@/lib/service-pages-registry";
 
-export const dynamicParams = true;
+interface PageData {
+  title?: string;
+  sections?: readonly CmsSectionBlock[];
+  seo?: {
+    metaTitle?: string;
+    metaDescription?: string;
+    canonicalUrl?: string;
+    metaImage?: string | { url?: string };
+    preventIndexing?: boolean;
+  };
+}
 
 function normalizePagePath(
   rawPath: string | undefined,
@@ -34,43 +44,10 @@ function normalizePagePath(
   return normalized ? `/${normalized}/` : "/";
 }
 
-export async function generateStaticParams() {
-  const allSlugs = getAllServicePageSlugs();
-  return [
-    { slug: [] },
-    ...allSlugs
-      .filter((slug) => slug !== "home")
-      .map((slug) => ({
-        slug: slug.split("/"),
-      })),
-  ];
-}
-
-interface DynamicPageRouteProps {
-  params: Promise<{ slug?: string[] }>;
-}
-
-interface PageData {
-  title?: string;
-  sections?: readonly CmsSectionBlock[];
-  seo?: {
-    metaTitle?: string;
-    metaDescription?: string;
-    canonicalUrl?: string;
-    metaImage?: string | { url?: string };
-    preventIndexing?: boolean;
-  };
-}
-
-export async function generateMetadata({
-  params,
-}: DynamicPageRouteProps): Promise<Metadata> {
-  const { slug } = await params;
-  const explicitSlug = slug && slug.length > 0 ? slug.join("/") : undefined;
-  if (explicitSlug === "home" || explicitSlug === "index") {
-    return {};
-  }
-  const pageSlug = explicitSlug ?? "home";
+/**
+ * Shared metadata builder for Payload CMS modular pages with local registry fallback.
+ */
+export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadata> {
   const draft = await draftMode();
   const rawPage = await getPayloadPageBySlug(pageSlug, { preview: draft.isEnabled });
   const serviceEntry = getServicePageEntry(pageSlug);
@@ -128,13 +105,10 @@ export async function generateMetadata({
   return {};
 }
 
-export default async function DynamicPageRoute({ params }: DynamicPageRouteProps) {
-  const { slug } = await params;
-  const explicitSlug = slug && slug.length > 0 ? slug.join("/") : undefined;
-  if (explicitSlug === "home" || explicitSlug === "index") {
-    notFound();
-  }
-  const pageSlug = explicitSlug ?? "home";
+/**
+ * Shared server-rendered page body for Payload CMS modular pages with local registry fallback.
+ */
+export async function CmsPageRouteView({ pageSlug }: { pageSlug: string }) {
   const draft = await draftMode();
   const rawPage = await getPayloadPageBySlug(pageSlug, { preview: draft.isEnabled });
   const serviceEntry = getServicePageEntry(pageSlug);
