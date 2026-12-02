@@ -605,189 +605,141 @@
       "text": "Real-Life Examples of Good Responsive eCommerce Design"
     },
     {
-      "type": "image",
+      "type": "image-with-content",
       "src": "/assets/blog/inline/brand-mention-img1.webp",
       "alt": "Calmenta img",
       "width": 1504,
-      "height": 756
-    },
-    {
-      "type": "heading",
-      "level": 3,
+      "height": 756,
+      "heading": "Calmenta",
+      "headingLevel": 3,
       "id": "Calmenta",
-      "text": "Calmenta"
-    },
-    {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Calmenta",
-          "bold": true
-        },
-        " enhanced its mobile design by using clean layouts and fast-loading images. As a result, customers spent more time on the website and completed more purchases.",
-        {
-          "type": "text",
-          "text": "\n",
-          "bold": true
-        },
-        {
-          "type": "link",
-          "href": "/case-studies/calmenta/",
-          "text": "Read More:",
-          "bold": true
-        }
+      "paragraphs": [
+        [
+          {
+            "type": "text",
+            "text": "Calmenta",
+            "bold": true
+          },
+          " enhanced its mobile design by using clean layouts and fast-loading images. As a result, customers spent more time on the website and completed more purchases.\n",
+          {
+            "type": "link",
+            "href": "/case-studies/calmenta/",
+            "text": "Read More:"
+          }
+        ]
       ]
     },
     {
-      "type": "image",
+      "type": "image-with-content",
       "src": "/assets/blog/inline/brand-mention-img2.webp",
       "alt": "Holy Plantz Img",
       "width": 1504,
-      "height": 756
-    },
-    {
-      "type": "heading",
-      "level": 3,
+      "height": 756,
+      "heading": "Holy Plantz",
+      "headingLevel": 3,
       "id": "Holy_Plantz",
-      "text": "Holy Plantz"
-    },
-    {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "text",
-          "text": "Holy Plantz",
-          "bold": true
-        },
-        " is a plant-based food store, upgraded to a mobile-friendly Shopify theme. This enhanced user experience and reduced bounce rates by over 30%."
+      "paragraphs": [
+        [
+          {
+            "type": "text",
+            "text": "Holy Plantz",
+            "bold": true
+          },
+          " is a plant-based food store, upgraded to a mobile-friendly Shopify theme. This enhanced user experience and reduced bounce rates by over 30%."
+        ],
+        [
+          {
+            "type": "link",
+            "href": "/case-studies/holy-plantz/",
+            "text": "Read More:"
+          }
+        ]
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "link",
-          "href": "/case-studies/holy-plantz/",
-          "text": "Read More:"
-        }
-      ]
-    },
-    {
-      "type": "image",
+      "type": "image-with-content",
       "src": "/assets/blog/inline/brand-mention-img3.webp",
       "alt": "Trendia Img",
       "width": 1504,
-      "height": 756
-    },
-    {
-      "type": "heading",
-      "level": 3,
+      "height": 756,
+      "heading": "Trendia",
+      "headingLevel": 3,
       "id": "Trendia",
-      "text": "Trendia"
-    },
-    {
-      "type": "paragraph",
-      "children": [
-        "Trendia made their Indian fashion store easily accessible on all screen sizes by putting in place a simple, mobile-first design. Mobile sales consequently increased quickly, particularly among younger customers."
+      "paragraphs": [
+        [
+          "Trendia made their Indian fashion store easily accessible on all screen sizes by putting in place a simple, mobile-first design. Mobile sales consequently increased quickly, particularly among younger customers."
+        ],
+        [
+          {
+            "type": "link",
+            "href": "/case-studies/trendia/",
+            "text": "Read More:"
+          }
+        ]
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "link",
-          "href": "/case-studies/trendia/",
-          "text": "Read More:"
-        }
-      ]
-    },
-    {
-      "type": "image",
+      "type": "image-with-content",
       "src": "/assets/blog/inline/brand-mention-img4.webp",
       "alt": "Nekter Juice Bar Img",
       "width": 1504,
-      "height": 756
-    },
-    {
-      "type": "heading",
-      "level": 3,
+      "height": 756,
+      "heading": "Nekter Juice Bar",
+      "headingLevel": 3,
       "id": "Nekter_Juice_Bar",
-      "text": "Nekter Juice Bar"
-    },
-    {
-      "type": "paragraph",
-      "children": [
-        "This health-conscious company redesigned its website with a responsive design and eye-catching colors. Customers can now rapidly explore and order juice from their phones thanks to the new design, which increases online orders."
+      "paragraphs": [
+        [
+          "This health-conscious company redesigned its website with a responsive design and eye-catching colors. Customers can now rapidly explore and order juice from their phones thanks to the new design, which increases online orders."
+        ],
+        [
+          {
+            "type": "link",
+            "href": "/case-studies/nekter-juice-bar/",
+            "text": "Read More:"
+          }
+        ]
       ]
     },
     {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "link",
-          "href": "/case-studies/nekter-juice-bar/",
-          "text": "Read More:"
-        }
-      ]
-    },
-    {
-      "type": "image",
+      "type": "image-with-content",
       "src": "/assets/blog/inline/brand-mention-img5.webp",
       "alt": "ConsciousPoker Img",
       "width": 1504,
-      "height": 756
-    },
-    {
-      "type": "heading",
-      "level": 3,
+      "height": 756,
+      "heading": "ConsciousPoker",
+      "headingLevel": 3,
       "id": "ConsciousPoker",
-      "text": "ConsciousPoker"
-    },
-    {
-      "type": "paragraph",
-      "children": [
-        "ConsciousPoker created its learning platform, completely responsive, with the goal of teaching poker techniques. It allowed users to consume training videos and content smoothly on their cell phones, enhancing retention and engagement.",
-        {
-          "type": "text",
-          "text": "\n",
-          "bold": true
-        },
-        {
-          "type": "link",
-          "href": "/case-studies/consciouspoker/",
-          "text": "Read More:",
-          "bold": true
-        }
+      "paragraphs": [
+        [
+          "ConsciousPoker created its learning platform, completely responsive, with the goal of teaching poker techniques. It allowed users to consume training videos and content smoothly on their cell phones, enhancing retention and engagement.\n",
+          {
+            "type": "link",
+            "href": "/case-studies/consciouspoker/",
+            "text": "Read More:"
+          }
+        ]
       ]
     },
     {
-      "type": "image",
+      "type": "image-with-content",
       "src": "/assets/blog/inline/brand-mention-img7.webp",
       "alt": "Quite Events Img",
       "width": 1504,
-      "height": 756
-    },
-    {
-      "type": "heading",
-      "level": 3,
+      "height": 756,
+      "heading": "Quite Events",
+      "headingLevel": 3,
       "id": "Quite_Events",
-      "text": "Quite Events"
-    },
-    {
-      "type": "paragraph",
-      "children": [
-        "A platform for event management, Quite Events redesigned its website to load faster on mobile and offer simple navigation—this enhanced lead generation from mobile users."
-      ]
-    },
-    {
-      "type": "paragraph",
-      "children": [
-        {
-          "type": "link",
-          "href": "/case-studies/quite-events/",
-          "text": "Read More:"
-        }
+      "paragraphs": [
+        [
+          "A platform for event management, Quite Events redesigned its website to load faster on mobile and offer simple navigation—this enhanced lead generation from mobile users."
+        ],
+        [
+          {
+            "type": "link",
+            "href": "/case-studies/quite-events/",
+            "text": "Read More:"
+          }
+        ]
       ]
     },
     {

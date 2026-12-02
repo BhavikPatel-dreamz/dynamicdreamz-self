@@ -91,6 +91,12 @@ for (const slug of slugs) {
       }
     } else if (block.type === "image") {
       assertAsset({ src: block.src, width: block.width, height: block.height, alt: block.alt }, `${slug} inline image`);
+    } else if (block.type === "image-with-content") {
+      if (block.id) ids.add(block.id);
+      assertAsset({ src: block.src, width: block.width, height: block.height, alt: block.alt }, `${slug} inline image`);
+      if (Array.isArray(block.paragraphs)) {
+        for (const paragraph of block.paragraphs) checkInlineNodes(paragraph);
+      }
     } else if (block.type === "table") {
       if (block.headers) checkInlineNodes(block.headers);
       if (block.rows) {

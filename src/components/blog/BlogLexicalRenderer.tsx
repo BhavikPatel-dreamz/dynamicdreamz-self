@@ -1,99 +1,14 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Fragment } from "react";
 
 import { cn } from "@/lib/class-names";
-import { resolveLinkProps } from "@/lib/link-utils";
-import { normalizeInternalMarkdownHref, renderInlineMarkdown } from "@/lib/text-formatting";
-import type { BlogContentBlock, BlogInlineNode, BlogListItem } from "@/types/blog-post";
+import type { BlogContentBlock, BlogListItem } from "@/types/blog-post";
+import { BlogImageWithContent } from "./BlogImageWithContent";
+import { BLOG_PARAGRAPH_CLASS, BlogHeading, BlogInlineNodes } from "./BlogRichText";
 
 type BlogContentRendererProps = {
   blocks: readonly BlogContentBlock[];
   className?: string;
 };
-
-function renderInlineNode(node: BlogInlineNode, index: number, insideTable = false) {
-  if (typeof node === "string") {
-    const normalized =
-      insideTable && node.includes("\n")
-        ? node.replace(/(?<!  |\\)\r?\n/g, "  \n")
-        : node;
-    return <Fragment key={index}>{renderInlineMarkdown(normalized)}</Fragment>;
-  }
-
-  if (node.type === "break" || node.type === "br") {
-    return insideTable ? <br key={index} /> : <br className="hidden" key={index} />;
-  }
-
-  if (node.type === "text") {
-    let content = <Fragment>{node.text}</Fragment>;
-    if (node.bold) {
-      content = <strong className="font-bold text-[#535353]">{content}</strong>;
-    }
-    if (node.italic) {
-      content = <em className="italic">{content}</em>;
-    }
-    return <Fragment key={index}>{content}</Fragment>;
-  }
-
-  if (node.type === "link") {
-    const resolved = resolveLinkProps({
-      href: normalizeInternalMarkdownHref(node.href),
-      rel: node.rel,
-      target: node.target,
-    });
-
-    let linkText = <Fragment>{node.text}</Fragment>;
-    if (node.bold) {
-      linkText = <strong className="font-bold">{linkText}</strong>;
-    }
-    if (node.italic) {
-      linkText = <em className="italic">{linkText}</em>;
-    }
-
-    const linkClasses =
-      "text-brand-red font-bold underline decoration-1 underline-offset-2 transition-colors duration-200 hover:no-underline";
-
-    if (resolved.isNativeAnchor) {
-      return (
-        <a
-          className={linkClasses}
-          href={resolved.normalizedHref}
-          key={index}
-          rel={resolved.rel}
-          target={resolved.target}
-        >
-          {linkText}
-        </a>
-      );
-    }
-
-    return (
-      <Link
-        className={linkClasses}
-        href={resolved.normalizedHref}
-        key={index}
-        rel={resolved.rel}
-        target={resolved.target}
-      >
-        {linkText}
-      </Link>
-    );
-  }
-
-  return null;
-}
-
-function InlineNodes({
-  nodes,
-  insideTable = false,
-}: {
-  nodes: readonly BlogInlineNode[];
-  insideTable?: boolean;
-}) {
-  if (!nodes || nodes.length === 0) return null;
-  return <>{nodes.map((node, i) => renderInlineNode(node, i, insideTable))}</>;
-}
 
 function ListItems({ items, ordered }: { items: readonly BlogListItem[]; ordered?: boolean }) {
   return (
@@ -105,7 +20,7 @@ function ListItems({ items, ordered }: { items: readonly BlogListItem[]; ordered
               className="mb-[15px] text-[14px] font-normal leading-[24px] text-[#535353]"
               key={index}
             >
-              <InlineNodes nodes={item.content} />
+              <BlogInlineNodes nodes={item.content} />
               {item.children && item.children.length > 0 ? (
                 <ol className="mt-4 list-decimal pl-6">
                   <ListItems items={item.children} ordered />
@@ -120,7 +35,7 @@ function ListItems({ items, ordered }: { items: readonly BlogListItem[]; ordered
             className="relative mb-[15px] pl-[34px] text-[14px] font-normal leading-[24px] text-[#535353] before:absolute before:top-[1px] before:left-0 before:size-[22px] before:bg-[url('/assets/icons/gradient-check.svg')] before:bg-contain before:bg-no-repeat before:content-['']"
             key={index}
           >
-            <InlineNodes nodes={item.content} />
+            <BlogInlineNodes nodes={item.content} />
             {item.children && item.children.length > 0 ? (
               <ul className="mt-6 ml-0 list-none pl-0">
                 <ListItems items={item.children} />
@@ -140,58 +55,20 @@ export function BlogContentRenderer({ blocks, className }: BlogContentRendererPr
     <div className={cn("blog-content-renderer", className)}>
       {blocks.map((block, index) => {
         switch (block.type) {
-          case "heading": {
-            if (block.level === 2) {
-              return (
-                <h2
-                  className="mt-[30px] mb-[15px] text-[24px] leading-[31.2px] font-normal text-[#282828] max-[992px]:mt-5"
-                  id={block.id}
-                  key={index}
-                >
-                  {block.text}
-                </h2>
-              );
-            }
-            if (block.level === 3) {
-              return (
-                <h3
-                  className="mb-2.5 text-[20px] leading-[28.8px] font-normal text-[#282828] max-[992px]:text-[18px] max-[992px]:leading-[26.8px]"
-                  id={block.id}
-                  key={index}
-                >
-                  {block.text}
-                </h3>
-              );
-            }
-            if (block.level === 4) {
-              return (
-                <h4
-                  className="mb-2.5 text-[17px] leading-[24.92px] font-normal text-[#282828] max-[992px]:text-[16px] max-[992px]:leading-[23.92px]"
-                  id={block.id}
-                  key={index}
-                >
-                  {block.text}
-                </h4>
-              );
-            }
+          case "heading":
             return (
-              <h5
-                className="mb-2.5 text-[14px] leading-6 font-normal text-[#282828]"
+              <BlogHeading
                 id={block.id}
                 key={index}
-              >
-                {block.text}
-              </h5>
+                level={block.level}
+                text={block.text}
+              />
             );
-          }
 
           case "paragraph":
             return (
-              <p
-                className="mb-[15px] text-sm font-normal leading-6 text-[#535353] last:mb-0"
-                key={index}
-              >
-                <InlineNodes nodes={block.children} />
+              <p className={cn(BLOG_PARAGRAPH_CLASS, "last:mb-0")} key={index}>
+                <BlogInlineNodes nodes={block.children} />
               </p>
             );
 
@@ -224,12 +101,22 @@ export function BlogContentRenderer({ blocks, className }: BlogContentRendererPr
                   src={block.src}
                   width={block.width}
                 />
-                {/* {block.caption ? (
-                  <figcaption className="mt-2 text-center text-sm text-[#535353]">
-                    {block.caption}
-                  </figcaption>
-                ) : null} */}
               </figure>
+            );
+
+          case "image-with-content":
+            return (
+              <BlogImageWithContent
+                alt={block.alt}
+                heading={block.heading}
+                headingId={block.id}
+                headingLevel={block.headingLevel}
+                height={block.height}
+                key={index}
+                paragraphs={block.paragraphs}
+                src={block.src}
+                width={block.width}
+              />
             );
 
           case "table": {
@@ -257,7 +144,7 @@ export function BlogContentRenderer({ blocks, className }: BlogContentRendererPr
                             )}
                             key={hIdx}
                           >
-                            <InlineNodes
+                            <BlogInlineNodes
                               insideTable
                               nodes={Array.isArray(header) ? header : [header]}
                             />
@@ -284,7 +171,7 @@ export function BlogContentRenderer({ blocks, className }: BlogContentRendererPr
                               )}
                               key={cIdx}
                             >
-                              <InlineNodes insideTable nodes={cell} />
+                              <BlogInlineNodes insideTable nodes={cell} />
                             </td>
                           );
                         })}

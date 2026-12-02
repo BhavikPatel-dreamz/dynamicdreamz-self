@@ -347,6 +347,25 @@ export interface Post {
             blockType: 'blog-image';
           }
         | {
+            image: number | Media;
+            alt?: string | null;
+            headingLevel?: ('2' | '3' | '4' | '5') | null;
+            heading?: string | null;
+            anchorId?: string | null;
+            paragraphs?:
+              | {
+                  /**
+                   * Supports inline Markdown: **bold**, *italic*, ***bold italic***, [link text](https://...), and `code`. Use two trailing spaces + Enter for a line break.
+                   */
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blog-image-with-content';
+          }
+        | {
             headers?:
               | {
                   headerText?: string | null;
@@ -439,6 +458,25 @@ export interface Post {
             id?: string | null;
             blockName?: string | null;
             blockType: 'blog-image';
+          }
+        | {
+            image: number | Media;
+            alt?: string | null;
+            headingLevel?: ('2' | '3' | '4' | '5') | null;
+            heading?: string | null;
+            anchorId?: string | null;
+            paragraphs?:
+              | {
+                  /**
+                   * Supports inline Markdown: **bold**, *italic*, ***bold italic***, [link text](https://...), and `code`. Use two trailing spaces + Enter for a line break.
+                   */
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blog-image-with-content';
           }
         | {
             headers?:
@@ -3671,6 +3709,23 @@ export interface PostsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        'blog-image-with-content'?:
+          | T
+          | {
+              image?: T;
+              alt?: T;
+              headingLevel?: T;
+              heading?: T;
+              anchorId?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         'blog-table'?:
           | T
           | {
@@ -3764,6 +3819,23 @@ export interface PostsSelect<T extends boolean = true> {
           | {
               image?: T;
               caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'blog-image-with-content'?:
+          | T
+          | {
+              image?: T;
+              alt?: T;
+              headingLevel?: T;
+              heading?: T;
+              anchorId?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };

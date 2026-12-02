@@ -96,6 +96,17 @@ export type BlogContentBlock =
       caption?: string;
     }
   | {
+      type: "image-with-content";
+      src: string;
+      alt: string;
+      width: number;
+      height: number;
+      heading?: string;
+      headingLevel?: 2 | 3 | 4 | 5;
+      id?: string;
+      paragraphs: (string | BlogInlineNode)[][];
+    }
+  | {
       type: "table";
       headers?: (string | BlogInlineNode)[];
       rows: (string | BlogInlineNode)[][][];

@@ -126,7 +126,7 @@ export function BlogArticleHero({ post }: { post: BlogPostDetail }) {
       </header>
 
       {post.featuredImage ? (
-        <div className="container blog_container mx-auto max-w-[750px] px-4">
+        <div className="container blog_container mx-auto max-w-[750px] px-4 md:px-5">
           <div className="post-thumbnail relative mb-4">
             <Image
               src={post.featuredImage.src}
@@ -258,7 +258,7 @@ export function BlogDetailPage({ post, relatedPosts }: BlogDetailPageProps) {
       <BlogArticleHero post={post} />
 
       <div className="entry-content">
-        <div className="container blog_container mx-auto max-w-[750px] px-4">
+        <div className="container blog_container mx-auto max-w-[750px] px-4 md:px-5">
           <BlogContentRenderer blocks={post.contentBeforeToc} />
           {post.toc.length ? (
             <BlogTableOfContents

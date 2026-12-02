@@ -479,6 +479,34 @@ export function adaptPayloadBlocksToBlogBlocks(blocks: unknown[]): BlogContentBl
         height,
         caption: block.caption ? String(block.caption) : undefined,
       });
+    } else if (blockType === "blog-image-with-content" || blockType === "image-with-content") {
+      const imgMedia = (block.image ?? block.src) as MediaOrId;
+      const heading = block.heading ? String(block.heading) : undefined;
+      const src = resolveMediaUrl(imgMedia, typeof block.src === "string" ? block.src : "");
+      const explicitAlt = typeof block.alt === "string" ? block.alt.trim() : "";
+      const alt = explicitAlt || resolveMediaAlt(imgMedia, heading || "");
+      const width = resolveMediaWidth(imgMedia, Number(block.width || 750)) || 750;
+      const height = resolveMediaHeight(imgMedia, Number(block.height || 400)) || 400;
+      const levelNum = Number(block.headingLevel || 3);
+      const headingLevel = (levelNum >= 2 && levelNum <= 5 ? levelNum : 3) as 2 | 3 | 4 | 5;
+      const headingAnchorId = block.anchorId || block.id;
+      const rawParagraphs = Array.isArray(block.paragraphs) ? block.paragraphs : [];
+      const paragraphs = rawParagraphs.map((para) => {
+        if (Array.isArray(para)) return para;
+        const pObj = para as Record<string, unknown>;
+        return [String(pObj.text || "")];
+      });
+      results.push({
+        type: "image-with-content",
+        src,
+        alt,
+        width,
+        height,
+        heading,
+        headingLevel,
+        id: headingAnchorId ? String(headingAnchorId) : undefined,
+        paragraphs,
+      });
     } else if (blockType === "blog-table" || blockType === "table") {
       const rawHeaders = Array.isArray(block.headers) ? block.headers : [];
       const rawRows = Array.isArray(block.rows) ? block.rows : [];
@@ -665,6 +693,15 @@ export function adaptPayloadPostToBlogPostDetail(
     } else if (b.type === "heading") {
       const trimmed = b.text.trim();
       if (trimmed) words += trimmed.split(/\s+/).length;
+    } else if (b.type === "image-with-content") {
+      if (b.heading?.trim()) words += b.heading.trim().split(/\s+/).length;
+      for (const para of b.paragraphs) {
+        for (const c of para) {
+          const plain = typeof c === "string" ? stripMarkdownFormatting(c) : c.type === "text" || c.type === "link" ? c.text : "";
+          const trimmed = plain.trim();
+          if (trimmed) words += trimmed.split(/\s+/).length;
+        }
+      }
     }
   }
 
