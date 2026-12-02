@@ -17,7 +17,7 @@ function normalizePagePath(
   pageSlug: string,
 ): string {
   const fallback =
-    pageSlug === "home" || pageSlug === "index"
+    pageSlug === "home"
       ? "/"
       : `/${pageSlug.replace(/^\/+|\/+$/g, "")}/`;
   if (!rawPath) return fallback;
@@ -66,7 +66,11 @@ export async function generateMetadata({
   params,
 }: DynamicPageRouteProps): Promise<Metadata> {
   const { slug } = await params;
-  const pageSlug = slug && slug.length > 0 ? slug.join("/") : "home";
+  const explicitSlug = slug && slug.length > 0 ? slug.join("/") : undefined;
+  if (explicitSlug === "home" || explicitSlug === "index") {
+    return {};
+  }
+  const pageSlug = explicitSlug ?? "home";
   const draft = await draftMode();
   const rawPage = await getPayloadPageBySlug(pageSlug, { preview: draft.isEnabled });
   const serviceEntry = getServicePageEntry(pageSlug);
@@ -126,7 +130,11 @@ export async function generateMetadata({
 
 export default async function DynamicPageRoute({ params }: DynamicPageRouteProps) {
   const { slug } = await params;
-  const pageSlug = slug && slug.length > 0 ? slug.join("/") : "home";
+  const explicitSlug = slug && slug.length > 0 ? slug.join("/") : undefined;
+  if (explicitSlug === "home" || explicitSlug === "index") {
+    notFound();
+  }
+  const pageSlug = explicitSlug ?? "home";
   const draft = await draftMode();
   const rawPage = await getPayloadPageBySlug(pageSlug, { preview: draft.isEnabled });
   const serviceEntry = getServicePageEntry(pageSlug);

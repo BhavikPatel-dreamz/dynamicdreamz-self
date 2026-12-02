@@ -1,4 +1,4 @@
-import type { CollectionConfig } from "payload";
+import type { CollectionConfig, TextFieldSingleValidation } from "payload";
 import { ContactHeroBlock } from "@/payload/blocks/ContactHeroBlock";
 import { ContactFormBlock } from "@/payload/blocks/ContactFormBlock";
 import { FormBlock } from "@/payload/blocks/FormBlock";
@@ -83,6 +83,17 @@ import { ThankYouBlock } from "@/payload/blocks/ThankYouBlock";
 import { previewDraftPath } from "@/lib/preview-url";
 import { safeRevalidatePath } from "@/lib/revalidate";
 
+const validatePageSlug: TextFieldSingleValidation = (value) => {
+  if (typeof value !== "string" || !value.trim()) {
+    return "Slug is required.";
+  }
+  const cleaned = value.trim().replace(/^\/+|\/+$/g, "");
+  if (cleaned === "index") {
+    return 'The "index" slug is reserved. Use "home" for the homepage (/).';
+  }
+  return true;
+};
+
 export const Pages: CollectionConfig = {
   slug: "pages",
   admin: {
@@ -92,14 +103,14 @@ export const Pages: CollectionConfig = {
       url: ({ data }) => {
         const rawSlug = typeof data?.slug === "string" ? data.slug.trim() : "";
         const slug = rawSlug.replace(/^\/+|\/+$/g, "");
-        const path = !slug || slug === "home" || slug === "index" ? "/" : `/${slug}/`;
+        const path = !slug || slug === "home" ? "/" : `/${slug}/`;
         return previewDraftPath(path, slug || "home");
       },
     },
     preview: (doc) => {
       const rawSlug = typeof doc?.slug === "string" ? doc.slug.trim() : "";
       const slug = rawSlug.replace(/^\/+|\/+$/g, "");
-      const path = !slug || slug === "home" || slug === "index" ? "/" : `/${slug}/`;
+      const path = !slug || slug === "home" ? "/" : `/${slug}/`;
       return previewDraftPath(path, slug || "home");
     },
   },
@@ -110,15 +121,12 @@ export const Pages: CollectionConfig = {
     afterChange: [
       ({ doc, previousDoc }) => {
         if (doc?.slug) {
-          const routePath =
-            doc.slug === "home" || doc.slug === "index" ? "/" : `/${doc.slug}/`;
+          const routePath = doc.slug === "home" ? "/" : `/${doc.slug}/`;
           safeRevalidatePath(routePath);
         }
         if (previousDoc?.slug && previousDoc.slug !== doc?.slug) {
           const prevRoutePath =
-            previousDoc.slug === "home" || previousDoc.slug === "index"
-              ? "/"
-              : `/${previousDoc.slug}/`;
+            previousDoc.slug === "home" ? "/" : `/${previousDoc.slug}/`;
           safeRevalidatePath(prevRoutePath);
         }
       },
@@ -126,8 +134,7 @@ export const Pages: CollectionConfig = {
     afterDelete: [
       ({ doc }) => {
         if (doc?.slug) {
-          const routePath =
-            doc.slug === "home" || doc.slug === "index" ? "/" : `/${doc.slug}/`;
+          const routePath = doc.slug === "home" ? "/" : `/${doc.slug}/`;
           safeRevalidatePath(routePath);
         }
       },
@@ -135,7 +142,13 @@ export const Pages: CollectionConfig = {
   },
   fields: [
     { name: "title", type: "text", required: true },
-    { name: "slug", type: "text", required: true, unique: true },
+    {
+      name: "slug",
+      type: "text",
+      required: true,
+      unique: true,
+      validate: validatePageSlug,
+    },
     {
       name: "sections",
       type: "blocks",
@@ -243,7 +256,7 @@ export const Pages: CollectionConfig = {
               ({ value, data }) => {
                 if (!value) {
                   const slug = typeof data?.slug === "string" ? data.slug.trim().replace(/^\/+|\/+$/g, "") : "";
-                  return slug ? (slug === "home" || slug === "index" ? "/" : `/${slug}/`) : "/";
+                  return slug ? (slug === "home" ? "/" : `/${slug}/`) : "/";
                 }
                 let cleaned = String(value).trim();
                 if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) {

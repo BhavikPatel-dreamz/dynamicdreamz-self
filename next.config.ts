@@ -292,6 +292,20 @@ const nextConfig: NextConfig = {
       })),
     ];
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/index",
+          destination: "/__not-found__/",
+        },
+        {
+          source: "/index/",
+          destination: "/__not-found__/",
+        },
+      ],
+    };
+  },
 };
 
 export default withPayload(nextConfig);
