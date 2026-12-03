@@ -35,6 +35,7 @@ import {
 } from "@/content/blog-post-navigation";
 import { resolveBlogContentTables } from "@/content/blog-table-styles";
 import { formatLongDisplayDate, normalizeIsoDateOnly } from "@/lib/date";
+import { getPageSlugLookupCandidates } from "@/lib/page-slug";
 import { stripMarkdownFormatting } from "@/lib/text-formatting";
 import type { CaseStudyDetail, CaseStudyItem } from "@/types/case-study";
 import type { HappyClientTestimonialItem } from "@/components/sections/happy-client-card";
@@ -76,6 +77,22 @@ export const getPayloadSiteSettings = cache(async function getPayloadSiteSetting
   }
 });
 
+const INTERNAL_FILE_EXTENSION_PATTERN = /\.[a-zA-Z0-9]+$/;
+
+function normalizeInternalHref(href: string): string {
+  const trimmed = href.trim();
+  if (!trimmed || trimmed === "/" || !trimmed.startsWith("/") || trimmed.startsWith("//")) {
+    return trimmed;
+  }
+  const suffixIndex = trimmed.search(/[?#]/);
+  const pathname = suffixIndex === -1 ? trimmed : trimmed.slice(0, suffixIndex);
+  const suffix = suffixIndex === -1 ? "" : trimmed.slice(suffixIndex);
+  if (INTERNAL_FILE_EXTENSION_PATTERN.test(pathname) || pathname.endsWith("/")) {
+    return trimmed;
+  }
+  return `${pathname}/${suffix}`;
+}
+
 export function adaptPayloadNavToPrimary(
   headerNav?: Navigation["headerNav"],
 ): PrimaryNavigationGroup[] {
@@ -93,14 +110,15 @@ export function adaptPayloadNavToPrimary(
     const items =
       subItems && subItems.length > 0
         ? subItems.map((item) => {
+            const normalizedHref = normalizeInternalHref(item.href);
             const localItem = localMatch?.items.find(
-              (li) => li.href === item.href || li.label.toLowerCase() === item.label.toLowerCase(),
+              (li) => li.href === normalizedHref || li.label.toLowerCase() === item.label.toLowerCase(),
             );
             const iconSrc = "iconSrc" in item && typeof item.iconSrc === "string" && item.iconSrc ? item.iconSrc : undefined;
             const ctaLabel = "ctaLabel" in item && typeof item.ctaLabel === "string" && item.ctaLabel ? item.ctaLabel : undefined;
             return {
               label: item.label,
-              href: item.href,
+              href: normalizedHref,
               description: item.description || localItem?.description || "",
               badge: item.badge || localItem?.badge,
               ctaLabel: ctaLabel || localItem?.ctaLabel,
@@ -122,7 +140,7 @@ export function adaptPayloadNavToPrimary(
           title: String(group.promo.title),
           details: String("details" in group.promo ? group.promo.details || "" : ""),
           ctaLabel: String("ctaLabel" in group.promo ? group.promo.ctaLabel || "" : ""),
-          ctaHref: String("ctaHref" in group.promo ? group.promo.ctaHref || "" : ""),
+          ctaHref: normalizeInternalHref(String("ctaHref" in group.promo ? group.promo.ctaHref || "" : "")),
         }
       : localMatch?.promo;
 
@@ -153,7 +171,7 @@ export function adaptPayloadFooterColumns(
       col.links && col.links.length > 0
         ? col.links.map((link) => ({
             label: link.label,
-            href: link.href,
+            href: normalizeInternalHref(link.href),
           }))
         : localMatch?.links || [];
 
@@ -177,7 +195,7 @@ export function adaptPayloadFooterBottomLinks(
 
   return footerBottomLinks.map((link) => ({
     label: link.label,
-    href: link.href,
+    href: normalizeInternalHref(link.href),
   }));
 }
 
@@ -310,14 +328,11 @@ export const getPayloadPageBySlug = cache(async function getPayloadPageBySlug(
 ) {
   try {
     const payload = await getPayload({ config });
-    const normalizedSlug = slug.replace(/^\/+|\/+$/g, "") || "home";
+    const slugCandidates = getPageSlugLookupCandidates(slug);
     const res = await payload.find({
       collection: "pages",
       where: {
-        or: [
-          { slug: { equals: normalizedSlug } },
-          { slug: { equals: `/${normalizedSlug}/` } },
-        ],
+        slug: { in: slugCandidates },
       },
       draft: options?.preview,
       overrideAccess: Boolean(options?.preview),

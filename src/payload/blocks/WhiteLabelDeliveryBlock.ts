@@ -101,7 +101,7 @@ export const WhiteLabelDeliveryBlock: Block = {
         {
           name: "href",
           type: "text",
-          defaultValue: "/request-a-quote/",
+          defaultValue: "/request-quote/",
           label: "CTA Link",
         },
       ],

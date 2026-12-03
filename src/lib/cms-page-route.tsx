@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { RenderBlocks, type CmsSectionBlock } from "@/components/RenderBlocks";
 import { RefreshRouteOnSave } from "@/components/preview";
 import { siteConfig } from "@/data/site";
+import { formatPageRoutePath } from "@/lib/page-slug";
 import { getPayloadAdaptedTestimonials, getPayloadPageBySlug } from "@/lib/payload";
 import { createModularPageSchema, serializeJsonLd } from "@/lib/schema";
 import { resolveSearchRobots } from "@/lib/search-indexing";
@@ -27,10 +28,7 @@ function normalizePagePath(
   rawPath: string | undefined,
   pageSlug: string,
 ): string {
-  const fallback =
-    pageSlug === "home"
-      ? "/"
-      : `/${pageSlug.replace(/^\/+|\/+$/g, "")}/`;
+  const fallback = formatPageRoutePath(pageSlug);
   if (!rawPath) return fallback;
   let cleaned = rawPath.trim();
   if (!cleaned) return fallback;

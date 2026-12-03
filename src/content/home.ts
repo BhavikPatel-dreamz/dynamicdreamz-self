@@ -251,7 +251,7 @@ export const insights = [
     date: "2026-08-11",
     displayDate: "August 11 2026",
     category: "Shopify",
-    categoryHref: "/blogs/category/shopify/",
+    categoryHref: "/blogs/?category=shopify",
   },
   {
     title: "Shopify Plus For Global Brands: Scale Smarter, Sell Everywhere",
@@ -262,7 +262,7 @@ export const insights = [
     date: "2026-04-08",
     displayDate: "April 8 2026",
     category: "Shopify",
-    categoryHref: "/blogs/category/shopify/",
+    categoryHref: "/blogs/?category=shopify",
   },
   {
     title: "7 Most Common Shopify Data Migration Challenges For Business",
@@ -273,7 +273,7 @@ export const insights = [
     date: "2026-02-18",
     displayDate: "February 18 2026",
     category: "Shopify",
-    categoryHref: "/blogs/category/shopify/",
+    categoryHref: "/blogs/?category=shopify",
   },
 ];
 

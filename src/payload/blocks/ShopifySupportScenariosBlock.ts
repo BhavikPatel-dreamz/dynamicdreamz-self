@@ -88,7 +88,7 @@ export const ShopifySupportScenariosBlock: Block = {
         {
           name: "primaryCtaHref",
           type: "text",
-          defaultValue: "/request-a-quote/",
+          defaultValue: "/request-quote/",
           label: "Primary CTA Link",
         },
         {

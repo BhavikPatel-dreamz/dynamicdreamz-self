@@ -2304,12 +2304,12 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             const primaryCta = shBlock.primaryCta?.label
               ? {
                   label: shBlock.primaryCta.label,
-                  href: shBlock.primaryCta.href || "/request-a-quote/",
+                  href: shBlock.primaryCta.href || "/request-quote/",
                 }
               : shBlock.cta
               ? {
                   label: shBlock.cta,
-                  href: shBlock.ctaHref || "/request-a-quote/",
+                  href: shBlock.ctaHref || "/request-quote/",
                 }
               : undefined;
 
@@ -2636,7 +2636,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                         ? "start your free trial today!"
                         : primaryCta?.label,
                     ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-a-quote/")
+                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
                         ? "/request-quote/"
                         : primaryCta?.href,
                     primaryCta,
@@ -2735,7 +2735,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                         ? "start your free trial today!"
                         : primaryCta?.label,
                     ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-a-quote/")
+                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
                         ? "/request-quote/"
                         : primaryCta?.href,
                     secondaryCta,
@@ -2775,7 +2775,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                         ? "start your free trial today!"
                         : primaryCta?.label,
                     ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-a-quote/")
+                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
                         ? "/request-quote/"
                         : primaryCta?.href,
                     secondaryCta,
@@ -2815,7 +2815,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                         ? "start your free trial today!"
                         : primaryCta?.label,
                     ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-a-quote/")
+                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
                         ? "/request-quote/"
                         : primaryCta?.href,
                     secondaryCtaLabel: secondaryCta?.label,
@@ -2851,7 +2851,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                         ? "start your free trial today!"
                         : primaryCta?.label,
                     ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-a-quote/")
+                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
                         ? "/request-quote/"
                         : primaryCta?.href,
                     primaryCta,
@@ -2923,7 +2923,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                         ? "start your free trial today!"
                         : primaryCta?.label,
                     ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-a-quote/")
+                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
                         ? "/request-quote/"
                         : primaryCta?.href,
                     secondaryCta,
@@ -3297,7 +3297,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             const ctaHref =
               cbBlock.ctaHref === null || cbBlock.ctaHref === ""
                 ? ""
-                : (cbBlock.ctaHref?.trim() ?? "/request-a-quote/");
+                : (cbBlock.ctaHref?.trim() ?? "/request-quote/");
 
             if (cbBlock.variant === "image") {
               const bgImage =
@@ -4366,7 +4366,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                 .map((b) => (typeof b === "string" ? b : b.text || ""))
                 .filter(Boolean),
               ctaLabel: p.ctaLabel || "Get Started",
-              ctaHref: p.ctaHref || "/request-a-quote/",
+              ctaHref: p.ctaHref || "/request-quote/",
             }));
 
             return (
@@ -5106,7 +5106,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               meta: item.meta || undefined,
               primaryCta: {
                 label: item.primaryCtaLabel || "Discuss Scenario",
-                href: item.primaryCtaHref || "/request-a-quote/",
+                href: item.primaryCtaHref || "/request-quote/",
               },
               secondaryCta: {
                 label: item.secondaryCtaLabel || "View Details",

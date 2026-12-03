@@ -53,7 +53,7 @@ export const InsightsBlogGridBlock: Block = {
         {
           name: "categoryHref",
           type: "text",
-          defaultValue: "/blogs/category/shopify/",
+          defaultValue: "/blogs/?category=shopify",
           label: "Category Link",
         },
       ],

@@ -179,7 +179,7 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
   },
   {
     "label": "Industries",
-    "href": "/industries/",
+    "href": "/industries/pet-industry/",
     "children": [
       {
         "label": "Beauty & Cosmetics",
