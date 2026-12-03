@@ -1,5 +1,9 @@
 import blogPostIndexJson from "@/content/blog-posts/index.json";
 
+export const BLOG_PLACEHOLDER_IMAGE = "/assets/blog/blog-placeholder-img.webp";
+export const BLOG_PLACEHOLDER_IMAGE_WIDTH = 331;
+export const BLOG_PLACEHOLDER_IMAGE_HEIGHT = 237;
+
 export type BlogArchiveCategoryValue = "shopify" | "wordpress" | "ecommerce" | "big-commerce" | "faqs";
 
 export type BlogArchiveArticle = {

@@ -304,12 +304,18 @@ export interface Post {
   featuredImage?: (number | null) | Media;
   excerpt: string;
   author?: (number | null) | Author;
+  /**
+   * Archive filter tabs on /blogs/ use Shopify, WordPress, eCommerce, Big-Commerce, and FAQs. Other categories default to Shopify on archive cards.
+   */
   categories?: (number | Category)[] | null;
   contentBeforeToc?:
     | (
         | {
             level: '2' | '3' | '4' | '5';
             text: string;
+            /**
+             * Optional heading anchor ID (without #) matching Table of Contents links. Auto-generated from heading text if left blank.
+             */
             anchorId?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -388,21 +394,6 @@ export interface Post {
             blockType: 'blog-table';
           }
         | {
-            quote: string;
-            citation?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'blog-quote';
-          }
-        | {
-            type: 'info' | 'tip' | 'warning';
-            title?: string | null;
-            content: string;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'blog-callout';
-          }
-        | {
             style?: ('standard' | 'subtle') | null;
             id?: string | null;
             blockName?: string | null;
@@ -410,6 +401,9 @@ export interface Post {
           }
       )[]
     | null;
+  /**
+   * TOC href anchors (#My_Heading) match Heading Anchor IDs. When a heading block leaves Anchor ID blank, punctuation is stripped and spaces become underscores (e.g. #Who_Uses_White_Label).
+   */
   toc?:
     | {
         label: string;
@@ -423,6 +417,9 @@ export interface Post {
         | {
             level: '2' | '3' | '4' | '5';
             text: string;
+            /**
+             * Optional heading anchor ID (without #) matching Table of Contents links. Auto-generated from heading text if left blank.
+             */
             anchorId?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -499,21 +496,6 @@ export interface Post {
             id?: string | null;
             blockName?: string | null;
             blockType: 'blog-table';
-          }
-        | {
-            quote: string;
-            citation?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'blog-quote';
-          }
-        | {
-            type: 'info' | 'tip' | 'warning';
-            title?: string | null;
-            content: string;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'blog-callout';
           }
         | {
             style?: ('standard' | 'subtle') | null;
@@ -3773,23 +3755,6 @@ export interface PostsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        'blog-quote'?:
-          | T
-          | {
-              quote?: T;
-              citation?: T;
-              id?: T;
-              blockName?: T;
-            };
-        'blog-callout'?:
-          | T
-          | {
-              type?: T;
-              title?: T;
-              content?: T;
-              id?: T;
-              blockName?: T;
-            };
         'blog-divider'?:
           | T
           | {
@@ -3883,23 +3848,6 @@ export interface PostsSelect<T extends boolean = true> {
                         };
                     id?: T;
                   };
-              id?: T;
-              blockName?: T;
-            };
-        'blog-quote'?:
-          | T
-          | {
-              quote?: T;
-              citation?: T;
-              id?: T;
-              blockName?: T;
-            };
-        'blog-callout'?:
-          | T
-          | {
-              type?: T;
-              title?: T;
-              content?: T;
               id?: T;
               blockName?: T;
             };

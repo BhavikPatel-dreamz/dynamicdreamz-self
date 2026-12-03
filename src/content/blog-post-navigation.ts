@@ -620,6 +620,14 @@ export const blogPostChronologicalNavItems: readonly BlogPostNavigationItem[] = 
   {
     "slug": "shopify-horizon-vs-dawn",
     "title": "Shopify Horizon vs Dawn vs Custom Theme: How to Choose Your Base"
+  },
+  {
+    "slug": "shopify-plus-cost",
+    "title": "Shopify Plus Cost Breakdown (2026): What You’ll Really Pay"
+  },
+  {
+    "slug": "shopify-plus-vs-salesforce-commerce-cloud",
+    "title": "Shopify Plus vs Salesforce Commerce Cloud (Now Agentforce Commerce): How to Choose"
   }
 ] as const;
 

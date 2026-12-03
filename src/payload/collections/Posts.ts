@@ -37,6 +37,9 @@ export const Posts: CollectionConfig = {
         }
         safeRevalidatePath("/blogs/");
         safeRevalidatePath("/");
+        safeRevalidatePath("/post-sitemap.xml");
+        safeRevalidatePath("/sitemap_index.xml");
+        safeRevalidatePath("/sitemap.xml");
         safeRevalidateTag("posts");
       },
     ],
@@ -47,6 +50,9 @@ export const Posts: CollectionConfig = {
         }
         safeRevalidatePath("/blogs/");
         safeRevalidatePath("/");
+        safeRevalidatePath("/post-sitemap.xml");
+        safeRevalidatePath("/sitemap_index.xml");
+        safeRevalidatePath("/sitemap.xml");
         safeRevalidateTag("posts");
       },
     ],
@@ -68,6 +74,10 @@ export const Posts: CollectionConfig = {
       type: "relationship",
       relationTo: "categories",
       hasMany: true,
+      admin: {
+        description:
+          "Archive filter tabs on /blogs/ use Shopify, WordPress, eCommerce, Big-Commerce, and FAQs. Other categories default to Shopify on archive cards.",
+      },
     },
     {
       name: "contentBeforeToc",
@@ -80,6 +90,10 @@ export const Posts: CollectionConfig = {
       type: "array",
       label: "Table of Contents",
       dbName: "p_toc",
+      admin: {
+        description:
+          "TOC href anchors (#My_Heading) match Heading Anchor IDs. When a heading block leaves Anchor ID blank, punctuation is stripped and spaces become underscores (e.g. #Who_Uses_White_Label).",
+      },
       fields: [
         { name: "label", type: "text", required: true },
         { name: "href", type: "text", required: true },

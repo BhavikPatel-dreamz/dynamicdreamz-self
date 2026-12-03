@@ -81,7 +81,7 @@ export function ShopifyB2BApproachSection({
                   ) : null}
                   <h3
                     className={cn(
-                      "mb-2 font-display text-[20px] font-medium max-[768px]:text-lg",
+                      "mb-3 font-display text-[20px] font-medium max-[992px]:text-lg",
                       item.isHighlighted ? "text-white" : "text-ink"
                     )}
                   >

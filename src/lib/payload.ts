@@ -17,6 +17,9 @@ import type {
   Testimonial,
 } from "@/types/payload-types";
 import {
+  BLOG_PLACEHOLDER_IMAGE,
+  BLOG_PLACEHOLDER_IMAGE_HEIGHT,
+  BLOG_PLACEHOLDER_IMAGE_WIDTH,
   filterBlogArchiveArticlesList,
   type BlogArchiveArticle,
   type BlogArchiveCategoryValue,
@@ -26,7 +29,10 @@ import type {
   BlogPostNavigationItem,
   BlogContentBlock,
 } from "@/types/blog-post";
-import { resolveBlogPostNavigation } from "@/content/blog-post-navigation";
+import {
+  blogPostChronologicalNavItems,
+  resolveBlogPostNavigation,
+} from "@/content/blog-post-navigation";
 import { resolveBlogContentTables } from "@/content/blog-table-styles";
 import { formatLongDisplayDate, normalizeIsoDateOnly } from "@/lib/date";
 import { stripMarkdownFormatting } from "@/lib/text-formatting";
@@ -179,11 +185,16 @@ const postArchiveSelect = {
   title: true,
   slug: true,
   date: true,
+  updatedAt: true,
   displayDate: true,
   excerpt: true,
   featuredImage: true,
   categories: true,
 } as const;
+
+const canonicalNavOrderMap = new Map<string, number>(
+  blogPostChronologicalNavItems.map((item, idx) => [item.slug, idx]),
+);
 
 const getCachedPayloadPosts = unstable_cache(
   async (limit: number) => {
@@ -201,7 +212,7 @@ const getCachedPayloadPosts = unstable_cache(
   { tags: ["posts"], revalidate: 3600 },
 );
 
-export async function getPayloadPosts(limit = 200) {
+export async function getPayloadPosts(limit = 1000) {
   try {
     return await getCachedPayloadPosts(limit);
   } catch (err) {
@@ -228,7 +239,7 @@ const getCachedPayloadBlogArchiveArticles = unstable_cache(
 
 export const getPayloadBlogArchiveArticles = cache(
   async function getPayloadBlogArchiveArticles(
-    limit = 200,
+    limit = 1000,
   ): Promise<BlogArchiveArticle[]> {
     try {
       return await getCachedPayloadBlogArchiveArticles(limit);
@@ -431,7 +442,50 @@ export function serializeLexicalToHtml(node: unknown): string {
   return "";
 }
 
-export function adaptPayloadBlocksToBlogBlocks(blocks: unknown[]): BlogContentBlock[] {
+function deriveHeadingAnchorId(
+  text: string,
+  usedIds: Set<string>,
+  fallbackId?: unknown,
+): string | undefined {
+  const base = text
+    .trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "_")
+    .replace(/^_+|_+$/g, "");
+
+  if (base) {
+    let candidate = base;
+    let suffix = 2;
+    while (usedIds.has(candidate)) {
+      candidate = `${base}_${suffix}`;
+      suffix += 1;
+    }
+    usedIds.add(candidate);
+    return candidate;
+  }
+
+  return fallbackId ? String(fallbackId) : undefined;
+}
+
+function resolveHeadingAnchorId(
+  explicitAnchorId: unknown,
+  text: string,
+  usedIds: Set<string>,
+  fallbackId?: unknown,
+): string | undefined {
+  const trimmed =
+    typeof explicitAnchorId === "string" ? explicitAnchorId.trim() : "";
+  if (trimmed) {
+    usedIds.add(trimmed);
+    return trimmed;
+  }
+  return deriveHeadingAnchorId(text, usedIds, fallbackId);
+}
+
+export function adaptPayloadBlocksToBlogBlocks(
+  blocks: unknown[],
+  usedAnchorIds: Set<string> = new Set(),
+): BlogContentBlock[] {
   if (!Array.isArray(blocks) || blocks.length === 0) return [];
   const results: BlogContentBlock[] = [];
 
@@ -443,12 +497,12 @@ export function adaptPayloadBlocksToBlogBlocks(blocks: unknown[]): BlogContentBl
     if (blockType === "blog-heading" || blockType === "heading") {
       const levelNum = Number(block.level || 2);
       const level = (levelNum >= 2 && levelNum <= 5 ? levelNum : 2) as 2 | 3 | 4 | 5;
-      const headingAnchorId = block.anchorId || block.id;
+      const headingText = String(block.text || "");
       results.push({
         type: "heading",
         level,
-        text: String(block.text || ""),
-        id: headingAnchorId ? String(headingAnchorId) : undefined,
+        text: headingText,
+        id: resolveHeadingAnchorId(block.anchorId, headingText, usedAnchorIds, block.id),
       });
     } else if (blockType === "blog-paragraph" || blockType === "paragraph") {
       results.push({
@@ -489,7 +543,12 @@ export function adaptPayloadBlocksToBlogBlocks(blocks: unknown[]): BlogContentBl
       const height = resolveMediaHeight(imgMedia, Number(block.height || 400)) || 400;
       const levelNum = Number(block.headingLevel || 3);
       const headingLevel = (levelNum >= 2 && levelNum <= 5 ? levelNum : 3) as 2 | 3 | 4 | 5;
-      const headingAnchorId = block.anchorId || block.id;
+      const headingAnchorId = resolveHeadingAnchorId(
+        block.anchorId,
+        heading || "",
+        usedAnchorIds,
+        block.id,
+      );
       const rawParagraphs = Array.isArray(block.paragraphs) ? block.paragraphs : [];
       const paragraphs = rawParagraphs.map((para) => {
         if (Array.isArray(para)) return para;
@@ -504,7 +563,7 @@ export function adaptPayloadBlocksToBlogBlocks(blocks: unknown[]): BlogContentBl
         height,
         heading,
         headingLevel,
-        id: headingAnchorId ? String(headingAnchorId) : undefined,
+        id: headingAnchorId,
         paragraphs,
       });
     } else if (blockType === "blog-table" || blockType === "table") {
@@ -535,50 +594,77 @@ export function adaptPayloadBlocksToBlogBlocks(blocks: unknown[]): BlogContentBl
   return results;
 }
 
+type NormalizedBlogCategory = {
+  label: BlogArchiveArticle["category"];
+  value: BlogArchiveCategoryValue;
+  href: string;
+};
+
+const ARCHIVE_CATEGORY_DEFAULTS: NormalizedBlogCategory = {
+  label: "Shopify",
+  value: "shopify",
+  href: "/blogs/?category=shopify",
+};
+
+function normalizePayloadBlogCategory(
+  categories?: Post["categories"],
+  fallback?: { label?: string; value?: string; href?: string },
+): { label: string; value: string; href: string } {
+  if (categories && categories.length > 0) {
+    const firstCat = categories[0];
+    if (typeof firstCat === "object" && firstCat !== null) {
+      const normalized = `${firstCat.name || ""} ${firstCat.slug || ""}`.toLowerCase();
+      if (normalized.includes("wordpress")) {
+        return { label: "WordPress", value: "wordpress", href: "/blogs/?category=wordpress" };
+      }
+      if (normalized.includes("ecommerce")) {
+        return { label: "eCommerce", value: "ecommerce", href: "/blogs/?category=ecommerce" };
+      }
+      if (normalized.includes("big") || normalized.includes("commerce")) {
+        return { label: "Big-Commerce", value: "big-commerce", href: "/blogs/?category=big-commerce" };
+      }
+      if (normalized.includes("faq")) {
+        return { label: "Faqs", value: "faqs", href: "/blogs/?category=faqs" };
+      }
+      return ARCHIVE_CATEGORY_DEFAULTS;
+    }
+  }
+
+  return {
+    label: fallback?.label || ARCHIVE_CATEGORY_DEFAULTS.label,
+    value: fallback?.value || ARCHIVE_CATEGORY_DEFAULTS.value,
+    href: fallback?.href || ARCHIVE_CATEGORY_DEFAULTS.href,
+  };
+}
+
 export function adaptPayloadPostToArchive(
   post: Post,
 ): BlogArchiveArticle {
   const featured = post.featuredImage;
-
-  let categoryLabel: BlogArchiveArticle["category"] = "Shopify";
-  let categoryHref = "/blogs/?category=shopify";
-
-  if (post.categories && post.categories.length > 0) {
-    const firstCat = post.categories[0];
-    if (typeof firstCat === "object" && firstCat !== null) {
-      const name = firstCat.name.toLowerCase();
-      if (name.includes("wordpress")) {
-        categoryLabel = "WordPress";
-        categoryHref = "/blogs/?category=wordpress";
-      } else if (name.includes("ecommerce")) {
-        categoryLabel = "eCommerce";
-        categoryHref = "/blogs/?category=ecommerce";
-      } else if (name.includes("big") || name.includes("commerce")) {
-        categoryLabel = "Big-Commerce";
-        categoryHref = "/blogs/?category=big-commerce";
-      } else if (name.includes("faq")) {
-        categoryLabel = "Faqs";
-        categoryHref = "/blogs/?category=faqs";
-      } else {
-        categoryLabel = "Shopify";
-        categoryHref = "/blogs/?category=shopify";
-      }
-    }
-  }
-
+  const normalizedCat = normalizePayloadBlogCategory(post.categories);
   const normalizedDate = normalizeIsoDateOnly(post.date);
   const displayDate = post.displayDate || formatLongDisplayDate(normalizedDate);
+  const resolvedImageUrl = resolveMediaUrl(featured);
+  const usePlaceholder = normalizedCat.label !== "Faqs" && !resolvedImageUrl;
 
   return {
     title: post.title,
     href: `/blogs/${post.slug}/`,
-    image: resolveMediaUrl(featured) || null,
-    width: resolveMediaWidth(featured) || null,
-    height: resolveMediaHeight(featured) || null,
+    image: resolvedImageUrl || (usePlaceholder ? BLOG_PLACEHOLDER_IMAGE : null),
+    width: resolvedImageUrl
+      ? resolveMediaWidth(featured) || null
+      : usePlaceholder
+        ? BLOG_PLACEHOLDER_IMAGE_WIDTH
+        : null,
+    height: resolvedImageUrl
+      ? resolveMediaHeight(featured) || null
+      : usePlaceholder
+        ? BLOG_PLACEHOLDER_IMAGE_HEIGHT
+        : null,
     date: normalizedDate,
     displayDate,
-    category: categoryLabel,
-    categoryHref,
+    category: normalizedCat.label as BlogArchiveArticle["category"],
+    categoryHref: normalizedCat.href,
     excerpt: post.excerpt || "",
   };
 }
@@ -594,21 +680,17 @@ export function filterPayloadArchivePosts(
 export function adaptPayloadPostToBlogPostDetail(
   post: Post,
   fallbackDetail?: BlogPostDetail,
+  adjacentPosts?: {
+    previous: BlogPostNavigationItem | null;
+    next: BlogPostNavigationItem | null;
+  },
 ): BlogPostDetail {
   const featured = post.featuredImage;
-
-  let categoryName = fallbackDetail?.category || "Shopify";
-  let categoryValue = fallbackDetail?.categoryValue || "shopify";
-  let categoryHref = fallbackDetail?.categoryHref || "/blogs/?category=shopify";
-
-  if (post.categories && post.categories.length > 0) {
-    const firstCat = post.categories[0];
-    if (typeof firstCat === "object" && firstCat !== null) {
-      categoryName = firstCat.name;
-      categoryValue = firstCat.slug;
-      categoryHref = `/blogs/?category=${firstCat.slug}`;
-    }
-  }
+  const normalizedCat = normalizePayloadBlogCategory(post.categories, {
+    label: fallbackDetail?.category,
+    value: fallbackDetail?.categoryValue,
+    href: fallbackDetail?.categoryHref,
+  });
 
   const normalizedDate = normalizeIsoDateOnly(post.date, fallbackDetail?.date || "");
   const displayDate =
@@ -656,8 +738,15 @@ export function adaptPayloadPostToBlogPostDetail(
       ? post.faqs.map((f) => ({ question: f.question, answer: f.answer }))
       : fallbackDetail?.faqs || [];
 
-  const dynamicBefore = adaptPayloadBlocksToBlogBlocks(post.contentBeforeToc as unknown[]);
-  const dynamicAfter = adaptPayloadBlocksToBlogBlocks(post.content as unknown[]);
+  const usedAnchorIds = new Set<string>();
+  const dynamicBefore = adaptPayloadBlocksToBlogBlocks(
+    post.contentBeforeToc as unknown[],
+    usedAnchorIds,
+  );
+  const dynamicAfter = adaptPayloadBlocksToBlogBlocks(
+    post.content as unknown[],
+    usedAnchorIds,
+  );
 
   const rawBefore =
     dynamicBefore.length > 0
@@ -705,10 +794,28 @@ export function adaptPayloadPostToBlogPostDetail(
     }
   }
 
-  const resolvedNav = resolveBlogPostNavigation(post.slug, {
-    previous: fallbackDetail?.previous,
-    next: fallbackDetail?.next,
-  });
+  const resolvedNav = (() => {
+    if (!fallbackDetail) {
+      return adjacentPosts ?? resolveBlogPostNavigation(post.slug);
+    }
+    const baseNav = resolveBlogPostNavigation(post.slug, {
+      previous: fallbackDetail.previous,
+      next: fallbackDetail.next,
+    });
+    if (!adjacentPosts) return baseNav;
+    return {
+      previous:
+        adjacentPosts.previous &&
+        (!canonicalNavOrderMap.has(adjacentPosts.previous.slug) || baseNav.previous === null)
+          ? adjacentPosts.previous
+          : baseNav.previous,
+      next:
+        adjacentPosts.next &&
+        (!canonicalNavOrderMap.has(adjacentPosts.next.slug) || baseNav.next === null)
+          ? adjacentPosts.next
+          : baseNav.next,
+    };
+  })();
 
   return {
     slug: post.slug,
@@ -716,9 +823,9 @@ export function adaptPayloadPostToBlogPostDetail(
     date: normalizedDate,
     displayDate,
     modified,
-    category: categoryName,
-    categoryValue,
-    categoryHref,
+    category: normalizedCat.label,
+    categoryValue: normalizedCat.value,
+    categoryHref: normalizedCat.href,
     featuredImage,
     excerpt: post.excerpt || fallbackDetail?.excerpt || "",
     author,
@@ -743,25 +850,51 @@ export function adaptPayloadPostToBlogPostDetail(
   };
 }
 
-export async function getPayloadAdjacentPosts(
-  currentSlug: string,
-): Promise<{ previous: BlogPostNavigationItem | null; next: BlogPostNavigationItem | null }> {
-  try {
+const getCachedPayloadChronologicalNavList = unstable_cache(
+  async (): Promise<BlogPostNavigationItem[]> => {
     const payload = await getPayload({ config });
     const res = await payload.find({
       collection: "posts",
-      limit: 300,
+      limit: 1000,
       sort: "date",
       overrideAccess: true,
       select: {
         slug: true,
         title: true,
+        date: true,
       },
     });
-    const list = res.docs.map((doc) => ({
-      slug: doc.slug,
-      title: doc.title,
-    }));
+    return res.docs
+      .map((doc) => ({
+        id: Number(doc.id) || 0,
+        slug: doc.slug,
+        title: doc.title,
+        date: normalizeIsoDateOnly(doc.date),
+      }))
+      .sort((a, b) => {
+        const dateDiff = a.date.localeCompare(b.date);
+        if (dateDiff !== 0) return dateDiff;
+        const aCanonical = canonicalNavOrderMap.get(a.slug);
+        const bCanonical = canonicalNavOrderMap.get(b.slug);
+        if (aCanonical !== undefined && bCanonical !== undefined) {
+          return aCanonical - bCanonical;
+        }
+        if (aCanonical !== undefined) return -1;
+        if (bCanonical !== undefined) return 1;
+        if (a.id !== b.id) return a.id - b.id;
+        return a.slug.localeCompare(b.slug);
+      })
+      .map(({ slug, title }) => ({ slug, title }));
+  },
+  ["payload-posts-adjacent-nav"],
+  { tags: ["posts"], revalidate: 3600 },
+);
+
+export async function getPayloadAdjacentPosts(
+  currentSlug: string,
+): Promise<{ previous: BlogPostNavigationItem | null; next: BlogPostNavigationItem | null }> {
+  try {
+    const list = await getCachedPayloadChronologicalNavList();
     return resolveBlogPostNavigation(currentSlug, undefined, list);
   } catch (err) {
     console.warn(`Payload getPayloadAdjacentPosts(${currentSlug}) warning:`, err);

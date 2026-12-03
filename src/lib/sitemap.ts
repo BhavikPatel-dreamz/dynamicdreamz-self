@@ -1,8 +1,10 @@
 import { blogPostIndex } from "@/content/blog-post-details";
 import { caseStudyDetails } from "@/content/case-study-details";
 import { type PageSeoConfig, pageSeoEntries } from "@/data/seo";
+import { normalizeIsoDateOnly } from "@/lib/date";
+import { getPayloadPosts, resolveMediaUrl } from "@/lib/payload";
 import { isSearchIndexingEnabled } from "@/lib/search-indexing";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteMediaUrl, absoluteUrl } from "@/lib/seo";
 
 function escapeXml(unsafe: string): string {
   return unsafe.replace(/[<>&'"]/g, (c) => {
@@ -104,17 +106,57 @@ ${urlsXml}
 </urlset>`;
 }
 
-export function getPostSitemapXml(): string {
+type SitemapPostEntry = {
+  href: string;
+  modified: string;
+  image?: string | null;
+};
+
+async function getMergedSitemapPostEntries(): Promise<SitemapPostEntry[]> {
+  const staticBySlug = new Map(blogPostIndex.map((item) => [item.slug, item]));
+  const payloadPosts = await getPayloadPosts(1000);
+  const mergedEntries: SitemapPostEntry[] = [];
+  const seenSlugs = new Set<string>();
+
+  for (const doc of payloadPosts) {
+    if (!doc.slug) continue;
+    seenSlugs.add(doc.slug);
+    const fallback = staticBySlug.get(doc.slug);
+    const dateFallback = doc.date
+      ? `${normalizeIsoDateOnly(doc.date)}T00:00:00+00:00`
+      : new Date().toISOString();
+    mergedEntries.push({
+      href: `/blogs/${doc.slug}/`,
+      modified: doc.updatedAt || fallback?.modified || dateFallback,
+      image: resolveMediaUrl(doc.featuredImage) || fallback?.image || null,
+    });
+  }
+
+  for (const item of blogPostIndex) {
+    if (seenSlugs.has(item.slug)) continue;
+    mergedEntries.push({
+      href: item.href,
+      modified: item.modified,
+      image: item.image,
+    });
+  }
+
+  return mergedEntries;
+}
+
+export async function getPostSitemapXml(): Promise<string> {
   if (!isSearchIndexingEnabled()) {
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>`;
   }
 
-  const urlsXml = blogPostIndex
+  const entries = await getMergedSitemapPostEntries();
+  const urlsXml = entries
     .map((item) => {
       const loc = escapeXml(absoluteUrl(item.href));
       const lastmod = formatDate(item.modified);
-      const imageXml = item.image
-        ? `\n    <image:image>\n      <image:loc>${escapeXml(absoluteUrl(item.image))}</image:loc>\n    </image:image>`
+      const imageUrl = absoluteMediaUrl(item.image);
+      const imageXml = imageUrl
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(imageUrl)}</image:loc>\n    </image:image>`
         : "";
 
       return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>${imageXml}\n  </url>`;
@@ -127,7 +169,7 @@ ${urlsXml}
 </urlset>`;
 }
 
-export function getSitemapIndexXml(): string {
+export async function getSitemapIndexXml(): Promise<string> {
   if (!isSearchIndexingEnabled()) {
     return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>`;
   }
@@ -153,7 +195,8 @@ export function getSitemapIndexXml(): string {
       ? new Date(Math.max(...caseStudyDates)).toISOString()
       : new Date().toISOString();
 
-  const postDates = blogPostIndex
+  const postEntries = await getMergedSitemapPostEntries();
+  const postDates = postEntries
     .map((b) => new Date(b.modified).getTime())
     .filter((t) => !Number.isNaN(t));
   const maxPostDate =

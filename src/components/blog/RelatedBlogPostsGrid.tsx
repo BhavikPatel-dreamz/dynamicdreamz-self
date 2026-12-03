@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { SplitSectionHeading } from "@/components/ui/split-section-heading";
 import { blogDetailUiCopy } from "@/content/blog-post-details";
+import { BLOG_PLACEHOLDER_IMAGE } from "@/content/blogs";
 import { cn } from "@/lib/class-names";
 
 export type BlogCardItem = {
@@ -21,7 +22,7 @@ export type BlogCardItem = {
 
 type BlogCardProps = {
   item: BlogCardItem;
-  variant: "home" | "resources" | "archive";
+  variant: "home" | "resources" | "archive" | "related";
   isLast?: boolean;
   onCategoryClick?: (
     categoryHref: string,
@@ -40,8 +41,8 @@ export function BlogCard({
   const category = item.category ?? "Shopify";
   const categoryHref = item.categoryHref ?? "/blogs/?category=shopify";
 
-  if (variant === "archive") {
-    if (!item.image || item.category === "Faqs") {
+  if (variant === "archive" || variant === "related") {
+    if (variant === "archive" && (!item.image || item.category === "Faqs")) {
       return (
         <article className="blog-col-274 h-full" data-blogs-card-faq>
           <div className="rounded-[15px] border border-[rgba(110,117,143,0.1)] bg-white p-5 shadow-[2px_2px_4px_0px_rgba(83,83,83,0.05)] transition-all duration-300">
@@ -63,6 +64,8 @@ export function BlogCard({
       );
     }
 
+    const cardImageSrc = item.image || BLOG_PLACEHOLDER_IMAGE;
+
     return (
       <article className="group/archive-card h-full pb-[25px]">
         <div
@@ -72,7 +75,7 @@ export function BlogCard({
           <Link className="relative block w-full pb-[65.226%]" href={item.href}>
             <Image
               className="object-cover object-top"
-              src={item.image}
+              src={cardImageSrc}
               alt={item.title}
               fill
               sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 991px) calc((100vw - 64px) / 2), (max-width: 1399px) calc((100vw - 72px) / 3), 430px"
@@ -198,7 +201,7 @@ export function BlogRelatedSection({ posts }: BlogRelatedSectionProps) {
               key={post.href}
               className="w-1/3 px-3.5 max-[992px]:w-1/2 max-[768px]:w-full"
             >
-              <BlogCard item={post} variant="archive" />
+              <BlogCard item={post} variant="related" />
             </div>
           ))}
         </div>

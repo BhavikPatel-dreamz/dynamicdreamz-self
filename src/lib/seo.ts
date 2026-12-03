@@ -45,6 +45,30 @@ export function absoluteUrl(path = "") {
   return `${siteConfig.url}${slashedPathname}${suffix}`;
 }
 
+/**
+ * Resolves image/media URLs without rewriting external media server hosts
+ * (such as `media.dynamicdreamz.net`) onto `siteConfig.url`, while still
+ * converting site-relative asset paths (e.g. `/assets/...`) into absolute URLs.
+ */
+export function absoluteMediaUrl(path?: string | null): string | null {
+  if (!path) return null;
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    try {
+      const url = new URL(path);
+      const siteHost = new URL(siteConfig.url).hostname.replace(/^www\./, "");
+      const mediaHost = url.hostname.replace(/^www\./, "");
+      if (mediaHost && mediaHost !== siteHost) {
+        return path;
+      }
+    } catch {
+      return path;
+    }
+  }
+
+  return absoluteUrl(path);
+}
+
 export function getBuildDate() {
   const sourceDateEpoch = process.env.SOURCE_DATE_EPOCH;
   if (sourceDateEpoch) {

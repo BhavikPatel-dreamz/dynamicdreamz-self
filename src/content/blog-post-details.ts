@@ -1,6 +1,12 @@
 import blogPostIndexJson from "@/content/blog-posts/index.json";
 import { resolveBlogPostNavigation } from "@/content/blog-post-navigation";
 import { resolveBlogContentTables } from "@/content/blog-table-styles";
+import {
+  BLOG_PLACEHOLDER_IMAGE,
+  BLOG_PLACEHOLDER_IMAGE_HEIGHT,
+  BLOG_PLACEHOLDER_IMAGE_WIDTH,
+  type BlogArchiveArticle,
+} from "@/content/blogs";
 import type { BlogPostDetail } from "@/types/blog-post";
 
 export const blogDetailUiCopy = {
@@ -58,24 +64,71 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPostDetail | 
   };
 }
 
+type RelatedCandidate = {
+  slug?: string;
+  title: string;
+  href: string;
+  image?: string | null;
+  date: string;
+  displayDate: string;
+  category: string;
+  categoryValue?: string;
+  categoryHref: string;
+  width?: number | null;
+  height?: number | null;
+  excerpt?: string;
+};
+
+function resolveRelatedCandidateSlug(candidate: RelatedCandidate): string {
+  return candidate.slug ?? candidate.href.replace(/^\/blogs\/|\/+$/g, "");
+}
+
 export function getRelatedBlogPosts(
   currentPost: { slug: string; category?: string; categoryValue?: string },
   count = 3,
+  archiveArticles?: readonly BlogArchiveArticle[],
 ) {
-  const currentCategory = currentPost.categoryValue ?? currentPost.category?.toLowerCase();
-  const sameCategory = blogPostIndex.filter(
-    (post) =>
-      post.slug !== currentPost.slug &&
-      (post.categoryValue === currentCategory || post.category.toLowerCase() === currentCategory),
-  );
+  const sourcePool: RelatedCandidate[] = [];
+  const seenSourceSlugs = new Set<string>();
+
+  if (archiveArticles && archiveArticles.length > 0) {
+    for (const article of archiveArticles) {
+      const slug = resolveRelatedCandidateSlug(article);
+      if (slug && !seenSourceSlugs.has(slug)) {
+        seenSourceSlugs.add(slug);
+        sourcePool.push(article);
+      }
+    }
+  }
+
+  for (const post of blogPostIndex) {
+    if (!seenSourceSlugs.has(post.slug)) {
+      seenSourceSlugs.add(post.slug);
+      sourcePool.push(post);
+    }
+  }
+
+  const currentCategory = (currentPost.categoryValue ?? currentPost.category ?? "").toLowerCase();
+  const sameCategory = sourcePool.filter((post) => {
+    const postSlug = resolveRelatedCandidateSlug(post);
+    const postCategory = (post.categoryValue ?? post.category).toLowerCase();
+    return (
+      postSlug !== currentPost.slug &&
+      (postCategory === currentCategory || post.category.toLowerCase() === currentCategory)
+    );
+  });
 
   const pool = [...sameCategory];
   if (pool.length < count) {
-    const existingSlugs = new Set([currentPost.slug, ...sameCategory.map((p) => p.slug)]);
-    for (const post of blogPostIndex) {
-      if (!existingSlugs.has(post.slug)) {
+    const existingSlugs = new Set([
+      currentPost.slug,
+      ...sameCategory.map((p) => resolveRelatedCandidateSlug(p)),
+    ]);
+    for (const post of sourcePool) {
+      const postSlug = resolveRelatedCandidateSlug(post);
+      if (!existingSlugs.has(postSlug)) {
         pool.push(post);
-        existingSlugs.add(post.slug);
+        existingSlugs.add(postSlug);
         if (pool.length >= count) break;
       }
     }
@@ -84,13 +137,13 @@ export function getRelatedBlogPosts(
   return pool.slice(0, count).map((post) => ({
     title: post.title,
     href: post.href,
-    image: post.image,
+    image: post.image || BLOG_PLACEHOLDER_IMAGE,
     date: post.date,
     displayDate: post.displayDate,
     category: post.category,
     categoryHref: post.categoryHref,
-    width: post.width,
-    height: post.height,
-    excerpt: post.excerpt,
+    width: post.image ? (post.width ?? 1200) : BLOG_PLACEHOLDER_IMAGE_WIDTH,
+    height: post.image ? (post.height ?? 630) : BLOG_PLACEHOLDER_IMAGE_HEIGHT,
+    excerpt: post.excerpt ?? "",
   }));
 }

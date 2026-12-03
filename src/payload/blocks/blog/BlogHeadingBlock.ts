@@ -20,6 +20,13 @@ export const BlogHeadingBlock: Block = {
       required: true,
     },
     { name: "text", type: "text", required: true },
-    { name: "anchorId", type: "text" },
+    {
+      name: "anchorId",
+      type: "text",
+      admin: {
+        description:
+          "Optional heading anchor ID (without #) matching Table of Contents links. Auto-generated from heading text if left blank.",
+      },
+    },
   ],
 };

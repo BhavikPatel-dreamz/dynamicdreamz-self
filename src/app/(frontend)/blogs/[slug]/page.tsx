@@ -9,6 +9,8 @@ import { createPageMetadata, type PageSeoConfig } from "@/data/seo";
 import { toIsoUtcTimestamp } from "@/lib/date";
 import {
   adaptPayloadPostToBlogPostDetail,
+  getPayloadAdjacentPosts,
+  getPayloadBlogArchiveArticles,
   getPayloadPostBySlug,
 } from "@/lib/payload";
 import { createBlogPostDetailPageSchema, serializeJsonLd } from "@/lib/schema";
@@ -72,16 +74,27 @@ export async function generateMetadata({ params }: BlogRouteProps): Promise<Meta
 export default async function BlogRoute({ params }: BlogRouteProps) {
   const { slug } = await params;
   const draft = await draftMode();
-  const rawPayloadPost = await getPayloadPostBySlug(slug, { preview: draft.isEnabled });
-  const fallbackPost = await getBlogPostBySlug(slug);
+  const [rawPayloadPost, fallbackPost] = await Promise.all([
+    getPayloadPostBySlug(slug, { preview: draft.isEnabled }),
+    getBlogPostBySlug(slug),
+  ]);
+
+  if (!rawPayloadPost && !fallbackPost) notFound();
+
+  const [adjacentPosts, payloadArchiveArticles] = await Promise.all([
+    rawPayloadPost ? getPayloadAdjacentPosts(slug) : Promise.resolve(undefined),
+    getPayloadBlogArchiveArticles(),
+  ]);
 
   const post = rawPayloadPost
-    ? adaptPayloadPostToBlogPostDetail(rawPayloadPost, fallbackPost)
-    : fallbackPost;
+    ? adaptPayloadPostToBlogPostDetail(rawPayloadPost, fallbackPost, adjacentPosts)
+    : fallbackPost!;
 
-  if (!post) notFound();
-
-  const relatedPosts = getRelatedBlogPosts(post);
+  const relatedPosts = getRelatedBlogPosts(
+    post,
+    3,
+    payloadArchiveArticles.length > 0 ? payloadArchiveArticles : undefined,
+  );
 
   return (
     <main id="main-content" data-page="blog-detail">

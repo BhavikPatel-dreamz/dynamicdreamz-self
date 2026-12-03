@@ -64,7 +64,7 @@ export function ShopifyB2BSmartB2BSection({
                     <span>{content.eyebrow}</span>
                   </Eyebrow>
                 ) : null}
-                <h2 className="mb-2.5 font-montreal-medium text-[35px] font-normal leading-[1.4] text-ink max-[992px]:text-[30px] max-[768px]:text-2xl max-[768px]:leading-[1.3]">
+                <h2 className="mb-2.5 font-montreal-medium text-[35px] font-normal leading-[1.4] text-ink max-[1200px]:text-[30px] max-[768px]:text-2xl max-[768px]:leading-[1.3]">
                   {formatBrText(content.heading)}
                 </h2>
               </div>

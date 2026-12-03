@@ -260,7 +260,7 @@ import {
 import { companyFacts } from "@/data/company";
 import { pageSeo, type PageSeoConfig } from "@/data/seo";
 import { siteConfig } from "@/data/site";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteMediaUrl, absoluteUrl } from "@/lib/seo";
 import type { CaseStudyDetail, CaseStudyItem } from "@/types/case-study";
 import type { BlogPostDetail } from "@/types/blog-post";
 
@@ -3092,7 +3092,7 @@ export function createBlogPostDetailPageSchema(post: BlogPostDetail) {
   const imageId = `${pageUrl}#primaryimage`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const hasImage = Boolean(post.featuredImage);
-  const imageUrl = post.featuredImage ? absoluteUrl(post.featuredImage.src) : null;
+  const imageUrl = post.featuredImage ? absoluteMediaUrl(post.featuredImage.src) : null;
   const authorId = `${siteConfig.url}#author-${post.author?.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "dynamic-dreamz"}`;
   const publishedTimestamp = toIsoUtcTimestamp(post.date);
   const graph: Record<string, unknown>[] = [
