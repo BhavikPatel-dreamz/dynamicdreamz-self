@@ -206,7 +206,7 @@ export const webDesignPortfolio = {
     height: 44,
   },
   ctaLabel: "View our work",
-  ctaHref: "/portfolio/",
+  ctaHref: "/our-work/",
   items: [
     {
       name: "Brilliant Pet",

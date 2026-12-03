@@ -434,18 +434,6 @@ export const shopifyB2bCaseStudies = {
     "These projects show different types of B2B requirements — from Shopify Plus with ERP middleware to professional pricing tiers, medical procurement workflows and technical B2B storefronts.",
   items: [
     {
-      technology: "Shopify / Shopify Plus",
-      industry: "Manufacturing",
-      title: "E2IP Technologies: B2B Shopify Trade Theme Store with Persistent ‘Buy Product’ Header",
-      description:
-        "See how Dynamic Dreamz created a B2B Shopify storefront for E2IP Technologies with a customized Trade theme and streamlined product purchasing.",
-      tags: ["B2B Ecommerce", "Trade Theme Customization"],
-      href: "/case-studies/e2ip-technologies/",
-      image: "/assets/case-studies/e2ip-technologies.webp",
-      imageAlt: "E2IP Technologies: B2B Shopify Trade Theme Store with Persistent ‘Buy Product’ Header",
-      ctaLabel: "View Case study",
-    },
-    {
       technology: "Shopify Custom Apps & Integrations",
       industry: "Health & Nutrition",
       title: "Essential Whitening: Custom Shopify 2.0 Store with B2B Pricing Tiers for Dental Professionals",
