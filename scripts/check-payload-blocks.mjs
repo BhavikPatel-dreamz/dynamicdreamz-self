@@ -122,6 +122,7 @@ function runCheck() {
         "'avatarSrc'",
         '"videoPosterSrc"',
         "'videoPosterSrc'",
+        ...(fieldName === "jobDescriptionPdf" ? ['"jobDescription"', "'jobDescription'"] : []),
       ];
 
       const hasFallback = possibleFallbacks.some((fb) => content.includes(fb));
@@ -230,7 +231,7 @@ function runCheck() {
     { slug: "b2b-smart-b2b", mediaFields: ["image"] },
     { slug: "book-discovery-call", mediaFields: ["image"] },
     { slug: "brand-partners", mediaFields: ["logo"] },
-    { slug: "career-opportunities", mediaFields: ["icon"] },
+    { slug: "career-opportunities", mediaFields: ["icon", "jobDescriptionPdf"] },
     { slug: "cro-barriers", mediaFields: ["icon"] },
     { slug: "cro-engagement", mediaFields: ["icon"] },
     { slug: "cro-process", mediaFields: ["icon"] },

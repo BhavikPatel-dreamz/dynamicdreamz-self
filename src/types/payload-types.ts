@@ -2161,7 +2161,14 @@ export interface Page {
                   iconSrc?: string | null;
                   iconAlt?: string | null;
                   summary: string;
-                  jobDescription: string;
+                  /**
+                   * Upload a job description PDF directly in CMS (takes priority over the fallback path below).
+                   */
+                  jobDescriptionPdf?: (number | null) | Document;
+                  /**
+                   * Optional local fallback path (e.g. /assets/career/jobs/role.pdf) used when no PDF is uploaded above.
+                   */
+                  jobDescription?: string | null;
                   id?: string | null;
                 }[]
               | null;
@@ -5564,6 +5571,7 @@ export interface PagesSelect<T extends boolean = true> {
                     iconSrc?: T;
                     iconAlt?: T;
                     summary?: T;
+                    jobDescriptionPdf?: T;
                     jobDescription?: T;
                     id?: T;
                   };

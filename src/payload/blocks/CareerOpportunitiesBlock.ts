@@ -76,7 +76,42 @@ export const CareerOpportunitiesBlock: Block = {
         },
         { name: "iconAlt", type: "text", label: "Icon Alt Text" },
         { name: "summary", type: "textarea", required: true, label: "Role Summary (JSON-LD)" },
-        { name: "jobDescription", type: "text", required: true, label: "Job Description PDF Path" },
+        {
+          name: "jobDescriptionPdf",
+          type: "upload",
+          relationTo: "documents",
+          label: "Job Description PDF (Upload)",
+          filterOptions: {
+            mimeType: {
+              equals: "application/pdf",
+            },
+          },
+          admin: {
+            description:
+              "Upload a job description PDF directly in CMS (takes priority over the fallback path below).",
+          },
+        },
+        {
+          name: "jobDescription",
+          type: "text",
+          required: false,
+          label: "Static Job Description PDF Fallback Path",
+          admin: {
+            description:
+              "Optional local fallback path (e.g. /assets/career/jobs/role.pdf) used when no PDF is uploaded above.",
+          },
+          validate: (
+            val: unknown,
+            { siblingData }: { siblingData?: Record<string, unknown> },
+          ) => {
+            const hasString = typeof val === "string" && val.trim().length > 0;
+            const hasUpload = Boolean(siblingData?.jobDescriptionPdf);
+            if (!hasString && !hasUpload) {
+              return "Upload a Job Description PDF or provide a static fallback path.";
+            }
+            return true;
+          },
+        },
       ],
     },
   ],

@@ -179,6 +179,7 @@ export function SplitSectionHeading({
               {formatBrText(
                 preserveBreaks ? paragraph : removeBreakTags(paragraph),
                 "max-[1200px]:hidden",
+                "text-[#252c15] underline hover:text-[#ad5151]"
               )}
             </p>
           ))}

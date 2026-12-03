@@ -1323,7 +1323,8 @@ export interface BlockCareerOpportunities {
     iconSrc?: string;
     iconAlt?: string;
     summary: string;
-    jobDescription: string;
+    jobDescriptionPdf?: CmsMedia | null;
+    jobDescription?: string;
   }[];
 }
 
@@ -5215,7 +5216,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               icon: resolveMediaUrl(j.icon) || j.iconSrc || "",
               iconAlt: j.iconAlt || undefined,
               summary: j.summary,
-              jobDescription: j.jobDescription,
+              jobDescription: resolveMediaUrl(j.jobDescriptionPdf) || j.jobDescription || "",
             }));
 
             return (

@@ -34,15 +34,19 @@ export function CareerJobCard({ job, location }: CareerJobCardProps) {
             src={job.icon}
             width={36}
           />
-          <a
-            aria-label={`View the ${job.title} job description (PDF)`}
-            className="text-ink transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red"
-            href={job.jobDescription}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {job.title}
-          </a>
+          {job.jobDescription ? (
+            <a
+              aria-label={`View the ${job.title} job description (PDF)`}
+              className="text-ink transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red"
+              href={job.jobDescription}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {job.title}
+            </a>
+          ) : (
+            <span>{job.title}</span>
+          )}
         </h3>
       </div>
 
