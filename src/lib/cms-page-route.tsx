@@ -7,6 +7,7 @@ import { RefreshRouteOnSave } from "@/components/preview";
 import { siteConfig } from "@/data/site";
 import { getPayloadAdaptedTestimonials, getPayloadPageBySlug } from "@/lib/payload";
 import { createModularPageSchema, serializeJsonLd } from "@/lib/schema";
+import { resolveSearchRobots } from "@/lib/search-indexing";
 import { absoluteUrl } from "@/lib/seo";
 import { getServicePageEntry } from "@/lib/service-pages-registry";
 
@@ -71,9 +72,9 @@ export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadat
       alternates: {
         canonical,
       },
-      robots: page.seo?.preventIndexing
-        ? { index: false, follow: false }
-        : { index: true, follow: true },
+      robots: resolveSearchRobots(
+        page.seo?.preventIndexing ? { index: false, follow: false } : undefined,
+      ),
       openGraph: {
         title,
         description,

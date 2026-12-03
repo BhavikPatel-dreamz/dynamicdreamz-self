@@ -10,6 +10,7 @@ import {
 import { pageMetadata } from "@/data/seo";
 import { getPayloadBlogArchiveArticles } from "@/lib/payload";
 import { createBlogsPageSchema, serializeJsonLd } from "@/lib/schema";
+import { resolveSearchRobots } from "@/lib/search-indexing";
 import { absoluteUrl } from "@/lib/seo";
 
 type BlogsRouteProps = {
@@ -57,9 +58,9 @@ export async function generateMetadata({ searchParams }: BlogsRouteProps): Promi
     alternates: {
       canonical: absoluteUrl(canonicalPath),
     },
-    robots: search
-      ? { index: false, follow: true }
-      : { index: true, follow: true },
+    robots: resolveSearchRobots(
+      search ? { index: false, follow: true } : base.robots,
+    ),
   };
 }
 

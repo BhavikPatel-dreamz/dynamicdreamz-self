@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { siteConfig } from "@/data/site";
-import { blockedSearchRobots, isSearchIndexingEnabled } from "@/lib/search-indexing";
+import { resolveSearchRobots } from "@/lib/search-indexing";
 import { absoluteUrl } from "@/lib/seo";
 
 type OpenGraphType = "website" | "article";
@@ -29,18 +29,6 @@ export type PageSeoConfig = {
   robots?: Metadata["robots"];
 };
 
-const indexableRobots: Metadata["robots"] = {
-  index: true,
-  follow: true,
-  googleBot: {
-    index: true,
-    follow: true,
-    "max-image-preview": "large",
-    "max-snippet": -1,
-    "max-video-preview": -1,
-  },
-};
-
 export const rootMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -60,7 +48,7 @@ export const rootMetadata: Metadata = {
   verification: {
     google: "9HXcEYDK16thq7UBFdMPjzvGI4CrmknyeNJCv66f1c8",
   },
-  robots: isSearchIndexingEnabled() ? indexableRobots : blockedSearchRobots,
+  robots: resolveSearchRobots(),
 };
 
 export const notFoundMetadata: Metadata = {
@@ -4200,7 +4188,7 @@ export function createPageMetadata(page: PageSeoConfig): Metadata {
       description: socialDescription,
       images: [page.image.path],
     },
-    robots: isSearchIndexingEnabled() ? (page.robots ?? indexableRobots) : blockedSearchRobots,
+    robots: resolveSearchRobots(page.robots),
   };
 }
 
