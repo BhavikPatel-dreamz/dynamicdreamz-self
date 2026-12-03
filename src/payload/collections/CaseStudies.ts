@@ -423,8 +423,8 @@ export const CaseStudies: CollectionConfig = {
                     cleaned = cleaned.replace(/^https?:\/\/[^/]+/i, "") || "/case-studies/";
                   }
                 }
-                const normalized = cleaned.startsWith("/") ? cleaned : `/${cleaned}/`;
-                return normalized === "/" ? "/" : normalized.endsWith("/") ? normalized : `${normalized}/`;
+                const normalized = cleaned.replace(/^\/+|\/+$/g, "");
+                return normalized ? `/${normalized}/` : "/";
               },
             ],
           },

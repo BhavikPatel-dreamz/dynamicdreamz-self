@@ -147,8 +147,8 @@ export const Posts: CollectionConfig = {
                     cleaned = cleaned.replace(/^https?:\/\/[^/]+/i, "") || "/blogs/";
                   }
                 }
-                const normalized = cleaned.startsWith("/") ? cleaned : `/${cleaned}/`;
-                return normalized === "/" ? "/" : normalized.endsWith("/") ? normalized : `${normalized}/`;
+                const normalized = cleaned.replace(/^\/+|\/+$/g, "");
+                return normalized ? `/${normalized}/` : "/";
               },
             ],
           },

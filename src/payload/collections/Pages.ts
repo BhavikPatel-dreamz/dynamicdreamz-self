@@ -87,7 +87,14 @@ import {
   validatePageSlug,
 } from "@/lib/page-slug";
 import { previewDraftPath } from "@/lib/preview-url";
-import { safeRevalidatePath } from "@/lib/revalidate";
+import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
+
+function revalidatePageSitemaps(): void {
+  safeRevalidatePath("/page-sitemap.xml");
+  safeRevalidatePath("/sitemap_index.xml");
+  safeRevalidatePath("/sitemap.xml");
+  safeRevalidateTag("pages");
+}
 
 export const Pages: CollectionConfig = {
   slug: "pages",
@@ -138,12 +145,16 @@ export const Pages: CollectionConfig = {
         ) {
           safeRevalidatePath(formatPageRoutePath(previousDoc.slug));
         }
+        revalidatePageSitemaps();
       },
     ],
     afterDelete: [
       ({ doc }) => {
-        if (doc?.slug && doc?._status === "published") {
-          safeRevalidatePath(formatPageRoutePath(doc.slug));
+        if (doc?._status === "published") {
+          if (doc?.slug) {
+            safeRevalidatePath(formatPageRoutePath(doc.slug));
+          }
+          revalidatePageSitemaps();
         }
       },
     ],

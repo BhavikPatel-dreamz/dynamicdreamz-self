@@ -9,8 +9,40 @@ import { formatPageRoutePath } from "@/lib/page-slug";
 import { getPayloadAdaptedTestimonials, getPayloadPageBySlug } from "@/lib/payload";
 import { createModularPageSchema, serializeJsonLd } from "@/lib/schema";
 import { resolveSearchRobots } from "@/lib/search-indexing";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteMediaUrl, absoluteUrl } from "@/lib/seo";
 import { getServicePageEntry } from "@/lib/service-pages-registry";
+
+const DEFAULT_PAGE_OG_IMAGE = "/assets/og/dynamic-dreamz-company.png";
+
+function extractOpenGraphImageUrl(
+  images: NonNullable<Metadata["openGraph"]>["images"],
+): string | undefined {
+  if (!images) return undefined;
+  const first = Array.isArray(images) ? images[0] : images;
+  if (!first) return undefined;
+  if (typeof first === "string") return first;
+  if (first instanceof URL) return first.toString();
+  if (typeof first === "object" && "url" in first && first.url) {
+    return typeof first.url === "string" ? first.url : first.url.toString();
+  }
+  return undefined;
+}
+
+function resolveCmsMetaImageUrl(
+  page: PageData | null | undefined,
+  serviceEntry: ReturnType<typeof getServicePageEntry>,
+): string {
+  const cmsImageUrl =
+    typeof page?.seo?.metaImage === "string"
+      ? page.seo.metaImage
+      : page?.seo?.metaImage?.url;
+  const rawImageUrl =
+    cmsImageUrl ||
+    extractOpenGraphImageUrl(serviceEntry?.metadata?.openGraph?.images) ||
+    DEFAULT_PAGE_OG_IMAGE;
+
+  return absoluteMediaUrl(rawImageUrl) ?? absoluteUrl(DEFAULT_PAGE_OG_IMAGE);
+}
 
 interface PageData {
   title?: string;
@@ -59,10 +91,7 @@ export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadat
       `${page.title || "Page"} - Professional web and ecommerce solutions by Dynamic Dreamz.`;
     const canonicalPath = normalizePagePath(page.seo?.canonicalUrl, pageSlug);
     const canonical = absoluteUrl(canonicalPath);
-    const metaImageUrl =
-      typeof page.seo?.metaImage === "string"
-        ? page.seo.metaImage
-        : page.seo?.metaImage?.url;
+    const metaImageUrl = resolveCmsMetaImageUrl(page, serviceEntry);
 
     return {
       title: { absolute: title },
@@ -79,20 +108,18 @@ export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadat
         url: canonical,
         siteName: siteConfig.name,
         type: "website",
-        images: metaImageUrl
-          ? [
-              {
-                url: metaImageUrl,
-                alt: title,
-              },
-            ]
-          : undefined,
+        images: [
+          {
+            url: metaImageUrl,
+            alt: title,
+          },
+        ],
       },
       twitter: {
         card: "summary_large_image",
         title,
         description,
-        images: metaImageUrl ? [metaImageUrl] : undefined,
+        images: [metaImageUrl],
       },
     };
   }
@@ -133,10 +160,7 @@ export async function CmsPageRouteView({ pageSlug }: { pageSlug: string }) {
       page?.seo?.metaDescription ||
       `${page?.title || "Page"} - Professional web and ecommerce solutions by Dynamic Dreamz.`;
     const canonicalPath = normalizePagePath(page?.seo?.canonicalUrl, pageSlug);
-    const metaImageUrl =
-      typeof page?.seo?.metaImage === "string"
-        ? page.seo.metaImage
-        : page?.seo?.metaImage?.url;
+    const metaImageUrl = resolveCmsMetaImageUrl(page, serviceEntry);
     const baseSchema = serviceEntry ? serviceEntry.getSchema() : undefined;
 
     return (

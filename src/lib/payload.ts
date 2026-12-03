@@ -239,6 +239,37 @@ export async function getPayloadPosts(limit = 1000) {
   }
 }
 
+const getCachedPayloadPublishedPages = unstable_cache(
+  async (limit: number) => {
+    const payload = await getPayload({ config });
+    const res = await payload.find({
+      collection: "pages",
+      limit,
+      draft: false,
+      where: { _status: { equals: "published" } },
+      depth: 1,
+      select: {
+        title: true,
+        slug: true,
+        updatedAt: true,
+        seo: true,
+      },
+    });
+    return res.docs;
+  },
+  ["payload-published-pages-sitemap"],
+  { tags: ["pages"], revalidate: 3600 },
+);
+
+export async function getPayloadPublishedPages(limit = 1000) {
+  try {
+    return await getCachedPayloadPublishedPages(limit);
+  } catch (err) {
+    console.warn("Payload getPayloadPublishedPages warning:", err);
+    return [];
+  }
+}
+
 const getCachedPayloadBlogArchiveArticles = unstable_cache(
   async (limit: number): Promise<BlogArchiveArticle[]> => {
     const payload = await getPayload({ config });

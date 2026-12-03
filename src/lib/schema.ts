@@ -6575,7 +6575,7 @@ export function createModularPageSchema({
           ? {
               ...(currentPrimaryImage ?? { "@type": "ImageObject" }),
               "@type": "ImageObject",
-              url: absoluteUrl(metaImageUrl),
+              url: absoluteMediaUrl(metaImageUrl) ?? absoluteUrl(metaImageUrl),
             }
           : currentPrimaryImage;
 
@@ -6708,7 +6708,7 @@ export function createModularPageSchema({
         ? {
             primaryImageOfPage: {
               "@type": "ImageObject",
-              url: absoluteUrl(metaImageUrl),
+              url: absoluteMediaUrl(metaImageUrl) ?? absoluteUrl(metaImageUrl),
             },
           }
         : {}),

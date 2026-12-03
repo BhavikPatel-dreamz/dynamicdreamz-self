@@ -2,7 +2,8 @@ import { blogPostIndex } from "@/content/blog-post-details";
 import { caseStudyDetails } from "@/content/case-study-details";
 import { type PageSeoConfig, pageSeoEntries } from "@/data/seo";
 import { normalizeIsoDateOnly } from "@/lib/date";
-import { getPayloadPosts, resolveMediaUrl } from "@/lib/payload";
+import { formatPageRoutePath } from "@/lib/page-slug";
+import { getPayloadPosts, getPayloadPublishedPages, resolveMediaUrl } from "@/lib/payload";
 import { isSearchIndexingEnabled } from "@/lib/search-indexing";
 import { absoluteMediaUrl, absoluteUrl } from "@/lib/seo";
 
@@ -41,36 +42,90 @@ export function xmlResponse(xml: string): Response {
   });
 }
 
-export function getPageSitemapXml(): string {
-  if (!isSearchIndexingEnabled()) {
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>`;
+interface SitemapPageEntry {
+  path: string;
+  lastmod: string;
+  image?: string | null;
+}
+
+async function getMergedSitemapPageEntries(): Promise<SitemapPageEntry[]> {
+  const entriesByPath = new Map<string, SitemapPageEntry>();
+
+  for (const page of pageSeoEntries as PageSeoConfig[]) {
+    const isNoIndex =
+      typeof page.robots === "object" &&
+      page.robots !== null &&
+      "index" in page.robots &&
+      page.robots.index === false;
+    if (isNoIndex) continue;
+
+    entriesByPath.set(page.path, {
+      path: page.path,
+      lastmod: page.modifiedTime,
+      image: page.image?.path ?? null,
+    });
   }
 
-  const eligiblePages = pageSeoEntries.filter((page: PageSeoConfig) => {
-    if (!page.robots) return true;
-    if (typeof page.robots === "object" && "index" in page.robots && page.robots.index === false) {
-      return false;
-    }
-    return true;
-  });
+  const payloadPages = await getPayloadPublishedPages();
+  for (const doc of payloadPages) {
+    if (!doc || typeof doc.slug !== "string" || !doc.slug.trim()) continue;
+    const path = formatPageRoutePath(doc.slug);
 
+    if (doc.seo?.preventIndexing) {
+      entriesByPath.delete(path);
+      continue;
+    }
+
+    const existing = entriesByPath.get(path);
+    const cmsImage = resolveMediaUrl(doc.seo?.metaImage, "") || null;
+    const docUpdatedAt =
+      typeof doc.updatedAt === "string" && doc.updatedAt
+        ? doc.updatedAt
+        : existing?.lastmod || new Date().toISOString();
+
+    const existingTs = existing?.lastmod ? new Date(existing.lastmod).getTime() : Number.NaN;
+    const docTs = new Date(docUpdatedAt).getTime();
+    const lastmod =
+      !Number.isNaN(existingTs) && (Number.isNaN(docTs) || existingTs > docTs)
+        ? (existing?.lastmod ?? docUpdatedAt)
+        : docUpdatedAt;
+
+    entriesByPath.set(path, {
+      path,
+      lastmod,
+      image: cmsImage || existing?.image || null,
+    });
+  }
+
+  const eligiblePages = Array.from(entriesByPath.values());
   eligiblePages.sort((a, b) => {
     if (a.path === "/" || a.path === "") return -1;
     if (b.path === "/" || b.path === "") return 1;
     return a.path.localeCompare(b.path);
   });
 
+  return eligiblePages;
+}
+
+export async function getPageSitemapXml(): Promise<string> {
+  if (!isSearchIndexingEnabled()) {
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>`;
+  }
+
+  const eligiblePages = await getMergedSitemapPageEntries();
+
   const urlsXml = eligiblePages
     .map((page) => {
       const loc = escapeXml(absoluteUrl(page.path));
-      const lastmod = formatDate(page.modifiedTime);
+      const lastmod = formatDate(page.lastmod);
       const hasSpecificImage =
-        page.image?.path &&
-        page.image.path !== "/assets/og/dynamic-dreamz-company.png" &&
-        page.image.path !== "/assets/og/homepage.png";
+        Boolean(page.image) &&
+        page.image !== "/assets/og/dynamic-dreamz-company.png" &&
+        page.image !== "/assets/og/homepage.png";
+      const imageLoc = hasSpecificImage ? absoluteMediaUrl(page.image) : null;
 
-      const imageXml = hasSpecificImage
-        ? `\n    <image:image>\n      <image:loc>${escapeXml(absoluteUrl(page.image.path))}</image:loc>\n    </image:image>`
+      const imageXml = imageLoc
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(imageLoc)}</image:loc>\n    </image:image>`
         : "";
 
       return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>${imageXml}\n  </url>`;
@@ -174,13 +229,9 @@ export async function getSitemapIndexXml(): Promise<string> {
     return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>`;
   }
 
-  const pageDates = pageSeoEntries
-    .filter(
-      (p) =>
-        !p.robots ||
-        !(typeof p.robots === "object" && "index" in p.robots && p.robots.index === false),
-    )
-    .map((p) => new Date(p.modifiedTime).getTime())
+  const mergedPages = await getMergedSitemapPageEntries();
+  const pageDates = mergedPages
+    .map((p) => new Date(p.lastmod).getTime())
     .filter((t) => !Number.isNaN(t));
   const maxPageDate =
     pageDates.length > 0
