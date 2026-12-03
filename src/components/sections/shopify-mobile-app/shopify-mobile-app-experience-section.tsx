@@ -88,7 +88,7 @@ export function ShopifyMobileAppExperienceSection({
                       >
                         <svg
                           aria-hidden="true"
-                          className="absolute left-0 top-0.5 size-[18px] shrink-0"
+                          className="absolute left-0 top-0 size-[18px] shrink-0"
                           viewBox="0 0 22 22"
                           fill="none"
                         >

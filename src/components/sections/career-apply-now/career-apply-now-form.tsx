@@ -29,7 +29,7 @@ function FieldLabel({
       className="mb-4 block text-lg font-semibold leading-[26.19px] text-[#090909] max-[1200px]:mb-2.5 max-[992px]:text-base max-[992px]:leading-normal"
     >
       {children}
-      {required ? <em className="ml-1 not-italic text-[#d92128]">*</em> : null}
+      {required ? <em className="not-italic text-[#d92128]">*</em> : null}
     </label>
   );
 }
@@ -251,7 +251,7 @@ export function CareerApplyNowForm() {
               aria-invalid={Boolean(activeErrors.EnterYourName || activeErrors.name)}
               maxLength={400}
               placeholder={careerApplyFormCopy.placeholders.name}
-              className="h-[49px] w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-[rgba(254,254,254,0.93)] px-4 text-base font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
+              className="h-[49px] w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-white px-4 py-3 text-base leading-[23px] font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
               onChange={() => {
                 clearFieldError("EnterYourName");
                 clearFieldError("name");
@@ -280,7 +280,7 @@ export function CareerApplyNowForm() {
               aria-invalid={Boolean(activeErrors.email || activeErrors.Email)}
               maxLength={400}
               placeholder={careerApplyFormCopy.placeholders.email}
-              className="h-[49px] w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-[rgba(254,254,254,0.93)] px-4 text-base font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
+              className="h-[49px] w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-white px-4 py-3 text-base leading-[23px] font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
               onChange={() => {
                 clearFieldError("email");
                 clearFieldError("Email");
@@ -321,7 +321,7 @@ export function CareerApplyNowForm() {
               type="text"
               maxLength={400}
               placeholder={careerApplyFormCopy.placeholders.experience}
-              className="h-[49px] w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-[rgba(254,254,254,0.93)] px-4 text-base font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
+              className="h-[49px] w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-white px-4 py-3 text-base leading-[23px] font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
             />
           </div>
         </div>
@@ -337,7 +337,7 @@ export function CareerApplyNowForm() {
               rows={10}
               maxLength={2000}
               placeholder={careerApplyFormCopy.placeholders.message}
-              className="h-[136px] w-full resize-none rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-[rgba(254,254,254,0.93)] px-4 py-3 text-base font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm"
+              className="block h-[136px] w-full resize-none rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-white px-4 py-3 text-base leading-[23px] font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm"
             />
           </div>
         </div>
@@ -360,7 +360,7 @@ export function CareerApplyNowForm() {
                 />
                 <label
                   htmlFor="file-upload"
-                  className="inline-block cursor-pointer rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-[url('/assets/career/icons/upload-icon.svg')] bg-[position:6px_center] bg-no-repeat py-5 pr-5 pl-20 text-base font-medium leading-[23.28px] text-[#090909] transition-colors hover:border-[#090909] max-[992px]:py-4 max-[992px]:pl-16 max-[992px]:text-sm"
+                  className="inline-block cursor-pointer rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-[url('/assets/career/icons/upload-icon.svg')] bg-[position:6px_center] bg-[length:52px] bg-no-repeat py-5 pr-5 pl-20 text-base font-medium leading-[23.28px] text-[#090909] transition-colors hover:border-[#090909] max-[992px]:py-4 max-[992px]:pl-16 max-[992px]:text-sm"
                 >
                   {careerApplyFormCopy.upload.button}
                 </label>
@@ -369,7 +369,7 @@ export function CareerApplyNowForm() {
                 </span>
               </div>
               <div className="no_file mt-[5px] text-xs font-medium leading-[17.46px] text-[#090909]">
-                <p ref={fileNameRef} className="m-0">
+                <p ref={fileNameRef} className="m-0 leading-[17.46px]">
                   {careerApplyFormCopy.upload.noFileChosen}
                 </p>
               </div>
@@ -388,7 +388,7 @@ export function CareerApplyNowForm() {
               type="submit"
               variant="primary"
               disabled={isPending}
-              className="cursor-pointer px-8 text-center disabled:cursor-wait disabled:opacity-70"
+              className="cursor-pointer px-8 text-center disabled:cursor-wait disabled:opacity-70 max-[768px]:w-full"
             >
               {isPending
                 ? careerApplyFormCopy.submitting

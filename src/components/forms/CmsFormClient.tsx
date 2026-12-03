@@ -4,7 +4,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { SmartLink } from "@/components/ui/smart-link";
-import { cmsFormCopy } from "@/content/forms";
+import { careerApplyFormCopy, cmsFormCopy } from "@/content/forms";
 import { countrySelectOptions } from "@/data/countries";
 import { ATTRIBUTION_FIELDS, resolveAttributionMap } from "@/lib/attribution";
 import type { Form as PayloadForm } from "@/types/payload-types";
@@ -16,6 +16,7 @@ export type CmsFormClientProps = {
   form: PayloadForm | number | string | null | undefined;
   className?: string;
   footerNote?: React.ReactNode;
+  variant?: "default" | "career";
   onSuccess?: () => void;
 };
 
@@ -106,8 +107,10 @@ export function CmsFormClient({
   form,
   className = "",
   footerNote,
+  variant = "default",
   onSuccess,
 }: CmsFormClientProps) {
+  const isCareer = variant === "career";
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const reactId = useId();
@@ -452,19 +455,36 @@ export function CmsFormClient({
 
           const fieldWidth = (field as any).width || 100;
           const isHalfWidth = fieldWidth <= 50 && field.blockType !== "textarea";
+          const fieldMarginClass = isCareer ? "mb-7 max-[992px]:mb-5" : "mb-4";
           const colClass = isHalfWidth
-            ? "mb-4 w-1/2 px-[7px] max-[768px]:w-full max-[768px]:px-0"
-            : "mb-4 w-full px-[7px] max-[768px]:px-0";
+            ? `${fieldMarginClass} w-1/2 px-[7px] max-[768px]:w-full max-[768px]:px-0`
+            : `${fieldMarginClass} w-full px-[7px] max-[768px]:px-0`;
 
           const fieldId = `${reactId}-${(field as any).name}-${index}`;
           const isRequired = Boolean((field as any).required);
           const fieldLabel = (field as any).label || (field as any).name;
+          const fieldName = (field as any).name as string;
+          const careerPlaceholder = isCareer
+            ? careerApplyFormCopy.placeholders[
+                fieldName as keyof typeof careerApplyFormCopy.placeholders
+              ]
+            : undefined;
           const fieldPlaceholder =
             (field as any).placeholder ||
+            careerPlaceholder ||
             cmsFormCopy.placeholders[
-            (field as any).name as keyof typeof cmsFormCopy.placeholders
+              fieldName as keyof typeof cmsFormCopy.placeholders
             ] ||
             "";
+          const uploadButtonLabel = isCareer
+            ? careerApplyFormCopy.upload.button
+            : cmsFormCopy.uploadButton;
+          const uploadHelpText = isCareer
+            ? careerApplyFormCopy.upload.helpText
+            : cmsFormCopy.uploadHelpText;
+          const uploadNoFileText = isCareer
+            ? careerApplyFormCopy.upload.noFileChosen
+            : cmsFormCopy.uploadNoFileChosen;
 
           return (
             <div key={field.id || index} className={colClass}>
@@ -494,11 +514,21 @@ export function CmsFormClient({
                 <>
                   <label
                     htmlFor={fieldId}
-                    className="mb-2.5 block text-base leading-normal font-semibold text-[#090909] max-[992px]:text-sm"
+                    className={
+                      isCareer
+                        ? "mb-4 block text-lg font-semibold leading-[26.19px] text-[#090909] max-[1200px]:mb-2.5 max-[992px]:text-base max-[992px]:leading-normal"
+                        : "mb-2.5 block text-base leading-normal font-semibold text-[#090909] max-[992px]:text-sm"
+                    }
                   >
                     {fieldLabel}
                     {isRequired && (
-                      <em className="ml-1 not-italic text-[#d92128] text-lg font-semibold leading-none">
+                      <em
+                        className={
+                          isCareer
+                            ? "not-italic text-[#d92128]"
+                            : "ml-1 not-italic text-[#d92128] text-lg font-semibold leading-none"
+                        }
+                      >
                         {cmsFormCopy.requiredMarker}
                       </em>
                     )}
@@ -514,8 +544,12 @@ export function CmsFormClient({
                       onChange={() => clearFieldError((field as any).name)}
                       defaultValue={(field as any).defaultValue || ""}
                       placeholder={fieldPlaceholder}
-                      rows={4}
-                      className="w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] p-4 text-base font-medium text-[#090909] resize-none placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm"
+                      rows={isCareer ? 10 : 4}
+                      className={
+                        isCareer
+                          ? "block h-[136px] w-full resize-none rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-white px-4 py-3 text-base leading-[23px] font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm"
+                          : "w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] p-4 text-base font-medium text-[#090909] resize-none placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm"
+                      }
                     />
                   ) : field.blockType === "select" ? (
                     <div className="relative">
@@ -527,7 +561,7 @@ export function CmsFormClient({
                         aria-invalid={Boolean(fieldErrors[(field as any).name])}
                         onChange={() => clearFieldError((field as any).name)}
                         defaultValue={(field as any).defaultValue || ""}
-                        className="h-[49px] w-full cursor-pointer appearance-none rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-[rgba(254,254,254,0.93)] bg-[url('/assets/request-quote/icons/select-arrow.svg')] bg-[position:calc(100%-16px)_center] bg-no-repeat px-4 pr-9 text-base font-medium text-[#090909] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
+                        className="h-[49px] w-full cursor-pointer appearance-none rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-[rgba(254,254,254,0.93)] bg-[url('/assets/request-quote/icons/select-arrow.svg')] bg-[position:calc(100%-16px)_center] bg-[length:12px] bg-no-repeat px-4 pr-9 text-base font-medium text-[#090909] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
                       >
                         <option value="">
                           {(field as any).placeholder || cmsFormCopy.selectPlaceholder}
@@ -584,23 +618,23 @@ export function CmsFormClient({
                             const fileName = e.target.files?.[0]?.name;
                             const labelEl = document.getElementById(`${fieldId}-filename`);
                             if (labelEl) {
-                              labelEl.textContent = fileName || cmsFormCopy.uploadNoFileChosen;
+                              labelEl.textContent = fileName || uploadNoFileText;
                             }
                           }}
                         />
                         <label
                           htmlFor={fieldId}
-                          className="inline-block cursor-pointer rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-[url('/assets/career/icons/upload-icon.svg')] bg-[position:6px_center] bg-no-repeat py-5 pr-5 pl-20 text-base font-medium leading-[23.28px] text-[#090909] transition-colors hover:border-[#090909] max-[992px]:py-4 max-[992px]:pl-16 max-[992px]:text-sm"
+                          className="inline-block cursor-pointer rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-[url('/assets/career/icons/upload-icon.svg')] bg-[position:6px_center] bg-[length:52px] bg-no-repeat py-5 pr-5 pl-20 text-base font-medium leading-[23.28px] text-[#090909] transition-colors hover:border-[#090909] max-[992px]:py-4 max-[992px]:pl-16 max-[992px]:text-sm"
                         >
-                          {cmsFormCopy.uploadButton}
+                          {uploadButtonLabel}
                         </label>
-                        <span className="ml-4 text-xs font-medium leading-[17.46px] text-[#090909] max-[1299px]:ml-2.5 max-[1299px]:text-[11px] max-[1200px]:mt-2.5 max-[1200px]:block max-[1200px]:w-full max-[1200px]:ml-0">
-                          {cmsFormCopy.uploadHelpText}
+                        <span className="ml-4 text-xs font-medium leading-[17.46px] text-[#090909] max-[1300px]:ml-2.5 max-[1300px]:text-[11px] max-[1200px]:mt-2.5 max-[1200px]:block max-[1200px]:w-full max-[1200px]:ml-0">
+                          {uploadHelpText}
                         </span>
                       </div>
                       <div className="no_file mt-[5px] text-xs font-medium leading-[17.46px] text-[#090909]">
-                        <p id={`${fieldId}-filename`} className="m-0">
-                          {cmsFormCopy.uploadNoFileChosen}
+                        <p id={`${fieldId}-filename`} className="m-0 leading-[17.46px]">
+                          {uploadNoFileText}
                         </p>
                       </div>
                     </div>
@@ -635,7 +669,11 @@ export function CmsFormClient({
                       onChange={() => clearFieldError((field as any).name)}
                       defaultValue={(field as any).defaultValue || ""}
                       placeholder={fieldPlaceholder}
-                      className="h-[49px] w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] px-4 text-base font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
+                      className={
+                        isCareer
+                          ? "h-[49px] w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] bg-white px-4 py-3 text-base leading-[23px] font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
+                          : "h-[49px] w-full rounded-[5px] border-[1.5px] border-[#dfdfdf] px-4 text-base font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm max-[992px]:h-[44px]"
+                      }
                     />
                   )}
                   {fieldErrors[(field as any).name] && (
@@ -663,7 +701,9 @@ export function CmsFormClient({
         className={
           footerNote
             ? "flex items-center justify-between gap-5 pt-2 max-[768px]:flex-col-reverse max-[768px]:items-center [&_button]:max-[768px]:w-full"
-            : "pt-2"
+            : isCareer
+              ? "[&_button]:max-[768px]:w-full"
+              : "pt-2"
         }
       >
         {footerNote && (

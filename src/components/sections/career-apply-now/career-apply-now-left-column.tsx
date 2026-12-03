@@ -23,14 +23,14 @@ export function CareerApplyNowLeftColumn({
 }: CareerApplyNowLeftColumnProps = {}) {
   return (
     <div className="left-col w-[31%] max-[1200px]:w-[40%] max-[992px]:mb-[60px] max-[992px]:w-full max-[768px]:mb-10">
-      <h1 className="mb-8 border-b border-[#efefef] pb-8 font-montreal-medium text-[35px] font-normal leading-[46px] tracking-normal text-ink max-[1299px]:text-[30px] max-[1299px]:leading-[40px] max-[992px]:mb-5 max-[992px]:pb-5 max-[992px]:text-center max-[768px]:text-[27px] max-[768px]:leading-[38px] max-[321px]:text-[23px] max-[321px]:leading-[33px]">
+      <h1 className="mb-8 border-b border-[#efefef] pb-8 font-montreal-medium text-[35px] font-normal leading-[46px] tracking-[-0.7px] text-ink max-[1300px]:text-[30px] max-[1300px]:leading-[40px] max-[992px]:mb-5 max-[992px]:pb-5 max-[992px]:text-center max-[768px]:text-[27px] max-[768px]:leading-[38px] max-[321px]:text-[23px] max-[321px]:leading-[33px]">
         {heading}
       </h1>
       <div className="contact-us">
         <ul className="list-none p-0 max-[992px]:flex max-[992px]:flex-wrap max-[992px]:justify-center max-[992px]:gap-5 max-[768px]:mt-10">
           <li className="mb-12 flex items-center max-[992px]:mb-0 max-[768px]:min-w-[256px]">
             <span
-              className="mr-4 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(97.18deg,#15c064_28.5%,#00d1ff_91.82%)] max-[992px]:mr-3.5 max-[992px]:h-[35px] max-[992px]:w-[35px]"
+              className="mr-4 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(97.18deg,#15c064_28.5%,#00d1ff_91.82%)] max-[992px]:h-[35px] max-[992px]:w-[35px]"
               aria-hidden="true"
             >
               <svg
@@ -74,7 +74,7 @@ export function CareerApplyNowLeftColumn({
           </li>
           <li className="flex items-center max-[768px]:min-w-[256px]">
             <span
-              className="mr-4 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(97.18deg,#15c064_28.5%,#00d1ff_91.82%)] max-[992px]:mr-3.5 max-[992px]:h-[35px] max-[992px]:w-[35px]"
+              className="mr-4 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(97.18deg,#15c064_28.5%,#00d1ff_91.82%)] max-[992px]:h-[35px] max-[992px]:w-[35px]"
               aria-hidden="true"
             >
               <svg

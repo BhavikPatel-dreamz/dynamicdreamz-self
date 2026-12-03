@@ -10,16 +10,16 @@ export const siteMapCopy = {
 
 export const siteMapLinks: readonly SiteMapLinkItem[] = [
   {
-    "label": "#1 Company For WordPress Development in Noida",
-    "href": "/wordpress-development-in-noida/"
-  },
-  {
-    "label": "#1 Company For WordPress Development in Pune",
-    "href": "/wordpress-development-in-pune/"
+    "label": "AI Development Services & Business Automation",
+    "href": "/ai-services/"
   },
   {
     "label": "Android App Development",
     "href": "/android-app-development/"
+  },
+  {
+    "label": "Appmaker Shopify Mobile App Development",
+    "href": "/appmaker-shopify-mobile-app-development/"
   },
   {
     "label": "Astra Theme Customization Service",
@@ -130,6 +130,10 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
     "href": "/food-beverage-shopify-plus-agency/"
   },
   {
+    "label": "Full Stack Development Services",
+    "href": "/full-stack-development/"
+  },
+  {
     "label": "GeneratePress Theme Customization Service",
     "href": "/generatepress-theme-customization/"
   },
@@ -162,6 +166,10 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
     "href": "/hire-wordpress-developers/"
   },
   {
+    "label": "Horizon Theme Customization Service",
+    "href": "/horizon-theme-customization/"
+  },
+  {
     "label": "Impact Theme Customization Service",
     "href": "/impact-theme-customization/"
   },
@@ -171,7 +179,7 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
   },
   {
     "label": "Industries",
-    "href": "#",
+    "href": "/industries/",
     "children": [
       {
         "label": "Beauty & Cosmetics",
@@ -216,10 +224,6 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
     "href": "/ios-app-development/"
   },
   {
-    "label": "Job Apply Now",
-    "href": "/career-apply-now/"
-  },
-  {
     "label": "Kadence Theme Customization Service",
     "href": "/kadence-theme-customization/"
   },
@@ -258,34 +262,6 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
   {
     "label": "NewsBlogger Theme Customization Service",
     "href": "/newsblogger-theme-customization/"
-  },
-  {
-    "label": "No.1 Comapmy For WordPress Development in Ahmedabad",
-    "href": "/wordpress-development-in-ahmedabad/"
-  },
-  {
-    "label": "No.1 Company For Shopify Development in Bangalore",
-    "href": "/shopify-development-in-bangalore/"
-  },
-  {
-    "label": "No.1 Company For Shopify Development in Delhi",
-    "href": "/shopify-development-in-delhi/"
-  },
-  {
-    "label": "No.1 Company For Shopify Development in Hyderabad",
-    "href": "/shopify-development-in-hyderabad/"
-  },
-  {
-    "label": "No.1 Company For Shopify Development in Pune",
-    "href": "/shopify-development-in-pune/"
-  },
-  {
-    "label": "No.1 Company For WordPress Development in Bangalore",
-    "href": "/wordpress-development-in-bangalore/"
-  },
-  {
-    "label": "No.1 Company For WordPress Development in Delhi",
-    "href": "/wordpress-development-in-delhi/"
   },
   {
     "label": "OceanWP Theme Customization Service",
@@ -360,16 +336,20 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
     "href": "/savor-theme-customization/"
   },
   {
-    "label": "Schedule Your Consultation",
-    "href": "/book-a-discovery-call/"
-  },
-  {
     "label": "Sense Theme Customization Service",
     "href": "/sense-theme-customization/"
   },
   {
     "label": "SEO Service",
     "href": "/seo-services/"
+  },
+  {
+    "label": "Shopify Apps",
+    "href": "/shopify-apps/"
+  },
+  {
+    "label": "Shopify B2B",
+    "href": "/shopify-b2b/"
   },
   {
     "label": "Shopify Certified Developers",
@@ -380,20 +360,68 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
     "href": "/shopify-cro-agency/"
   },
   {
+    "label": "Shopify Development Agency & Services | Dynamic Dreamz",
+    "href": "/shopify-development-agency/"
+  },
+  {
+    "label": "Shopify Development Company in Ahmedabad",
+    "href": "/shopify-development-in-ahmedabad/"
+  },
+  {
+    "label": "Shopify Development Company in Bangalore",
+    "href": "/shopify-development-in-bangalore/"
+  },
+  {
     "label": "Shopify Development Company in Chennai",
     "href": "/shopify-development-company-in-chennai/"
+  },
+  {
+    "label": "Shopify Development Company in Chicago",
+    "href": "/shopify-development-in-chicago/"
+  },
+  {
+    "label": "Shopify Development Company in Delhi",
+    "href": "/shopify-development-in-delhi/"
+  },
+  {
+    "label": "Shopify Development Company in Hyderabad",
+    "href": "/shopify-development-in-hyderabad/"
   },
   {
     "label": "Shopify Development Company in Mumbai",
     "href": "/shopify-development-in-mumbai/"
   },
   {
-    "label": "Shopify Development Company India | Hire Shopify Experts",
-    "href": "/shopify-development-agency/"
+    "label": "Shopify Development Company in Pune",
+    "href": "/shopify-development-in-pune/"
+  },
+  {
+    "label": "Shopify Development Company in San Francisco",
+    "href": "/shopify-development-in-san-francisco/"
+  },
+  {
+    "label": "Shopify Development Company in Surat",
+    "href": "/shopify-development-in-surat/"
+  },
+  {
+    "label": "Shopify Development Company in USA",
+    "href": "/shopify-development-usa/"
+  },
+  {
+    "label": "Shopify Development in Brisbane",
+    "href": "/shopify-development-in-brisbane/"
+  },
+  {
+    "label": "Shopify Development in London",
+    "href": "/shopify-development-in-london/"
   },
   {
     "label": "Shopify Development in Los Angeles",
     "href": "/shopify-development-in-los-angeles/"
+  },
+  {
+    "label": "Shopify Development in Melbourne",
+    "href": "/shopify-development-in-melbourne/"
   },
   {
     "label": "Shopify Development in Miami",
@@ -402,6 +430,14 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
   {
     "label": "Shopify Development in New York",
     "href": "/shopify-development-in-new-york/"
+  },
+  {
+    "label": "Shopify Development in Perth",
+    "href": "/shopify-development-in-perth/"
+  },
+  {
+    "label": "Shopify Development in Sydney",
+    "href": "/shopify-development-in-sydney/"
   },
   {
     "label": "Shopify Development in Texas",
@@ -468,18 +504,6 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
     "href": "/terms-of-service/"
   },
   {
-    "label": "Thank You For Applying",
-    "href": "/thank-you-for-applying/"
-  },
-  {
-    "label": "Thank You For Enquiry",
-    "href": "/thank-you-for-enquiry/"
-  },
-  {
-    "label": "Thank You For Shopify Plus Enquiry",
-    "href": "/thank-you-for-enquiry/"
-  },
-  {
     "label": "Tinker Theme Customization Service",
     "href": "/tinker-theme-customization/"
   },
@@ -544,12 +568,32 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
     "href": "/woodstock-theme-customization/"
   },
   {
+    "label": "WordPress Development Company in Ahmedabad",
+    "href": "/wordpress-development-in-ahmedabad/"
+  },
+  {
+    "label": "WordPress Development Company in Bangalore",
+    "href": "/wordpress-development-in-bangalore/"
+  },
+  {
+    "label": "WordPress Development Company in Delhi",
+    "href": "/wordpress-development-in-delhi/"
+  },
+  {
     "label": "WordPress Development Company in India",
     "href": "/wordpress-development-company/"
   },
   {
     "label": "WordPress Development Company in Mumbai",
     "href": "/wordpress-development-in-mumbai/"
+  },
+  {
+    "label": "WordPress Development Company in Noida",
+    "href": "/wordpress-development-in-noida/"
+  },
+  {
+    "label": "WordPress Development Company in Pune",
+    "href": "/wordpress-development-in-pune/"
   },
   {
     "label": "WordPress Development Services | WordPress Development Company India",
@@ -563,4 +607,4 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
     "label": "YITH Wonder Theme Customization Service",
     "href": "/yith-wonder-theme-customization/"
   }
-] as const;
+];

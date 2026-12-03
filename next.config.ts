@@ -161,6 +161,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/industries",
+        destination: "/industries/pet-industry/",
+        permanent: true,
+      },
+      {
         source: "/pet-industry",
         destination: "/industries/pet-industry/",
         permanent: true,
