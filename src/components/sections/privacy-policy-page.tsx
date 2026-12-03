@@ -35,17 +35,24 @@ export type PrivacyPolicyPageProps = {
 };
 
 export function PrivacyPolicyPage({ content }: PrivacyPolicyPageProps = {}) {
-  const heroTitle = content?.heroTitle || privacyPolicyContent.heroTitle;
-  const contactLabels = content?.contactLabels || privacyPolicyContent.contactLabels;
-  const contact = {
-    name: content?.contact?.name || privacyPolicyContent.contact.name,
-    email: content?.contact?.email || privacyPolicyContent.contact.email,
-    phone: content?.contact?.phone || privacyPolicyContent.contact.phone,
-    phoneHref: content?.contact?.phoneHref || privacyPolicyContent.contact.phoneHref,
-    address: content?.contact?.address || privacyPolicyContent.contact.address,
-    addressHref: content?.contact?.addressHref || privacyPolicyContent.contact.addressHref,
-  };
-  const sections = content?.sections || privacyPolicyContent.sections;
+  const isCustom = content !== undefined;
+  const heroTitle = isCustom
+    ? (content.heroTitle ?? "")
+    : privacyPolicyContent.heroTitle;
+  const contactLabels = isCustom
+    ? (content.contactLabels ?? { email: "", phone: "", address: "" })
+    : privacyPolicyContent.contactLabels;
+  const contact = isCustom
+    ? {
+        name: content.contact?.name ?? "",
+        email: content.contact?.email ?? "",
+        phone: content.contact?.phone ?? "",
+        phoneHref: content.contact?.phoneHref ?? "",
+        address: content.contact?.address ?? "",
+        addressHref: content.contact?.addressHref ?? "",
+      }
+    : privacyPolicyContent.contact;
+  const sections = isCustom ? (content.sections ?? []) : privacyPolicyContent.sections;
 
   return (
     <>

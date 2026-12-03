@@ -28,6 +28,8 @@ export const CareerOpportunitiesBlock: Block = {
       name: "locations",
       type: "array",
       dbName: "co_locs",
+      required: true,
+      minRows: 1,
       label: "Office Filter Locations",
       fields: [
         {
@@ -46,6 +48,8 @@ export const CareerOpportunitiesBlock: Block = {
       name: "jobs",
       type: "array",
       dbName: "co_jobs",
+      required: true,
+      minRows: 1,
       label: "Job Openings",
       fields: [
         { name: "slug", type: "text", required: true, label: "Job Slug" },

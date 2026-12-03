@@ -23,6 +23,8 @@ export const AboutValuesBlock: Block = {
       name: "values",
       type: "array",
       dbName: "av_vals",
+      required: true,
+      minRows: 1,
       label: "Values Cards",
       fields: [
         {

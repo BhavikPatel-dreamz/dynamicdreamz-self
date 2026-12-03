@@ -20,7 +20,7 @@ export function WorkCultureSection({
   description = workCulture.description,
   values = workCulture.values,
 }: WorkCultureSectionProps = {}) {
-  const activeValues = values && values.length > 0 ? values : workCulture.values;
+  const activeValues = values ?? workCulture.values;
 
   return (
     <section

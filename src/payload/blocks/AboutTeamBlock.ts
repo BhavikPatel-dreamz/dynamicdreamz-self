@@ -11,6 +11,8 @@ export const AboutTeamBlock: Block = {
       name: "keyManagers",
       type: "array",
       dbName: "at_km",
+      required: true,
+      minRows: 1,
       label: "Key Managers",
       fields: [
         { name: "name", type: "text", required: true, label: "Name" },
@@ -33,6 +35,8 @@ export const AboutTeamBlock: Block = {
       name: "departmentLeaders",
       type: "array",
       dbName: "at_dl",
+      required: true,
+      minRows: 1,
       label: "Department Leaders",
       fields: [
         { name: "name", type: "text", required: true, label: "Name" },

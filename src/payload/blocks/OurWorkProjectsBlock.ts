@@ -16,6 +16,7 @@ export const OurWorkProjectsBlock: Block = {
     {
       name: "title",
       type: "text",
+      required: true,
       defaultValue: "Selected Projects That Delivered Real Business Impact",
       label: "Heading",
     },
@@ -28,6 +29,8 @@ export const OurWorkProjectsBlock: Block = {
       name: "filters",
       type: "array",
       dbName: "owp_flts",
+      required: true,
+      minRows: 1,
       label: "Platform Filter Tabs",
       fields: [
         { name: "filterId", type: "text", required: true, label: "Filter Key (all, shopify, wordpress, apps, magento, bigCommerce)" },
@@ -38,6 +41,8 @@ export const OurWorkProjectsBlock: Block = {
       name: "projects",
       type: "array",
       dbName: "owp_projs",
+      required: true,
+      minRows: 1,
       label: "Portfolio Projects",
       fields: [
         { name: "projectId", type: "text", required: true, label: "Project ID (e.g. project-001)" },

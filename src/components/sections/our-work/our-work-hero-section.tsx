@@ -128,8 +128,8 @@ export function OurWorkHeroSection({
     secondaryCta: ourWorkPage.hero.secondaryCta,
   };
 
-  const images = propShowcaseImages && propShowcaseImages.length > 0 ? propShowcaseImages : showcaseImages;
-  const logos = propProofLogos && propProofLogos.length > 0 ? propProofLogos : proofLogos;
+  const images = propShowcaseImages ?? showcaseImages;
+  const logos = propProofLogos ?? proofLogos;
 
   return (
     <section className="hero-new-section overflow-hidden bg-cream pt-[91px] max-[1200px]:pt-[65px]">

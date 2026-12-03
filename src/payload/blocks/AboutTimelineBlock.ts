@@ -22,6 +22,8 @@ export const AboutTimelineBlock: Block = {
       name: "milestones",
       type: "array",
       dbName: "at_miles",
+      required: true,
+      minRows: 1,
       label: "Company Milestones",
       fields: [
         {

@@ -185,6 +185,10 @@ export const Pages: CollectionConfig = {
       name: "sections",
       type: "blocks",
       label: "Page Layout Sections (Drag & Drop)",
+      admin: {
+        description:
+          "Core reusable blocks (Hero, Brand Partners, Services Grid, Proof Stats, Timeline, Pricing, Text Box, Testimonials, FAQ, Forms, CTA Banner) are listed first. Specialty blocks below match specific migrated layouts.",
+      },
       blocks: [
         ServiceHeroBlock,
         BrandPartnersBlock,
@@ -196,9 +200,10 @@ export const Pages: CollectionConfig = {
         ProofStatsBlock,
         ProcessTimelineBlock,
         PricingTableBlock,
+        TextBoxBlock,
+        FormBlock,
         ContactHeroBlock,
         ContactFormBlock,
-        FormBlock,
         ContactOfficesBlock,
         ContactDetailsBlock,
         RequestQuoteHeroBlock,
@@ -237,7 +242,6 @@ export const Pages: CollectionConfig = {
         ShopifyMobileAppDtcBlock,
         ShopifyMobileAppExperienceBlock,
         MobileAppWorkBlock,
-        TextBoxBlock,
         ArchitecturePatternsBlock,
         TechKeywordsBlock,
         ShopifyAppsDirectoryBlock,

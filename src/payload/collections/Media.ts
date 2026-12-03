@@ -3,8 +3,31 @@ import type { CollectionConfig } from "payload";
 const getMediaBaseURL = () =>
   (process.env.MEDIA_SERVER_URL || "https://media.dynamicdreamz.net").replace(/\/+$/, "");
 
+function deriveAltFromFilename(filename: unknown): string {
+  if (typeof filename !== "string" || !filename.trim()) return "Uploaded media";
+  const withoutExt = filename.replace(/\.[^.]+$/, "");
+  const spaced = withoutExt.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!spaced) return "Uploaded media";
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
 export const Media: CollectionConfig = {
   slug: "media",
+  hooks: {
+    beforeValidate: [
+      ({ data, req }) => {
+        if (!data || typeof data !== "object") return data;
+        const existingAlt = typeof data.alt === "string" ? data.alt.trim() : "";
+        if (!existingAlt) {
+          return {
+            ...data,
+            alt: deriveAltFromFilename(data.filename ?? req?.file?.name),
+          };
+        }
+        return data;
+      },
+    ],
+  },
   access: {
     read: () => true,
   },
@@ -59,7 +82,11 @@ export const Media: CollectionConfig = {
       name: "alt",
       type: "text",
       required: true,
-      label: "Alt Text (Required for SEO & Accessibility)",
+      label: "Alt Text (Auto-filled from filename if left blank)",
+      admin: {
+        description:
+          "Describe the image for SEO and accessibility. Leave blank to auto-generate a readable label from the filename.",
+      },
     },
   ],
 };

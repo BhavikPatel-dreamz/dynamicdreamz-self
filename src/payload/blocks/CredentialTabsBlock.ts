@@ -27,6 +27,8 @@ export const CredentialTabsBlock: Block = {
       name: "items",
       type: "array",
       dbName: "ct_items",
+      required: true,
+      minRows: 1,
       label: "Credential Tabs",
       fields: [
         {

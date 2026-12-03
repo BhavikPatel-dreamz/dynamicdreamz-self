@@ -22,6 +22,8 @@ export const CommerceSolutionsAccordionBlock: Block = {
       name: "solutions",
       type: "array",
       dbName: "hcs_items",
+      required: true,
+      minRows: 1,
       label: "Commerce Solution Panels",
       fields: [
         {

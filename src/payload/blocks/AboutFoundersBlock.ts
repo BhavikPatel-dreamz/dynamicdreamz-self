@@ -28,6 +28,8 @@ export const AboutFoundersBlock: Block = {
       name: "founders",
       type: "array",
       dbName: "af_items",
+      required: true,
+      minRows: 1,
       label: "Founders & Leaders",
       fields: [
         {

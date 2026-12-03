@@ -26,6 +26,8 @@ export const LifeGalleryBlock: Block = {
       name: "images",
       type: "array",
       dbName: "lg_imgs",
+      required: true,
+      minRows: 1,
       label: "Gallery Photos",
       fields: [
         {

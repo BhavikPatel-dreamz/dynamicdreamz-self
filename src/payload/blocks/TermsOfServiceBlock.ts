@@ -24,6 +24,8 @@ export const TermsOfServiceBlock: Block = {
       name: "sections",
       type: "array",
       dbName: "tos_secs",
+      required: true,
+      minRows: 1,
       label: "Terms Sections",
       fields: [
         { name: "title", type: "text", required: true, label: "Section Heading (H2)" },

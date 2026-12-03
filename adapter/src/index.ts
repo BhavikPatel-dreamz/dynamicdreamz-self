@@ -66,9 +66,17 @@ function fileUrl(baseURL: string, key: string) {
   return `${trimBase(baseURL)}/files/${encodeStorageKey(key)}`
 }
 
-async function failure(response: Response, action: string) {
+async function failure(response: Response, action: string): Promise<never> {
   const detail = (await response.text().catch(() => '')).slice(0, 500)
   throw new Error(`Media server ${action} failed (${response.status})${detail ? `: ${detail}` : ''}`)
+}
+
+function assertConfigured(baseURL: string, apiKey: string, action: string): void {
+  if (!baseURL || !apiKey) {
+    throw new Error(
+      `Media server ${action} aborted: both MEDIA_SERVER_URL and MEDIA_SERVER_API_KEY must be configured.`,
+    )
+  }
 }
 
 export function createMediaServerAdapter({
@@ -90,6 +98,7 @@ export function createMediaServerAdapter({
     },
 
     handleUpload: async ({ file, storageFilePath }) => {
+      assertConfigured(baseURL, apiKey, 'upload')
       const key =
         storageFilePath ||
         buildStoragePathData({
@@ -115,9 +124,23 @@ export function createMediaServerAdapter({
           init.body = new Uint8Array(file.buffer)
         }
 
+        let response: Response
         try {
-          const response = await fetch(objectUrl(baseURL, key), init)
-          if (response.ok) return
+          response = await fetch(objectUrl(baseURL, key), init)
+        } catch (err) {
+          lastError = err
+          if (attempt < 3) {
+            await new Promise((resolve) => setTimeout(resolve, attempt * 1000))
+          }
+          continue
+        }
+
+        if (response.ok) return
+        // Do not retry non-transient 4xx client/auth errors
+        if (response.status >= 400 && response.status < 500) {
+          await failure(response, 'upload')
+        }
+        try {
           await failure(response, 'upload')
         } catch (err) {
           lastError = err
@@ -130,6 +153,7 @@ export function createMediaServerAdapter({
     },
 
     handleDelete: async ({ doc, filename, storageFilePath }) => {
+      assertConfigured(baseURL, apiKey, 'delete')
       const key =
         storageFilePath ||
         buildStoragePathData({

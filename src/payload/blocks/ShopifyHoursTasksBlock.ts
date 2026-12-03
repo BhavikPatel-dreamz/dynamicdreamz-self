@@ -28,6 +28,8 @@ export const ShopifyHoursTasksBlock: Block = {
       name: "items",
       type: "array",
       dbName: "ht_items",
+      required: true,
+      minRows: 1,
       label: "Task Scope Pills",
       fields: [
         {

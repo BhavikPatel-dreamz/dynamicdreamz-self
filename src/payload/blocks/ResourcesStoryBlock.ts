@@ -23,6 +23,8 @@ export const ResourcesStoryBlock: Block = {
       name: "paragraphs",
       type: "array",
       dbName: "rs_paras",
+      required: true,
+      minRows: 1,
       label: "Narrative Paragraphs",
       fields: [{ name: "text", type: "textarea", required: true }],
     },
@@ -67,6 +69,8 @@ export const ResourcesStoryBlock: Block = {
       name: "reviews",
       type: "array",
       dbName: "rs_revs",
+      required: true,
+      minRows: 1,
       label: "Review Platform Badges",
       fields: [
         { name: "name", type: "text", required: true, label: "Platform Name" },

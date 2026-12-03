@@ -19,8 +19,7 @@ export function AboutValuesSection({
   description = aboutSectionCopy.valuesDescription,
   values: customValues,
 }: AboutValuesSectionProps = {}) {
-  const activeValues =
-    customValues && customValues.length > 0 ? customValues : coreValues;
+  const activeValues = customValues ?? coreValues;
 
   return (
     <ThemeCustomizationServicesSection

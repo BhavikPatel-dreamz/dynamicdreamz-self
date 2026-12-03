@@ -22,6 +22,8 @@ export const ResourcesTrustBlock: Block = {
       name: "stats",
       type: "array",
       dbName: "rt_stats",
+      required: true,
+      minRows: 1,
       label: "Animated Stat Cards",
       fields: [
         { name: "value", type: "number", required: true, label: "Numeric Target Value" },

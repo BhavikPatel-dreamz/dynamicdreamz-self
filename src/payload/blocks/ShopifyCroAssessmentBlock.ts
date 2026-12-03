@@ -34,6 +34,8 @@ export const ShopifyCroAssessmentBlock: Block = {
       name: "points",
       type: "array",
       dbName: "ca_points",
+      required: true,
+      minRows: 1,
       label: "Assessment Steps / Badges",
       fields: [
         {

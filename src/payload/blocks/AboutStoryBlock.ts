@@ -17,6 +17,7 @@ export const AboutStoryBlock: Block = {
     {
       name: "description",
       type: "textarea",
+      required: true,
       label: "Narrative Description",
     },
     {

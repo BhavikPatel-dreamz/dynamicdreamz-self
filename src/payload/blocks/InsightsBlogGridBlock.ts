@@ -30,6 +30,8 @@ export const InsightsBlogGridBlock: Block = {
       name: "insights",
       type: "array",
       dbName: "hi_items",
+      required: true,
+      minRows: 1,
       label: "Featured Blog Articles",
       fields: [
         { name: "title", type: "text", required: true, label: "Article Title" },

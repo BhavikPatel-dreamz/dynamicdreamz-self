@@ -79,10 +79,8 @@ export function ResourcesStorySection({
   starIcon = "/assets/reviews/five-stars.svg",
   reviews,
 }: ResourcesStorySectionProps = {}) {
-  const activeParagraphs =
-    paragraphs && paragraphs.length > 0 ? paragraphs : resourcesStory.paragraphs;
-  const activeReviews =
-    reviews && reviews.length > 0 ? reviews : resourcesStory.reviews;
+  const activeParagraphs = paragraphs ?? resourcesStory.paragraphs;
+  const activeReviews = reviews ?? resourcesStory.reviews;
 
   return (
     <section className="resources-hero-div bg-[linear-gradient(97.18deg,#e8f9ef_28.5%,#e6fafd_91.82%)] py-[60px]" aria-labelledby="resources-story-title">

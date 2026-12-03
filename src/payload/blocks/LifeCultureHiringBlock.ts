@@ -31,11 +31,25 @@ export const LifeCultureHiringBlock: Block = {
       name: "cta",
       type: "text",
       label: "CTA Button Text (For Hiring Variant)",
+      validate: (value: unknown, { siblingData }: { siblingData: unknown }) => {
+        const variant = (siblingData as { variant?: string } | undefined)?.variant;
+        if (variant !== "hiring") return true;
+        return typeof value === "string" && value.trim().length > 0
+          ? true
+          : "CTA Button Text is required for the Hiring Callout variant.";
+      },
     },
     {
       name: "href",
       type: "text",
       label: "CTA Button Link (For Hiring Variant)",
+      validate: (value: unknown, { siblingData }: { siblingData: unknown }) => {
+        const variant = (siblingData as { variant?: string } | undefined)?.variant;
+        if (variant !== "hiring") return true;
+        return typeof value === "string" && value.trim().length > 0
+          ? true
+          : "CTA Button Link is required for the Hiring Callout variant.";
+      },
     },
     {
       name: "image",
@@ -58,6 +72,13 @@ export const LifeCultureHiringBlock: Block = {
       type: "array",
       dbName: "lch_vals",
       label: "Culture Value Cards (For Culture Variant)",
+      validate: (value: unknown, { siblingData }: { siblingData: unknown }) => {
+        const variant = (siblingData as { variant?: string } | undefined)?.variant;
+        if (variant === "hiring") return true;
+        return Array.isArray(value) && value.length > 0
+          ? true
+          : "Add at least 1 culture value card for the Work Culture Grid variant.";
+      },
       fields: [
         {
           name: "title",

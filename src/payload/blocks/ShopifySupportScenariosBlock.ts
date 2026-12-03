@@ -27,6 +27,8 @@ export const ShopifySupportScenariosBlock: Block = {
       name: "items",
       type: "array",
       dbName: "ss_items",
+      required: true,
+      minRows: 1,
       label: "Support Scenarios Cards",
       fields: [
         {

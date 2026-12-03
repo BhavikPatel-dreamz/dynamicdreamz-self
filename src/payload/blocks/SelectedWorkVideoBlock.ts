@@ -35,6 +35,8 @@ export const SelectedWorkVideoBlock: Block = {
       name: "projects",
       type: "array",
       dbName: "hsw_projs",
+      required: true,
+      minRows: 1,
       label: "Showcase Projects",
       fields: [
         { name: "name", type: "text", required: true, label: "Project Name" },

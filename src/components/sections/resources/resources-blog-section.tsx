@@ -12,8 +12,7 @@ export function ResourcesBlogSection({
   title = resourcesSectionCopy.blogsTitle,
   articles,
 }: ResourcesBlogSectionProps = {}) {
-  const activeArticles =
-    articles && articles.length > 0 ? articles : resourceArticles;
+  const activeArticles = articles ?? resourceArticles;
 
   return (
     <section className="blog-carousel overflow-hidden py-20 max-[992px]:py-15 max-[768px]:py-10" aria-labelledby="resources-blog-title">

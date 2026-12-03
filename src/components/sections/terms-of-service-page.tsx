@@ -18,10 +18,15 @@ export type TermsOfServicePageProps = {
 };
 
 export function TermsOfServicePage({ content }: TermsOfServicePageProps = {}) {
-  const heroTitle = content?.heroTitle || termsOfServiceContent.heroTitle;
-  const intro = content?.intro || termsOfServiceContent.intro;
-  const sections = content?.sections || termsOfServiceContent.sections;
-  const contactEmail = content?.contactEmail || termsOfServiceContent.contactEmail;
+  const isCustom = content !== undefined;
+  const heroTitle = isCustom
+    ? (content.heroTitle ?? "")
+    : termsOfServiceContent.heroTitle;
+  const intro = isCustom ? (content.intro ?? "") : termsOfServiceContent.intro;
+  const sections = isCustom ? (content.sections ?? []) : termsOfServiceContent.sections;
+  const contactEmail = isCustom
+    ? (content.contactEmail ?? "")
+    : termsOfServiceContent.contactEmail;
 
   return (
     <>

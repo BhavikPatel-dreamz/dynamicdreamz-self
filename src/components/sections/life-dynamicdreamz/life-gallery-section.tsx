@@ -20,21 +20,20 @@ export function LifeGallerySection({
 }: LifeGallerySectionProps = {}) {
   const galleryId = useId();
   const activeImages =
-    images && images.length > 0
-      ? images.map((img, idx) => {
+    images !== undefined
+      ? images.map((img) => {
           const src =
             (typeof img.image === "object" && img.image?.url) ||
             (typeof img.image === "string" ? img.image : img.src) ||
-            lifeGallery[idx]?.src ||
             "";
           const alt =
             img.alt ||
             (typeof img.image === "object" && img.image?.alt
               ? img.image.alt
-              : lifeGallery[idx]?.alt) ||
+              : "") ||
             "";
-          const width = img.width || lifeGallery[idx]?.width || 334;
-          const height = img.height || lifeGallery[idx]?.height || 406;
+          const width = img.width || 334;
+          const height = img.height || 406;
           return { src, alt, width, height };
         })
       : lifeGallery;

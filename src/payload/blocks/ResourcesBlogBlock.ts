@@ -18,6 +18,8 @@ export const ResourcesBlogBlock: Block = {
       name: "articles",
       type: "array",
       dbName: "rb_arts",
+      required: true,
+      minRows: 1,
       label: "Featured Resource Articles",
       fields: [
         { name: "title", type: "text", required: true, label: "Article Title" },

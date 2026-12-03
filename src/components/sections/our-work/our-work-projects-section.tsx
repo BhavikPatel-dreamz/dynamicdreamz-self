@@ -38,10 +38,8 @@ export function OurWorkProjectsSection({
   filters: customFilters,
   projects: customProjects,
 }: OurWorkProjectsSectionProps = {}) {
-  const activeFilters =
-    customFilters && customFilters.length > 0 ? customFilters : ourWorkPage.filters;
-  const activeProjects =
-    customProjects && customProjects.length > 0 ? customProjects : ourWorkProjects;
+  const activeFilters = customFilters ?? ourWorkPage.filters;
+  const activeProjects = customProjects ?? ourWorkProjects;
   const projectCounts = buildProjectCounts(activeProjects);
 
   return (

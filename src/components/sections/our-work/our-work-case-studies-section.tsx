@@ -25,7 +25,7 @@ export function OurWorkCaseStudiesSection({
   viewCaseStudyLabel = ourWorkPage.ui.viewCaseStudy,
   items,
 }: OurWorkCaseStudiesSectionProps = {}) {
-  const activeItems = items && items.length > 0 ? items : ourWorkCaseStudies;
+  const activeItems = items ?? ourWorkCaseStudies;
 
   return (
     <section

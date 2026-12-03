@@ -33,6 +33,8 @@ export const ShopifyCroRevenueImpactBlock: Block = {
       name: "beforeMetrics",
       type: "array",
       dbName: "cri_bmet",
+      required: true,
+      minRows: 1,
       label: "Before Optimization Metrics",
       fields: [
         {
@@ -87,6 +89,8 @@ export const ShopifyCroRevenueImpactBlock: Block = {
       name: "afterMetrics",
       type: "array",
       dbName: "cri_amet",
+      required: true,
+      minRows: 1,
       label: "After Optimization Metrics",
       fields: [
         {

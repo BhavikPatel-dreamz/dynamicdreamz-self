@@ -3,11 +3,7 @@ import dynamic from "next/dynamic";
 import { cn } from "@/lib/class-names";
 import { isExternalHttpUrl } from "@/lib/link-utils";
 import { getBlockBackgroundCategory, shouldCollapseTopPadding } from "@/lib/section-spacing";
-import { appmakerHeroCoBranding } from "@/content/appmaker-shopify-mobile-app-development";
 import { mobileAppSharedCopy } from "@/content/common";
-import { shopifyPlusAgencyWhyChoose } from "@/content/shopify-plus-agency";
-import { shopifyMigrationWhyChoose, shopifyMigrationServicesContent } from "@/content/shopify-migration";
-import { fullStackDevelopmentTechnologiesContent } from "@/content/full-stack-development";
 
 // Active Section Components
 import {
@@ -160,21 +156,6 @@ import { TermsOfServicePage } from "@/components/sections/terms-of-service-page"
 import { ThankYouPage } from "@/components/sections/thank-you-page";
 import { NationalLocationsSection } from "@/components/sections/national-locations-section";
 
-// Phase 2.5 Canonical Content Fallbacks
-import { shopifyHoursHero, shopifyHoursPackages } from "@/content/buy-shopify-development-hours";
-import { shopifyCroRevenueImpact } from "@/content/shopify-cro-agency";
-import { shopifyPlusAgencyContent } from "@/content/home";
-import { commerceSolutions } from "@/content/home-client";
-import { shopifyCredentialTabs, shopifyPartnerDirectoryProof } from "@/content/shopify-certified-developers";
-import { shopifyCroAssessment } from "@/content/shopify-cro-agency";
-import { whiteLabelShopifyScenarios } from "@/content/white-label-shopify-development";
-import { aboutStory } from "@/content/about";
-import { hiringCallout } from "@/content/life-dynamicdreamz";
-import { bookDiscoveryCallContent } from "@/content/book-a-discovery-call";
-import { privacyPolicyContent } from "@/content/privacy-policy";
-import { termsOfServiceContent } from "@/content/terms-of-service";
-import { thankYouForEnquiryContent } from "@/content/thank-you-for-enquiry";
-import { siteMapCopy } from "@/content/site-map";
 import type { WorkPlatform } from "@/content/our-work";
 
 // Common CMS Types
@@ -2260,10 +2241,6 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
           case "service-hero":
           case "service-hero-video": {
             const shBlock = block as BlockServiceHero;
-            const isAppmaker = Boolean(
-              shBlock.title?.includes("Appmaker") ||
-                shBlock.title?.includes("Shopify Store into a Mobile App"),
-            );
             const isShopifyPlusExperts =
               shBlock.variant === "shopify-plus-experts";
 
@@ -2340,28 +2317,25 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
 
             // 0. Home Hero Variant
             if (variant === "home") {
-              const proofBadges =
-                badges.length > 0
-                  ? badges.map((b) => ({
-                      src: b.src,
-                      alt: b.alt,
-                      href: b.href,
-                      width: b.width,
-                      height: b.height,
-                    }))
-                  : undefined;
+              const proofBadges = badges.map((b) => ({
+                src: b.src,
+                alt: b.alt,
+                href: b.href,
+                width: b.width,
+                height: b.height,
+              }));
 
               return (
                 <HomeHeroSection
                   key={blockKey}
-                  established={eyebrows[0]}
-                  partnerBadge={eyebrows[1]}
-                  title={shBlock.title}
-                  description={shBlock.description || undefined}
-                  discoveryCta={primaryCta?.label}
-                  discoveryCtaHref={primaryCta?.href}
-                  shopifyWorkCta={secondaryCta?.label}
-                  shopifyWorkCtaHref={secondaryCta?.href}
+                  established={eyebrows[0] ?? ""}
+                  partnerBadge={eyebrows[1] ?? ""}
+                  title={shBlock.title || ""}
+                  description={shBlock.description || ""}
+                  discoveryCta={primaryCta?.label ?? ""}
+                  discoveryCtaHref={primaryCta?.href ?? "/request-quote/"}
+                  shopifyWorkCta={secondaryCta?.label ?? ""}
+                  shopifyWorkCtaHref={secondaryCta?.href ?? "/our-work/"}
                   proofLogos={proofBadges}
                 />
               );
@@ -2404,10 +2378,10 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               return (
                 <AboutHeroSection
                   key={blockKey}
-                  title={shBlock.title}
-                  description={shBlock.description}
-                  deliveryTitle={shBlock.deliveryTitle || undefined}
-                  statistics={stats.length > 0 ? stats : undefined}
+                  title={shBlock.title || ""}
+                  description={shBlock.description || ""}
+                  deliveryTitle={shBlock.deliveryTitle || ""}
+                  statistics={stats}
                 />
               );
             }
@@ -2421,11 +2395,11 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               return (
                 <CareerHeroSection
                   key={blockKey}
-                  eyebrow={eyebrows[0]}
-                  title={shBlock.title}
-                  description={shBlock.description}
-                  badges={badges.length > 0 ? badges : undefined}
-                  scrollingImages={scrollingItems.length > 0 ? scrollingItems : undefined}
+                  eyebrow={eyebrows[0] ?? ""}
+                  title={shBlock.title || ""}
+                  description={shBlock.description || ""}
+                  badges={badges}
+                  scrollingImages={scrollingItems}
                 />
               );
             }
@@ -2467,8 +2441,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                   }}
                   layout={shBlock.showcaseLayout || "ourWork"}
                   hideShowcaseOnMobile={shBlock.hideShowcaseOnMobile ?? true}
-                  showcaseImages={showcaseItems.length > 0 ? showcaseItems : undefined}
-                  proofLogos={badges.length > 0 ? badges : undefined}
+                  showcaseImages={showcaseItems}
+                  proofLogos={badges}
                 />
               );
             }
@@ -2477,8 +2451,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               return (
                 <ResourcesHeroSection
                   key={blockKey}
-                  title={shBlock.title}
-                  description={shBlock.description}
+                  title={shBlock.title || ""}
+                  description={shBlock.description || ""}
                 />
               );
             }
@@ -2497,42 +2471,27 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                       previousCost: Number(p.previousCost),
                       purchaseHref: p.purchaseHref,
                     }))
-                  : undefined;
+                  : [];
 
               return (
                 <ShopifyHoursHeroSection
                   key={blockKey}
                   content={{
-                    eyebrows:
-                      eyebrows.length > 0 ? eyebrows : shopifyHoursHero.eyebrows,
-                    title: shBlock.title || shopifyHoursHero.title,
-                    emphasizedTitle:
-                      shBlock.titleAccent || shopifyHoursHero.emphasizedTitle,
-                    description:
-                      shBlock.description || shopifyHoursHero.description,
-                    highlightsHeading:
-                      shBlock.highlightsHeading ||
-                      shopifyHoursHero.highlightsHeading,
-                    highlights:
-                      highlights.length > 0
-                        ? highlights
-                        : shopifyHoursHero.highlights,
+                    eyebrows,
+                    title: shBlock.title || "",
+                    emphasizedTitle: shBlock.titleAccent || "",
+                    description: shBlock.description || "",
+                    highlightsHeading: shBlock.highlightsHeading || "",
+                    highlights,
                     pricingHeading: {
-                      prefix:
-                        shBlock.pricingHeading?.prefix ||
-                        shopifyHoursHero.pricingHeading.prefix,
-                      accent:
-                        shBlock.pricingHeading?.accent ||
-                        shopifyHoursHero.pricingHeading.accent,
-                      suffix:
-                        shBlock.pricingHeading?.suffix ||
-                        shopifyHoursHero.pricingHeading.suffix,
+                      prefix: shBlock.pricingHeading?.prefix || "",
+                      accent: shBlock.pricingHeading?.accent || "",
+                      suffix: shBlock.pricingHeading?.suffix || "",
                     },
-                    quoteLabel:
-                      primaryCta?.label || shopifyHoursHero.quoteLabel,
-                    quoteHref: primaryCta?.href || shopifyHoursHero.quoteHref,
+                    quoteLabel: primaryCta?.label || "",
+                    quoteHref: primaryCta?.href || "/request-quote/",
                   }}
-                  packages={customPackages || shopifyHoursPackages}
+                  packages={customPackages}
                 />
               );
             }
@@ -2631,14 +2590,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                     subtitle: shBlock.subtitle,
                     description: shBlock.description || "",
                     secondaryDescription: shBlock.secondaryDescription,
-                    ctaLabel:
-                      isAppmaker && (!primaryCta?.label || primaryCta.label === "Let's Talk")
-                        ? "start your free trial today!"
-                        : primaryCta?.label,
-                    ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
-                        ? "/request-quote/"
-                        : primaryCta?.href,
+                    ctaLabel: primaryCta?.label,
+                    ctaHref: primaryCta?.href,
                     primaryCta,
                     secondaryCta,
                     badges: badges.length > 0 ? badges : undefined,
@@ -2672,9 +2625,6 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
 
             // 2. Centered Variant (with optional Co-branding & Review cards)
             if (variant === "centered") {
-              const isAppmaker =
-                shBlock.title?.includes("App in Minutes");
-
               const isRisks =
                 shBlock.maxWidth === "wide" ||
                 shBlock.title?.includes("Risks Of Shopify Outsourcing");
@@ -2709,8 +2659,6 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                       height: shBlock.coBranding.rightLogo?.height || 39,
                     },
                   }
-                : isAppmaker
-                ? appmakerHeroCoBranding
                 : undefined;
 
               return (
@@ -2730,14 +2678,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                     description: shBlock.description || "",
                     secondaryDescription: shBlock.secondaryDescription,
                     paragraphs: paragraphs.length > 0 ? paragraphs : shBlock.description ? [shBlock.description] : undefined,
-                    ctaLabel:
-                      isAppmaker && (!primaryCta?.label || primaryCta.label === "Let's Talk")
-                        ? "start your free trial today!"
-                        : primaryCta?.label,
-                    ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
-                        ? "/request-quote/"
-                        : primaryCta?.href,
+                    ctaLabel: primaryCta?.label,
+                    ctaHref: primaryCta?.href,
                     secondaryCta,
                     eyebrows: eyebrows.length > 0 ? eyebrows : undefined,
                     coBranding,
@@ -2770,14 +2712,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                     description: shBlock.description || "",
                     secondaryDescription: shBlock.secondaryDescription,
                     paragraphs: paragraphs.length > 0 ? paragraphs : shBlock.description ? [shBlock.description] : undefined,
-                    ctaLabel:
-                      isAppmaker && (!primaryCta?.label || primaryCta.label === "Let's Talk")
-                        ? "start your free trial today!"
-                        : primaryCta?.label,
-                    ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
-                        ? "/request-quote/"
-                        : primaryCta?.href,
+                    ctaLabel: primaryCta?.label,
+                    ctaHref: primaryCta?.href,
                     secondaryCta,
                     eyebrows: eyebrows.length > 0 ? eyebrows : undefined,
                     badges: badges.length > 0 ? badges : undefined,
@@ -2810,14 +2746,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                     title: shBlock.title,
                     description: shBlock.description || "",
                     secondaryDescription: shBlock.secondaryDescription,
-                    ctaLabel:
-                      isAppmaker && (!primaryCta?.label || primaryCta.label === "Let's Talk")
-                        ? "start your free trial today!"
-                        : primaryCta?.label,
-                    ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
-                        ? "/request-quote/"
-                        : primaryCta?.href,
+                    ctaLabel: primaryCta?.label,
+                    ctaHref: primaryCta?.href,
                     secondaryCtaLabel: secondaryCta?.label,
                     secondaryCtaHref: secondaryCta?.href,
                     secondaryCtaTarget: secondaryCta?.target ?? secondaryCtaTarget,
@@ -2846,14 +2776,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                     subtitle: shBlock.subtitle,
                     description: shBlock.description || "",
                     secondaryDescription: shBlock.secondaryDescription,
-                    ctaLabel:
-                      isAppmaker && (!primaryCta?.label || primaryCta.label === "Let's Talk")
-                        ? "start your free trial today!"
-                        : primaryCta?.label,
-                    ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
-                        ? "/request-quote/"
-                        : primaryCta?.href,
+                    ctaLabel: primaryCta?.label,
+                    ctaHref: primaryCta?.href,
                     primaryCta,
                     secondaryCta,
                     badges: badges.length > 0 ? badges : undefined,
@@ -2918,14 +2842,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                       paragraphs.length > 0
                         ? paragraphs
                         : undefined,
-                    ctaLabel:
-                      isAppmaker && (!primaryCta?.label || primaryCta.label === "Let's Talk")
-                        ? "start your free trial today!"
-                        : primaryCta?.label,
-                    ctaHref:
-                      isAppmaker && (!primaryCta?.href || primaryCta.href === "/request-quote/" || primaryCta.href === "/request-a-quote/")
-                        ? "/request-quote/"
-                        : primaryCta?.href,
+                    ctaLabel: primaryCta?.label,
+                    ctaHref: primaryCta?.href,
                     secondaryCta,
                     eyebrows: eyebrows.length > 0 ? eyebrows : undefined,
                     videoSrc: resolvedServiceHeroVideo,
@@ -3170,19 +3088,10 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                 <TechnologiesWorkWithSection
                   key={blockKey}
                   content={{
-                    eyebrow:
-                      bpBlock.eyebrow ||
-                      fullStackDevelopmentTechnologiesContent.eyebrow,
-                    heading:
-                      bpBlock.heading ||
-                      fullStackDevelopmentTechnologiesContent.heading,
-                    description:
-                      bpBlock.description ||
-                      fullStackDevelopmentTechnologiesContent.description,
-                    categories:
-                      techCategories.length > 0
-                        ? techCategories
-                        : fullStackDevelopmentTechnologiesContent.categories,
+                    eyebrow: bpBlock.eyebrow || undefined,
+                    heading: bpBlock.heading || "",
+                    description: bpBlock.description || "",
+                    categories: techCategories,
                   }}
                 />
               );
@@ -3253,15 +3162,15 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                   heading={
                     faBlock.heading
                       ? parseTextOrArray(faBlock.heading)
-                      : undefined
+                      : ""
                   }
-                  description={normalizedFaqDesc}
+                  description={normalizedFaqDesc ?? ""}
                   idPrefix={faBlock.idPrefix || "home-faq"}
                   sectionId={(faBlock as { sectionId?: string }).sectionId || undefined}
                   iconVariant={faBlock.iconVariant || "circle-cross"}
                   animateOnReveal={faBlock.animateOnReveal}
                   lazyAccordion={faBlock.lazyAccordion ?? true}
-                  items={faqs.length > 0 ? faqs : undefined}
+                  items={faqs}
                 />
               );
             }
@@ -3560,47 +3469,33 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             }
 
             if (sgBlock.variant === "migration-services") {
-              const bannerFallback = shopifyMigrationServicesContent.banner;
               const hasBanner = Boolean(sgBlock.banner?.title);
               const banner = hasBanner
                 ? {
-                    badge: sgBlock.banner?.badge || bannerFallback.badge,
-                    title: sgBlock.banner?.title || bannerFallback.title,
-                    description: sgBlock.banner?.description || bannerFallback.description,
-                    ctaLabel: sgBlock.banner?.ctaLabel || bannerFallback.ctaLabel,
-                    ctaHref: sgBlock.banner?.ctaHref || bannerFallback.ctaHref,
+                    badge: sgBlock.banner?.badge || "",
+                    title: sgBlock.banner?.title || "",
+                    description: sgBlock.banner?.description || "",
+                    ctaLabel: sgBlock.banner?.ctaLabel || "",
+                    ctaHref: sgBlock.banner?.ctaHref || "/contact-us/",
                   }
                 : undefined;
 
-              const itemsToRender =
-                services.length > 0
-                  ? services.map((s) => {
-                      const fallbackItem = shopifyMigrationServicesContent.items.find(
-                        (item) => item.title.trim().toLowerCase() === s.title?.trim().toLowerCase()
-                      );
-
-                      return {
-                        title: s.title || fallbackItem?.title || "",
-                        description: s.description || fallbackItem?.description || "",
-                        image:
-                          resolveMediaUrl(s.icon) ||
-                          s.iconSrc ||
-                          fallbackItem?.image ||
-                          "",
-                        imageAlt: s.iconAlt || fallbackItem?.imageAlt || s.title || "",
-                        href: s.ctaHref || fallbackItem?.href || "#",
-                        ctaLabel: s.ctaLabel || fallbackItem?.ctaLabel || "Explore migration",
-                      };
-                    })
-                  : shopifyMigrationServicesContent.items;
+              const itemsToRender = services.map((s) => ({
+                title: s.title || "",
+                description: s.description || "",
+                image: resolveMediaUrl(s.icon) || s.iconSrc || "",
+                imageAlt: s.iconAlt || resolveMediaAlt(s.icon, s.title || ""),
+                href: s.ctaHref || "#",
+                ctaLabel: s.ctaLabel || undefined,
+              }));
 
               return (
                 <ShopifyMigrationServicesSection
                   key={blockKey}
                   id={sgBlock.sectionId || undefined}
-                  eyebrow={sgBlock.eyebrow || shopifyMigrationServicesContent.eyebrow}
-                  heading={sgBlock.heading || shopifyMigrationServicesContent.heading}
-                  description={sgBlock.description || shopifyMigrationServicesContent.description}
+                  eyebrow={sgBlock.eyebrow || undefined}
+                  heading={sgBlock.heading || ""}
+                  description={sgBlock.description || ""}
                   banner={banner}
                   items={itemsToRender}
                 />
@@ -3982,19 +3877,11 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                 .filter(Boolean);
 
               const proofContent = {
-                eyebrow: prBlock.eyebrow || shopifyPlusAgencyWhyChoose.eyebrow,
-                heading: prBlock.heading || shopifyPlusAgencyWhyChoose.heading,
-                intro: prBlock.description || shopifyPlusAgencyWhyChoose.intro,
-                text:
-                  prBlock.secondaryDescription ||
-                  (paragraphs.length > 0 ? paragraphs.join(" ") : undefined) ||
-                  shopifyPlusAgencyWhyChoose.text,
-                stats:
-                  boxStats.length > 0
-                    ? boxStats
-                    : counterStats.length > 0
-                    ? counterStats
-                    : shopifyPlusAgencyWhyChoose.stats,
+                eyebrow: prBlock.eyebrow || "",
+                heading: prBlock.heading || "",
+                intro: prBlock.description || "",
+                text: prBlock.secondaryDescription || paragraphs.join(" "),
+                stats: boxStats.length > 0 ? boxStats : counterStats,
               };
               return <ShopifyPlusProofSection key={blockKey} content={proofContent} />;
             }
@@ -4013,66 +3900,55 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                 "verticals",
                 "team",
               ]);
-              const items =
-                (prBlock.boxes ?? []).length > 0
-                  ? (prBlock.boxes ?? []).map((b, idx) => {
-                      const iconName =
-                        b.iconName ||
-                        (b.badgeText && b.badgeText !== "cross"
-                          ? b.badgeText
-                          : defaultMobileIcons[idx] || b.badgeText);
-                      const iconSvg =
-                        iconName && !builtInMigrationIcons.has(iconName)
-                          ? resolveMobileAppIcon(iconName)
-                          : !iconName && b.title
-                          ? resolveMobileAppIcon(b.title)
-                          : undefined;
-                      return {
-                        title: b.title,
-                        description: b.description || "",
-                        icon: b.badgeText || b.iconName || "certified",
-                        iconSvg,
-                      };
-                    })
-                  : shopifyMigrationWhyChoose.items;
+              const items = (prBlock.boxes ?? []).map((b, idx) => {
+                const iconName =
+                  b.iconName ||
+                  (b.badgeText && b.badgeText !== "cross"
+                    ? b.badgeText
+                    : defaultMobileIcons[idx] || b.badgeText);
+                const iconSvg =
+                  iconName && !builtInMigrationIcons.has(iconName)
+                    ? resolveMobileAppIcon(iconName)
+                    : !iconName && b.title
+                    ? resolveMobileAppIcon(b.title)
+                    : undefined;
+                return {
+                  title: b.title,
+                  description: b.description || "",
+                  icon: b.badgeText || b.iconName || "certified",
+                  iconSvg,
+                };
+              });
 
-              const stats =
-                (prBlock.counters ?? []).length > 0
-                  ? (prBlock.counters ?? []).map((c) => ({
-                      value: `${c.value}${c.suffix || ""}`,
-                      label: c.label,
-                    }))
-                  : shopifyMigrationWhyChoose.stats;
+              const stats = (prBlock.counters ?? []).map((c) => ({
+                value: `${c.value}${c.suffix || ""}`,
+                label: c.label,
+              }));
 
               const migrationContent = {
-                ...shopifyMigrationWhyChoose,
-                eyebrow: prBlock.eyebrow || shopifyMigrationWhyChoose.eyebrow,
-                heading: toText(prBlock.heading) || shopifyMigrationWhyChoose.heading,
-                description:
-                  toText(prBlock.description) || shopifyMigrationWhyChoose.description,
+                eyebrow: prBlock.eyebrow || undefined,
+                heading: toText(prBlock.heading),
+                description: toText(prBlock.description),
                 partnerHeading:
-                  (prBlock as { partnerHeading?: string }).partnerHeading ||
-                  shopifyMigrationWhyChoose.partnerHeading,
+                  (prBlock as { partnerHeading?: string }).partnerHeading || "",
                 partnerDescription:
-                  (prBlock as { partnerDescription?: string }).partnerDescription ||
-                  shopifyMigrationWhyChoose.partnerDescription,
+                  (prBlock as { partnerDescription?: string }).partnerDescription || "",
                 partnerLogo:
                   resolveMediaUrl((prBlock as { partnerLogo?: CmsMedia }).partnerLogo) ||
                   (prBlock as { partnerLogoSrc?: string }).partnerLogoSrc ||
-                  shopifyMigrationWhyChoose.partnerLogo,
+                  "/assets/proof/shopify-platinum-partner.svg",
                 partnerLogoAlt:
                   (prBlock as { partnerLogoAlt?: string }).partnerLogoAlt ||
-                  shopifyMigrationWhyChoose.partnerLogoAlt,
+                  resolveMediaAlt((prBlock as { partnerLogo?: CmsMedia }).partnerLogo, ""),
                 logoHref:
-                  (prBlock as { logoHref?: string }).logoHref ||
-                  shopifyMigrationWhyChoose.logoHref,
+                  (prBlock as { logoHref?: string }).logoHref || undefined,
                 partnerLink:
                   prBlock.partnerLink?.label && prBlock.partnerLink?.href
                     ? {
                         label: prBlock.partnerLink.label,
                         href: prBlock.partnerLink.href,
                       }
-                    : shopifyMigrationWhyChoose.partnerLink,
+                    : undefined,
                 items,
                 stats,
               };
@@ -4558,9 +4434,9 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <AboutTimelineSection
                 key={blockKey}
-                title={atBlock.title || undefined}
-                description={atBlock.description || undefined}
-                milestones={milestones && milestones.length > 0 ? milestones : undefined}
+                title={atBlock.title || ""}
+                description={atBlock.description || ""}
+                milestones={milestones ?? []}
               />
             );
           }
@@ -4583,9 +4459,9 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               <AboutFoundersSection
                 key={blockKey}
                 eyebrow={afBlock.eyebrow || undefined}
-                title={afBlock.title || undefined}
-                descriptions={afBlock.description ? [afBlock.description] : undefined}
-                founders={founders && founders.length > 0 ? founders : undefined}
+                title={afBlock.title || ""}
+                descriptions={afBlock.description ? [afBlock.description] : []}
+                founders={founders ?? []}
               />
             );
           }
@@ -4605,7 +4481,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <LifeGallerySection
                 key={blockKey}
-                images={images && images.length > 0 ? images : undefined}
+                images={images ?? []}
               />
             );
           }
@@ -4654,10 +4530,10 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               <OurWorkProjectsSection
                 key={blockKey}
                 eyebrow={owpBlock.eyebrow || undefined}
-                title={owpBlock.title || undefined}
-                description={owpBlock.description || undefined}
-                filters={filters.length > 0 ? filters : undefined}
-                projects={projects.length > 0 ? projects : undefined}
+                title={owpBlock.title || ""}
+                description={owpBlock.description || ""}
+                filters={filters}
+                projects={projects}
               />
             );
           }
@@ -4678,10 +4554,10 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               <ShopifyHoursComparisonSection
                 key={blockKey}
                 eyebrow={hcBlock.eyebrow || undefined}
-                heading={hcBlock.heading || undefined}
-                description={hcBlock.description || undefined}
-                badge={hcBlock.badge || undefined}
-                items={items.length > 0 ? items : undefined}
+                heading={hcBlock.heading || ""}
+                description={hcBlock.description || ""}
+                badge={hcBlock.badge || ""}
+                items={items}
               />
             );
           }
@@ -4903,21 +4779,15 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               <ShopifyPlusAgencySection
                 key={blockKey}
                 content={{
-                  eyebrow: hspaBlock.eyebrow || shopifyPlusAgencyContent.eyebrow,
-                  title: hspaBlock.title || shopifyPlusAgencyContent.title,
-                  intro: hspaBlock.intro || shopifyPlusAgencyContent.intro,
-                  paragraphs:
-                    paragraphs.length > 0
-                      ? paragraphs
-                      : shopifyPlusAgencyContent.paragraphs,
-                  counters:
-                    counters.length > 0
-                      ? counters
-                      : shopifyPlusAgencyContent.counters,
+                  eyebrow: hspaBlock.eyebrow || "",
+                  title: hspaBlock.title || "",
+                  intro: hspaBlock.intro || "",
+                  paragraphs,
+                  counters,
                   videoSrc:
                     resolveMediaUrl(hspaBlock.video) ||
                     hspaBlock.videoSrc ||
-                    shopifyPlusAgencyContent.videoSrc,
+                    "",
                   poster,
                 }}
               />
@@ -4937,9 +4807,9 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <CommerceSolutionsSection
                 key={blockKey}
-                title={hcsBlock.title}
-                description={hcsBlock.description}
-                solutions={solutions.length > 0 ? solutions : commerceSolutions}
+                title={hcsBlock.title || ""}
+                description={hcsBlock.description || ""}
+                solutions={solutions}
               />
             );
           }
@@ -4970,11 +4840,11 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <SelectedWorkSection
                 key={blockKey}
-                title={hswBlock.title}
-                description={hswBlock.description}
-                ctaLabel={hswBlock.ctaLabel}
-                ctaHref={hswBlock.ctaHref}
-                projects={projects.length > 0 ? projects : undefined}
+                title={hswBlock.title || ""}
+                description={hswBlock.description || ""}
+                ctaLabel={hswBlock.ctaLabel || ""}
+                ctaHref={hswBlock.ctaHref || "/our-work/"}
+                projects={projects}
               />
             );
           }
@@ -4996,10 +4866,10 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <InsightsSection
                 key={blockKey}
-                title={hiBlock.title}
-                ctaLabel={hiBlock.ctaLabel}
-                ctaHref={hiBlock.ctaHref}
-                items={items.length > 0 ? items : undefined}
+                title={hiBlock.title || ""}
+                ctaLabel={hiBlock.ctaLabel || ""}
+                ctaHref={hiBlock.ctaHref || "/blogs/"}
+                items={items}
               />
             );
           }
@@ -5025,7 +4895,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                   eyebrow: ctBlock.eyebrow,
                   heading: ctBlock.heading,
                   description: ctBlock.description || "",
-                  items: items.length > 0 ? items : shopifyCredentialTabs.items,
+                  items,
                 }}
               />
             );
@@ -5058,11 +4928,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                 content={{
                   heading: pdpBlock.heading,
                   description: pdpBlock.description || "",
-                  href: pdpBlock.href || shopifyPartnerDirectoryProof.href,
-                  items:
-                    items.length > 0
-                      ? items
-                      : shopifyPartnerDirectoryProof.items,
+                  href: pdpBlock.href || "#",
+                  items,
                 }}
               />
             );
@@ -5080,11 +4947,10 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                 content={{
                   heading: caBlock.heading,
                   description: caBlock.description || "",
-                  points:
-                    points.length > 0 ? points : shopifyCroAssessment.points,
+                  points,
                   cta: {
-                    label: caBlock.ctaLabel || shopifyCroAssessment.cta.label,
-                    href: caBlock.ctaHref || shopifyCroAssessment.cta.href,
+                    label: caBlock.ctaLabel || "",
+                    href: caBlock.ctaHref || "/request-quote/",
                   },
                 }}
               />
@@ -5121,8 +4987,7 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                   eyebrow: ssBlock.eyebrow,
                   heading: ssBlock.heading,
                   description: ssBlock.description,
-                  items:
-                    items.length > 0 ? items : whiteLabelShopifyScenarios.items,
+                  items,
                 }}
               />
             );
@@ -5133,22 +4998,22 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             const poster =
               resolveMediaUrl(asBlock.poster) ||
               asBlock.posterSrc ||
-              aboutStory.poster;
+              "/assets/about/hero-video-poster.webp";
             const overlay =
               resolveMediaUrl(asBlock.overlay) ||
               asBlock.overlaySrc ||
-              aboutStory.overlay;
+              "";
 
             return (
               <AboutStorySection
                 key={blockKey}
-                title={asBlock.title}
-                description={asBlock.description}
-                caption={asBlock.caption || aboutStory.caption}
-                videoId={asBlock.videoId || aboutStory.videoId}
-                videoTitle={asBlock.videoTitle || aboutStory.videoTitle}
+                title={asBlock.title || ""}
+                description={asBlock.description || ""}
+                caption={asBlock.caption || ""}
+                videoId={asBlock.videoId || ""}
+                videoTitle={asBlock.videoTitle || ""}
                 poster={poster}
-                posterAlt={asBlock.posterAlt || aboutStory.posterAlt}
+                posterAlt={asBlock.posterAlt || resolveMediaAlt(asBlock.poster, asBlock.title || "")}
                 overlay={overlay}
               />
             );
@@ -5166,9 +5031,9 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <AboutValuesSection
                 key={blockKey}
-                title={avBlock.title}
-                description={avBlock.description}
-                values={values.length > 0 ? values : undefined}
+                title={avBlock.title || ""}
+                description={avBlock.description || ""}
+                values={values}
               />
             );
           }
@@ -5180,17 +5045,17 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               const imageUrl =
                 resolveMediaUrl(lchBlock.image) ||
                 lchBlock.imageSrc ||
-                hiringCallout.image.src;
+                "";
 
               return (
                 <LifeHiringSection
                   key={blockKey}
-                  title={lchBlock.title}
-                  description={lchBlock.description}
-                  cta={lchBlock.cta || hiringCallout.cta}
-                  href={lchBlock.href || hiringCallout.href}
+                  title={lchBlock.title || ""}
+                  description={lchBlock.description || ""}
+                  cta={lchBlock.cta || ""}
+                  href={lchBlock.href || "/career/"}
                   image={imageUrl}
-                  imageAlt={lchBlock.imageAlt || hiringCallout.image.alt}
+                  imageAlt={lchBlock.imageAlt || resolveMediaAlt(lchBlock.image, lchBlock.title || "")}
                 />
               );
             }
@@ -5205,9 +5070,9 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <WorkCultureSection
                 key={blockKey}
-                title={lchBlock.title}
-                description={lchBlock.description}
-                values={values.length > 0 ? values : undefined}
+                title={lchBlock.title || ""}
+                description={lchBlock.description || ""}
+                values={values}
               />
             );
           }
@@ -5239,11 +5104,11 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <CareerOpportunitiesSection
                 key={blockKey}
-                eyebrow={coBlock.eyebrow}
-                title={coBlock.title}
-                description={coBlock.description}
-                locations={locations.length > 0 ? locations : undefined}
-                jobs={jobs.length > 0 ? jobs : undefined}
+                eyebrow={coBlock.eyebrow || ""}
+                title={coBlock.title || ""}
+                description={coBlock.description || ""}
+                locations={locations}
+                jobs={jobs}
               />
             );
           }
@@ -5258,9 +5123,9 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               <ShopifyHoursTasksSection
                 key={blockKey}
                 eyebrow={htBlock.eyebrow || undefined}
-                heading={htBlock.heading || undefined}
-                description={htBlock.description || undefined}
-                items={items.length > 0 ? items : undefined}
+                heading={htBlock.heading || ""}
+                description={htBlock.description || ""}
+                items={items}
               />
             );
           }
@@ -5895,45 +5760,21 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                   heading: parseTextOrArray(criBlock.heading),
                   description: parseTextOrArray(criBlock.description || ""),
                   before: {
-                    badge:
-                      criBlock.beforeBadge ||
-                      shopifyCroRevenueImpact.before.badge,
-                    metrics:
-                      beforeMetrics.length > 0
-                        ? beforeMetrics
-                        : shopifyCroRevenueImpact.before.metrics,
-                    totalLabel:
-                      criBlock.beforeTotalLabel ||
-                      shopifyCroRevenueImpact.before.totalLabel,
-                    totalValue:
-                      criBlock.beforeTotalValue ||
-                      shopifyCroRevenueImpact.before.totalValue,
+                    badge: criBlock.beforeBadge || "",
+                    metrics: beforeMetrics,
+                    totalLabel: criBlock.beforeTotalLabel || "",
+                    totalValue: criBlock.beforeTotalValue || "",
                   },
                   after: {
-                    badge:
-                      criBlock.afterBadge ||
-                      shopifyCroRevenueImpact.after.badge,
-                    metrics:
-                      afterMetrics.length > 0
-                        ? afterMetrics
-                        : shopifyCroRevenueImpact.after.metrics,
-                    totalLabel:
-                      criBlock.afterTotalLabel ||
-                      shopifyCroRevenueImpact.after.totalLabel,
-                    totalValue:
-                      criBlock.afterTotalValue ||
-                      shopifyCroRevenueImpact.after.totalValue,
+                    badge: criBlock.afterBadge || "",
+                    metrics: afterMetrics,
+                    totalLabel: criBlock.afterTotalLabel || "",
+                    totalValue: criBlock.afterTotalValue || "",
                   },
                   footer: {
-                    text:
-                      criBlock.footerText ||
-                      shopifyCroRevenueImpact.footer.text,
-                    highlight:
-                      criBlock.footerHighlight ||
-                      shopifyCroRevenueImpact.footer.highlight,
-                    suffix:
-                      criBlock.footerSuffix ||
-                      shopifyCroRevenueImpact.footer.suffix,
+                    text: criBlock.footerText || "",
+                    highlight: criBlock.footerHighlight || "",
+                    suffix: criBlock.footerSuffix || "",
                   },
                 }}
               />
@@ -6111,8 +5952,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <AboutTeamSection
                 key={blockKey}
-                keyManagers={km.length > 0 ? km : undefined}
-                departmentLeaders={dl.length > 0 ? dl : undefined}
+                keyManagers={km}
+                departmentLeaders={dl}
               />
             );
           }
@@ -6136,10 +5977,10 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               <OurWorkCaseStudiesSection
                 key={blockKey}
                 eyebrow={owcsBlock.eyebrow || undefined}
-                title={owcsBlock.title || undefined}
-                description={owcsBlock.description || undefined}
-                viewCaseStudyLabel={owcsBlock.viewCaseStudyLabel || undefined}
-                items={items.length > 0 ? items : undefined}
+                title={owcsBlock.title || ""}
+                description={owcsBlock.description || ""}
+                viewCaseStudyLabel={owcsBlock.viewCaseStudyLabel || ""}
+                items={items}
               />
             );
           }
@@ -6161,8 +6002,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <ResourcesBlogSection
                 key={blockKey}
-                title={rbBlock.title || undefined}
-                articles={articles.length > 0 ? articles : undefined}
+                title={rbBlock.title || ""}
+                articles={articles}
               />
             );
           }
@@ -6186,22 +6027,22 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <ResourcesStorySection
                 key={blockKey}
-                title={rsBlock.title || undefined}
-                subtitle={rsBlock.subtitle || undefined}
-                paragraphs={paragraphs.length > 0 ? paragraphs : undefined}
-                videoId={rsBlock.videoId || undefined}
-                videoTitle={rsBlock.videoTitle || undefined}
+                title={rsBlock.title || ""}
+                subtitle={rsBlock.subtitle || ""}
+                paragraphs={paragraphs}
+                videoId={rsBlock.videoId || ""}
+                videoTitle={rsBlock.videoTitle || ""}
                 poster={
                   resolveMediaUrl(rsBlock.poster) || rsBlock.posterSrc || undefined
                 }
-                videoPosterAlt={rsBlock.videoPosterAlt || undefined}
+                videoPosterAlt={rsBlock.videoPosterAlt || ""}
                 overlay={
                   resolveMediaUrl(rsBlock.overlay) || rsBlock.overlaySrc || undefined
                 }
                 starIcon={
                   resolveMediaUrl(rsBlock.starIcon) || rsBlock.starIconSrc || undefined
                 }
-                reviews={reviews.length > 0 ? reviews : undefined}
+                reviews={reviews}
               />
             );
           }
@@ -6217,9 +6058,9 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <ResourcesTrustSection
                 key={blockKey}
-                title={rtBlock.title || undefined}
-                description={rtBlock.description || undefined}
-                stats={stats.length > 0 ? stats : undefined}
+                title={rtBlock.title || ""}
+                description={rtBlock.description || ""}
+                stats={stats}
               />
             );
           }
@@ -6229,44 +6070,29 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             const hostImage =
               resolveMediaUrl(bdcBlock.host?.image) ||
               bdcBlock.host?.imageSrc ||
-              bookDiscoveryCallContent.host.image;
+              "";
 
             return (
               <BookDiscoveryCallPage
                 key={blockKey}
                 content={{
-                  eyebrow: bdcBlock.eyebrow || bookDiscoveryCallContent.eyebrow,
-                  title: bdcBlock.title || bookDiscoveryCallContent.title,
-                  description:
-                    bdcBlock.description || bookDiscoveryCallContent.description,
+                  eyebrow: bdcBlock.eyebrow || "",
+                  title: bdcBlock.title || "",
+                  description: bdcBlock.description || "",
                   host: {
-                    name: bdcBlock.host?.name || bookDiscoveryCallContent.host.name,
-                    role: bdcBlock.host?.role || bookDiscoveryCallContent.host.role,
+                    name: bdcBlock.host?.name || "",
+                    role: bdcBlock.host?.role || "",
                     image: hostImage,
                     imageAlt:
                       bdcBlock.host?.imageAlt ||
-                      resolveMediaAlt(
-                        bdcBlock.host?.image,
-                        bookDiscoveryCallContent.host.imageAlt,
-                      ),
+                      resolveMediaAlt(bdcBlock.host?.image, bdcBlock.host?.name || ""),
                   },
-                  benefits:
-                    bdcBlock.benefits && bdcBlock.benefits.length > 0
-                      ? bdcBlock.benefits
-                      : bookDiscoveryCallContent.benefits,
+                  benefits: bdcBlock.benefits ?? [],
                   calendar: {
-                    heading:
-                      bdcBlock.calendar?.heading ||
-                      bookDiscoveryCallContent.calendar.heading,
-                    details:
-                      bdcBlock.calendar?.details ||
-                      bookDiscoveryCallContent.calendar.details,
-                    iframeTitle:
-                      bdcBlock.calendar?.iframeTitle ||
-                      bookDiscoveryCallContent.calendar.iframeTitle,
-                    src:
-                      bdcBlock.calendar?.src ||
-                      bookDiscoveryCallContent.calendar.src,
+                    heading: bdcBlock.calendar?.heading || "",
+                    details: bdcBlock.calendar?.details || "",
+                    iframeTitle: bdcBlock.calendar?.iframeTitle || "",
+                    src: bdcBlock.calendar?.src || "",
                   },
                 }}
               />
@@ -6291,9 +6117,9 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             return (
               <SiteMapPage
                 key={blockKey}
-                title={smBlock.title || siteMapCopy.title}
+                title={smBlock.title || ""}
                 checkIcon={checkIcon}
-                links={links.length > 0 ? links : undefined}
+                links={links}
               />
             );
           }
@@ -6324,21 +6150,14 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               <PrivacyPolicyPage
                 key={blockKey}
                 content={{
-                  heroTitle: ppBlock.heroTitle || privacyPolicyContent.heroTitle,
+                  heroTitle: ppBlock.heroTitle || "",
                   contactLabels: {
-                    email:
-                      ppBlock.contactLabels?.email ||
-                      privacyPolicyContent.contactLabels.email,
-                    phone:
-                      ppBlock.contactLabels?.phone ||
-                      privacyPolicyContent.contactLabels.phone,
-                    address:
-                      ppBlock.contactLabels?.address ||
-                      privacyPolicyContent.contactLabels.address,
+                    email: ppBlock.contactLabels?.email || "",
+                    phone: ppBlock.contactLabels?.phone || "",
+                    address: ppBlock.contactLabels?.address || "",
                   },
                   contact: ppBlock.contact,
-                  sections:
-                    sectionsData.length > 0 ? sectionsData : undefined,
+                  sections: sectionsData,
                 }}
               />
             );
@@ -6372,13 +6191,10 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
               <TermsOfServicePage
                 key={blockKey}
                 content={{
-                  heroTitle:
-                    tosBlock.heroTitle || termsOfServiceContent.heroTitle,
-                  intro: tosBlock.intro || termsOfServiceContent.intro,
-                  sections:
-                    sectionsData.length > 0 ? sectionsData : undefined,
-                  contactEmail:
-                    tosBlock.contactEmail || termsOfServiceContent.contactEmail,
+                  heroTitle: tosBlock.heroTitle || "",
+                  intro: tosBlock.intro || "",
+                  sections: sectionsData,
+                  contactEmail: tosBlock.contactEmail || "",
                 }}
               />
             );
@@ -6389,62 +6205,45 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
             const phoneIcon =
               resolveMediaUrl(tyBlock.contactPhone?.icon) ||
               tyBlock.contactPhone?.iconSrc ||
-              thankYouForEnquiryContent.contact.phone.icon;
+              "/assets/thank-you/call-icon.svg";
             const emailIcon =
               resolveMediaUrl(tyBlock.contactEmail?.icon) ||
               tyBlock.contactEmail?.iconSrc ||
-              thankYouForEnquiryContent.contact.email.icon;
+              "/assets/thank-you/mail-icon.svg";
 
             return (
               <ThankYouPage
                 key={blockKey}
                 buttonPlacement={tyBlock.buttonPlacement || "above-contact"}
                 content={{
-                  heading:
-                    tyBlock.heading || thankYouForEnquiryContent.heading,
-                  descriptionLine1:
-                    tyBlock.descriptionLine1 ||
-                    thankYouForEnquiryContent.descriptionLine1,
-                  descriptionLine2:
-                    tyBlock.descriptionLine2 ||
-                    thankYouForEnquiryContent.descriptionLine2,
+                  heading: tyBlock.heading || "",
+                  descriptionLine1: tyBlock.descriptionLine1 || "",
+                  descriptionLine2: tyBlock.descriptionLine2 || "",
                   homeCta: {
-                    label:
-                      tyBlock.homeCta?.label ||
-                      thankYouForEnquiryContent.homeCta.label,
-                    href:
-                      tyBlock.homeCta?.href ||
-                      thankYouForEnquiryContent.homeCta.href,
+                    label: tyBlock.homeCta?.label || "",
+                    href: tyBlock.homeCta?.href || "/",
                   },
                   contact: {
                     phone: {
-                      label:
-                        tyBlock.contactPhone?.label ||
-                        thankYouForEnquiryContent.contact.phone.label,
-                      href:
-                        tyBlock.contactPhone?.href ||
-                        thankYouForEnquiryContent.contact.phone.href,
+                      label: tyBlock.contactPhone?.label || "",
+                      href: tyBlock.contactPhone?.href || "",
                       icon: phoneIcon,
                       iconAlt:
                         tyBlock.contactPhone?.iconAlt ||
                         resolveMediaAlt(
                           tyBlock.contactPhone?.icon,
-                          thankYouForEnquiryContent.contact.phone.iconAlt,
+                          "Call Icon",
                         ),
                     },
                     email: {
-                      label:
-                        tyBlock.contactEmail?.label ||
-                        thankYouForEnquiryContent.contact.email.label,
-                      href:
-                        tyBlock.contactEmail?.href ||
-                        thankYouForEnquiryContent.contact.email.href,
+                      label: tyBlock.contactEmail?.label || "",
+                      href: tyBlock.contactEmail?.href || "",
                       icon: emailIcon,
                       iconAlt:
                         tyBlock.contactEmail?.iconAlt ||
                         resolveMediaAlt(
                           tyBlock.contactEmail?.icon,
-                          thankYouForEnquiryContent.contact.email.iconAlt,
+                          "Mail Icon",
                         ),
                     },
                   },

@@ -25,7 +25,7 @@ export function HomeFaqSection({
   animateOnReveal,
   lazyAccordion = true,
 }: HomeFaqSectionProps = {}) {
-  const activeItems = items && items.length > 0 ? items : homeFaqs;
+  const activeItems = items ?? homeFaqs;
 
   return (
     <SplitFaqSection

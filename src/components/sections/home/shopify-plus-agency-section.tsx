@@ -32,19 +32,22 @@ export type ShopifyPlusAgencySectionProps = {
 };
 
 export function ShopifyPlusAgencySection({ content }: ShopifyPlusAgencySectionProps = {}) {
-  const eyebrow = content?.eyebrow ?? shopifyPlusAgencyContent.eyebrow;
-  const title = content?.title ?? shopifyPlusAgencyContent.title;
-  const intro = content?.intro ?? shopifyPlusAgencyContent.intro;
-  const paragraphs =
-    content?.paragraphs && content.paragraphs.length > 0
-      ? content.paragraphs
-      : shopifyPlusAgencyContent.paragraphs;
-  const counters =
-    content?.counters && content.counters.length > 0
-      ? content.counters
-      : shopifyPlusAgencyContent.counters;
-  const videoSrc = content?.videoSrc || shopifyPlusAgencyContent.videoSrc;
-  const poster = content?.poster || "/assets/about/hero-video-poster.webp";
+  const isCustomContent = content !== undefined;
+  const eyebrow = isCustomContent ? (content.eyebrow ?? "") : shopifyPlusAgencyContent.eyebrow;
+  const title = isCustomContent ? (content.title ?? "") : shopifyPlusAgencyContent.title;
+  const intro = isCustomContent ? (content.intro ?? "") : shopifyPlusAgencyContent.intro;
+  const paragraphs = isCustomContent
+    ? (content.paragraphs ?? [])
+    : shopifyPlusAgencyContent.paragraphs;
+  const counters = isCustomContent
+    ? (content.counters ?? [])
+    : shopifyPlusAgencyContent.counters;
+  const videoSrc = isCustomContent
+    ? (content.videoSrc ?? "")
+    : shopifyPlusAgencyContent.videoSrc;
+  const poster = isCustomContent
+    ? content.poster
+    : "/assets/about/hero-video-poster.webp";
 
   return (
     <section className="bg-[#fbeed5] py-10 max-[768px]:py-[30px]" aria-labelledby="shopify-plus-agency-title">
@@ -91,15 +94,17 @@ export function ShopifyPlusAgencySection({ content }: ShopifyPlusAgencySectionPr
             data-aos="fade-up"
             className="relative w-1/2 min-h-[380px] max-[1200px]:min-h-0 overflow-hidden rounded-[20px] max-[992px]:mt-5 max-[992px]:w-full max-[992px]:min-h-0 max-[992px]:aspect-[100/73] max-[768px]:rounded-xl"
           >
-            <DeferredAutoplayVideo
-              className="absolute inset-0 h-full w-full object-cover"
-              decorative
-              poster={poster}
-              posterClassName="object-cover"
-              posterSizes="(max-width: 991px) 100vw, 50vw"
-              preload="metadata"
-              src={videoSrc}
-            />
+            {videoSrc ? (
+              <DeferredAutoplayVideo
+                className="absolute inset-0 h-full w-full object-cover"
+                decorative
+                poster={poster}
+                posterClassName="object-cover"
+                posterSizes="(max-width: 991px) 100vw, 50vw"
+                preload="metadata"
+                src={videoSrc}
+              />
+            ) : null}
           </div>
         </div>
       </Container>

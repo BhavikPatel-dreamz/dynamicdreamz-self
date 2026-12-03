@@ -25,9 +25,8 @@ export function CareerOpportunitiesSection({
   locations: customLocations,
   jobs: customJobs,
 }: CareerOpportunitiesSectionProps = {}) {
-  const activeLocations =
-    customLocations && customLocations.length > 0 ? customLocations : careerLocations;
-  const activeJobs = customJobs && customJobs.length > 0 ? customJobs : careerJobs;
+  const activeLocations = customLocations ?? careerLocations;
+  const activeJobs = customJobs ?? careerJobs;
 
   const jobLists = activeLocations.map((location) => ({
     location,

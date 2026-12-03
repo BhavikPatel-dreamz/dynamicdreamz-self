@@ -26,8 +26,7 @@ export function AboutFoundersSection({
   descriptions = aboutSectionCopy.foundersDescription,
   founders: customFounders,
 }: AboutFoundersSectionProps = {}) {
-  const activeFounders =
-    customFounders && customFounders.length > 0 ? customFounders : founders;
+  const activeFounders = customFounders ?? founders;
 
   return (
     <section data-about="founders" aria-labelledby="about-founders-title" className="pt-20 max-[992px]:pt-15 max-[768px]:pt-10">

@@ -35,6 +35,8 @@ export const OurWorkCaseStudiesBlock: Block = {
       name: "items",
       type: "array",
       dbName: "owcs_items",
+      required: true,
+      minRows: 1,
       label: "Case Study Cards",
       fields: [
         { name: "slug", type: "text", required: true, label: "Case Study Slug" },

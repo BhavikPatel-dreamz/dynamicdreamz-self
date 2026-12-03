@@ -10,6 +10,7 @@ export const SiteMapBlock: Block = {
     {
       name: "title",
       type: "text",
+      required: true,
       defaultValue: "Site Map",
       label: "Screen-Reader H1 Title",
     },
@@ -29,6 +30,8 @@ export const SiteMapBlock: Block = {
       name: "links",
       type: "array",
       dbName: "sm_links",
+      required: true,
+      minRows: 1,
       label: "Top-Level Links",
       fields: [
         { name: "label", type: "text", required: true, label: "Link Label" },

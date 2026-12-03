@@ -20,7 +20,7 @@ export function InsightsSection({
   items,
   className,
 }: InsightsSectionProps = {}) {
-  const activeItems = items && items.length > 0 ? items : insights;
+  const activeItems = items ?? insights;
 
   return (
     <section className={cn("overflow-hidden bg-white py-20 max-[992px]:py-15 max-[768px]:py-10", className)}>

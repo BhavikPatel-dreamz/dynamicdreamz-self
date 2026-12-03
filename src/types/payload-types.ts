@@ -173,6 +173,9 @@ export interface User {
  */
 export interface Media {
   id: number;
+  /**
+   * Describe the image for SEO and accessibility. Leave blank to auto-generate a readable label from the filename.
+   */
   alt: string;
   prefix?: string | null;
   _objectKey?: string | null;
@@ -793,6 +796,9 @@ export interface Page {
    * URL path without leading or trailing slashes (e.g. "my-service" or "industries/retail"). Leading/trailing slashes, spaces, and uppercase letters are normalized automatically; use "home" for "/".
    */
   slug: string;
+  /**
+   * Core reusable blocks (Hero, Brand Partners, Services Grid, Proof Stats, Timeline, Pricing, Text Box, Testimonials, FAQ, Forms, CTA Banner) are listed first. Specialty blocks below match specific migrated layouts.
+   */
   sections?:
     | (
         | {
@@ -1411,31 +1417,24 @@ export interface Page {
             blockType: 'pricing-table';
           }
         | {
-            eyebrow?: string | null;
-            title: string;
-            description: string;
-            quickLinks?:
+            heading: string;
+            subheading?: string | null;
+            paragraphs?:
               | {
-                  label: string;
-                  href: string;
+                  text: string;
                   id?: string | null;
                 }[]
               | null;
+            listItems?:
+              | {
+                  item: string;
+                  id?: string | null;
+                }[]
+              | null;
+            variant?: ('green' | 'cream') | null;
             id?: string | null;
             blockName?: string | null;
-            blockType: 'contact-hero';
-          }
-        | {
-            eyebrow?: string | null;
-            title: string;
-            description: string;
-            /**
-             * Select a custom form created in Form Builder, or leave empty to use the standard contact form.
-             */
-            form?: (number | null) | Form;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'contact-form';
+            blockType: 'text-box';
           }
         | {
             form: number | Form;
@@ -1462,6 +1461,33 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'form-block';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description: string;
+            quickLinks?:
+              | {
+                  label: string;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact-hero';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description: string;
+            /**
+             * Select a custom form created in Form Builder, or leave empty to use the standard contact form.
+             */
+            form?: (number | null) | Form;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact-form';
           }
         | {
             eyebrow?: string | null;
@@ -1587,18 +1613,16 @@ export interface Page {
         | {
             title?: string | null;
             description?: string | null;
-            milestones?:
-              | {
-                  year?: string | null;
-                  description?: string | null;
-                  image?: (number | null) | Media;
-                  imageSrc?: string | null;
-                  alt?: string | null;
-                  width?: number | null;
-                  height?: number | null;
-                  id?: string | null;
-                }[]
-              | null;
+            milestones: {
+              year?: string | null;
+              description?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'about-timeline';
@@ -1607,18 +1631,16 @@ export interface Page {
             eyebrow?: string | null;
             title?: string | null;
             description?: string | null;
-            founders?:
-              | {
-                  name: string;
-                  role: string;
-                  bio?: string | null;
-                  image?: (number | null) | Media;
-                  imageSrc?: string | null;
-                  alt?: string | null;
-                  linkedin?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            founders: {
+              name: string;
+              role: string;
+              bio?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              linkedin?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'about-founders';
@@ -1627,84 +1649,76 @@ export interface Page {
             eyebrow?: string | null;
             title?: string | null;
             description?: string | null;
-            images?:
-              | {
-                  caption?: string | null;
-                  image?: (number | null) | Media;
-                  src?: string | null;
-                  alt?: string | null;
-                  width?: number | null;
-                  height?: number | null;
-                  id?: string | null;
-                }[]
-              | null;
+            images: {
+              caption?: string | null;
+              image?: (number | null) | Media;
+              src?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'life-gallery';
           }
         | {
             eyebrow?: string | null;
-            title?: string | null;
+            title: string;
             description?: string | null;
-            filters?:
-              | {
-                  filterId: string;
-                  label: string;
-                  id?: string | null;
-                }[]
-              | null;
-            projects?:
-              | {
-                  projectId: string;
-                  platform: 'shopify' | 'wordpress' | 'apps' | 'magento' | 'bigCommerce' | 'woocommerce' | 'medusa';
-                  name: string;
-                  category: string;
-                  href?: string | null;
-                  image?: (number | null) | Media;
-                  imageSrc?: string | null;
-                  imageAlt?: string | null;
-                  platformMark?: {
-                    image?: (number | null) | Media;
-                    src?: string | null;
-                    width?: number | null;
-                    height?: number | null;
-                  };
-                  appLinks?:
-                    | {
-                        label: string;
-                        href: string;
-                        icon?: (number | null) | Media;
-                        iconSrc?: string | null;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  id?: string | null;
-                }[]
-              | null;
+            filters: {
+              filterId: string;
+              label: string;
+              id?: string | null;
+            }[];
+            projects: {
+              projectId: string;
+              platform: 'shopify' | 'wordpress' | 'apps' | 'magento' | 'bigCommerce' | 'woocommerce' | 'medusa';
+              name: string;
+              category: string;
+              href?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              platformMark?: {
+                image?: (number | null) | Media;
+                src?: string | null;
+                width?: number | null;
+                height?: number | null;
+              };
+              appLinks?:
+                | {
+                    label: string;
+                    href: string;
+                    icon?: (number | null) | Media;
+                    iconSrc?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'our-work-projects';
           }
         | {
             eyebrow?: string | null;
-            heading?: string | null;
+            heading: string;
             description?: string | null;
             badge?: string | null;
-            items?:
-              | {
-                  title: string;
-                  points?:
-                    | {
-                        text: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  note: string;
-                  cta: string;
-                  href: string;
-                  id?: string | null;
-                }[]
-              | null;
+            items: {
+              title: string;
+              points?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              note: string;
+              cta: string;
+              href: string;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'hours-comparison';
@@ -1883,25 +1897,21 @@ export interface Page {
             eyebrow?: string | null;
             title: string;
             intro?: string | null;
-            paragraphs?:
-              | {
-                  text: string;
-                  id?: string | null;
-                }[]
-              | null;
+            paragraphs: {
+              text: string;
+              id?: string | null;
+            }[];
             video?: (number | null) | Media;
             videoSrc?: string | null;
             poster?: (number | null) | Media;
             posterSrc?: string | null;
-            counters?:
-              | {
-                  value: string;
-                  label: string;
-                  note?: string | null;
-                  tone?: ('green' | 'stone' | 'peach' | 'lime') | null;
-                  id?: string | null;
-                }[]
-              | null;
+            counters: {
+              value: string;
+              label: string;
+              note?: string | null;
+              tone?: ('green' | 'stone' | 'peach' | 'lime') | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'home-shopify-plus-agency';
@@ -1909,16 +1919,14 @@ export interface Page {
         | {
             title: string;
             description?: string | null;
-            solutions?:
-              | {
-                  title: string;
-                  summary: string;
-                  body: string;
-                  href: string;
-                  cta: string;
-                  id?: string | null;
-                }[]
-              | null;
+            solutions: {
+              title: string;
+              summary: string;
+              body: string;
+              href: string;
+              cta: string;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'home-commerce-solutions';
@@ -1928,22 +1936,20 @@ export interface Page {
             description?: string | null;
             ctaLabel?: string | null;
             ctaHref?: string | null;
-            projects?:
-              | {
-                  name: string;
-                  technology: string;
-                  href: string;
-                  mediaType: 'image' | 'video';
-                  image?: (number | null) | Media;
-                  imageSrc?: string | null;
-                  imageAlt?: string | null;
-                  video?: (number | null) | Media;
-                  videoSrc?: string | null;
-                  videoPoster?: (number | null) | Media;
-                  videoPosterSrc?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            projects: {
+              name: string;
+              technology: string;
+              href: string;
+              mediaType: 'image' | 'video';
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              video?: (number | null) | Media;
+              videoSrc?: string | null;
+              videoPoster?: (number | null) | Media;
+              videoPosterSrc?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'home-selected-work';
@@ -1952,21 +1958,19 @@ export interface Page {
             title: string;
             ctaLabel?: string | null;
             ctaHref?: string | null;
-            insights?:
-              | {
-                  title: string;
-                  href: string;
-                  image?: (number | null) | Media;
-                  imageSrc?: string | null;
-                  width?: number | null;
-                  height?: number | null;
-                  date: string;
-                  displayDate: string;
-                  category?: string | null;
-                  categoryHref?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            insights: {
+              title: string;
+              href: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              width?: number | null;
+              height?: number | null;
+              date: string;
+              displayDate: string;
+              category?: string | null;
+              categoryHref?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'home-insights';
@@ -1975,23 +1979,21 @@ export interface Page {
             eyebrow?: string | null;
             heading: string;
             description?: string | null;
-            items?:
-              | {
-                  tabId: string;
-                  label: string;
-                  eyebrow?: string | null;
-                  title: string;
-                  description: string;
-                  details?:
-                    | {
-                        label: string;
-                        value: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  id?: string | null;
-                }[]
-              | null;
+            items: {
+              tabId: string;
+              label: string;
+              eyebrow?: string | null;
+              title: string;
+              description: string;
+              details?:
+                | {
+                    label: string;
+                    value: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'credential-tabs';
@@ -1999,18 +2001,16 @@ export interface Page {
         | {
             heading: string;
             description?: string | null;
-            href?: string | null;
-            items?:
-              | {
-                  kind?: ('text' | 'rating' | 'image') | null;
-                  label: string;
-                  value?: string | null;
-                  image?: (number | null) | Media;
-                  imageSrc?: string | null;
-                  imageAlt?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            href: string;
+            items: {
+              kind?: ('text' | 'rating' | 'image') | null;
+              label: string;
+              value?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'partner-directory-proof';
@@ -2020,12 +2020,10 @@ export interface Page {
             description?: string | null;
             ctaLabel?: string | null;
             ctaHref?: string | null;
-            points?:
-              | {
-                  text: string;
-                  id?: string | null;
-                }[]
-              | null;
+            points: {
+              text: string;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'cro-assessment';
@@ -2034,35 +2032,33 @@ export interface Page {
             eyebrow?: string | null;
             heading: string;
             description?: string | null;
-            items?:
-              | {
-                  scenarioId?: string | null;
-                  title?: string | null;
-                  subtitle?: string | null;
-                  kicker?: string | null;
-                  heading: string;
-                  description: string;
-                  features?:
-                    | {
-                        text: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  meta?: string | null;
-                  primaryCtaLabel?: string | null;
-                  primaryCtaHref?: string | null;
-                  secondaryCtaLabel?: string | null;
-                  secondaryCtaHref?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            items: {
+              scenarioId?: string | null;
+              title?: string | null;
+              subtitle?: string | null;
+              kicker?: string | null;
+              heading: string;
+              description: string;
+              features?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              meta?: string | null;
+              primaryCtaLabel?: string | null;
+              primaryCtaHref?: string | null;
+              secondaryCtaLabel?: string | null;
+              secondaryCtaHref?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'support-scenarios';
           }
         | {
             title: string;
-            description?: string | null;
+            description: string;
             caption?: string | null;
             videoId?: string | null;
             videoTitle?: string | null;
@@ -2078,16 +2074,14 @@ export interface Page {
         | {
             title: string;
             description?: string | null;
-            values?:
-              | {
-                  title: string;
-                  description: string;
-                  iconName: string;
-                  icon?: (number | null) | Media;
-                  iconSrc?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            values: {
+              title: string;
+              description: string;
+              iconName: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'about-values';
@@ -2119,44 +2113,40 @@ export interface Page {
             eyebrow?: string | null;
             title: string;
             description?: string | null;
-            locations?:
-              | {
-                  slug: 'surat' | 'ahmedabad';
-                  label: string;
-                  id?: string | null;
-                }[]
-              | null;
-            jobs?:
-              | {
-                  slug: string;
-                  title: string;
-                  applicationTitle: string;
-                  experience: string;
-                  jobType: string;
-                  postedOn: string;
-                  postedDate: string;
-                  positions: number;
-                  locations?:
-                    | {
-                        text: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  icon?: (number | null) | Media;
-                  iconSrc?: string | null;
-                  iconAlt?: string | null;
-                  summary: string;
-                  /**
-                   * Upload a job description PDF directly in CMS (takes priority over the fallback path below).
-                   */
-                  jobDescriptionPdf?: (number | null) | Document;
-                  /**
-                   * Optional local fallback path (e.g. /assets/career/jobs/role.pdf) used when no PDF is uploaded above.
-                   */
-                  jobDescription?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            locations: {
+              slug: 'surat' | 'ahmedabad';
+              label: string;
+              id?: string | null;
+            }[];
+            jobs: {
+              slug: string;
+              title: string;
+              applicationTitle: string;
+              experience: string;
+              jobType: string;
+              postedOn: string;
+              postedDate: string;
+              positions: number;
+              locations?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              iconAlt?: string | null;
+              summary: string;
+              /**
+               * Upload a job description PDF directly in CMS (takes priority over the fallback path below).
+               */
+              jobDescriptionPdf?: (number | null) | Document;
+              /**
+               * Optional local fallback path (e.g. /assets/career/jobs/role.pdf) used when no PDF is uploaded above.
+               */
+              jobDescription?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'career-opportunities';
@@ -2165,12 +2155,10 @@ export interface Page {
             eyebrow?: string | null;
             heading: string;
             description?: string | null;
-            items?:
-              | {
-                  text: string;
-                  id?: string | null;
-                }[]
-              | null;
+            items: {
+              text: string;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'hours-tasks';
@@ -2419,26 +2407,6 @@ export interface Page {
             blockType: 'mobile-app-work';
           }
         | {
-            heading: string;
-            subheading?: string | null;
-            paragraphs?:
-              | {
-                  text: string;
-                  id?: string | null;
-                }[]
-              | null;
-            listItems?:
-              | {
-                  item: string;
-                  id?: string | null;
-                }[]
-              | null;
-            variant?: ('green' | 'cream') | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'text-box';
-          }
-        | {
             eyebrow?: string | null;
             heading: string;
             description?: string | null;
@@ -2681,29 +2649,25 @@ export interface Page {
             heading: string;
             description?: string | null;
             beforeBadge?: string | null;
-            beforeMetrics?:
-              | {
-                  label: string;
-                  value: string;
-                  icon?: (number | null) | Media;
-                  iconSrc?: string | null;
-                  alt?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            beforeMetrics: {
+              label: string;
+              value: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
             beforeTotalLabel?: string | null;
             beforeTotalValue?: string | null;
             afterBadge?: string | null;
-            afterMetrics?:
-              | {
-                  label: string;
-                  value: string;
-                  icon?: (number | null) | Media;
-                  iconSrc?: string | null;
-                  alt?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            afterMetrics: {
+              label: string;
+              value: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
             afterTotalLabel?: string | null;
             afterTotalValue?: string | null;
             footerText?: string | null;
@@ -2839,26 +2803,22 @@ export interface Page {
             blockType: 'how-agencies-use';
           }
         | {
-            keyManagers?:
-              | {
-                  name: string;
-                  role: string;
-                  image?: (number | null) | Media;
-                  imageSrc?: string | null;
-                  alt?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            departmentLeaders?:
-              | {
-                  name: string;
-                  role: string;
-                  image?: (number | null) | Media;
-                  imageSrc?: string | null;
-                  alt?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            keyManagers: {
+              name: string;
+              role: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
+            departmentLeaders: {
+              name: string;
+              role: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'about-team';
@@ -2868,46 +2828,42 @@ export interface Page {
             title: string;
             description?: string | null;
             viewCaseStudyLabel?: string | null;
-            items?:
-              | {
-                  slug: string;
-                  category: string;
-                  industry?: string | null;
-                  title: string;
-                  excerpt?: string | null;
-                  chips?:
-                    | {
-                        text: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  image?: (number | null) | Media;
-                  imageSrc?: string | null;
-                  imageAlt?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            items: {
+              slug: string;
+              category: string;
+              industry?: string | null;
+              title: string;
+              excerpt?: string | null;
+              chips?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'our-work-case-studies';
           }
         | {
             title: string;
-            articles?:
-              | {
-                  title: string;
-                  href: string;
-                  image?: (number | null) | Media;
-                  imageSrc?: string | null;
-                  width?: number | null;
-                  height?: number | null;
-                  date: string;
-                  displayDate: string;
-                  category?: string | null;
-                  categoryHref?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            articles: {
+              title: string;
+              href: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              width?: number | null;
+              height?: number | null;
+              date: string;
+              displayDate: string;
+              category?: string | null;
+              categoryHref?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'resources-blog';
@@ -2915,12 +2871,10 @@ export interface Page {
         | {
             title: string;
             subtitle?: string | null;
-            paragraphs?:
-              | {
-                  text: string;
-                  id?: string | null;
-                }[]
-              | null;
+            paragraphs: {
+              text: string;
+              id?: string | null;
+            }[];
             videoId?: string | null;
             videoTitle?: string | null;
             poster?: (number | null) | Media;
@@ -2930,20 +2884,18 @@ export interface Page {
             overlaySrc?: string | null;
             starIcon?: (number | null) | Media;
             starIconSrc?: string | null;
-            reviews?:
-              | {
-                  name: string;
-                  href: string;
-                  reviews: string;
-                  rating: string;
-                  logo?: (number | null) | Media;
-                  logoSrc?: string | null;
-                  logoWidth?: number | null;
-                  logoHeight?: number | null;
-                  logoClassName?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
+            reviews: {
+              name: string;
+              href: string;
+              reviews: string;
+              rating: string;
+              logo?: (number | null) | Media;
+              logoSrc?: string | null;
+              logoWidth?: number | null;
+              logoHeight?: number | null;
+              logoClassName?: string | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'resources-story';
@@ -2951,14 +2903,12 @@ export interface Page {
         | {
             title: string;
             description?: string | null;
-            stats?:
-              | {
-                  value: number;
-                  suffix?: string | null;
-                  label: string;
-                  id?: string | null;
-                }[]
-              | null;
+            stats: {
+              value: number;
+              suffix?: string | null;
+              label: string;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'resources-trust';
@@ -2974,14 +2924,12 @@ export interface Page {
               imageSrc?: string | null;
               imageAlt?: string | null;
             };
-            benefits?:
-              | {
-                  icon: string;
-                  title: string;
-                  description: string;
-                  id?: string | null;
-                }[]
-              | null;
+            benefits: {
+              icon: string;
+              title: string;
+              description: string;
+              id?: string | null;
+            }[];
             calendar: {
               heading?: string | null;
               details?: string | null;
@@ -2993,54 +2941,50 @@ export interface Page {
             blockType: 'book-discovery-call';
           }
         | {
-            title?: string | null;
+            title: string;
             checkIcon?: (number | null) | Media;
             checkIconSrc?: string | null;
-            links?:
-              | {
-                  label: string;
-                  href: string;
-                  children?:
-                    | {
-                        label: string;
-                        href: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  id?: string | null;
-                }[]
-              | null;
+            links: {
+              label: string;
+              href: string;
+              children?:
+                | {
+                    label: string;
+                    href: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'site-map';
           }
         | {
             heroTitle: string;
-            sections?:
-              | {
-                  title: string;
-                  level?: ('2' | '3') | null;
-                  paragraphs?:
-                    | {
-                        text: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  items?:
-                    | {
-                        parts?:
-                          | {
-                              text: string;
-                              strong?: boolean | null;
-                              id?: string | null;
-                            }[]
-                          | null;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  id?: string | null;
-                }[]
-              | null;
+            sections: {
+              title: string;
+              level?: ('2' | '3') | null;
+              paragraphs?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              items?:
+                | {
+                    parts?:
+                      | {
+                          text: string;
+                          strong?: boolean | null;
+                          id?: string | null;
+                        }[]
+                      | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
             contactLabels?: {
               email?: string | null;
               phone?: string | null;
@@ -3061,30 +3005,28 @@ export interface Page {
         | {
             heroTitle: string;
             intro: string;
-            sections?:
-              | {
-                  title: string;
-                  paragraphs?:
-                    | {
-                        text: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  items?:
-                    | {
-                        text: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  closingParagraphs?:
-                    | {
-                        text: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  id?: string | null;
-                }[]
-              | null;
+            sections: {
+              title: string;
+              paragraphs?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              items?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              closingParagraphs?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
             contactEmail: string;
             id?: string | null;
             blockName?: string | null;
@@ -4774,6 +4716,40 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        'text-box'?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              listItems?:
+                | T
+                | {
+                    item?: T;
+                    id?: T;
+                  };
+              variant?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'form-block'?:
+          | T
+          | {
+              form?: T;
+              enableIntro?: T;
+              introContent?: T;
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              containerWidth?: T;
+              id?: T;
+              blockName?: T;
+            };
         'contact-hero'?:
           | T
           | {
@@ -4797,19 +4773,6 @@ export interface PagesSelect<T extends boolean = true> {
               title?: T;
               description?: T;
               form?: T;
-              id?: T;
-              blockName?: T;
-            };
-        'form-block'?:
-          | T
-          | {
-              form?: T;
-              enableIntro?: T;
-              introContent?: T;
-              eyebrow?: T;
-              title?: T;
-              description?: T;
-              containerWidth?: T;
               id?: T;
               blockName?: T;
             };
@@ -5813,27 +5776,6 @@ export interface PagesSelect<T extends boolean = true> {
                     playStoreUrl?: T;
                     id?: T;
                   };
-              id?: T;
-              blockName?: T;
-            };
-        'text-box'?:
-          | T
-          | {
-              heading?: T;
-              subheading?: T;
-              paragraphs?:
-                | T
-                | {
-                    text?: T;
-                    id?: T;
-                  };
-              listItems?:
-                | T
-                | {
-                    item?: T;
-                    id?: T;
-                  };
-              variant?: T;
               id?: T;
               blockName?: T;
             };

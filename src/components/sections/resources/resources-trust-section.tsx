@@ -17,7 +17,7 @@ export function ResourcesTrustSection({
   description = resourcesSectionCopy.trustDescription,
   stats,
 }: ResourcesTrustSectionProps = {}) {
-  const activeStats = stats && stats.length > 0 ? stats : resourcesStats;
+  const activeStats = stats ?? resourcesStats;
 
   return (
     <section className="trusted-web-sec py-20 max-[992px]:py-15 max-[768px]:py-10" aria-labelledby="resources-trust-title">

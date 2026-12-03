@@ -35,6 +35,8 @@ export const BookDiscoveryCallBlock: Block = {
       name: "benefits",
       type: "array",
       dbName: "bdc_bens",
+      required: true,
+      minRows: 1,
       label: "Call Benefits",
       fields: [
         { name: "icon", type: "text", required: true, label: "Badge Icon / Text (e.g. 30, CTO, ✓)" },

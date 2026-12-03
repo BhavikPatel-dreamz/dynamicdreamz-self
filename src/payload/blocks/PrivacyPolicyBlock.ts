@@ -18,6 +18,8 @@ export const PrivacyPolicyBlock: Block = {
       name: "sections",
       type: "array",
       dbName: "pp_secs",
+      required: true,
+      minRows: 1,
       label: "Policy Sections",
       fields: [
         { name: "title", type: "text", required: true, label: "Section Heading" },

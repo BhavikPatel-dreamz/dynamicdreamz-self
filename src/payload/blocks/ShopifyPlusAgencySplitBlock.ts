@@ -27,6 +27,8 @@ export const ShopifyPlusAgencySplitBlock: Block = {
       name: "paragraphs",
       type: "array",
       dbName: "hspa_paras",
+      required: true,
+      minRows: 1,
       label: "Narrative Paragraphs",
       fields: [
         {
@@ -65,6 +67,8 @@ export const ShopifyPlusAgencySplitBlock: Block = {
       name: "counters",
       type: "array",
       dbName: "hspa_cntrs",
+      required: true,
+      minRows: 1,
       label: "Proof Metric Cards",
       fields: [
         {

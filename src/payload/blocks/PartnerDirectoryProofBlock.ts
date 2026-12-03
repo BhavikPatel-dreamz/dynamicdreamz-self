@@ -21,12 +21,15 @@ export const PartnerDirectoryProofBlock: Block = {
     {
       name: "href",
       type: "text",
+      required: true,
       label: "Directory Profile URL",
     },
     {
       name: "items",
       type: "array",
       dbName: "pdp_items",
+      required: true,
+      minRows: 1,
       label: "Proof Metric Badges",
       fields: [
         {

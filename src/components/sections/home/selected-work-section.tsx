@@ -112,8 +112,7 @@ export function SelectedWorkSection({
   ctaHref = homeSectionCopy.ctaViewWorkHref,
   projects: customProjects,
 }: SelectedWorkSectionProps = {}) {
-  const activeProjects =
-    customProjects && customProjects.length > 0 ? customProjects : projects;
+  const activeProjects = customProjects ?? projects;
   const projectTrackId = useId();
 
   return (

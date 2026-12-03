@@ -34,14 +34,8 @@ export function AboutTeamSection({
   keyManagers: customKeyManagers,
   departmentLeaders: customDepartmentLeaders,
 }: AboutTeamSectionProps = {}) {
-  const activeKeyManagers =
-    customKeyManagers && customKeyManagers.length > 0
-      ? customKeyManagers
-      : keyManagers;
-  const activeDepartmentLeaders =
-    customDepartmentLeaders && customDepartmentLeaders.length > 0
-      ? customDepartmentLeaders
-      : departmentLeaders;
+  const activeKeyManagers = customKeyManagers ?? keyManagers;
+  const activeDepartmentLeaders = customDepartmentLeaders ?? departmentLeaders;
 
   return (
     <section data-about="team" aria-label="Dynamic Dreamz management and department leaders">

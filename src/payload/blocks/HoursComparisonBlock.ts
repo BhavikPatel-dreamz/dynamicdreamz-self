@@ -16,6 +16,7 @@ export const HoursComparisonBlock: Block = {
     {
       name: "heading",
       type: "text",
+      required: true,
       defaultValue: "In-House vs. Freelancer vs. Dynamic Dreamz",
       label: "Heading",
     },
@@ -34,6 +35,8 @@ export const HoursComparisonBlock: Block = {
       name: "items",
       type: "array",
       dbName: "hc_items",
+      required: true,
+      minRows: 1,
       label: "Comparison Columns",
       fields: [
         {
