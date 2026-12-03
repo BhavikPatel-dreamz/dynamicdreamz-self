@@ -17,6 +17,9 @@ import { shopifyDevelopmentBrisbaneContent } from "@/content/shopify-development
 import { shopifyDevelopmentLondonContent } from "@/content/shopify-development-in-london";
 import { shopifyDevelopmentPerthContent } from "@/content/shopify-development-in-perth";
 import { shopifyDevelopmentSydneyContent } from "@/content/shopify-development-in-sydney";
+import { shopifyDevelopmentChicagoContent } from "@/content/shopify-development-in-chicago";
+import { shopifyDevelopmentSanFranciscoContent } from "@/content/shopify-development-in-san-francisco";
+import { shopifyDevelopmentUsaContent } from "@/content/shopify-development-usa";
 import { pageMetadata } from "@/data/seo";
 import {
   createShopifyDevelopmentInAhmedabadPageSchema,
@@ -37,6 +40,9 @@ import {
   createShopifyDevelopmentInLondonPageSchema,
   createShopifyDevelopmentInPerthPageSchema,
   createShopifyDevelopmentInSydneyPageSchema,
+  createShopifyDevelopmentInChicagoPageSchema,
+  createShopifyDevelopmentInSanFranciscoPageSchema,
+  createShopifyDevelopmentUsaPageSchema,
 } from "@/lib/schema";
 import type { ServicePageEntry } from "@/lib/registry/types";
 
@@ -254,6 +260,42 @@ export const shopifyCitiesRegistry: readonly ServicePageEntry[] = [
         content={shopifyDevelopmentSydneyContent}
         faqIdPrefix="sydney-faq"
         slug="shopify-development-in-sydney"
+      />
+    ),
+  },
+  {
+    slug: "shopify-development-in-chicago",
+    metadata: pageMetadata.shopifyDevelopmentInChicago,
+    getSchema: createShopifyDevelopmentInChicagoPageSchema,
+    render: () => (
+      <ShopifyCityLandingTemplate
+        content={shopifyDevelopmentChicagoContent}
+        faqIdPrefix="chicago-faq"
+        slug="shopify-development-in-chicago"
+      />
+    ),
+  },
+  {
+    slug: "shopify-development-in-san-francisco",
+    metadata: pageMetadata.shopifyDevelopmentInSanFrancisco,
+    getSchema: createShopifyDevelopmentInSanFranciscoPageSchema,
+    render: () => (
+      <ShopifyCityLandingTemplate
+        content={shopifyDevelopmentSanFranciscoContent}
+        faqIdPrefix="san-francisco-faq"
+        slug="shopify-development-in-san-francisco"
+      />
+    ),
+  },
+  {
+    slug: "shopify-development-usa",
+    metadata: pageMetadata.shopifyDevelopmentUsa,
+    getSchema: createShopifyDevelopmentUsaPageSchema,
+    render: () => (
+      <ShopifyCityLandingTemplate
+        content={shopifyDevelopmentUsaContent}
+        faqIdPrefix="usa-faq"
+        slug="shopify-development-usa"
       />
     ),
   },

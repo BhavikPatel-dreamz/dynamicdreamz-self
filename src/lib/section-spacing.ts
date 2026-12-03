@@ -178,6 +178,7 @@ const INHERENT_SECTION_BACKGROUND_CLASSES: Record<string, string> = {
   "resources-hub": "bg-[#f7f5ef]",
   "resources-story": "bg-[#e8f9ef]",
   "thank-you": "bg-[#e8f9ef]",
+  "national-locations": "bg-[#f7f4e9]",
 };
 
 /**

@@ -3868,6 +3868,90 @@ export const pageSeo = {
       priority: 0.8,
     },
   },
+  shopifyDevelopmentInChicago: {
+    path: "/shopify-development-in-chicago/",
+    title: "Chicago Shopify Development Agency | Dynamic Dreamz",
+    description:
+      "Shopify development for Chicago retailers and wholesalers. Plan B2B ordering, store pickup, system integrations or a Shopify migration with Dynamic Dreamz.",
+    socialDescription:
+      "Shopify development for Chicago retailers and wholesalers. Plan B2B ordering, store pickup, system integrations or a Shopify migration with Dynamic Dreamz.",
+    keywords: [
+      "Shopify development in Chicago",
+      "Chicago Shopify development agency",
+      "Shopify developers Chicago",
+      "Shopify Plus Chicago",
+      "Shopify B2B Chicago",
+    ],
+    openGraphType: "website",
+    publishedTime: "2026-12-02T04:16:09+00:00",
+    modifiedTime: "2026-12-02T05:31:24+00:00",
+    image: {
+      path: "/assets/og/shopify-development-company-chicago-og.webp",
+      width: 1200,
+      height: 630,
+      alt: "Shopify Development Company in Chicago | Dynamic Dreamz",
+    },
+    sitemap: {
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+  },
+  shopifyDevelopmentInSanFrancisco: {
+    path: "/shopify-development-in-san-francisco/",
+    title: "San Francisco Shopify Development Agency | Dynamic Dreamz",
+    description:
+      "Shopify development for San Francisco Bay Area brands. Help with custom themes, product discovery, subscriptions and migrations from a Shopify Platinum Partner.",
+    socialDescription:
+      "Shopify development for San Francisco Bay Area brands. Get help with custom themes, product discovery, subscriptions and migrations from a Shopify Platinum Partner.",
+    keywords: [
+      "Shopify development in San Francisco",
+      "San Francisco Shopify development agency",
+      "Bay Area Shopify developers",
+      "Shopify Plus San Francisco",
+      "Shopify migrations San Francisco",
+    ],
+    openGraphType: "website",
+    publishedTime: "2026-12-02T05:22:43+00:00",
+    modifiedTime: "2026-12-02T05:30:34+00:00",
+    image: {
+      path: "/assets/og/shopify-development-in-san-francisco.webp",
+      width: 1200,
+      height: 630,
+      alt: "Shopify Development Company in San Francisco | Dynamic Dreamz",
+    },
+    sitemap: {
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+  },
+  shopifyDevelopmentUsa: {
+    path: "/shopify-development-usa/",
+    title: "Shopify Development Services for US Brands | Dynamic Dreamz",
+    description:
+      "Hire a Shopify Platinum Partner for US ecommerce projects. Explore custom storefronts, Shopify Plus, migrations and B2B development, and get a project quote.",
+    socialDescription:
+      "Hire a Shopify Platinum Partner for US ecommerce projects. Explore custom storefronts, Shopify Plus, migrations and B2B development, and request a project quote.",
+    keywords: [
+      "Shopify development USA",
+      "Shopify development agency US",
+      "US Shopify Plus agency",
+      "hire Shopify developers USA",
+      "Shopify B2B USA",
+    ],
+    openGraphType: "website",
+    publishedTime: "2026-12-02T05:36:34+00:00",
+    modifiedTime: "2026-12-02T06:33:17+00:00",
+    image: {
+      path: "/assets/og/shopify-development-usa.webp",
+      width: 1200,
+      height: 630,
+      alt: "Shopify Development Company in USA | Dynamic Dreamz",
+    },
+    sitemap: {
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+  },
   shopifyDevelopmentInMumbai: {
     path: "/shopify-development-in-mumbai/",
     title: "Shopify Development Company in Mumbai | Dynamic Dreamz",

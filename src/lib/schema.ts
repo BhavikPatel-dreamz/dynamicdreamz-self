@@ -218,6 +218,9 @@ import { shopifyDevelopmentTexasContent } from "@/content/shopify-development-in
 import { shopifyDevelopmentNewYorkContent } from "@/content/shopify-development-in-new-york";
 import { shopifyDevelopmentLosAngelesContent } from "@/content/shopify-development-in-los-angeles";
 import { shopifyDevelopmentMiamiContent } from "@/content/shopify-development-in-miami";
+import { shopifyDevelopmentChicagoContent } from "@/content/shopify-development-in-chicago";
+import { shopifyDevelopmentSanFranciscoContent } from "@/content/shopify-development-in-san-francisco";
+import { shopifyDevelopmentUsaContent } from "@/content/shopify-development-usa";
 import { shopifyDevelopmentMumbaiContent } from "@/content/shopify-development-in-mumbai";
 import { wordpressDevelopmentDelhiContent } from "@/content/wordpress-development-in-delhi";
 import { wordpressDevelopmentNoidaContent } from "@/content/wordpress-development-in-noida";
@@ -985,6 +988,21 @@ const shopifyDevelopmentMiamiPageId = `${shopifyDevelopmentMiamiPageUrl}#webpage
 const shopifyDevelopmentMiamiServiceId = `${shopifyDevelopmentMiamiPageUrl}#service`;
 const shopifyDevelopmentMiamiFaqId = `${shopifyDevelopmentMiamiPageUrl}#faq`;
 const shopifyDevelopmentMiamiBreadcrumbId = `${shopifyDevelopmentMiamiPageUrl}#breadcrumb`;
+const shopifyDevelopmentUsaPageUrl = absoluteUrl(pageSeo.shopifyDevelopmentUsa.path);
+const shopifyDevelopmentUsaPageId = `${shopifyDevelopmentUsaPageUrl}#webpage`;
+const shopifyDevelopmentUsaServiceId = `${shopifyDevelopmentUsaPageUrl}#service`;
+const shopifyDevelopmentUsaFaqId = `${shopifyDevelopmentUsaPageUrl}#faq`;
+const shopifyDevelopmentUsaBreadcrumbId = `${shopifyDevelopmentUsaPageUrl}#breadcrumb`;
+const shopifyDevelopmentChicagoPageUrl = absoluteUrl(pageSeo.shopifyDevelopmentInChicago.path);
+const shopifyDevelopmentChicagoPageId = `${shopifyDevelopmentChicagoPageUrl}#webpage`;
+const shopifyDevelopmentChicagoServiceId = `${shopifyDevelopmentChicagoPageUrl}#service`;
+const shopifyDevelopmentChicagoFaqId = `${shopifyDevelopmentChicagoPageUrl}#faq`;
+const shopifyDevelopmentChicagoBreadcrumbId = `${shopifyDevelopmentChicagoPageUrl}#breadcrumb`;
+const shopifyDevelopmentSanFranciscoPageUrl = absoluteUrl(pageSeo.shopifyDevelopmentInSanFrancisco.path);
+const shopifyDevelopmentSanFranciscoPageId = `${shopifyDevelopmentSanFranciscoPageUrl}#webpage`;
+const shopifyDevelopmentSanFranciscoServiceId = `${shopifyDevelopmentSanFranciscoPageUrl}#service`;
+const shopifyDevelopmentSanFranciscoFaqId = `${shopifyDevelopmentSanFranciscoPageUrl}#faq`;
+const shopifyDevelopmentSanFranciscoBreadcrumbId = `${shopifyDevelopmentSanFranciscoPageUrl}#breadcrumb`;
 
 const careerOfficeAddresses = {
   surat: {
@@ -5829,6 +5847,110 @@ export function createShopifyDevelopmentInMiamiPageSchema() {
       })),
     ],
     areaServed: ["Miami","Florida","United States"],
+  });
+}
+
+export function createShopifyDevelopmentInChicagoPageSchema() {
+  return createServicePageSchema({
+    page: pageSeo.shopifyDevelopmentInChicago,
+    pageUrl: shopifyDevelopmentChicagoPageUrl,
+    pageId: shopifyDevelopmentChicagoPageId,
+    serviceId: shopifyDevelopmentChicagoServiceId,
+    faqId: shopifyDevelopmentChicagoFaqId,
+    breadcrumbId: shopifyDevelopmentChicagoBreadcrumbId,
+    serviceName: "Shopify development for Chicago retailers and wholesalers",
+    serviceType:
+      "Custom Shopify development, theme engineering, Shopify Plus, B2B wholesale, store pickup, app integration, migration, and store maintenance for businesses in Chicago",
+    breadcrumbName: "Chicago",
+    parentBreadcrumb: {
+      name: "USA",
+      item: shopifyDevelopmentUsaPageUrl,
+    },
+    audienceType:
+      "Retailers, wholesalers, B2B merchants, D2C brands, and digital agencies in Chicago and Illinois seeking custom Shopify development services",
+    faqs: shopifyDevelopmentChicagoContent.faqs.map((item) => ({
+      question: item.question,
+      answer: cleanFaqSchemaText(item.answer),
+    })),
+    offers: [
+      ...shopifyDevelopmentChicagoContent.services.items.map((item) => ({
+        title: item.title,
+        description: item.description,
+      })),
+      ...shopifyDevelopmentChicagoContent.whyDynamicDreamz.items.map((item) => ({
+        title: item.title,
+        description: item.description,
+      })),
+    ],
+    areaServed: ["Chicago", "Illinois", "United States"],
+  });
+}
+
+export function createShopifyDevelopmentInSanFranciscoPageSchema() {
+  return createServicePageSchema({
+    page: pageSeo.shopifyDevelopmentInSanFrancisco,
+    pageUrl: shopifyDevelopmentSanFranciscoPageUrl,
+    pageId: shopifyDevelopmentSanFranciscoPageId,
+    serviceId: shopifyDevelopmentSanFranciscoServiceId,
+    faqId: shopifyDevelopmentSanFranciscoFaqId,
+    breadcrumbId: shopifyDevelopmentSanFranciscoBreadcrumbId,
+    serviceName: "Shopify development for San Francisco Bay Area brands",
+    serviceType:
+      "Custom Shopify development, theme customization, product discovery, subscriptions, Shopify Plus, migration, and store maintenance for businesses in San Francisco Bay Area",
+    breadcrumbName: "San Francisco",
+    parentBreadcrumb: {
+      name: "USA",
+      item: shopifyDevelopmentUsaPageUrl,
+    },
+    audienceType:
+      "Ecommerce brands, merchants, D2C companies, and digital agencies in San Francisco and the Bay Area seeking custom Shopify development services",
+    faqs: shopifyDevelopmentSanFranciscoContent.faqs.map((item) => ({
+      question: item.question,
+      answer: cleanFaqSchemaText(item.answer),
+    })),
+    offers: [
+      ...shopifyDevelopmentSanFranciscoContent.services.items.map((item) => ({
+        title: item.title,
+        description: item.description,
+      })),
+      ...shopifyDevelopmentSanFranciscoContent.whyDynamicDreamz.items.map((item) => ({
+        title: item.title,
+        description: item.description,
+      })),
+    ],
+    areaServed: ["San Francisco", "San Francisco Bay Area", "California", "United States"],
+  });
+}
+
+export function createShopifyDevelopmentUsaPageSchema() {
+  return createServicePageSchema({
+    page: pageSeo.shopifyDevelopmentUsa,
+    pageUrl: shopifyDevelopmentUsaPageUrl,
+    pageId: shopifyDevelopmentUsaPageId,
+    serviceId: shopifyDevelopmentUsaServiceId,
+    faqId: shopifyDevelopmentUsaFaqId,
+    breadcrumbId: shopifyDevelopmentUsaBreadcrumbId,
+    serviceName: "Shopify development for US brands",
+    serviceType:
+      "Custom Shopify development, Shopify Plus, theme engineering, migrations, B2B wholesale, white-label delivery, and store maintenance for businesses across the United States",
+    breadcrumbName: "USA",
+    audienceType:
+      "Retailers, wholesalers, DTC brands, mid-market businesses, and digital agencies across the United States seeking Shopify development services",
+    faqs: shopifyDevelopmentUsaContent.faqs.map((item) => ({
+      question: item.question,
+      answer: cleanFaqSchemaText(item.answer),
+    })),
+    offers: [
+      ...shopifyDevelopmentUsaContent.services.items.map((item) => ({
+        title: item.title,
+        description: item.description,
+      })),
+      ...shopifyDevelopmentUsaContent.whyDynamicDreamz.items.map((item) => ({
+        title: item.title,
+        description: item.description,
+      })),
+    ],
+    areaServed: ["United States"],
   });
 }
 

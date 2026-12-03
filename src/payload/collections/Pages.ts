@@ -80,6 +80,7 @@ import { SiteMapBlock } from "@/payload/blocks/SiteMapBlock";
 import { PrivacyPolicyBlock } from "@/payload/blocks/PrivacyPolicyBlock";
 import { TermsOfServiceBlock } from "@/payload/blocks/TermsOfServiceBlock";
 import { ThankYouBlock } from "@/payload/blocks/ThankYouBlock";
+import { NationalLocationsBlock } from "@/payload/blocks/NationalLocationsBlock";
 import { previewDraftPath } from "@/lib/preview-url";
 import { safeRevalidatePath } from "@/lib/revalidate";
 
@@ -235,6 +236,7 @@ export const Pages: CollectionConfig = {
         PrivacyPolicyBlock,
         TermsOfServiceBlock,
         ThankYouBlock,
+        NationalLocationsBlock,
       ],
     },
     {

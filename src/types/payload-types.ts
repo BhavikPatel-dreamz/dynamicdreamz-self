@@ -3132,6 +3132,23 @@ export interface Page {
             blockName?: string | null;
             blockType: 'thank-you';
           }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            locations?:
+              | {
+                  region: string;
+                  label: string;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'national-locations';
+          }
       )[]
     | null;
   seo?: {
@@ -6590,6 +6607,24 @@ export interface PagesSelect<T extends boolean = true> {
                     icon?: T;
                     iconSrc?: T;
                     iconAlt?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'national-locations'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              locations?:
+                | T
+                | {
+                    region?: T;
+                    label?: T;
+                    href?: T;
+                    id?: T;
                   };
               id?: T;
               blockName?: T;

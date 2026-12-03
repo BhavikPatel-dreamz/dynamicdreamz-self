@@ -158,6 +158,7 @@ import { SiteMapPage } from "@/components/sections/site-map-page";
 import { PrivacyPolicyPage } from "@/components/sections/privacy-policy-page";
 import { TermsOfServicePage } from "@/components/sections/terms-of-service-page";
 import { ThankYouPage } from "@/components/sections/thank-you-page";
+import { NationalLocationsSection } from "@/components/sections/national-locations-section";
 
 // Phase 2.5 Canonical Content Fallbacks
 import { shopifyHoursHero, shopifyHoursPackages } from "@/content/buy-shopify-development-hours";
@@ -2064,6 +2065,21 @@ export interface BlockThankYou {
   };
 }
 
+export interface BlockNationalLocations {
+  __component?: string;
+  blockType?: string;
+  id?: string | number;
+  eyebrow?: string | null;
+  heading: string;
+  description?: string | null;
+  sectionId?: string | null;
+  locations?: readonly {
+    region: string;
+    label: string;
+    href: string;
+  }[];
+}
+
 export type CmsSectionBlock =
   | BlockServiceHero
   | BlockBrandPartners
@@ -2145,7 +2161,8 @@ export type CmsSectionBlock =
   | BlockSiteMap
   | BlockPrivacyPolicy
   | BlockTermsOfService
-  | BlockThankYou;
+  | BlockThankYou
+  | BlockNationalLocations;
 
 // ---------------------------------------------------------------------------
 // BlockRenderer Component
@@ -6431,6 +6448,33 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                         ),
                     },
                   },
+                }}
+              />
+            );
+          }
+
+          case "national-locations": {
+            const nlBlock = block as BlockNationalLocations;
+            const locations = (nlBlock.locations ?? []).map((item) => ({
+              region: item.region,
+              label: item.label,
+              href: item.href,
+            }));
+
+            if (locations.length === 0) return null;
+
+            return (
+              <NationalLocationsSection
+                key={blockKey}
+                sectionId={nlBlock.sectionId || undefined}
+                content={{
+                  eyebrow: nlBlock.eyebrow || undefined,
+                  heading: parseTextOrArray(nlBlock.heading),
+                  description: nlBlock.description
+                    ? parseTextOrArray(nlBlock.description)
+                    : undefined,
+                  sectionId: nlBlock.sectionId || undefined,
+                  items: locations,
                 }}
               />
             );

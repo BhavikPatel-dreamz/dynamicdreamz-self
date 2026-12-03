@@ -98,7 +98,7 @@
 ## 4. Geographic Service Reach
 
 Dynamic Dreamz serves mid-market and enterprise brands across primary global commerce hubs:
-- **North America:** United States (Miami, New York, Texas, California, Chicago), Canada (Toronto, Vancouver).
+- **North America:** United States (https://www.dynamicdreamz.com/shopify-development-usa/ — Chicago, Los Angeles, Miami, New York, San Francisco, Texas), Canada (Toronto, Vancouver).
 - **United Kingdom & Europe:** London, Manchester, Germany, Netherlands, Spain (Barcelona), France.
 - **Middle East:** United Arab Emirates (Dubai, Abu Dhabi), Saudi Arabia.
 - **Asia-Pacific:** Australia (Sydney, Melbourne), India (Delhi NCR, Mumbai, Bangalore, Ahmedabad, Surat, Pune, Hyderabad, Chennai).

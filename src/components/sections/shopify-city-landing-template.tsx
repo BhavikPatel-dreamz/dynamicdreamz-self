@@ -17,6 +17,10 @@ import {
   type HappyClientTestimonialItem,
 } from "@/components/sections/happy-client-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
+import {
+  NationalLocationsSection,
+  type NationalLocationsContent,
+} from "@/components/sections/national-locations-section";
 import { OurDevelopmentProcessSection } from "@/components/sections/our-development-process-section";
 import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
@@ -46,6 +50,7 @@ export type ShopifyCityLandingContent = {
   };
   counter?: CityPageCounterContent;
   officeTeam?: AiEmpoweredDeliveryContent;
+  locations?: NationalLocationsContent;
   whyChoose: CityWhyChooseBoxesContent & { columns?: 3 | 4 | 5 };
   services: AgencyServicesContent;
   process: OurDevelopmentProcessContent;
@@ -113,6 +118,9 @@ export function ShopifyCityLandingTemplate({
           content={content.counter}
           eyebrowVariant="dash"
         />
+      ) : null}
+      {content.locations ? (
+        <NationalLocationsSection content={content.locations} />
       ) : null}
       <CityWhyChooseBoxesSection
         columns={content.whyChoose.columns ?? 5}
