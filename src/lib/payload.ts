@@ -329,13 +329,21 @@ export const getPayloadPageBySlug = cache(async function getPayloadPageBySlug(
   try {
     const payload = await getPayload({ config });
     const slugCandidates = getPageSlugLookupCandidates(slug);
+    const isPreview = Boolean(options?.preview);
     const res = await payload.find({
       collection: "pages",
-      where: {
-        slug: { in: slugCandidates },
-      },
-      draft: options?.preview,
-      overrideAccess: Boolean(options?.preview),
+      where: isPreview
+        ? {
+            slug: { in: slugCandidates },
+          }
+        : {
+            and: [
+              { slug: { in: slugCandidates } },
+              { _status: { equals: "published" } },
+            ],
+          },
+      draft: isPreview,
+      overrideAccess: true,
       // Page blocks contain nested Media and collection relationships (for
       // example, Happy Clients -> Testimonial -> avatar/logo). Populate them
       // before BlockRenderer adapts the values into the existing React UI.

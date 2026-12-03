@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 import { notFound, permanentRedirect } from "next/navigation";
 
 import { CmsPageRouteView, generateCmsPageMetadata } from "@/lib/cms-page-route";
@@ -43,8 +44,9 @@ export default async function DynamicPageRoute({ params }: DynamicPageRouteProps
     if (lowerSlug === "home") {
       permanentRedirect("/");
     }
+    const draft = await draftMode();
     const [payloadMatch, registryMatch] = await Promise.all([
-      getPayloadPageBySlug(lowerSlug),
+      getPayloadPageBySlug(lowerSlug, { preview: draft.isEnabled }),
       Promise.resolve(getServicePageEntry(lowerSlug)),
     ]);
     if (payloadMatch || registryMatch) {

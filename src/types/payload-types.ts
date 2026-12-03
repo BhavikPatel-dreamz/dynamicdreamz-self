@@ -789,6 +789,9 @@ export interface CaseStudy {
 export interface Page {
   id: number;
   title: string;
+  /**
+   * URL path without leading or trailing slashes (e.g. "my-service" or "industries/retail"). Leading/trailing slashes, spaces, and uppercase letters are normalized automatically; use "home" for "/".
+   */
   slug: string;
   sections?:
     | (
@@ -3145,6 +3148,7 @@ export interface Page {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -6589,6 +6593,7 @@ export interface PagesSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

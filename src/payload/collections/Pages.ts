@@ -93,7 +93,7 @@ export const Pages: CollectionConfig = {
   slug: "pages",
   admin: {
     useAsTitle: "title",
-    defaultColumns: ["title", "slug", "updatedAt"],
+        defaultColumns: ["title", "slug", "_status", "updatedAt"],
     livePreview: {
       url: ({ data }) => {
         const slug = normalizePageSlug(data?.slug) || "home";
@@ -108,11 +108,27 @@ export const Pages: CollectionConfig = {
     },
   },
   access: {
-    read: () => true,
+    read: ({ req }) => {
+      if (req.user) return true;
+      return {
+        _status: {
+          equals: "published",
+        },
+      };
+    },
+  },
+  versions: {
+    drafts: true,
+    maxPerDoc: 50,
   },
   hooks: {
     afterChange: [
       ({ doc, previousDoc }) => {
+        const isOrWasPublished =
+          doc?._status === "published" ||
+          previousDoc?._status === "published";
+        if (!isOrWasPublished) return;
+
         if (doc?.slug) {
           safeRevalidatePath(formatPageRoutePath(doc.slug));
         }
@@ -126,7 +142,7 @@ export const Pages: CollectionConfig = {
     ],
     afterDelete: [
       ({ doc }) => {
-        if (doc?.slug) {
+        if (doc?.slug && doc?._status === "published") {
           safeRevalidatePath(formatPageRoutePath(doc.slug));
         }
       },
