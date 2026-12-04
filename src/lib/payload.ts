@@ -275,12 +275,16 @@ export function adaptPayloadFooterAwards(
     .map((item): FooterAwardItem | null => {
       const src = resolveMediaUrl(item.logo) || item.src || "";
       if (!src) return null;
+      const explicitWidth =
+        typeof item.width === "number" && item.width > 0 ? item.width : undefined;
+      const explicitHeight =
+        typeof item.height === "number" && item.height > 0 ? item.height : undefined;
       return {
         src,
         alt: resolveMediaAlt(item.logo, item.alt) || item.alt,
         href: item.href,
-        width: resolveMediaWidth(item.logo, item.width ?? 140) || 140,
-        height: resolveMediaHeight(item.logo, item.height ?? 44) || 44,
+        width: explicitWidth ?? resolveMediaWidth(item.logo, 140) ?? 140,
+        height: explicitHeight ?? resolveMediaHeight(item.logo, 44) ?? 44,
       };
     })
     .filter((item): item is FooterAwardItem => Boolean(item));
