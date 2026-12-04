@@ -14,6 +14,7 @@ import type { ThankYouPageContent } from "@/components/sections/thank-you-page";
 import type {
   Post,
   CaseStudy,
+  Page,
   CaseStudiesPage as PayloadCaseStudiesPageDoc,
   BlogsPage as PayloadBlogsPageDoc,
   NotFoundPage as PayloadNotFoundPageDoc,
@@ -59,7 +60,7 @@ import {
   normalizeCaseStudySlug,
 } from "@/lib/case-study-slug";
 import { formatLongDisplayDate, normalizeIsoDateOnly } from "@/lib/date";
-import { getPageSlugLookupCandidates } from "@/lib/page-slug";
+import { formatPageRoutePath, getPageSlugLookupCandidates } from "@/lib/page-slug";
 import { stripMarkdownFormatting } from "@/lib/text-formatting";
 import type {
   CaseStudyDetail,
@@ -821,31 +822,129 @@ export const getPayloadBlogArchiveArticles = cache(
   },
 );
 
+export type CmsLookupResult<T> =
+  | { status: "found"; doc: T }
+  | { status: "unpublished"; doc: null }
+  | { status: "missing"; doc: null };
+
+const getCachedPayloadUnpublishedPagePaths = unstable_cache(
+  async (): Promise<string[]> => {
+    const payload = await getPayload({ config });
+    const res = await payload.find({
+      collection: "pages",
+      limit: 1000,
+      draft: false,
+      where: { _status: { not_equals: "published" } },
+      depth: 0,
+      overrideAccess: true,
+      select: { slug: true },
+    });
+    return res.docs
+      .map((doc) =>
+        typeof doc.slug === "string" && doc.slug.trim()
+          ? formatPageRoutePath(doc.slug)
+          : "",
+      )
+      .filter(Boolean);
+  },
+  ["payload-unpublished-pages"],
+  { tags: ["pages"], revalidate: 3600 },
+);
+
+export async function getPayloadUnpublishedPagePaths(): Promise<string[]> {
+  try {
+    return await getCachedPayloadUnpublishedPagePaths();
+  } catch (err) {
+    console.warn("Payload getPayloadUnpublishedPagePaths warning:", err);
+    return [];
+  }
+}
+
+const getCachedPayloadUnpublishedPostSlugs = unstable_cache(
+  async (): Promise<string[]> => {
+    const payload = await getPayload({ config });
+    const res = await payload.find({
+      collection: "posts",
+      limit: 1000,
+      draft: false,
+      where: { _status: { not_equals: "published" } },
+      depth: 0,
+      overrideAccess: true,
+      select: { slug: true },
+    });
+    return res.docs
+      .map((doc) =>
+        typeof doc.slug === "string"
+          ? doc.slug.trim().replace(/^\/+|\/+$/g, "")
+          : "",
+      )
+      .filter(Boolean);
+  },
+  ["payload-unpublished-posts"],
+  { tags: ["posts"], revalidate: 3600 },
+);
+
+export async function getPayloadUnpublishedPostSlugs(): Promise<string[]> {
+  try {
+    return await getCachedPayloadUnpublishedPostSlugs();
+  } catch (err) {
+    console.warn("Payload getPayloadUnpublishedPostSlugs warning:", err);
+    return [];
+  }
+}
+
+const getCachedPayloadUnpublishedCaseStudySlugs = unstable_cache(
+  async (): Promise<string[]> => {
+    const payload = await getPayload({ config });
+    const res = await payload.find({
+      collection: "case-studies",
+      limit: 1000,
+      draft: false,
+      where: { _status: { not_equals: "published" } },
+      depth: 0,
+      overrideAccess: true,
+      select: { slug: true },
+    });
+    return res.docs
+      .map((doc) => normalizeCaseStudySlug(doc.slug))
+      .filter(Boolean);
+  },
+  ["payload-unpublished-case-studies"],
+  { tags: ["case-studies"], revalidate: 3600 },
+);
+
+export async function getPayloadUnpublishedCaseStudySlugs(): Promise<string[]> {
+  try {
+    return await getCachedPayloadUnpublishedCaseStudySlugs();
+  } catch (err) {
+    console.warn("Payload getPayloadUnpublishedCaseStudySlugs warning:", err);
+    return [];
+  }
+}
+
 export async function getPayloadPostBySlug(
   slug: string,
   options?: { preview?: boolean },
-) {
+): Promise<CmsLookupResult<Post>> {
   try {
     const payload = await getPayload({ config });
     const isPreview = Boolean(options?.preview);
     const res = await payload.find({
       collection: "posts",
-      where: isPreview
-        ? { slug: { equals: slug } }
-        : {
-            and: [
-              { slug: { equals: slug } },
-              { _status: { equals: "published" } },
-            ],
-          },
+      where: { slug: { equals: slug } },
       draft: isPreview,
       overrideAccess: true,
       limit: 1,
     });
-    return res.docs[0] || null;
+    const doc = res.docs[0];
+    if (!doc) return { status: "missing", doc: null };
+    if (!isPreview && doc._status && doc._status !== "published") {
+      return { status: "unpublished", doc: null };
+    }
+    return { status: "found", doc };
   } catch (err) {
     console.warn(`Payload getPayloadPostBySlug(${slug}) warning:`, err);
-    return null;
+    return { status: "missing", doc: null };
   }
 }
 
@@ -878,29 +977,27 @@ export const getPayloadCaseStudies = cache(
 );
 
 const getCachedRequestCaseStudyBySlug = cache(
-  async (slug: string, preview: boolean) => {
+  async (slug: string, preview: boolean): Promise<CmsLookupResult<CaseStudy>> => {
     try {
       const payload = await getPayload({ config });
       const candidates = getCaseStudySlugLookupCandidates(slug);
       const res = await payload.find({
         collection: "case-studies",
-        where: preview
-          ? { slug: { in: candidates } }
-          : {
-              and: [
-                { slug: { in: candidates } },
-                { _status: { equals: "published" } },
-              ],
-            },
+        where: { slug: { in: candidates } },
         draft: preview,
         overrideAccess: true,
         depth: 2,
         limit: 1,
       });
-      return res.docs[0] || null;
+      const doc = res.docs[0];
+      if (!doc) return { status: "missing", doc: null };
+      if (!preview && doc._status && doc._status !== "published") {
+        return { status: "unpublished", doc: null };
+      }
+      return { status: "found", doc };
     } catch (err) {
       console.warn(`Payload getPayloadCaseStudyBySlug(${slug}) warning:`, err);
-      return null;
+      return { status: "missing", doc: null };
     }
   },
 );
@@ -908,30 +1005,21 @@ const getCachedRequestCaseStudyBySlug = cache(
 export async function getPayloadCaseStudyBySlug(
   slug: string,
   options?: { preview?: boolean },
-) {
+): Promise<CmsLookupResult<CaseStudy>> {
   return getCachedRequestCaseStudyBySlug(slug, Boolean(options?.preview));
 }
 
 export const getPayloadPageBySlug = cache(async function getPayloadPageBySlug(
   slug: string,
   options?: { preview?: boolean },
-) {
+): Promise<CmsLookupResult<Page>> {
   try {
     const payload = await getPayload({ config });
     const slugCandidates = getPageSlugLookupCandidates(slug);
     const isPreview = Boolean(options?.preview);
     const res = await payload.find({
       collection: "pages",
-      where: isPreview
-        ? {
-            slug: { in: slugCandidates },
-          }
-        : {
-            and: [
-              { slug: { in: slugCandidates } },
-              { _status: { equals: "published" } },
-            ],
-          },
+      where: { slug: { in: slugCandidates } },
       draft: isPreview,
       overrideAccess: true,
       // Page blocks contain nested Media and collection relationships (for
@@ -940,10 +1028,15 @@ export const getPayloadPageBySlug = cache(async function getPayloadPageBySlug(
       depth: 2,
       limit: 1,
     });
-    return res.docs[0] || null;
+    const doc = res.docs[0];
+    if (!doc) return { status: "missing", doc: null };
+    if (!isPreview && doc._status && doc._status !== "published") {
+      return { status: "unpublished", doc: null };
+    }
+    return { status: "found", doc };
   } catch (err) {
     console.warn(`Payload getPayloadPageBySlug(${slug}) warning:`, err);
-    return null;
+    return { status: "missing", doc: null };
   }
 });
 
@@ -1297,6 +1390,7 @@ export function adaptPayloadPostToBlogPostDetail(
     previous: BlogPostNavigationItem | null;
     next: BlogPostNavigationItem | null;
   },
+  unpublishedSlugs?: ReadonlySet<string>,
 ): BlogPostDetail {
   const featured = post.featuredImage;
   const normalizedCat = normalizePayloadBlogCategory(post.categories, {
@@ -1416,17 +1510,31 @@ export function adaptPayloadPostToBlogPostDetail(
       next: fallbackDetail.next,
     });
     if (!adjacentPosts) return baseNav;
+    const prevIsUnpublished = Boolean(
+      baseNav.previous && unpublishedSlugs?.has(baseNav.previous.slug),
+    );
+    const nextIsUnpublished = Boolean(
+      baseNav.next && unpublishedSlugs?.has(baseNav.next.slug),
+    );
     return {
       previous:
         adjacentPosts.previous &&
-        (!canonicalNavOrderMap.has(adjacentPosts.previous.slug) || baseNav.previous === null)
+        (prevIsUnpublished ||
+          !canonicalNavOrderMap.has(adjacentPosts.previous.slug) ||
+          baseNav.previous === null)
           ? adjacentPosts.previous
-          : baseNav.previous,
+          : prevIsUnpublished
+            ? adjacentPosts.previous
+            : baseNav.previous,
       next:
         adjacentPosts.next &&
-        (!canonicalNavOrderMap.has(adjacentPosts.next.slug) || baseNav.next === null)
+        (nextIsUnpublished ||
+          !canonicalNavOrderMap.has(adjacentPosts.next.slug) ||
+          baseNav.next === null)
           ? adjacentPosts.next
-          : baseNav.next,
+          : nextIsUnpublished
+            ? adjacentPosts.next
+            : baseNav.next,
     };
   })();
 
@@ -1546,6 +1654,9 @@ function normalizeCaseStudyCanonicalPath(
 }
 
 function adaptRelatedCaseStudyDoc(doc: CaseStudy): CaseStudyRelatedItem | null {
+  if ("_status" in doc && doc._status && doc._status !== "published") {
+    return null;
+  }
   const slug = normalizeCaseStudySlug(doc.slug) || doc.slug;
   if (!slug) return null;
   const fallback = getCaseStudyBySlug(slug);

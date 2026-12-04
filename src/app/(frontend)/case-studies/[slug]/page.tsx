@@ -12,8 +12,10 @@ import {
   adaptPayloadCaseStudyToDetail,
   getPayloadCaseStudiesPage,
   getPayloadCaseStudyBySlug,
+  getPayloadUnpublishedCaseStudySlugs,
 } from "@/lib/payload";
 import { createCaseStudyDetailPageSchema, serializeJsonLd } from "@/lib/schema";
+import { resolveSearchRobots } from "@/lib/search-indexing";
 import { absoluteMediaUrl } from "@/lib/seo";
 
 type CaseStudyRouteProps = {
@@ -29,7 +31,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: CaseStudyRouteProps): Promise<Metadata> {
   const { slug } = await params;
   const draft = await draftMode();
-  const rawPayloadCaseStudy = await getPayloadCaseStudyBySlug(slug, { preview: draft.isEnabled });
+  const csLookup = await getPayloadCaseStudyBySlug(slug, { preview: draft.isEnabled });
+  if (csLookup.status === "unpublished") {
+    return {
+      robots: resolveSearchRobots({ index: false, follow: false }),
+    };
+  }
+  const rawPayloadCaseStudy = csLookup.doc;
   const fallbackCaseStudy = getCaseStudyBySlug(slug);
 
   const caseStudy = rawPayloadCaseStudy
@@ -69,17 +77,36 @@ export async function generateMetadata({ params }: CaseStudyRouteProps): Promise
 export default async function CaseStudyRoute({ params }: CaseStudyRouteProps) {
   const { slug } = await params;
   const draft = await draftMode();
-  const [rawPayloadCaseStudy, cmsCaseStudiesPage] = await Promise.all([
+  const [csLookup, cmsCaseStudiesPage, unpublishedSlugs] = await Promise.all([
     getPayloadCaseStudyBySlug(slug, { preview: draft.isEnabled }),
     getPayloadCaseStudiesPage(),
+    getPayloadUnpublishedCaseStudySlugs(),
   ]);
+  if (csLookup.status === "unpublished") {
+    notFound();
+  }
+  const rawPayloadCaseStudy = csLookup.doc;
   const fallbackCaseStudy = getCaseStudyBySlug(slug);
 
-  const caseStudy = rawPayloadCaseStudy
+  const adapted = rawPayloadCaseStudy
     ? adaptPayloadCaseStudyToDetail(rawPayloadCaseStudy, fallbackCaseStudy)
     : fallbackCaseStudy;
 
-  if (!caseStudy) notFound();
+  if (!adapted) notFound();
+
+  const unpublishedSet = new Set(unpublishedSlugs);
+  const caseStudy =
+    unpublishedSet.size > 0
+      ? {
+          ...adapted,
+          relatedCaseStudies: adapted.relatedCaseStudies?.filter(
+            (relSlug) => !unpublishedSet.has(relSlug),
+          ),
+          relatedCaseStudyItems: adapted.relatedCaseStudyItems?.filter(
+            (relItem) => !unpublishedSet.has(relItem.slug),
+          ),
+        }
+      : adapted;
 
   const uiCopy = adaptPayloadCaseStudyDetailUi(cmsCaseStudiesPage);
 

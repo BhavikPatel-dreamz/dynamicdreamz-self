@@ -14,8 +14,10 @@ import {
   getPayloadBlogArchiveArticles,
   getPayloadBlogsPage,
   getPayloadPostBySlug,
+  getPayloadUnpublishedPostSlugs,
 } from "@/lib/payload";
 import { createBlogPostDetailPageSchema, serializeJsonLd } from "@/lib/schema";
+import { resolveSearchRobots } from "@/lib/search-indexing";
 
 type BlogRouteProps = {
   params: Promise<{ slug: string }>;
@@ -30,7 +32,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: BlogRouteProps): Promise<Metadata> {
   const { slug } = await params;
   const draft = await draftMode();
-  const rawPayloadPost = await getPayloadPostBySlug(slug, { preview: draft.isEnabled });
+  const postLookup = await getPayloadPostBySlug(slug, { preview: draft.isEnabled });
+  if (postLookup.status === "unpublished") {
+    return {
+      robots: resolveSearchRobots({ index: false, follow: false }),
+    };
+  }
+  const rawPayloadPost = postLookup.doc;
   const fallbackPost = await getBlogPostBySlug(slug);
 
   const post = rawPayloadPost
@@ -76,29 +84,45 @@ export async function generateMetadata({ params }: BlogRouteProps): Promise<Meta
 export default async function BlogRoute({ params }: BlogRouteProps) {
   const { slug } = await params;
   const draft = await draftMode();
-  const [rawPayloadPost, fallbackPost] = await Promise.all([
+  const [postLookup, fallbackPost] = await Promise.all([
     getPayloadPostBySlug(slug, { preview: draft.isEnabled }),
     getBlogPostBySlug(slug),
   ]);
 
-  if (!rawPayloadPost && !fallbackPost) notFound();
+  if (postLookup.status === "unpublished" || (!postLookup.doc && !fallbackPost)) {
+    notFound();
+  }
+  const rawPayloadPost = postLookup.doc;
 
-  const [adjacentPosts, payloadArchiveArticles, cmsBlogsPage] = await Promise.all([
-    rawPayloadPost ? getPayloadAdjacentPosts(slug) : Promise.resolve(undefined),
-    getPayloadBlogArchiveArticles(),
-    getPayloadBlogsPage(),
-  ]);
+  const [adjacentPosts, payloadArchiveArticles, cmsBlogsPage, unpublishedSlugs] =
+    await Promise.all([
+      rawPayloadPost ? getPayloadAdjacentPosts(slug) : Promise.resolve(undefined),
+      getPayloadBlogArchiveArticles(),
+      getPayloadBlogsPage(),
+      getPayloadUnpublishedPostSlugs(),
+    ]);
+  const unpublishedSlugSet = new Set(unpublishedSlugs);
   const uiCopy = adaptPayloadBlogDetailUi(cmsBlogsPage);
 
   const post = rawPayloadPost
-    ? adaptPayloadPostToBlogPostDetail(rawPayloadPost, fallbackPost, adjacentPosts)
+    ? adaptPayloadPostToBlogPostDetail(
+        rawPayloadPost,
+        fallbackPost,
+        adjacentPosts,
+        unpublishedSlugSet,
+      )
     : fallbackPost!;
 
-  const relatedPosts = getRelatedBlogPosts(
-    post,
-    3,
-    payloadArchiveArticles.length > 0 ? payloadArchiveArticles : undefined,
-  );
+  const relatedSource =
+    payloadArchiveArticles.length > 0
+      ? payloadArchiveArticles
+      : unpublishedSlugs.length > 0
+        ? []
+        : undefined;
+  const relatedPosts =
+    relatedSource && relatedSource.length === 0
+      ? []
+      : getRelatedBlogPosts(post, 3, relatedSource);
 
   return (
     <main id="main-content" data-page="blog-detail">

@@ -10,6 +10,9 @@ import {
   getPayloadCaseStudiesPage,
   getPayloadPosts,
   getPayloadPublishedPages,
+  getPayloadUnpublishedCaseStudySlugs,
+  getPayloadUnpublishedPagePaths,
+  getPayloadUnpublishedPostSlugs,
   resolveMediaUrl,
 } from "@/lib/payload";
 import { isSearchIndexingEnabled } from "@/lib/search-indexing";
@@ -99,11 +102,15 @@ async function getMergedSitemapPageEntries(): Promise<SitemapPageEntry[]> {
     });
   }
 
-  const [payloadPages, caseStudiesPageDoc, blogsPageDoc] = await Promise.all([
+  const [payloadPages, unpublishedPagePaths, caseStudiesPageDoc, blogsPageDoc] = await Promise.all([
     getPayloadPublishedPages(),
+    getPayloadUnpublishedPagePaths(),
     getPayloadCaseStudiesPage(),
     getPayloadBlogsPage(),
   ]);
+  for (const unpublishedPath of unpublishedPagePaths) {
+    entriesByPath.delete(unpublishedPath);
+  }
   for (const doc of payloadPages) {
     if (!doc || typeof doc.slug !== "string" || !doc.slug.trim()) continue;
     const path = formatPageRoutePath(doc.slug);
@@ -220,9 +227,13 @@ ${urlsXml}
 
 async function getMergedSitemapCaseStudyEntries(): Promise<SitemapUrlEntry[]> {
   const staticBySlug = new Map(caseStudyDetails.map((item) => [item.slug, item]));
-  const payloadStudies = await getPayloadCaseStudies(1000);
+  const [payloadStudies, unpublishedSlugs] = await Promise.all([
+    getPayloadCaseStudies(1000),
+    getPayloadUnpublishedCaseStudySlugs(),
+  ]);
   const mergedEntries: SitemapUrlEntry[] = [];
   const seenSlugs = new Set<string>();
+  const unpublishedSet = new Set(unpublishedSlugs);
 
   for (const doc of payloadStudies) {
     const slug = normalizeCaseStudySlug(doc.slug) || doc.slug;
@@ -237,7 +248,7 @@ async function getMergedSitemapCaseStudyEntries(): Promise<SitemapUrlEntry[]> {
   }
 
   for (const item of caseStudyDetails) {
-    if (seenSlugs.has(item.slug)) continue;
+    if (seenSlugs.has(item.slug) || unpublishedSet.has(item.slug)) continue;
     mergedEntries.push({
       href: `/case-studies/${item.slug}/`,
       modified: item.seo.lastModified,
@@ -259,9 +270,13 @@ export async function getCaseStudySitemapXml(): Promise<string> {
 
 async function getMergedSitemapPostEntries(): Promise<SitemapUrlEntry[]> {
   const staticBySlug = new Map(blogPostIndex.map((item) => [item.slug, item]));
-  const payloadPosts = await getPayloadPosts(1000);
+  const [payloadPosts, unpublishedSlugs] = await Promise.all([
+    getPayloadPosts(1000),
+    getPayloadUnpublishedPostSlugs(),
+  ]);
   const mergedEntries: SitemapUrlEntry[] = [];
   const seenSlugs = new Set<string>();
+  const unpublishedSet = new Set(unpublishedSlugs);
 
   for (const doc of payloadPosts) {
     if (!doc.slug) continue;
@@ -278,7 +293,7 @@ async function getMergedSitemapPostEntries(): Promise<SitemapUrlEntry[]> {
   }
 
   for (const item of blogPostIndex) {
-    if (seenSlugs.has(item.slug)) continue;
+    if (seenSlugs.has(item.slug) || unpublishedSet.has(item.slug)) continue;
     mergedEntries.push({
       href: item.href,
       modified: item.modified,

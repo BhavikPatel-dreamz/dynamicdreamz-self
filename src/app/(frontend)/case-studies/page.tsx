@@ -9,6 +9,7 @@ import {
   getPayloadAdaptedTestimonials,
   getPayloadCaseStudies,
   getPayloadCaseStudiesPage,
+  getPayloadUnpublishedCaseStudySlugs,
 } from "@/lib/payload";
 import { createCaseStudiesPageSchema, serializeJsonLd } from "@/lib/schema";
 
@@ -21,15 +22,18 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CaseStudiesRoute() {
-  const [payloadStudies, cmsPage] = await Promise.all([
+  const [payloadStudies, cmsPage, unpublishedSlugs] = await Promise.all([
     getPayloadCaseStudies(),
     getPayloadCaseStudiesPage(),
+    getPayloadUnpublishedCaseStudySlugs(),
   ]);
 
   const items =
     payloadStudies && payloadStudies.length > 0
       ? adaptPayloadCaseStudiesToItems(payloadStudies)
-      : caseStudiesContent.items;
+      : unpublishedSlugs.length > 0
+        ? []
+        : caseStudiesContent.items;
   const pageData = adaptPayloadCaseStudiesPage(cmsPage);
 
   const hasTestimonials = pageData.sections.some(

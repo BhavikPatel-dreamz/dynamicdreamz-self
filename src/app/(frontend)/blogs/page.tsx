@@ -12,6 +12,7 @@ import {
   getPayloadAdaptedTestimonials,
   getPayloadBlogArchiveArticles,
   getPayloadBlogsPage,
+  getPayloadUnpublishedPostSlugs,
 } from "@/lib/payload";
 import { createBlogsPageSchema, serializeJsonLd } from "@/lib/schema";
 import { resolveSearchRobots } from "@/lib/search-indexing";
@@ -74,10 +75,11 @@ export async function generateMetadata({ searchParams }: BlogsRouteProps): Promi
 }
 
 export default async function BlogsRoute({ searchParams }: BlogsRouteProps) {
-  const [params, payloadArticles, cmsBlogsPage] = await Promise.all([
+  const [params, payloadArticles, cmsBlogsPage, unpublishedSlugs] = await Promise.all([
     searchParams,
     getPayloadBlogArchiveArticles(),
     getPayloadBlogsPage(),
+    getPayloadUnpublishedPostSlugs(),
   ]);
 
   const query = firstValue(params.s).trim();
@@ -86,7 +88,11 @@ export default async function BlogsRoute({ searchParams }: BlogsRouteProps) {
   const pageData = adaptPayloadBlogsPage(cmsBlogsPage);
 
   const allArticles =
-    payloadArticles.length > 0 ? payloadArticles : blogArchiveArticles;
+    payloadArticles.length > 0
+      ? payloadArticles
+      : unpublishedSlugs.length > 0
+        ? []
+        : blogArchiveArticles;
   const filteredArticles = filterBlogArchiveArticlesList(
     allArticles,
     query,

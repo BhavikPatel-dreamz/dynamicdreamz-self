@@ -45,11 +45,11 @@ export default async function DynamicPageRoute({ params }: DynamicPageRouteProps
       permanentRedirect("/");
     }
     const draft = await draftMode();
-    const [payloadMatch, registryMatch] = await Promise.all([
+    const [pageLookup, registryMatch] = await Promise.all([
       getPayloadPageBySlug(lowerSlug, { preview: draft.isEnabled }),
       Promise.resolve(getServicePageEntry(lowerSlug)),
     ]);
-    if (payloadMatch || registryMatch) {
+    if (pageLookup.status === "found" || (pageLookup.status === "missing" && registryMatch)) {
       permanentRedirect(formatPageRoutePath(lowerSlug));
     }
   }

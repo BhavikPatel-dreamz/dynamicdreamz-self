@@ -17,6 +17,7 @@ import {
   getPayloadPosts,
   getPayloadPublishedPages,
   getPayloadSiteSettings,
+  getPayloadUnpublishedCaseStudySlugs,
 } from "@/lib/payload";
 import { isSearchIndexingEnabled, xRobotsTagNoIndex } from "@/lib/search-indexing";
 import { absoluteUrl } from "@/lib/seo";
@@ -209,16 +210,21 @@ export function llmsTextResponse(body: string): Response {
 }
 
 export async function generateLlmsTxt(): Promise<string> {
-  const [settings, publishedPages, caseStudies] = await Promise.all([
+  const [settings, publishedPages, caseStudies, unpublishedCsSlugs] = await Promise.all([
     getPayloadSiteSettings(),
     getPayloadPublishedPages(),
     getPayloadCaseStudies(1000),
+    getPayloadUnpublishedCaseStudySlugs(),
   ]);
 
   const { email, phone, address } = resolveLlmsContactInfo(settings);
   const profile = resolveLlmsProfile(settings);
   const curatedPaths = buildCuratedPathSet(profile);
   const curatedStudySlugs = new Set(profile.flagshipCaseStudies.map((cs) => cs.slug));
+  const unpublishedCsSet = new Set(unpublishedCsSlugs);
+  const activeFlagships = profile.flagshipCaseStudies.filter(
+    (cs) => !unpublishedCsSet.has(cs.slug),
+  );
 
   const brandNewPages = getNewPublishedCmsPages(publishedPages, curatedPaths, true);
   const extraCaseStudies = caseStudies
@@ -259,7 +265,7 @@ export async function generateLlmsTxt(): Promise<string> {
     `- Partner Status: ${profile.partnerStatus}`,
     "",
     "## Flagship Case Studies & Proof",
-    ...profile.flagshipCaseStudies.map(
+    ...activeFlagships.map(
       (cs) =>
         `- **[${cs.title}](${absoluteUrl(formatCaseStudyRoutePath(cs.slug))}):** ${cs.summary}`,
     ),

@@ -209,7 +209,13 @@ function normalizePagePath(
  */
 export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadata> {
   const draft = await draftMode();
-  const rawPage = await getPayloadPageBySlug(pageSlug, { preview: draft.isEnabled });
+  const pageLookup = await getPayloadPageBySlug(pageSlug, { preview: draft.isEnabled });
+  if (pageLookup.status === "unpublished") {
+    return {
+      robots: resolveSearchRobots({ index: false, follow: false }),
+    };
+  }
+  const rawPage = pageLookup.doc;
   const serviceEntry = getServicePageEntry(pageSlug);
 
   if (rawPage) {
@@ -265,7 +271,11 @@ export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadat
  */
 export async function CmsPageRouteView({ pageSlug }: { pageSlug: string }) {
   const draft = await draftMode();
-  const rawPage = await getPayloadPageBySlug(pageSlug, { preview: draft.isEnabled });
+  const pageLookup = await getPayloadPageBySlug(pageSlug, { preview: draft.isEnabled });
+  if (pageLookup.status === "unpublished") {
+    notFound();
+  }
+  const rawPage = pageLookup.doc;
   const serviceEntry = getServicePageEntry(pageSlug);
 
   if (!rawPage && !serviceEntry) {
