@@ -17,7 +17,6 @@ import {
   getPayloadUnpublishedPostSlugs,
 } from "@/lib/payload";
 import { createBlogPostDetailPageSchema, serializeJsonLd } from "@/lib/schema";
-import { resolveSearchRobots } from "@/lib/search-indexing";
 
 type BlogRouteProps = {
   params: Promise<{ slug: string }>;
@@ -32,20 +31,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: BlogRouteProps): Promise<Metadata> {
   const { slug } = await params;
   const draft = await draftMode();
-  const postLookup = await getPayloadPostBySlug(slug, { preview: draft.isEnabled });
-  if (postLookup.status === "unpublished") {
-    return {
-      robots: resolveSearchRobots({ index: false, follow: false }),
-    };
+  const [postLookup, fallbackPost] = await Promise.all([
+    getPayloadPostBySlug(slug, { preview: draft.isEnabled }),
+    getBlogPostBySlug(slug),
+  ]);
+  if (postLookup.status === "unpublished" || (!postLookup.doc && !fallbackPost)) {
+    notFound();
   }
   const rawPayloadPost = postLookup.doc;
-  const fallbackPost = await getBlogPostBySlug(slug);
 
   const post = rawPayloadPost
     ? adaptPayloadPostToBlogPostDetail(rawPayloadPost, fallbackPost)
     : fallbackPost;
 
-  if (!post) return {};
+  if (!post) notFound();
 
   const page: PageSeoConfig = {
     path: `/blogs/${post.slug}/`,

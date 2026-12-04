@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
-import { notFound, permanentRedirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 import { CmsPageRouteView, generateCmsPageMetadata } from "@/lib/cms-page-route";
 import { formatPageRoutePath } from "@/lib/page-slug";
@@ -21,29 +21,13 @@ interface DynamicPageRouteProps {
   params: Promise<{ slug: string[] }>;
 }
 
-export async function generateMetadata({
-  params,
-}: DynamicPageRouteProps): Promise<Metadata> {
-  const { slug } = await params;
-  const pageSlug = slug.join("/");
-  if (pageSlug.toLowerCase() === "home") {
-    return {};
-  }
-  return generateCmsPageMetadata(pageSlug);
-}
-
-export default async function DynamicPageRoute({ params }: DynamicPageRouteProps) {
-  const { slug } = await params;
-  const pageSlug = slug.join("/");
-  if (pageSlug === "home") {
-    notFound();
-  }
-
+async function resolveNormalizedDynamicRoute(pageSlug: string): Promise<void> {
   const lowerSlug = pageSlug.toLowerCase();
+  if (lowerSlug === "home") {
+    permanentRedirect("/");
+  }
+
   if (pageSlug !== lowerSlug) {
-    if (lowerSlug === "home") {
-      permanentRedirect("/");
-    }
     const draft = await draftMode();
     const [pageLookup, registryMatch] = await Promise.all([
       getPayloadPageBySlug(lowerSlug, { preview: draft.isEnabled }),
@@ -53,6 +37,21 @@ export default async function DynamicPageRoute({ params }: DynamicPageRouteProps
       permanentRedirect(formatPageRoutePath(lowerSlug));
     }
   }
+}
+
+export async function generateMetadata({
+  params,
+}: DynamicPageRouteProps): Promise<Metadata> {
+  const { slug } = await params;
+  const pageSlug = slug.join("/");
+  await resolveNormalizedDynamicRoute(pageSlug);
+  return generateCmsPageMetadata(pageSlug);
+}
+
+export default async function DynamicPageRoute({ params }: DynamicPageRouteProps) {
+  const { slug } = await params;
+  const pageSlug = slug.join("/");
+  await resolveNormalizedDynamicRoute(pageSlug);
 
   return <CmsPageRouteView pageSlug={pageSlug} />;
 }

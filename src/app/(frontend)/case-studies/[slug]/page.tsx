@@ -15,7 +15,6 @@ import {
   getPayloadUnpublishedCaseStudySlugs,
 } from "@/lib/payload";
 import { createCaseStudyDetailPageSchema, serializeJsonLd } from "@/lib/schema";
-import { resolveSearchRobots } from "@/lib/search-indexing";
 import { absoluteMediaUrl } from "@/lib/seo";
 
 type CaseStudyRouteProps = {
@@ -33,9 +32,7 @@ export async function generateMetadata({ params }: CaseStudyRouteProps): Promise
   const draft = await draftMode();
   const csLookup = await getPayloadCaseStudyBySlug(slug, { preview: draft.isEnabled });
   if (csLookup.status === "unpublished") {
-    return {
-      robots: resolveSearchRobots({ index: false, follow: false }),
-    };
+    notFound();
   }
   const rawPayloadCaseStudy = csLookup.doc;
   const fallbackCaseStudy = getCaseStudyBySlug(slug);
@@ -44,7 +41,7 @@ export async function generateMetadata({ params }: CaseStudyRouteProps): Promise
     ? adaptPayloadCaseStudyToDetail(rawPayloadCaseStudy, fallbackCaseStudy)
     : fallbackCaseStudy;
 
-  if (!caseStudy) return {};
+  if (!caseStudy) notFound();
 
   const ogImage = caseStudy.seo.image ?? caseStudy.hero.image;
   const page: PageSeoConfig = {

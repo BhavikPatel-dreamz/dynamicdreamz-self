@@ -1,6 +1,15 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import {
+  ConfirmationModal,
+  Translation,
+  useConfig,
+  useModal,
+  useTranslation,
+} from "@payloadcms/ui";
+
+const DELETE_CONFIRM_MODAL_SLUG = "confirm-delete-form-submission";
 
 export type SubmissionDoc = {
   id: string | number;
@@ -418,12 +427,59 @@ function getInitials(name: string): string {
 
 type FilterTab = "all" | "unread" | "starred";
 
+type PendingDeleteTarget =
+  | { type: "single"; lead: ParsedLead }
+  | { type: "bulk"; ids: Array<string | number> };
+
+function resolveCollectionLabel(
+  label: unknown,
+  language: string,
+  fallback: string,
+): string {
+  if (typeof label === "string" && label.trim()) {
+    return label;
+  }
+  if (label && typeof label === "object") {
+    const record = label as Record<string, string>;
+    return record[language] || record.en || Object.values(record)[0] || fallback;
+  }
+  return fallback;
+}
+
+function formatLeadDeletionLabel(lead: ParsedLead): string {
+  if (lead.name && lead.name !== "Anonymous Lead") {
+    return `${lead.name} (#${lead.id})`;
+  }
+  if (lead.email) {
+    return `${lead.email} (#${lead.id})`;
+  }
+  return `#${lead.id}`;
+}
+
 export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => {
+  const { getEntityConfig } = useConfig();
+  const { isModalOpen, openModal } = useModal();
+  const { i18n, t } = useTranslation();
+
   const initialDocs = props.data?.docs || [];
   const [rawDocs, setRawDocs] = useState<SubmissionDoc[]>(initialDocs);
 
   // Active Lead ID currently open in the Centered Dialog Box (null = dialog closed)
   const [activeModalLeadId, setActiveModalLeadId] = useState<string | number | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<PendingDeleteTarget | null>(null);
+  const isDeleteModalOpen = isModalOpen(DELETE_CONFIRM_MODAL_SLUG);
+
+  const formSubmissionsConfig = getEntityConfig({ collectionSlug: "form-submissions" });
+  const singularLabel = resolveCollectionLabel(
+    formSubmissionsConfig?.labels?.singular,
+    i18n.language,
+    "Form Submission",
+  );
+  const pluralLabel = resolveCollectionLabel(
+    formSubmissionsConfig?.labels?.plural,
+    i18n.language,
+    "Form Submissions",
+  );
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
@@ -767,53 +823,114 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
     showToast(`Updated ${ids.length} inquiries`);
   };
 
-  const handleBulkDelete = async () => {
+  const handleRequestBulkDelete = useCallback(() => {
     if (selectedLeadIds.size === 0) return;
-    if (!window.confirm(`Delete ${selectedLeadIds.size} selected submissions?`)) return;
+    setPendingDelete({
+      type: "bulk",
+      ids: Array.from(selectedLeadIds),
+    });
+    openModal(DELETE_CONFIRM_MODAL_SLUG);
+  }, [selectedLeadIds, openModal]);
 
-    const ids = Array.from(selectedLeadIds);
+  const handleRequestDeleteLead = useCallback(
+    (lead: ParsedLead) => {
+      setPendingDelete({
+        type: "single",
+        lead,
+      });
+      openModal(DELETE_CONFIRM_MODAL_SLUG);
+    },
+    [openModal],
+  );
+
+  const handleConfirmDelete = useCallback(async () => {
+    if (!pendingDelete) return;
+
+    if (pendingDelete.type === "single") {
+      const leadId = pendingDelete.lead.id;
+      try {
+        const res = await fetch(`/api/form-submissions/${leadId}`, {
+          method: "DELETE",
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        setRawDocs((prev) => prev.filter((d) => String(d.id) !== String(leadId)));
+        setSelectedLeadIds((prev) => {
+          const next = new Set<string | number>();
+          for (const id of prev) {
+            if (String(id) !== String(leadId)) {
+              next.add(id);
+            }
+          }
+          return next.size === prev.size ? prev : next;
+        });
+        if (String(activeModalLeadId) === String(leadId)) {
+          setActiveModalLeadId(null);
+        }
+        showToast("Submission deleted");
+      } catch (err) {
+        console.error("Failed to delete submission:", err);
+        showToast("Failed to delete submission");
+      }
+      return;
+    }
+
+    const targetIds = pendingDelete.ids;
     try {
-      for (const id of ids) {
-        await fetch(`/api/form-submissions/${id}`, { method: "DELETE" });
+      const deletedIds: Array<string | number> = [];
+      let hadFailure = false;
+
+      for (const id of targetIds) {
+        const res = await fetch(`/api/form-submissions/${id}`, { method: "DELETE" });
+        if (res.ok) {
+          deletedIds.push(id);
+        } else {
+          hadFailure = true;
+        }
       }
-      setRawDocs((prev) => prev.filter((d) => !selectedLeadIds.has(d.id)));
-      if (activeModalLeadId && selectedLeadIds.has(activeModalLeadId)) {
-        setActiveModalLeadId(null);
+
+      if (deletedIds.length > 0) {
+        const deletedKeySet = new Set(deletedIds.map((id) => String(id)));
+        setRawDocs((prev) => prev.filter((d) => !deletedKeySet.has(String(d.id))));
+        if (activeModalLeadId !== null && deletedKeySet.has(String(activeModalLeadId))) {
+          setActiveModalLeadId(null);
+        }
+        setSelectedLeadIds((prev) => {
+          const next = new Set<string | number>();
+          for (const id of prev) {
+            if (!deletedKeySet.has(String(id))) {
+              next.add(id);
+            }
+          }
+          return next.size === prev.size ? prev : next;
+        });
       }
-      setSelectedLeadIds(new Set());
-      showToast(`Deleted ${ids.length} submissions`);
+
+      if (hadFailure) {
+        showToast(
+          deletedIds.length > 0
+            ? `Deleted ${deletedIds.length} of ${targetIds.length} submissions; some failed`
+            : "Error during bulk delete",
+        );
+      } else {
+        showToast(
+          `Deleted ${deletedIds.length} submission${deletedIds.length === 1 ? "" : "s"}`,
+        );
+      }
     } catch (err) {
       console.error("Bulk delete failed:", err);
       showToast("Error during bulk delete");
     }
-  };
-
-  const handleDeleteLead = async (leadId: string | number) => {
-    if (!window.confirm("Delete this submission?")) {
-      return;
-    }
-
-    try {
-      const res = await fetch(`/api/form-submissions/${leadId}`, {
-        method: "DELETE",
-      });
-
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-      setRawDocs((prev) => prev.filter((d) => String(d.id) !== String(leadId)));
-      if (String(activeModalLeadId) === String(leadId)) {
-        setActiveModalLeadId(null);
-      }
-      showToast("Submission deleted");
-    } catch (err) {
-      console.error("Failed to delete submission:", err);
-      showToast("Failed to delete submission");
-    }
-  };
+  }, [pendingDelete, activeModalLeadId, showToast]);
 
   // Keyboard navigation: Escape closes dialog; Left/Right/Up/Down/J/K cycles submissions while dialog is open
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isDeleteModalOpen) {
+        return;
+      }
+
       const activeTag = (document.activeElement?.tagName || "").toLowerCase();
       if (activeTag === "input" || activeTag === "textarea" || activeTag === "select") {
         return;
@@ -846,6 +963,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [
+    isDeleteModalOpen,
     activeModalLeadId,
     activeModalLead,
     handlePrevModalLead,
@@ -1650,6 +1768,11 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
             padding: 12px 14px;
           }
         }
+
+        /* Ensure Payload's ConfirmationModal renders above the lead detail dialog */
+        .payload__modal-container:has(.leads-delete-confirmation-modal) {
+          z-index: 100000;
+        }
       `}</style>
 
       {/* Floating Notification Toast */}
@@ -1905,7 +2028,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
             </button>
             <button
               type="button"
-              onClick={() => void handleBulkDelete()}
+              onClick={handleRequestBulkDelete}
               style={{
                 background: "rgba(239, 68, 68, 0.85)",
                 border: "none",
@@ -2164,7 +2287,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
                       <td style={{ textAlign: "center", whiteSpace: "nowrap" }} onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
-                          onClick={() => void handleDeleteLead(lead.id)}
+                          onClick={() => handleRequestDeleteLead(lead)}
                           className="row-delete-btn"
                           title="Delete submission"
                         >
@@ -2384,7 +2507,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
                 {/* Delete Lead */}
                 <button
                   type="button"
-                  onClick={() => void handleDeleteLead(activeModalLead.id)}
+                  onClick={() => handleRequestDeleteLead(activeModalLead)}
                   className="dialog-btn dialog-btn--delete"
                   title="Delete submission"
                 >
@@ -2828,6 +2951,38 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
           </div>
         </div>
       )}
+
+      {/* Payload Native Delete Confirmation Modal */}
+      <ConfirmationModal
+        body={
+          pendingDelete?.type === "bulk" ? (
+            <p>
+              {t("general:aboutToDeleteCount", {
+                count: pendingDelete.ids.length,
+                label: pendingDelete.ids.length === 1 ? singularLabel : pluralLabel,
+              })}
+            </p>
+          ) : pendingDelete?.type === "single" ? (
+            <Translation
+              elements={{
+                "1": ({ children }) => <strong>{children}</strong>,
+              }}
+              i18nKey="general:aboutToDelete"
+              t={t as React.ComponentProps<typeof Translation>["t"]}
+              variables={{
+                label: singularLabel,
+                title: formatLeadDeletionLabel(pendingDelete.lead),
+              }}
+            />
+          ) : null
+        }
+        className="leads-delete-confirmation-modal"
+        confirmingLabel={t("general:deleting")}
+        heading={t("general:confirmDeletion")}
+        modalSlug={DELETE_CONFIRM_MODAL_SLUG}
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={handleConfirmDelete}
+      />
     </div>
   );
 };

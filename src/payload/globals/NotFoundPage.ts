@@ -14,7 +14,7 @@ const defaultMetaTitle =
 export const NotFoundPage: GlobalConfig = {
   slug: "not-found-page",
   dbName: "nfp",
-  label: "404 Page (Not Found)",
+  label: "Not Found Page (404)",
   access: {
     read: () => true,
   },

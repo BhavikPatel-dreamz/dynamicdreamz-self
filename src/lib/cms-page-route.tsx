@@ -211,9 +211,7 @@ export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadat
   const draft = await draftMode();
   const pageLookup = await getPayloadPageBySlug(pageSlug, { preview: draft.isEnabled });
   if (pageLookup.status === "unpublished") {
-    return {
-      robots: resolveSearchRobots({ index: false, follow: false }),
-    };
+    notFound();
   }
   const rawPage = pageLookup.doc;
   const serviceEntry = getServicePageEntry(pageSlug);
@@ -263,7 +261,7 @@ export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadat
     return serviceEntry.metadata;
   }
 
-  return {};
+  notFound();
 }
 
 /**
