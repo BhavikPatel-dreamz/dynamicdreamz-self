@@ -4,10 +4,20 @@ import { notFound } from "next/navigation";
 
 import { RenderBlocks, type CmsSectionBlock } from "@/components/RenderBlocks";
 import { RefreshRouteOnSave } from "@/components/preview";
+import { pageSeoEntries } from "@/data/seo";
 import { siteConfig } from "@/data/site";
-import { formatPageRoutePath } from "@/lib/page-slug";
-import { getPayloadAdaptedTestimonials, getPayloadPageBySlug } from "@/lib/payload";
-import { createModularPageSchema, serializeJsonLd } from "@/lib/schema";
+import { formatPageRoutePath, normalizePageSlug } from "@/lib/page-slug";
+import {
+  getPayloadAdaptedTestimonials,
+  getPayloadPageBySlug,
+  getPayloadPublishedPages,
+} from "@/lib/payload";
+import {
+  createModularPageSchema,
+  serializeJsonLd,
+  type BreadcrumbAncestorItem,
+  type ModularPageSchemaType,
+} from "@/lib/schema";
 import { resolveSearchRobots } from "@/lib/search-indexing";
 import { absoluteMediaUrl, absoluteUrl } from "@/lib/seo";
 import { getServicePageEntry } from "@/lib/service-pages-registry";
@@ -44,7 +54,18 @@ function resolveCmsMetaImageUrl(
   return absoluteMediaUrl(rawImageUrl) ?? absoluteUrl(DEFAULT_PAGE_OG_IMAGE);
 }
 
+interface ParentPageRef {
+  id?: number | string | null;
+  slug?: string | null;
+  title?: string | null;
+  seo?: {
+    metaTitle?: string | null;
+    parentPage?: number | string | ParentPageRef | null;
+  } | null;
+}
+
 interface PageData {
+  id?: number | string;
   title?: string;
   sections?: readonly CmsSectionBlock[];
   seo?: {
@@ -52,8 +73,116 @@ interface PageData {
     metaDescription?: string;
     canonicalUrl?: string;
     metaImage?: string | { url?: string };
+    pageSchemaType?: ModularPageSchemaType | null;
+    parentPage?: number | string | ParentPageRef | null;
     preventIndexing?: boolean;
   };
+}
+
+function cleanBreadcrumbLabel(rawTitle?: string | null, fallback = ""): string {
+  const cleaned = (rawTitle || fallback).replace(/\s*\|\s*Dynamic Dreamz$/i, "").trim();
+  return cleaned || fallback;
+}
+
+async function resolveModularBreadcrumbAncestors(
+  page: PageData | null,
+  pageSlug: string,
+  canonicalPath: string,
+  hasBaseSchema: boolean,
+): Promise<BreadcrumbAncestorItem[]> {
+  const normalizedSlug = normalizePageSlug(pageSlug);
+  const slugSegments = normalizedSlug && normalizedSlug !== "home"
+    ? normalizedSlug.split("/").filter(Boolean)
+    : [];
+  const hasParentSelection = Boolean(page?.seo?.parentPage);
+  const hasMultiSegments = slugSegments.length > 1;
+
+  if ((hasBaseSchema && !hasParentSelection) || (!hasParentSelection && !hasMultiSegments)) {
+    return [];
+  }
+
+  const publishedPages = await getPayloadPublishedPages();
+  const pageById = new Map<string, ParentPageRef>();
+  const labelByPath = new Map<string, string>();
+
+  for (const entry of pageSeoEntries) {
+    if (entry.path && entry.path !== "/") {
+      labelByPath.set(entry.path, cleanBreadcrumbLabel(entry.title, entry.path));
+    }
+  }
+
+  for (const doc of publishedPages) {
+    if (!doc || typeof doc.slug !== "string" || !doc.slug.trim()) continue;
+    const docPath = formatPageRoutePath(doc.slug);
+    const typedDoc = doc as unknown as ParentPageRef;
+    if (typedDoc.id !== undefined && typedDoc.id !== null) {
+      pageById.set(String(typedDoc.id), typedDoc);
+    }
+    if (docPath !== "/") {
+      labelByPath.set(
+        docPath,
+        cleanBreadcrumbLabel(doc.seo?.metaTitle, doc.title || docPath),
+      );
+    }
+  }
+
+  const ancestors: BreadcrumbAncestorItem[] = [];
+  const seenPaths = new Set<string>(["/", canonicalPath]);
+
+  // 1. Follow explicit parentPage relationship chain upward (cycle-safe, max 6 hops).
+  if (page?.seo?.parentPage) {
+    const chain: BreadcrumbAncestorItem[] = [];
+    const visitedIds = new Set<string>(page.id !== undefined ? [String(page.id)] : []);
+    let cursor: number | string | ParentPageRef | null | undefined = page.seo.parentPage;
+
+    for (let depth = 0; depth < 6 && cursor; depth += 1) {
+      let resolved: ParentPageRef | undefined;
+      if (typeof cursor === "object" && cursor !== null) {
+        resolved = cursor;
+        if ((!resolved.slug || !resolved.seo?.parentPage) && resolved.id !== undefined && resolved.id !== null) {
+          resolved = pageById.get(String(resolved.id)) ?? resolved;
+        }
+      } else {
+        resolved = pageById.get(String(cursor));
+      }
+
+      if (!resolved?.slug) break;
+      const resolvedId = resolved.id !== undefined && resolved.id !== null ? String(resolved.id) : "";
+      if (resolvedId) {
+        if (visitedIds.has(resolvedId)) break;
+        visitedIds.add(resolvedId);
+      }
+
+      const parentPath = formatPageRoutePath(resolved.slug);
+      if (!seenPaths.has(parentPath)) {
+        seenPaths.add(parentPath);
+        chain.push({
+          name: cleanBreadcrumbLabel(resolved.seo?.metaTitle, resolved.title || parentPath),
+          path: parentPath,
+        });
+      }
+
+      cursor = resolved.seo?.parentPage;
+    }
+
+    chain.reverse();
+    ancestors.push(...chain);
+  }
+
+  // 2. Auto-detect any real ancestor routes from multi-segment slugs (e.g. a/b/c -> /a/, /a/b/).
+  if (hasMultiSegments) {
+    for (let i = 0; i < slugSegments.length - 1; i += 1) {
+      const prefixPath = `/${slugSegments.slice(0, i + 1).join("/")}/`;
+      if (seenPaths.has(prefixPath)) continue;
+      const knownLabel = labelByPath.get(prefixPath);
+      if (knownLabel) {
+        seenPaths.add(prefixPath);
+        ancestors.push({ name: knownLabel, path: prefixPath });
+      }
+    }
+  }
+
+  return ancestors;
 }
 
 function normalizePagePath(
@@ -162,6 +291,13 @@ export async function CmsPageRouteView({ pageSlug }: { pageSlug: string }) {
     const canonicalPath = normalizePagePath(page?.seo?.canonicalUrl, pageSlug);
     const metaImageUrl = resolveCmsMetaImageUrl(page, serviceEntry);
     const baseSchema = serviceEntry ? serviceEntry.getSchema() : undefined;
+    const breadcrumbAncestors = await resolveModularBreadcrumbAncestors(
+      page,
+      pageSlug,
+      canonicalPath,
+      Boolean(baseSchema),
+    );
+    const pageSchemaType = page?.seo?.pageSchemaType ?? "auto";
 
     return (
       <main id="main-content" data-page={pageSlug}>
@@ -176,6 +312,8 @@ export async function CmsPageRouteView({ pageSlug }: { pageSlug: string }) {
                 metaImageUrl,
                 sections: pageSections,
                 baseSchema,
+                pageSchemaType,
+                breadcrumbAncestors,
               }),
             ),
           }}

@@ -324,6 +324,35 @@ export const Pages: CollectionConfig = {
         },
         { name: "metaImage", type: "upload", relationTo: "media" },
         {
+          name: "pageSchemaType",
+          type: "select",
+          label: "Schema Type (JSON-LD)",
+          defaultValue: "auto",
+          options: [
+            { label: "Auto (Service if service blocks present, else WebPage)", value: "auto" },
+            { label: "General WebPage (No Service Schema)", value: "webpage" },
+            { label: "Service Page", value: "service" },
+            { label: "About Page", value: "about" },
+            { label: "Contact Page", value: "contact" },
+            { label: "Collection / Hub Page", value: "collection" },
+          ],
+          admin: {
+            description:
+              "Controls the primary JSON-LD WebPage @type and whether a Service entity is emitted for modular CMS pages.",
+          },
+        },
+        {
+          name: "parentPage",
+          type: "relationship",
+          relationTo: "pages",
+          label: "Parent Page (Breadcrumb Hierarchy)",
+          filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
+          admin: {
+            description:
+              "Optional parent page for multi-level BreadcrumbList schema. Leave blank to auto-detect ancestor routes from multi-segment slugs.",
+          },
+        },
+        {
           name: "preventIndexing",
           type: "checkbox",
           defaultValue: false,

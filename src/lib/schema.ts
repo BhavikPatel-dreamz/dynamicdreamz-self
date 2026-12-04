@@ -6533,6 +6533,97 @@ function extractCmsServiceOffers(sections: readonly unknown[]) {
   return offers;
 }
 
+export type ModularPageSchemaType =
+  | "auto"
+  | "webpage"
+  | "service"
+  | "about"
+  | "contact"
+  | "collection";
+
+export interface BreadcrumbAncestorItem {
+  name: string;
+  path: string;
+}
+
+function resolveModularWebPageType(
+  schemaType?: ModularPageSchemaType,
+  fallbackType = "WebPage",
+): string {
+  switch (schemaType) {
+    case "about":
+      return "AboutPage";
+    case "contact":
+      return "ContactPage";
+    case "collection":
+      return "CollectionPage";
+    case "webpage":
+    case "service":
+      return "WebPage";
+    default:
+      return fallbackType;
+  }
+}
+
+function buildModularBreadcrumbItems({
+  path,
+  pageUrl,
+  leafName,
+  ancestors = [],
+}: {
+  path: string;
+  pageUrl: string;
+  leafName: string;
+  ancestors?: readonly BreadcrumbAncestorItem[];
+}) {
+  const items: Array<{
+    "@type": "ListItem";
+    position: number;
+    name: string;
+    item: string;
+  }> = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: homeUrl,
+    },
+  ];
+
+  const normalizedLeafPath = path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}/`;
+  const seenPaths = new Set<string>(["/", normalizedLeafPath]);
+
+  for (const ancestor of ancestors) {
+    const cleanName = cleanFaqSchemaText(ancestor?.name);
+    const rawAncestorPath = ancestor?.path?.trim();
+    if (!cleanName || !rawAncestorPath) continue;
+    const normalizedAncestorPath =
+      rawAncestorPath === "/"
+        ? "/"
+        : `/${rawAncestorPath.replace(/^\/+|\/+$/g, "")}/`;
+    if (seenPaths.has(normalizedAncestorPath)) continue;
+    seenPaths.add(normalizedAncestorPath);
+
+    items.push({
+      "@type": "ListItem",
+      position: items.length + 1,
+      name: cleanName,
+      item: absoluteUrl(normalizedAncestorPath),
+    });
+  }
+
+  if (normalizedLeafPath !== "/") {
+    items.push({
+      "@type": "ListItem",
+      position: items.length + 1,
+      name: leafName,
+      item: pageUrl,
+    });
+  }
+
+  return items;
+}
+
 export function createModularPageSchema({
   title,
   description,
@@ -6540,6 +6631,8 @@ export function createModularPageSchema({
   metaImageUrl,
   sections = [],
   baseSchema,
+  pageSchemaType = "auto",
+  breadcrumbAncestors = [],
 }: {
   title: string;
   description: string;
@@ -6547,6 +6640,8 @@ export function createModularPageSchema({
   metaImageUrl?: string;
   sections?: readonly unknown[];
   baseSchema?: object;
+  pageSchemaType?: ModularPageSchemaType;
+  breadcrumbAncestors?: readonly BreadcrumbAncestorItem[];
 }) {
   const pageUrl = absoluteUrl(path);
   const pageId = `${pageUrl}#webpage`;
@@ -6560,68 +6655,134 @@ export function createModularPageSchema({
       ? (baseSchema as Record<string, unknown>)
       : undefined;
 
+  const heroBlock = sections.find(
+    (s): s is { blockType?: string; title?: string; titleAccent?: string } =>
+      Boolean(
+        s &&
+          typeof s === "object" &&
+          "blockType" in s &&
+          (s as { blockType?: string }).blockType === "service-hero",
+      ),
+  );
+  const offers = extractCmsServiceOffers(sections);
+  const cleanTitle = title.replace(/\s*\|\s*Dynamic Dreamz$/i, "").trim();
+  const serviceName = cleanFaqSchemaText(heroBlock?.title) || cleanTitle;
+
   if (typedBaseSchema && Array.isArray(typedBaseSchema["@graph"])) {
     const baseGraph = typedBaseSchema["@graph"] as Record<string, unknown>[];
     let hasFaqNode = false;
+    const isExplicitOverride = pageSchemaType !== "auto";
+    const stripBaseServiceNode = isExplicitOverride && pageSchemaType !== "service";
+    const hasCustomBreadcrumbs = breadcrumbAncestors.length > 0;
 
-    const mergedGraph = baseGraph.map((node) => {
-      if (!node || typeof node !== "object") return node;
-      const nodeType = node["@type"];
+    const mergedGraph = baseGraph
+      .filter((node) => {
+        if (!node || typeof node !== "object") return true;
+        if (stripBaseServiceNode && node["@type"] === "Service") {
+          return false;
+        }
+        return true;
+      })
+      .map((node) => {
+        if (!node || typeof node !== "object") return node;
+        const nodeType = node["@type"];
 
-      if (
-        nodeType === "WebPage" ||
-        nodeType === "CollectionPage" ||
-        nodeType === "AboutPage" ||
-        nodeType === "ContactPage"
-      ) {
-        const currentPrimaryImage =
-          node.primaryImageOfPage && typeof node.primaryImageOfPage === "object"
-            ? (node.primaryImageOfPage as Record<string, unknown>)
-            : undefined;
-        const resolvedPrimaryImage = metaImageUrl
-          ? {
-              ...(currentPrimaryImage ?? { "@type": "ImageObject" }),
-              "@type": "ImageObject",
-              url: absoluteMediaUrl(metaImageUrl) ?? absoluteUrl(metaImageUrl),
-            }
-          : currentPrimaryImage;
+        if (
+          nodeType === "WebPage" ||
+          nodeType === "CollectionPage" ||
+          nodeType === "AboutPage" ||
+          nodeType === "ContactPage"
+        ) {
+          const currentPrimaryImage =
+            node.primaryImageOfPage && typeof node.primaryImageOfPage === "object"
+              ? (node.primaryImageOfPage as Record<string, unknown>)
+              : undefined;
+          const resolvedPrimaryImage = metaImageUrl
+            ? {
+                ...(currentPrimaryImage ?? { "@type": "ImageObject" }),
+                "@type": "ImageObject",
+                url: absoluteMediaUrl(metaImageUrl) ?? absoluteUrl(metaImageUrl),
+              }
+            : currentPrimaryImage;
 
-        return {
-          ...node,
-          name: title,
-          description,
-          ...(resolvedPrimaryImage
-            ? { primaryImageOfPage: resolvedPrimaryImage }
-            : {}),
-        };
-      }
+          const resolvedType = resolveModularWebPageType(
+            pageSchemaType,
+            String(nodeType),
+          );
+          const updatedMainEntity =
+            stripBaseServiceNode && Array.isArray(node.mainEntity)
+              ? (node.mainEntity as Array<{ "@id"?: string }>).filter(
+                  (ref) => ref?.["@id"] !== serviceId,
+                )
+              : node.mainEntity;
 
-      if (nodeType === "Service") {
-        return {
-          ...node,
-          description,
-        };
-      }
-
-      if (nodeType === "FAQPage") {
-        hasFaqNode = true;
-        if (faqs.length > 0) {
           return {
             ...node,
-            mainEntity: faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: faq.answer,
-              },
-            })),
+            "@type": resolvedType,
+            name: title,
+            description,
+            ...(stripBaseServiceNode ? { about: { "@id": organizationId } } : {}),
+            ...(stripBaseServiceNode && updatedMainEntity
+              ? {
+                  mainEntity:
+                    Array.isArray(updatedMainEntity) && updatedMainEntity.length === 1
+                      ? updatedMainEntity[0]
+                      : Array.isArray(updatedMainEntity) && updatedMainEntity.length === 0
+                        ? undefined
+                        : updatedMainEntity,
+                }
+              : {}),
+            ...(resolvedPrimaryImage
+              ? { primaryImageOfPage: resolvedPrimaryImage }
+              : {}),
           };
         }
-      }
 
-      return node;
-    });
+        if (nodeType === "BreadcrumbList" && hasCustomBreadcrumbs) {
+          const currentList = Array.isArray(node.itemListElement)
+            ? (node.itemListElement as Array<{ name?: string }>)
+            : [];
+          const existingLeafName =
+            currentList.length > 0
+              ? cleanFaqSchemaText(currentList[currentList.length - 1]?.name)
+              : "";
+          return {
+            ...node,
+            itemListElement: buildModularBreadcrumbItems({
+              path,
+              pageUrl,
+              leafName: existingLeafName || serviceName || title,
+              ancestors: breadcrumbAncestors,
+            }),
+          };
+        }
+
+        if (nodeType === "Service") {
+          return {
+            ...node,
+            description,
+          };
+        }
+
+        if (nodeType === "FAQPage") {
+          hasFaqNode = true;
+          if (faqs.length > 0) {
+            return {
+              ...node,
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            };
+          }
+        }
+
+        return node;
+      });
 
     if (!hasFaqNode && faqs.length > 0) {
       mergedGraph.push({
@@ -6646,40 +6807,20 @@ export function createModularPageSchema({
     };
   }
 
-  const heroBlock = sections.find(
-    (s): s is { blockType?: string; title?: string; titleAccent?: string } =>
-      Boolean(
-        s &&
-          typeof s === "object" &&
-          "blockType" in s &&
-          (s as { blockType?: string }).blockType === "service-hero",
-      ),
-  );
-  const offers = extractCmsServiceOffers(sections);
-  const serviceName =
-    cleanFaqSchemaText(heroBlock?.title) ||
-    title.replace(/\s*\|\s*Dynamic Dreamz$/i, "").trim();
+  const includeService =
+    pageSchemaType === "service" ||
+    (pageSchemaType === "auto" && offers.length > 0);
+  const webPageType = resolveModularWebPageType(pageSchemaType, "WebPage");
 
-  const breadcrumbItems = [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: homeUrl,
-    },
-  ];
-
-  if (path && path !== "/") {
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 2,
-      name: serviceName || title,
-      item: pageUrl,
-    });
-  }
+  const breadcrumbItems = buildModularBreadcrumbItems({
+    path,
+    pageUrl,
+    leafName: serviceName || cleanTitle || title,
+    ancestors: breadcrumbAncestors,
+  });
 
   const mainEntityRefs: Array<{ "@id": string }> = [];
-  if (offers.length > 0 || heroBlock) {
+  if (includeService) {
     mainEntityRefs.push({ "@id": serviceId });
   }
   if (faqs.length > 0) {
@@ -6697,13 +6838,13 @@ export function createModularPageSchema({
       inLanguage: "en-US",
     },
     {
-      "@type": "WebPage",
+      "@type": webPageType,
       "@id": pageId,
       url: pageUrl,
       name: title,
       description,
       isPartOf: { "@id": websiteId },
-      about: { "@id": offers.length > 0 || heroBlock ? serviceId : organizationId },
+      about: { "@id": includeService ? serviceId : organizationId },
       breadcrumb: { "@id": breadcrumbId },
       ...(mainEntityRefs.length > 0
         ? {
@@ -6721,7 +6862,7 @@ export function createModularPageSchema({
         : {}),
       inLanguage: "en-US",
     },
-    ...(offers.length > 0 || heroBlock
+    ...(includeService
       ? [
           {
             "@type": "Service",

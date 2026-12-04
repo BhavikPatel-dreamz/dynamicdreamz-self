@@ -13,12 +13,18 @@ export const Categories: CollectionConfig = {
     afterChange: [
       () => {
         safeRevalidatePath("/blogs/");
+        safeRevalidatePath("/blogs/[slug]/", "page");
+        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
+        safeRevalidatePath("/resources/");
         safeRevalidateTag("posts");
       },
     ],
     afterDelete: [
       () => {
         safeRevalidatePath("/blogs/");
+        safeRevalidatePath("/blogs/[slug]/", "page");
+        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
+        safeRevalidatePath("/resources/");
         safeRevalidateTag("posts");
       },
     ],

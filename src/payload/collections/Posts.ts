@@ -25,11 +25,27 @@ export const Posts: CollectionConfig = {
     },
   },
   access: {
-    read: () => true,
+    read: ({ req }) => {
+      if (req.user) return true;
+      return {
+        _status: {
+          equals: "published",
+        },
+      };
+    },
+  },
+  versions: {
+    drafts: true,
+    maxPerDoc: 50,
   },
   hooks: {
     afterChange: [
       ({ doc, previousDoc, req }) => {
+        const isOrWasPublished =
+          doc?._status === "published" ||
+          previousDoc?._status === "published";
+        if (!isOrWasPublished) return;
+
         const normalizedSlug =
           typeof doc?.slug === "string"
             ? doc.slug.trim().replace(/^\/+|\/+$/g, "")
@@ -45,6 +61,9 @@ export const Posts: CollectionConfig = {
           safeRevalidatePath(`/blogs/${previousSlug}/`);
         }
         safeRevalidatePath("/blogs/");
+        safeRevalidatePath("/blogs/[slug]/", "page");
+        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
+        safeRevalidatePath("/resources/");
         safeRevalidatePath("/");
         safeRevalidatePath("/post-sitemap.xml");
         safeRevalidatePath("/sitemap_index.xml");
@@ -53,13 +72,19 @@ export const Posts: CollectionConfig = {
         safeRevalidatePath("/llms-full.txt");
         safeRevalidateTag("posts");
 
-        if (normalizedSlug && req?.context?.skipIndexNow !== true) {
+        if (
+          doc?._status === "published" &&
+          normalizedSlug &&
+          req?.context?.skipIndexNow !== true
+        ) {
           queueIndexNowSubmission(["/blogs/", `/blogs/${normalizedSlug}/`]);
         }
       },
     ],
     afterDelete: [
       ({ doc }) => {
+        if (doc?._status !== "published") return;
+
         const normalizedSlug =
           typeof doc?.slug === "string"
             ? doc.slug.trim().replace(/^\/+|\/+$/g, "")
@@ -68,6 +93,9 @@ export const Posts: CollectionConfig = {
           safeRevalidatePath(`/blogs/${normalizedSlug}/`);
         }
         safeRevalidatePath("/blogs/");
+        safeRevalidatePath("/blogs/[slug]/", "page");
+        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
+        safeRevalidatePath("/resources/");
         safeRevalidatePath("/");
         safeRevalidatePath("/post-sitemap.xml");
         safeRevalidatePath("/sitemap_index.xml");

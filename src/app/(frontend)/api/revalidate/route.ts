@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     }
   }
   if (tag && typeof tag === "string") {
-    safeRevalidateTag(tag, profile || "max");
+    safeRevalidateTag(tag, profile || { expire: 0 });
   }
 
   return NextResponse.json({ revalidated: true, now: Date.now() });
@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
   const path = req.nextUrl.searchParams.get("path");
   const tag = req.nextUrl.searchParams.get("tag");
   const type = req.nextUrl.searchParams.get("type") as "page" | "layout" | null;
-  const profile = req.nextUrl.searchParams.get("profile") || "max";
+  const profile = req.nextUrl.searchParams.get("profile");
 
   if (path) {
     if (type === "layout" || type === "page") {
@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
     }
   }
   if (tag) {
-    safeRevalidateTag(tag, profile);
+    safeRevalidateTag(tag, profile || { expire: 0 });
   }
 
   return NextResponse.json({ revalidated: true, path, tag, now: Date.now() });

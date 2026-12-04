@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { safeRevalidatePath } from "@/lib/revalidate";
+import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 
 export const Authors: CollectionConfig = {
   slug: "authors",
@@ -13,11 +13,19 @@ export const Authors: CollectionConfig = {
     afterChange: [
       () => {
         safeRevalidatePath("/blogs/");
+        safeRevalidatePath("/blogs/[slug]/", "page");
+        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
+        safeRevalidatePath("/resources/");
+        safeRevalidateTag("posts");
       },
     ],
     afterDelete: [
       () => {
         safeRevalidatePath("/blogs/");
+        safeRevalidatePath("/blogs/[slug]/", "page");
+        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
+        safeRevalidatePath("/resources/");
+        safeRevalidateTag("posts");
       },
     ],
   },

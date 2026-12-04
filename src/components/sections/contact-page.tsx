@@ -197,7 +197,6 @@ export function ContactOfficesSection({
           eyebrow={eyebrow}
           heading={title}
           headingId="offices-title"
-          textClassName="text-right"
         />
         <div className="grid grid-cols-2 gap-[30px] max-[992px]:gap-5 max-[768px]:grid-cols-1">
           {activeOffices.map((office) => (

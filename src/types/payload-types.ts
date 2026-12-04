@@ -532,6 +532,7 @@ export interface Post {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -808,6 +809,7 @@ export interface CaseStudy {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3110,6 +3112,14 @@ export interface Page {
      */
     canonicalUrl?: string | null;
     metaImage?: (number | null) | Media;
+    /**
+     * Controls the primary JSON-LD WebPage @type and whether a Service entity is emitted for modular CMS pages.
+     */
+    pageSchemaType?: ('auto' | 'webpage' | 'service' | 'about' | 'contact' | 'collection') | null;
+    /**
+     * Optional parent page for multi-level BreadcrumbList schema. Leave blank to auto-detect ancestor routes from multi-segment slugs.
+     */
+    parentPage?: (number | null) | Page;
     preventIndexing?: boolean | null;
   };
   updatedAt: string;
@@ -3846,6 +3856,7 @@ export interface PostsSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -4128,6 +4139,7 @@ export interface CaseStudiesSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -6555,6 +6567,8 @@ export interface PagesSelect<T extends boolean = true> {
         metaDescription?: T;
         canonicalUrl?: T;
         metaImage?: T;
+        pageSchemaType?: T;
+        parentPage?: T;
         preventIndexing?: T;
       };
   updatedAt?: T;

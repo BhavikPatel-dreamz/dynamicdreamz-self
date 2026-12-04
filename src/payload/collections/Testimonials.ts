@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { safeRevalidatePath } from "@/lib/revalidate";
+import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 
 export const Testimonials: CollectionConfig = {
   slug: "testimonials",
@@ -16,6 +16,9 @@ export const Testimonials: CollectionConfig = {
         safeRevalidatePath("/", "layout");
         safeRevalidatePath("/");
         safeRevalidatePath("/case-studies/");
+        safeRevalidatePath("/[...slug]/", "page");
+        safeRevalidatePath("/(frontend)/[...slug]/", "page");
+        safeRevalidateTag("testimonials");
       },
     ],
     afterDelete: [
@@ -23,6 +26,9 @@ export const Testimonials: CollectionConfig = {
         safeRevalidatePath("/", "layout");
         safeRevalidatePath("/");
         safeRevalidatePath("/case-studies/");
+        safeRevalidatePath("/[...slug]/", "page");
+        safeRevalidatePath("/(frontend)/[...slug]/", "page");
+        safeRevalidateTag("testimonials");
       },
     ],
   },

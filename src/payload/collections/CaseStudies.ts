@@ -16,6 +16,8 @@ function revalidateCaseStudyRoutes(slugs: Array<string | null | undefined>): voi
     }
   }
   safeRevalidatePath("/case-studies/");
+  safeRevalidatePath("/case-studies/[slug]/", "page");
+  safeRevalidatePath("/(frontend)/case-studies/[slug]/", "page");
   safeRevalidatePath("/our-work/");
   safeRevalidatePath("/");
   safeRevalidatePath("/case-study-sitemap.xml");
@@ -45,11 +47,27 @@ export const CaseStudies: CollectionConfig = {
     },
   },
   access: {
-    read: () => true,
+    read: ({ req }) => {
+      if (req.user) return true;
+      return {
+        _status: {
+          equals: "published",
+        },
+      };
+    },
+  },
+  versions: {
+    drafts: true,
+    maxPerDoc: 50,
   },
   hooks: {
     afterChange: [
       ({ doc, previousDoc, req }) => {
+        const isOrWasPublished =
+          doc?._status === "published" ||
+          previousDoc?._status === "published";
+        if (!isOrWasPublished) return;
+
         const previousSlug =
           previousDoc?.slug && previousDoc.slug !== doc?.slug
             ? previousDoc.slug
@@ -57,7 +75,11 @@ export const CaseStudies: CollectionConfig = {
         revalidateCaseStudyRoutes([doc?.slug, previousSlug]);
 
         const normalized = normalizeCaseStudySlug(doc?.slug);
-        if (normalized && req?.context?.skipIndexNow !== true) {
+        if (
+          doc?._status === "published" &&
+          normalized &&
+          req?.context?.skipIndexNow !== true
+        ) {
           queueIndexNowSubmission([
             "/case-studies/",
             formatCaseStudyRoutePath(normalized),
@@ -67,6 +89,7 @@ export const CaseStudies: CollectionConfig = {
     ],
     afterDelete: [
       ({ doc }) => {
+        if (doc?._status !== "published") return;
         revalidateCaseStudyRoutes([doc?.slug]);
       },
     ],

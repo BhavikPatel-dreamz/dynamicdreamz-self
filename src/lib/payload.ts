@@ -655,6 +655,8 @@ const getCachedPayloadPosts = unstable_cache(
       collection: "posts",
       limit,
       sort: "-date",
+      draft: false,
+      where: { _status: { equals: "published" } },
       depth: 1,
       select: postArchiveSelect,
     });
@@ -711,6 +713,8 @@ const getCachedPayloadBlogArchiveArticles = unstable_cache(
       collection: "posts",
       limit,
       sort: "-date",
+      draft: false,
+      where: { _status: { equals: "published" } },
       depth: 1,
       select: postArchiveSelect,
     });
@@ -739,11 +743,19 @@ export async function getPayloadPostBySlug(
 ) {
   try {
     const payload = await getPayload({ config });
+    const isPreview = Boolean(options?.preview);
     const res = await payload.find({
       collection: "posts",
-      where: { slug: { equals: slug } },
-      draft: options?.preview,
-      overrideAccess: Boolean(options?.preview),
+      where: isPreview
+        ? { slug: { equals: slug } }
+        : {
+            and: [
+              { slug: { equals: slug } },
+              { _status: { equals: "published" } },
+            ],
+          },
+      draft: isPreview,
+      overrideAccess: true,
       limit: 1,
     });
     return res.docs[0] || null;
@@ -753,17 +765,27 @@ export async function getPayloadPostBySlug(
   }
 }
 
+const getCachedPayloadCaseStudies = unstable_cache(
+  async (limit: number) => {
+    const payload = await getPayload({ config });
+    const res = await payload.find({
+      collection: "case-studies",
+      limit,
+      sort: "-createdAt",
+      draft: false,
+      where: { _status: { equals: "published" } },
+      depth: 1,
+    });
+    return res.docs;
+  },
+  ["payload-case-studies"],
+  { tags: ["case-studies"], revalidate: 3600 },
+);
+
 export const getPayloadCaseStudies = cache(
   async function getPayloadCaseStudies(limit = 1000) {
     try {
-      const payload = await getPayload({ config });
-      const res = await payload.find({
-        collection: "case-studies",
-        limit,
-        sort: "-createdAt",
-        depth: 1,
-      });
-      return res.docs;
+      return await getCachedPayloadCaseStudies(limit);
     } catch (err) {
       console.warn("Payload getPayloadCaseStudies warning:", err);
       return [];
@@ -778,9 +800,16 @@ const getCachedRequestCaseStudyBySlug = cache(
       const candidates = getCaseStudySlugLookupCandidates(slug);
       const res = await payload.find({
         collection: "case-studies",
-        where: { slug: { in: candidates } },
+        where: preview
+          ? { slug: { in: candidates } }
+          : {
+              and: [
+                { slug: { in: candidates } },
+                { _status: { equals: "published" } },
+              ],
+            },
         draft: preview,
-        overrideAccess: preview,
+        overrideAccess: true,
         depth: 2,
         limit: 1,
       });
@@ -1357,6 +1386,8 @@ const getCachedPayloadChronologicalNavList = unstable_cache(
       collection: "posts",
       limit: 1000,
       sort: "date",
+      draft: false,
+      where: { _status: { equals: "published" } },
       overrideAccess: true,
       select: {
         slug: true,
@@ -1964,17 +1995,25 @@ export function adaptPayloadCaseStudyToDetail(
   };
 }
 
+const getCachedPayloadTestimonials = unstable_cache(
+  async (limit: number): Promise<Testimonial[]> => {
+    const payload = await getPayload({ config });
+    const res = await payload.find({
+      collection: "testimonials",
+      limit,
+      sort: "id",
+      depth: 1,
+    });
+    return res.docs;
+  },
+  ["payload-testimonials"],
+  { tags: ["testimonials"], revalidate: 3600 },
+);
+
 export const getPayloadTestimonials = cache(
   async (limit = 100): Promise<Testimonial[]> => {
     try {
-      const payload = await getPayload({ config });
-      const res = await payload.find({
-        collection: "testimonials",
-        limit,
-        sort: "id",
-        depth: 1,
-      });
-      return res.docs;
+      return await getCachedPayloadTestimonials(limit);
     } catch (err) {
       console.warn("Payload getPayloadTestimonials warning:", err);
       return [];

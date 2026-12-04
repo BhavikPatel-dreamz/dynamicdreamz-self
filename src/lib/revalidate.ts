@@ -25,7 +25,7 @@ export function safeRevalidatePath(
  */
 export function safeRevalidateTag(
   tag: string,
-  profile: string | { expire?: number } = "max",
+  profile: string | { expire?: number } = { expire: 0 },
 ): void {
   try {
     revalidateTag(tag, profile);
