@@ -34,10 +34,20 @@ import {
   resolveBlogPostNavigation,
 } from "@/content/blog-post-navigation";
 import { resolveBlogContentTables } from "@/content/blog-table-styles";
+import { getCaseStudyBySlug } from "@/content/case-study-details";
+import {
+  formatCaseStudyRoutePath,
+  getCaseStudySlugLookupCandidates,
+  normalizeCaseStudySlug,
+} from "@/lib/case-study-slug";
 import { formatLongDisplayDate, normalizeIsoDateOnly } from "@/lib/date";
 import { getPageSlugLookupCandidates } from "@/lib/page-slug";
 import { stripMarkdownFormatting } from "@/lib/text-formatting";
-import type { CaseStudyDetail, CaseStudyItem } from "@/types/case-study";
+import type {
+  CaseStudyDetail,
+  CaseStudyItem,
+  CaseStudyRelatedItem,
+} from "@/types/case-study";
 import type { HappyClientTestimonialItem } from "@/components/sections/happy-client-card";
 import caseStudiesItemsJson from "@/content/case-studies-items.json";
 
@@ -319,38 +329,50 @@ export async function getPayloadPostBySlug(
   }
 }
 
-export async function getPayloadCaseStudies(limit = 100) {
-  try {
-    const payload = await getPayload({ config });
-    const res = await payload.find({
-      collection: "case-studies",
-      limit,
-    });
-    return res.docs;
-  } catch (err) {
-    console.warn("Payload getPayloadCaseStudies warning:", err);
-    return [];
-  }
-}
+export const getPayloadCaseStudies = cache(
+  async function getPayloadCaseStudies(limit = 1000) {
+    try {
+      const payload = await getPayload({ config });
+      const res = await payload.find({
+        collection: "case-studies",
+        limit,
+        sort: "-createdAt",
+        depth: 1,
+      });
+      return res.docs;
+    } catch (err) {
+      console.warn("Payload getPayloadCaseStudies warning:", err);
+      return [];
+    }
+  },
+);
+
+const getCachedRequestCaseStudyBySlug = cache(
+  async (slug: string, preview: boolean) => {
+    try {
+      const payload = await getPayload({ config });
+      const candidates = getCaseStudySlugLookupCandidates(slug);
+      const res = await payload.find({
+        collection: "case-studies",
+        where: { slug: { in: candidates } },
+        draft: preview,
+        overrideAccess: preview,
+        depth: 2,
+        limit: 1,
+      });
+      return res.docs[0] || null;
+    } catch (err) {
+      console.warn(`Payload getPayloadCaseStudyBySlug(${slug}) warning:`, err);
+      return null;
+    }
+  },
+);
 
 export async function getPayloadCaseStudyBySlug(
   slug: string,
   options?: { preview?: boolean },
 ) {
-  try {
-    const payload = await getPayload({ config });
-    const res = await payload.find({
-      collection: "case-studies",
-      where: { slug: { equals: slug } },
-      draft: options?.preview,
-      overrideAccess: Boolean(options?.preview),
-      limit: 1,
-    });
-    return res.docs[0] || null;
-  } catch (err) {
-    console.warn(`Payload getPayloadCaseStudyBySlug(${slug}) warning:`, err);
-    return null;
-  }
+  return getCachedRequestCaseStudyBySlug(slug, Boolean(options?.preview));
 }
 
 export const getPayloadPageBySlug = cache(async function getPayloadPageBySlug(
@@ -956,6 +978,84 @@ export async function getPayloadAdjacentPosts(
   }
 }
 
+function normalizeCaseStudyExternalUrl(raw?: string | null): string | undefined {
+  const trimmed = typeof raw === "string" ? raw.trim() : "";
+  if (!trimmed) return undefined;
+  if (/^(?:https?:\/\/|mailto:|tel:|skype:|\/|#)/i.test(trimmed)) {
+    return trimmed;
+  }
+  return `https://${trimmed}`;
+}
+
+function normalizeCaseStudyCanonicalPath(
+  rawCanonical?: string | null,
+  slug?: string,
+): string {
+  const fallback = formatCaseStudyRoutePath(slug);
+  const trimmed = typeof rawCanonical === "string" ? rawCanonical.trim() : "";
+  if (!trimmed) return fallback;
+  let cleaned = trimmed;
+  if (/^https?:\/\//i.test(cleaned)) {
+    try {
+      cleaned = new URL(cleaned).pathname || fallback;
+    } catch {
+      cleaned = cleaned.replace(/^https?:\/\/[^/]+/i, "") || fallback;
+    }
+  }
+  const normalized = cleaned.replace(/^\/+|\/+$/g, "");
+  return normalized ? `/${normalized}/` : "/";
+}
+
+function adaptRelatedCaseStudyDoc(doc: CaseStudy): CaseStudyRelatedItem | null {
+  const slug = normalizeCaseStudySlug(doc.slug) || doc.slug;
+  if (!slug) return null;
+  const fallback = getCaseStudyBySlug(slug);
+  const tags =
+    doc.archive?.tags && doc.archive.tags.length > 0
+      ? (doc.archive.tags.map((t) => t.tag).filter(Boolean) as string[])
+      : doc.archive?.technology
+        ? [doc.archive.technology]
+        : fallback?.archive?.tags && fallback.archive.tags.length > 0
+          ? fallback.archive.tags
+          : fallback?.archive?.technology
+            ? [fallback.archive.technology]
+            : ([doc.technology].filter(Boolean) as string[]);
+
+  return {
+    slug,
+    title: doc.archive?.title || doc.title || fallback?.archive?.title || fallback?.title || "",
+    technology:
+      doc.archive?.technology ||
+      doc.technology ||
+      fallback?.archive?.technology ||
+      fallback?.technology ||
+      "Shopify / Shopify Plus",
+    industry:
+      doc.archive?.industry ??
+      doc.industry ??
+      fallback?.archive?.industry ??
+      fallback?.industry ??
+      "",
+    tags,
+    image: {
+      src:
+        resolveMediaUrl(doc.heroImage) ||
+        fallback?.hero.image.src ||
+        "/assets/case-studies/gnc-india.webp",
+      alt:
+        resolveMediaAlt(doc.heroImage, doc.title) ||
+        fallback?.hero.image.alt ||
+        doc.title,
+      width:
+        resolveMediaWidth(doc.heroImage, fallback?.hero.image.width || 1200) ||
+        1200,
+      height:
+        resolveMediaHeight(doc.heroImage, fallback?.hero.image.height || 800) ||
+        800,
+    },
+  };
+}
+
 export function adaptPayloadCaseStudiesToItems(
   caseStudies: CaseStudy[],
 ): CaseStudyItem[] {
@@ -964,7 +1064,8 @@ export function adaptPayloadCaseStudiesToItems(
   );
 
   const items = caseStudies.map((cs) => {
-    const fallbackItem = caseStudiesItemsJson.find((item) => item.slug === cs.slug);
+    const slug = normalizeCaseStudySlug(cs.slug) || cs.slug;
+    const fallbackItem = caseStudiesItemsJson.find((item) => item.slug === slug);
     const heroSrc = resolveMediaUrl(cs.heroImage) || fallbackItem?.image || "/assets/case-studies/gnc-india.webp";
     const heroAlt = resolveMediaAlt(cs.heroImage, cs.title) || fallbackItem?.alt || cs.title;
     const rawTags = cs.archive?.tags?.map((t) => t.tag).filter(Boolean) as string[] || [];
@@ -974,15 +1075,15 @@ export function adaptPayloadCaseStudiesToItems(
         : (fallbackItem?.tags || ([cs.technology, cs.industry].filter(Boolean) as string[]));
 
     return {
-      slug: cs.slug,
+      slug,
       title: cs.archive?.title || cs.title,
-      technology: cs.archive?.technology || cs.technology || fallbackItem?.technology || "Shopify Plus",
+      technology: cs.archive?.technology || cs.technology || fallbackItem?.technology || "Shopify / Shopify Plus",
       industry: cs.archive?.industry ?? cs.industry ?? fallbackItem?.industry ?? "",
       excerpt: cs.archive?.excerpt || cs.summary || fallbackItem?.excerpt || "",
       image: heroSrc,
       alt: heroAlt,
-      href: `/case-studies/${cs.slug}/`,
-      tags: tags.length > 0 ? tags : ["Shopify Plus"],
+      href: formatCaseStudyRoutePath(slug),
+      tags: tags.length > 0 ? tags : ["Shopify / Shopify Plus"],
     };
   });
 
@@ -990,8 +1091,9 @@ export function adaptPayloadCaseStudiesToItems(
     const aIdx = canonicalOrder.get(a.slug);
     const bIdx = canonicalOrder.get(b.slug);
     if (aIdx !== undefined && bIdx !== undefined) return aIdx - bIdx;
-    if (aIdx === undefined && bIdx !== undefined) return 1;
-    if (aIdx !== undefined && bIdx === undefined) return -1;
+    // Place newly created CMS case studies before legacy static entries while keeping newest-first query order.
+    if (aIdx === undefined && bIdx !== undefined) return -1;
+    if (aIdx !== undefined && bIdx === undefined) return 1;
     return 0;
   });
 }
@@ -1000,7 +1102,8 @@ export function adaptPayloadCaseStudyToDetail(
   cs: CaseStudy,
   fallbackDetail?: CaseStudyDetail,
 ): CaseStudyDetail {
-  const fallbackItem = caseStudiesItemsJson.find((item) => item.slug === cs.slug);
+  const slug = normalizeCaseStudySlug(cs.slug) || cs.slug;
+  const fallbackItem = caseStudiesItemsJson.find((item) => item.slug === slug);
 
   const heroSrc = resolveMediaUrl(cs.heroImage) || fallbackDetail?.hero.image.src || fallbackItem?.image || "/assets/case-studies/gnc-india.webp";
   const heroAlt = resolveMediaAlt(cs.heroImage, cs.title) || fallbackDetail?.hero.image.alt || fallbackItem?.alt || cs.title;
@@ -1157,8 +1260,11 @@ export function adaptPayloadCaseStudyToDetail(
     cs.performanceSecurity &&
     (cs.performanceSecurity.heading ||
       cs.performanceSecurity.leftTitle ||
+      cs.performanceSecurity.rightTitle ||
       (cs.performanceSecurity.leftRows &&
-        cs.performanceSecurity.leftRows.length > 0))
+        cs.performanceSecurity.leftRows.length > 0) ||
+      (cs.performanceSecurity.rightItems &&
+        cs.performanceSecurity.rightItems.length > 0))
       ? {
           eyebrow:
             cs.performanceSecurity.eyebrow ||
@@ -1323,21 +1429,19 @@ export function adaptPayloadCaseStudyToDetail(
       : undefined
     : fallbackDetail?.customSections;
 
+  const relatedCaseStudyItems = Array.isArray(cs.relatedCaseStudies)
+    ? cs.relatedCaseStudies
+        .map((r) =>
+          typeof r === "object" && r !== null && "slug" in r
+            ? adaptRelatedCaseStudyDoc(r as CaseStudy)
+            : null,
+        )
+        .filter((item): item is CaseStudyRelatedItem => Boolean(item))
+    : undefined;
+
   const relatedCaseStudies = Array.isArray(cs.relatedCaseStudies)
     ? cs.relatedCaseStudies.length > 0
-      ? (cs.relatedCaseStudies
-          .map((r) => {
-            if (
-              typeof r === "object" &&
-              r !== null &&
-              "slug" in r &&
-              typeof r.slug === "string"
-            ) {
-              return r.slug;
-            }
-            return "";
-          })
-          .filter(Boolean) as string[])
+      ? (relatedCaseStudyItems?.map((item) => item.slug) ?? [])
       : undefined
     : fallbackDetail?.relatedCaseStudies;
 
@@ -1352,18 +1456,39 @@ export function adaptPayloadCaseStudyToDetail(
       : fallbackDetail?.heroEyebrows ||
         ([cs.technology, cs.industry].filter(Boolean) as string[]);
 
+  const technology =
+    cs.technology || fallbackDetail?.technology || "Shopify / Shopify Plus";
+  const seoImageUrl = resolveMediaUrl(cs.seo?.metaImage);
+  const seoImage = seoImageUrl
+    ? {
+        src: seoImageUrl,
+        width: resolveMediaWidth(cs.seo?.metaImage, heroImage.width) || heroImage.width,
+        height: resolveMediaHeight(cs.seo?.metaImage, heroImage.height) || heroImage.height,
+        alt: resolveMediaAlt(cs.seo?.metaImage, cs.title) || cs.title,
+      }
+    : undefined;
+
   return {
-    slug: cs.slug,
+    slug,
     clientName: cs.clientName || fallbackDetail?.clientName || cs.title,
     title: cs.title,
     summary: cs.summary || fallbackDetail?.summary || "",
     projectTitle: cs.projectTitle || fallbackDetail?.projectTitle || cs.title,
     industry: cs.industry ?? fallbackDetail?.industry ?? "",
-    technology: cs.technology || fallbackDetail?.technology || "Shopify Plus",
+    technology,
     location: cs.location || fallbackDetail?.location || "Surat, Gujarat, India",
-    websiteUrl: cs.websiteUrl || fallbackDetail?.websiteUrl || undefined,
-    appStoreUrl: cs.appStoreUrl || fallbackDetail?.appStoreUrl || undefined,
-    playStoreUrl: cs.playStoreUrl || fallbackDetail?.playStoreUrl || undefined,
+    websiteUrl:
+      normalizeCaseStudyExternalUrl(cs.websiteUrl) ||
+      fallbackDetail?.websiteUrl ||
+      undefined,
+    appStoreUrl:
+      normalizeCaseStudyExternalUrl(cs.appStoreUrl) ||
+      fallbackDetail?.appStoreUrl ||
+      undefined,
+    playStoreUrl:
+      normalizeCaseStudyExternalUrl(cs.playStoreUrl) ||
+      fallbackDetail?.playStoreUrl ||
+      undefined,
     heroEyebrows,
     archive: {
       title: cs.archive?.title || cs.title,
@@ -1371,7 +1496,7 @@ export function adaptPayloadCaseStudyToDetail(
         cs.archive?.technology ||
         cs.technology ||
         fallbackDetail?.archive.technology ||
-        "Shopify Plus",
+        "Shopify / Shopify Plus",
       industry: cs.archive?.industry ?? cs.industry ?? fallbackDetail?.archive.industry ?? "",
       excerpt: cs.archive?.excerpt || cs.summary || fallbackDetail?.archive.excerpt || "",
       tags: archiveTags,
@@ -1392,6 +1517,10 @@ export function adaptPayloadCaseStudyToDetail(
     projectDelivery,
     projectTakeaway,
     relatedCaseStudies,
+    relatedCaseStudyItems:
+      relatedCaseStudyItems && relatedCaseStudyItems.length > 0
+        ? relatedCaseStudyItems
+        : undefined,
     customSections,
     seo: {
       title: cs.seo?.metaTitle || fallbackDetail?.seo.title || cs.title,
@@ -1399,11 +1528,14 @@ export function adaptPayloadCaseStudyToDetail(
         cs.seo?.metaDescription ||
         fallbackDetail?.seo.description ||
         cs.summary ||
-        "",
+        cs.archive?.excerpt ||
+        `${cs.title} — ${technology} case study by Dynamic Dreamz.`,
       lastModified:
         cs.updatedAt ||
         fallbackDetail?.seo.lastModified ||
         new Date().toISOString(),
+      canonicalPath: normalizeCaseStudyCanonicalPath(cs.seo?.canonicalUrl, slug),
+      image: seoImage,
     },
   };
 }

@@ -5,7 +5,9 @@ import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SmartLink } from "@/components/ui/smart-link";
 import { caseStudiesUiCopy } from "@/content/case-studies-ui";
-import type { CaseStudyDetail } from "@/types/case-study";
+import { getCaseStudyBySlug } from "@/content/case-study-details";
+import { cn } from "@/lib/class-names";
+import type { CaseStudyDetail, CaseStudyRelatedItem } from "@/types/case-study";
 
 import { CaseStudyKeyMetrics } from "./CaseStudyMetricsStrip";
 import { CaseStudyChallenge, CaseStudySolutions } from "./CaseStudyOverviewSplit";
@@ -148,9 +150,10 @@ export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
 
 type CaseStudyAllInfoProps = {
   caseStudy: CaseStudyDetail;
+  id?: string;
 };
 
-export function CaseStudyAllInfo({ caseStudy }: CaseStudyAllInfoProps) {
+export function CaseStudyAllInfo({ caseStudy, id }: CaseStudyAllInfoProps) {
   const items = [
     {
       label: caseStudiesUiCopy.facts.project,
@@ -175,7 +178,14 @@ export function CaseStudyAllInfo({ caseStudy }: CaseStudyAllInfoProps) {
   ];
 
   return (
-    <section className="border-b border-[rgba(40,40,40,0.11)] bg-white max-[768px]:border-b-0" aria-label={caseStudiesUiCopy.keyMetricsHeading}>
+    <section
+      id={id}
+      className={cn(
+        "border-b border-[rgba(40,40,40,0.11)] bg-white max-[768px]:border-b-0",
+        id ? "scroll-mt-20" : undefined,
+      )}
+      aria-label={caseStudiesUiCopy.keyMetricsHeading}
+    >
       <Container>
         <div className="flex flex-wrap">
           {items.map((item) => (
@@ -205,20 +215,52 @@ export type CaseStudyDetailPageProps = {
   caseStudy: CaseStudyDetail;
 };
 
+function resolveStaticRelatedItems(
+  relatedSlugs?: readonly string[],
+): CaseStudyRelatedItem[] {
+  if (!relatedSlugs || relatedSlugs.length === 0) return [];
+  return relatedSlugs
+    .map((slug) => getCaseStudyBySlug(slug))
+    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
+    .map((entry) => ({
+      slug: entry.slug,
+      title: entry.archive?.title || entry.title,
+      technology: entry.archive?.technology || entry.technology,
+      industry: entry.archive?.industry || entry.industry,
+      tags:
+        entry.archive?.tags && entry.archive.tags.length > 0
+          ? entry.archive.tags
+          : entry.archive?.technology
+            ? [entry.archive.technology]
+            : [],
+      image: entry.hero.image,
+    }));
+}
+
 export function CaseStudyDetailPage({ caseStudy }: CaseStudyDetailPageProps) {
   const hasKeyMetrics = Boolean(
     caseStudy.keyMetrics?.items && caseStudy.keyMetrics.items.length > 0,
+  );
+  const hasChallenge = Boolean(
+    caseStudy.challenge?.items && caseStudy.challenge.items.length > 0,
   );
   const followsKeyFeatures = Boolean(
     caseStudy.keyFeatures?.items &&
       caseStudy.keyFeatures.items.length > 0 &&
       !caseStudy.performanceSecurity,
   );
+  const relatedItems =
+    caseStudy.relatedCaseStudyItems && caseStudy.relatedCaseStudyItems.length > 0
+      ? caseStudy.relatedCaseStudyItems
+      : resolveStaticRelatedItems(caseStudy.relatedCaseStudies);
 
   return (
     <div className="single-case-study overflow-x-clip">
       <CaseStudyHero caseStudy={caseStudy} />
-      <CaseStudyAllInfo caseStudy={caseStudy} />
+      <CaseStudyAllInfo
+        caseStudy={caseStudy}
+        id={hasChallenge ? undefined : "explore"}
+      />
       {caseStudy.keyMetrics && (
         <CaseStudyKeyMetrics keyMetrics={caseStudy.keyMetrics} />
       )}
@@ -266,7 +308,7 @@ export function CaseStudyDetailPage({ caseStudy }: CaseStudyDetailPageProps) {
       {caseStudy.customSections && (
         <CaseStudyCustomSections sections={caseStudy.customSections} />
       )}
-      <CaseStudyRelated relatedSlugs={caseStudy.relatedCaseStudies} />
+      <CaseStudyRelated items={relatedItems} />
     </div>
   );
 }

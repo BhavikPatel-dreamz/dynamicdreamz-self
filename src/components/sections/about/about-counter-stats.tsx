@@ -25,33 +25,33 @@ function createRibbon(target: number, digitIndex: number) {
   });
 }
 
-function OdometerNumber({ value }: { value: string }) {
-  const digits = value.split("").map((digit, index) => createRibbon(Number(digit), index));
+// function OdometerNumber({ value }: { value: string }) {
+//   const digits = value.split("").map((digit, index) => createRibbon(Number(digit), index));
 
-  return (
-    <span className="inline-flex align-middle" aria-hidden="true">
-      {digits.map((ribbon, digitIndex) => {
-        const target = value[digitIndex];
+//   return (
+//     <span className="inline-flex align-middle" aria-hidden="true">
+//       {digits.map((ribbon, digitIndex) => {
+//         const target = value[digitIndex];
 
-        return (
-          <span className="relative inline-block h-[1lh] w-[0.64em] overflow-hidden max-[768px]:w-[0.625em]" key={`${target}-${digitIndex}`}>
-            <span className="invisible block">{aboutSectionCopy.counterDigitPlaceholder}</span>
-            <span
-              className={`${styles.ribbon} absolute inset-x-0 top-0 block text-left`}
-              style={{ "--odometer-end": `-${ribbon.length - 1}lh` } as CSSProperties}
-            >
-              {ribbon.map((digit, index) => (
-                <span className="block h-[1lh] leading-[1lh]" key={`${digit}-${index}`}>
-                  {digit}
-                </span>
-              ))}
-            </span>
-          </span>
-        );
-      })}
-    </span>
-  );
-}
+//         return (
+//           <span className="relative inline-block h-[1lh] w-[0.64em] overflow-hidden max-[768px]:w-[0.625em]" key={`${target}-${digitIndex}`}>
+//             <span className="invisible block">{aboutSectionCopy.counterDigitPlaceholder}</span>
+//             <span
+//               className={`${styles.ribbon} absolute inset-x-0 top-0 block text-left`}
+//               style={{ "--odometer-end": `-${ribbon.length - 1}lh` } as CSSProperties}
+//             >
+//               {ribbon.map((digit, index) => (
+//                 <span className="block h-[1lh] leading-[1lh]" key={`${digit}-${index}`}>
+//                   {digit}
+//                 </span>
+//               ))}
+//             </span>
+//           </span>
+//         );
+//       })}
+//     </span>
+//   );
+// }
 
 export function AboutCounterStats({ statistics }: AboutCounterStatsProps) {
   return (

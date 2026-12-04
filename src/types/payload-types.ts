@@ -534,16 +534,28 @@ export interface Post {
 export interface CaseStudy {
   id: number;
   title: string;
+  /**
+   * Single lowercase kebab-case segment (e.g. "my-brand-case-study"). Uppercase, spaces, and slashes are normalized automatically.
+   */
   slug: string;
   clientName: string;
   projectTitle?: string | null;
+  /**
+   * Primary /case-studies/ filter categories: "Beauty & Cosmetics", "Fashion & Apparel", "Food & Beverages", "Health & Nutrition", "Home & Living", "Jewellery & Accessories". Any other value appears under "Other Industries".
+   */
   industry?: string | null;
+  /**
+   * Filter categories on /case-studies/: "Shopify / Shopify Plus", "Medusa v2 · Next.js 16", "Mobile Apps", "Shopify Custom Apps & Integrations", "Shopify Migration", "Shopify Mobile App Development", "WordPress", "Full Stack Development".
+   */
   technology?: string | null;
   location?: string | null;
   websiteUrl?: string | null;
   appStoreUrl?: string | null;
   playStoreUrl?: string | null;
   summary?: string | null;
+  /**
+   * Primary image shown on the case study hero, /case-studies/ listing cards, sitemap, and social share fallback.
+   */
   heroImage?: (number | null) | Media;
   heroEyebrows?:
     | {
@@ -553,7 +565,13 @@ export interface CaseStudy {
     | null;
   archive?: {
     title?: string | null;
+    /**
+     * Optional card override on /case-studies/ (uses the top-level Technology field when blank).
+     */
     technology?: string | null;
+    /**
+     * Optional card override on /case-studies/ (uses the top-level Industry field when blank).
+     */
     industry?: string | null;
     excerpt?: string | null;
     tags?:

@@ -6,11 +6,13 @@ import { CaseStudyDetailPage } from "@/components/case-studies/CaseStudyDetailHe
 import { RefreshRouteOnSave } from "@/components/preview";
 import { caseStudyDetails, getCaseStudyBySlug } from "@/content/case-study-details";
 import { createPageMetadata, type PageSeoConfig } from "@/data/seo";
+import { formatCaseStudyRoutePath } from "@/lib/case-study-slug";
 import {
   adaptPayloadCaseStudyToDetail,
   getPayloadCaseStudyBySlug,
 } from "@/lib/payload";
 import { createCaseStudyDetailPageSchema, serializeJsonLd } from "@/lib/schema";
+import { absoluteMediaUrl } from "@/lib/seo";
 
 type CaseStudyRouteProps = {
   params: Promise<{ slug: string }>;
@@ -34,8 +36,9 @@ export async function generateMetadata({ params }: CaseStudyRouteProps): Promise
 
   if (!caseStudy) return {};
 
+  const ogImage = caseStudy.seo.image ?? caseStudy.hero.image;
   const page: PageSeoConfig = {
-    path: `/case-studies/${caseStudy.slug}/`,
+    path: caseStudy.seo.canonicalPath || formatCaseStudyRoutePath(caseStudy.slug),
     title: caseStudy.seo.title,
     description: caseStudy.seo.description,
     keywords: [
@@ -47,10 +50,10 @@ export async function generateMetadata({ params }: CaseStudyRouteProps): Promise
     openGraphType: "article",
     modifiedTime: caseStudy.seo.lastModified,
     image: {
-      path: caseStudy.hero.image.src,
-      width: caseStudy.hero.image.width,
-      height: caseStudy.hero.image.height,
-      alt: caseStudy.hero.image.alt,
+      path: absoluteMediaUrl(ogImage.src) ?? ogImage.src,
+      width: ogImage.width,
+      height: ogImage.height,
+      alt: ogImage.alt,
     },
     sitemap: {
       changeFrequency: "monthly",

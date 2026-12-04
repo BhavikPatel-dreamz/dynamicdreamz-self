@@ -2934,7 +2934,7 @@ export function createCaseStudiesPageSchema(
       name: item.title,
       headline: item.title,
       description: item.excerpt,
-      image: absoluteUrl(item.image),
+      image: absoluteMediaUrl(item.image) ?? absoluteUrl(item.image),
       genre: item.technology || item.industry,
       about: [item.technology, item.industry].filter(Boolean),
       url: absoluteUrl(item.href),
@@ -2969,7 +2969,7 @@ export function createCaseStudiesPageSchema(
           "@id": caseStudiesItemListId,
           name: "Client Case Studies",
           itemListOrder: "https://schema.org/ItemListOrderAscending",
-          numberOfItems: caseStudiesContent.items.length,
+          numberOfItems: items.length,
           itemListElement: caseStudyItems,
         },
         primaryImageOfPage: {
@@ -3004,11 +3004,13 @@ export function createCaseStudiesPageSchema(
 }
 
 export function createCaseStudyDetailPageSchema(caseStudy: CaseStudyDetail) {
-  const pageUrl = absoluteUrl(`/case-studies/${caseStudy.slug}/`);
+  const pageUrl = absoluteUrl(caseStudy.seo.canonicalPath || `/case-studies/${caseStudy.slug}/`);
   const pageId = `${pageUrl}#webpage`;
   const creativeWorkId = `${pageUrl}#case-study`;
   const detailBreadcrumbId = `${pageUrl}#breadcrumb`;
-  const imageUrl = absoluteUrl(caseStudy.hero.image.src);
+  const imageUrl =
+    absoluteMediaUrl(caseStudy.hero.image.src) ??
+    absoluteUrl(caseStudy.hero.image.src);
 
   return {
     "@context": "https://schema.org",

@@ -193,6 +193,15 @@ export type CaseStudyCustomSection = {
   takeaways?: string[];
 };
 
+export type CaseStudyRelatedItem = {
+  slug: string;
+  title: string;
+  technology: string;
+  industry: string;
+  tags: readonly string[];
+  image: CaseStudyImage;
+};
+
 export type CaseStudyDetail = {
   slug: string;
   clientName: string;
@@ -223,11 +232,14 @@ export type CaseStudyDetail = {
   projectDelivery?: CaseStudyProjectDelivery;
   projectTakeaway?: CaseStudyProjectTakeaway;
   relatedCaseStudies?: string[];
+  relatedCaseStudyItems?: readonly CaseStudyRelatedItem[];
   customSections?: CaseStudyCustomSection[];
   seo: {
     title: string;
     description: string;
     lastModified: string;
+    canonicalPath?: string;
+    image?: CaseStudyImage;
   };
 };
 

@@ -67,25 +67,31 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
 
   const filteredItems = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
+    const normalizedSelectedTech = selectedTech.trim().toLowerCase();
+    const normalizedSelectedIndustry = selectedIndustry.trim().toLowerCase();
     const primaryIndustries = new Set([
-      "Beauty & Cosmetics",
-      "Fashion & Apparel",
-      "Food & Beverages",
-      "Health & Nutrition",
-      "Home & Living",
-      "Jewellery & Accessories",
+      "beauty & cosmetics",
+      "fashion & apparel",
+      "food & beverages",
+      "health & nutrition",
+      "home & living",
+      "jewellery & accessories",
     ]);
 
     return items.filter((item) => {
       const searchable = [item.title, item.excerpt, item.technology, item.industry, ...item.tags].join(" ").toLowerCase();
-      const matchesTechnology = !selectedTech ||
-        (selectedTech === "Shopify / Shopify Plus"
-          ? ["shopify / shopify plus", "shopify"].includes(item.technology.toLowerCase()) || item.technology.toLowerCase().startsWith("shopify (")
-          : item.technology === selectedTech);
-      const matchesIndustry = !selectedIndustry ||
-        (selectedIndustry === "Other Industries"
-          ? !primaryIndustries.has(item.industry) || item.industry === "Other Industries"
-          : item.industry === selectedIndustry);
+      const itemTech = item.technology.trim().toLowerCase();
+      const itemIndustry = item.industry.trim().toLowerCase();
+      const matchesTechnology = !normalizedSelectedTech ||
+        (normalizedSelectedTech === "shopify / shopify plus"
+          ? ["shopify / shopify plus", "shopify plus", "shopify"].includes(itemTech) ||
+            itemTech.startsWith("shopify (")
+          : itemTech === normalizedSelectedTech);
+      const matchesIndustry = !normalizedSelectedIndustry ||
+        (normalizedSelectedIndustry === "other industries"
+          ? !primaryIndustries.has(itemIndustry) ||
+            itemIndustry === "other industries"
+          : itemIndustry === normalizedSelectedIndustry);
       return (!query || searchable.includes(query)) && matchesTechnology && matchesIndustry;
     });
   }, [items, searchQuery, selectedTech, selectedIndustry]);

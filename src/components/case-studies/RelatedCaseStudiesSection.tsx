@@ -4,28 +4,20 @@ import { TextArrowLink } from "@/components/ui/text-arrow-link";
 
 import { Container } from "@/components/ui/container";
 import { caseStudiesUiCopy } from "@/content/case-studies-ui";
-import { caseStudyDetails } from "@/content/case-study-details";
 import { cn } from "@/lib/class-names";
+import type { CaseStudyRelatedItem } from "@/types/case-study";
 import { SplitSectionHeading } from "../ui/split-section-heading";
 
 type CaseStudyRelatedProps = {
-  relatedSlugs?: string[];
+  items?: readonly CaseStudyRelatedItem[];
 };
 
-export function CaseStudyRelated({ relatedSlugs }: CaseStudyRelatedProps) {
-  if (!relatedSlugs || relatedSlugs.length === 0) {
+export function CaseStudyRelated({ items }: CaseStudyRelatedProps) {
+  if (!items || items.length === 0) {
     return null;
   }
 
-  const relatedItems = relatedSlugs
-    .map((slug) => caseStudyDetails.find((entry) => entry.slug === slug))
-    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
-    .slice(0, 3);
-
-  if (relatedItems.length === 0) {
-    return null;
-  }
-
+  const relatedItems = items.slice(0, 3);
   const isTwoUp = relatedItems.length === 2;
 
   return (
@@ -45,15 +37,10 @@ export function CaseStudyRelated({ relatedSlugs }: CaseStudyRelatedProps) {
         <div className="flex flex-wrap justify-start gap-[15px]">
           {relatedItems.map((item) => {
             const href = `/case-studies/${item.slug}/`;
-            const cardTitle = item.archive?.title || item.title;
-            const cardTechnology = item.archive?.technology || item.technology;
-            const cardIndustry = item.archive?.industry || item.industry;
-            const cardTags =
-              item.archive?.tags && item.archive.tags.length > 0
-                ? item.archive.tags
-                : item.archive?.technology
-                  ? [item.archive.technology]
-                  : [];
+            const cardTitle = item.title;
+            const cardTechnology = item.technology;
+            const cardIndustry = item.industry;
+            const cardTags = item.tags;
 
             return (
               <article
@@ -73,8 +60,8 @@ export function CaseStudyRelated({ relatedSlugs }: CaseStudyRelatedProps) {
                       className="relative block overflow-hidden pb-[50%] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#ad5151]"
                     >
                       <Image
-                        src={item.hero.image.src}
-                        alt={item.hero.image.alt}
+                        src={item.image.src}
+                        alt={item.image.alt}
                         fill
                         sizes="(max-width: 991px) 100vw, (max-width: 1199px) 50vw, 440px"
                         className="object-cover transition-transform duration-1000 hover:scale-105"

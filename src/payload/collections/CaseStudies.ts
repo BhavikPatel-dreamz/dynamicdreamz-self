@@ -1,6 +1,27 @@
 import type { CollectionConfig } from "payload";
+import {
+  formatCaseStudyRoutePath,
+  normalizeCaseStudySlug,
+  validateCaseStudySlug,
+} from "@/lib/case-study-slug";
 import { previewDraftPath } from "@/lib/preview-url";
-import { safeRevalidatePath } from "@/lib/revalidate";
+import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
+
+function revalidateCaseStudyRoutes(slugs: Array<string | null | undefined>): void {
+  for (const rawSlug of slugs) {
+    const normalized = normalizeCaseStudySlug(rawSlug);
+    if (normalized) {
+      safeRevalidatePath(formatCaseStudyRoutePath(normalized));
+    }
+  }
+  safeRevalidatePath("/case-studies/");
+  safeRevalidatePath("/our-work/");
+  safeRevalidatePath("/");
+  safeRevalidatePath("/case-study-sitemap.xml");
+  safeRevalidatePath("/sitemap_index.xml");
+  safeRevalidatePath("/sitemap.xml");
+  safeRevalidateTag("case-studies");
+}
 
 export const CaseStudies: CollectionConfig = {
   slug: "case-studies",
@@ -9,16 +30,14 @@ export const CaseStudies: CollectionConfig = {
     defaultColumns: ["title", "slug", "clientName", "industry", "technology"],
     livePreview: {
       url: ({ data }) => {
-        const rawSlug = typeof data?.slug === "string" ? data.slug.trim() : "";
-        const slug = rawSlug.replace(/^\/+|\/+$/g, "");
-        const path = slug ? `/case-studies/${slug}/` : "/case-studies/";
+        const slug = normalizeCaseStudySlug(data?.slug);
+        const path = formatCaseStudyRoutePath(slug);
         return previewDraftPath(path, slug);
       },
     },
     preview: (doc) => {
-      const rawSlug = typeof doc?.slug === "string" ? doc.slug.trim() : "";
-      const slug = rawSlug.replace(/^\/+|\/+$/g, "");
-      const path = slug ? `/case-studies/${slug}/` : "/case-studies/";
+      const slug = normalizeCaseStudySlug(doc?.slug);
+      const path = formatCaseStudyRoutePath(slug);
       return previewDraftPath(path, slug);
     },
   },
@@ -28,41 +47,77 @@ export const CaseStudies: CollectionConfig = {
   hooks: {
     afterChange: [
       ({ doc, previousDoc }) => {
-        if (doc?.slug) {
-          safeRevalidatePath(`/case-studies/${doc.slug}/`);
-        }
-        if (previousDoc?.slug && previousDoc.slug !== doc?.slug) {
-          safeRevalidatePath(`/case-studies/${previousDoc.slug}/`);
-        }
-        safeRevalidatePath("/case-studies/");
-        safeRevalidatePath("/our-work/");
-        safeRevalidatePath("/");
+        const previousSlug =
+          previousDoc?.slug && previousDoc.slug !== doc?.slug
+            ? previousDoc.slug
+            : null;
+        revalidateCaseStudyRoutes([doc?.slug, previousSlug]);
       },
     ],
     afterDelete: [
       ({ doc }) => {
-        if (doc?.slug) {
-          safeRevalidatePath(`/case-studies/${doc.slug}/`);
-        }
-        safeRevalidatePath("/case-studies/");
-        safeRevalidatePath("/our-work/");
-        safeRevalidatePath("/");
+        revalidateCaseStudyRoutes([doc?.slug]);
       },
     ],
   },
   fields: [
     { name: "title", type: "text", required: true },
-    { name: "slug", type: "text", required: true, unique: true },
+    {
+      name: "slug",
+      type: "text",
+      required: true,
+      unique: true,
+      admin: {
+        description:
+          'Single lowercase kebab-case segment (e.g. "my-brand-case-study"). Uppercase, spaces, and slashes are normalized automatically.',
+      },
+      hooks: {
+        beforeValidate: [
+          ({ value }) =>
+            typeof value === "string" ? normalizeCaseStudySlug(value) : value,
+        ],
+      },
+      validate: validateCaseStudySlug,
+    },
     { name: "clientName", type: "text", required: true },
     { name: "projectTitle", type: "text" },
-    { name: "industry", type: "text" },
-    { name: "technology", type: "text", defaultValue: "Shopify Plus" },
+    {
+      name: "industry",
+      type: "text",
+      admin: {
+        description:
+          'Primary /case-studies/ filter categories: "Beauty & Cosmetics", "Fashion & Apparel", "Food & Beverages", "Health & Nutrition", "Home & Living", "Jewellery & Accessories". Any other value appears under "Other Industries".',
+      },
+    },
+    {
+      name: "technology",
+      type: "text",
+      defaultValue: "Shopify / Shopify Plus",
+      admin: {
+        description:
+          'Filter categories on /case-studies/: "Shopify / Shopify Plus", "Medusa v2 · Next.js 16", "Mobile Apps", "Shopify Custom Apps & Integrations", "Shopify Migration", "Shopify Mobile App Development", "WordPress", "Full Stack Development".',
+      },
+    },
     { name: "location", type: "text", defaultValue: "Surat, Gujarat, India" },
-    { name: "websiteUrl", type: "text" },
+    {
+      name: "websiteUrl",
+      type: "text",
+      admin: {
+        placeholder: "https://example.com/",
+      },
+    },
     { name: "appStoreUrl", type: "text" },
     { name: "playStoreUrl", type: "text" },
     { name: "summary", type: "textarea" },
-    { name: "heroImage", type: "upload", relationTo: "media" },
+    {
+      name: "heroImage",
+      type: "upload",
+      relationTo: "media",
+      admin: {
+        description:
+          "Primary image shown on the case study hero, /case-studies/ listing cards, sitemap, and social share fallback.",
+      },
+    },
     {
       name: "heroEyebrows",
       type: "array",
@@ -74,8 +129,22 @@ export const CaseStudies: CollectionConfig = {
       type: "group",
       fields: [
         { name: "title", type: "text" },
-        { name: "technology", type: "text" },
-        { name: "industry", type: "text" },
+        {
+          name: "technology",
+          type: "text",
+          admin: {
+            description:
+              "Optional card override on /case-studies/ (uses the top-level Technology field when blank).",
+          },
+        },
+        {
+          name: "industry",
+          type: "text",
+          admin: {
+            description:
+              "Optional card override on /case-studies/ (uses the top-level Industry field when blank).",
+          },
+        },
         { name: "excerpt", type: "textarea" },
         {
           name: "tags",
@@ -411,8 +480,7 @@ export const CaseStudies: CollectionConfig = {
             beforeChange: [
               ({ value, data }) => {
                 if (!value) {
-                  const slug = typeof data?.slug === "string" ? data.slug.trim().replace(/^\/+|\/+$/g, "") : "";
-                  return slug ? `/case-studies/${slug}/` : "/case-studies/";
+                  return formatCaseStudyRoutePath(data?.slug);
                 }
                 let cleaned = String(value).trim();
                 if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) {

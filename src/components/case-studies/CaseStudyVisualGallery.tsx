@@ -67,6 +67,11 @@ export function CaseStudyCustomSections({ sections }: CaseStudyCustomSectionsPro
                           {item.title}
                         </h3>
                       ) : null}
+                      {item.description ? (
+                        <p className="mb-2 last:mb-0 font-sans text-[14px] leading-[22px] text-[#535353] whitespace-pre-line">
+                          {item.description}
+                        </p>
+                      ) : null}
                       {item.note ? (
                         <p className="m-0 font-sans text-[14px] text-[#535353]">
                           {item.note}

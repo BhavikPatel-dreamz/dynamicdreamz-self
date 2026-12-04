@@ -14,6 +14,7 @@ import { createCaseStudiesPageSchema, serializeJsonLd } from "@/lib/schema";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 
 export const metadata = pageMetadata.caseStudies;
+export const revalidate = 3600;
 
 export default async function CaseStudiesRoute() {
   const payloadStudies = await getPayloadCaseStudies();

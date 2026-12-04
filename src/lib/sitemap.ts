@@ -1,9 +1,15 @@
 import { blogPostIndex } from "@/content/blog-post-details";
 import { caseStudyDetails } from "@/content/case-study-details";
 import { type PageSeoConfig, pageSeoEntries } from "@/data/seo";
+import { formatCaseStudyRoutePath, normalizeCaseStudySlug } from "@/lib/case-study-slug";
 import { normalizeIsoDateOnly } from "@/lib/date";
 import { formatPageRoutePath } from "@/lib/page-slug";
-import { getPayloadPosts, getPayloadPublishedPages, resolveMediaUrl } from "@/lib/payload";
+import {
+  getPayloadCaseStudies,
+  getPayloadPosts,
+  getPayloadPublishedPages,
+  resolveMediaUrl,
+} from "@/lib/payload";
 import { isSearchIndexingEnabled } from "@/lib/search-indexing";
 import { absoluteMediaUrl, absoluteUrl } from "@/lib/seo";
 
@@ -138,17 +144,20 @@ ${urlsXml}
 </urlset>`;
 }
 
-export function getCaseStudySitemapXml(): string {
-  if (!isSearchIndexingEnabled()) {
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>`;
-  }
+type SitemapUrlEntry = {
+  href: string;
+  modified: string;
+  image?: string | null;
+};
 
-  const urlsXml = caseStudyDetails
+function buildUrlSetXml(entries: readonly SitemapUrlEntry[]): string {
+  const urlsXml = entries
     .map((item) => {
-      const loc = escapeXml(absoluteUrl(`/case-studies/${item.slug}/`));
-      const lastmod = formatDate(item.seo.lastModified);
-      const imageXml = item.hero?.image?.src
-        ? `\n    <image:image>\n      <image:loc>${escapeXml(absoluteUrl(item.hero.image.src))}</image:loc>\n    </image:image>`
+      const loc = escapeXml(absoluteUrl(item.href));
+      const lastmod = formatDate(item.modified);
+      const imageUrl = absoluteMediaUrl(item.image);
+      const imageXml = imageUrl
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(imageUrl)}</image:loc>\n    </image:image>`
         : "";
 
       return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>${imageXml}\n  </url>`;
@@ -161,16 +170,49 @@ ${urlsXml}
 </urlset>`;
 }
 
-type SitemapPostEntry = {
-  href: string;
-  modified: string;
-  image?: string | null;
-};
+async function getMergedSitemapCaseStudyEntries(): Promise<SitemapUrlEntry[]> {
+  const staticBySlug = new Map(caseStudyDetails.map((item) => [item.slug, item]));
+  const payloadStudies = await getPayloadCaseStudies(1000);
+  const mergedEntries: SitemapUrlEntry[] = [];
+  const seenSlugs = new Set<string>();
 
-async function getMergedSitemapPostEntries(): Promise<SitemapPostEntry[]> {
+  for (const doc of payloadStudies) {
+    const slug = normalizeCaseStudySlug(doc.slug) || doc.slug;
+    if (!slug) continue;
+    seenSlugs.add(slug);
+    const fallback = staticBySlug.get(slug);
+    mergedEntries.push({
+      href: formatCaseStudyRoutePath(slug),
+      modified: doc.updatedAt || fallback?.seo.lastModified || new Date().toISOString(),
+      image: resolveMediaUrl(doc.heroImage) || fallback?.hero?.image?.src || null,
+    });
+  }
+
+  for (const item of caseStudyDetails) {
+    if (seenSlugs.has(item.slug)) continue;
+    mergedEntries.push({
+      href: `/case-studies/${item.slug}/`,
+      modified: item.seo.lastModified,
+      image: item.hero?.image?.src || null,
+    });
+  }
+
+  return mergedEntries;
+}
+
+export async function getCaseStudySitemapXml(): Promise<string> {
+  if (!isSearchIndexingEnabled()) {
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>`;
+  }
+
+  const entries = await getMergedSitemapCaseStudyEntries();
+  return buildUrlSetXml(entries);
+}
+
+async function getMergedSitemapPostEntries(): Promise<SitemapUrlEntry[]> {
   const staticBySlug = new Map(blogPostIndex.map((item) => [item.slug, item]));
   const payloadPosts = await getPayloadPosts(1000);
-  const mergedEntries: SitemapPostEntry[] = [];
+  const mergedEntries: SitemapUrlEntry[] = [];
   const seenSlugs = new Set<string>();
 
   for (const doc of payloadPosts) {
@@ -205,23 +247,7 @@ export async function getPostSitemapXml(): Promise<string> {
   }
 
   const entries = await getMergedSitemapPostEntries();
-  const urlsXml = entries
-    .map((item) => {
-      const loc = escapeXml(absoluteUrl(item.href));
-      const lastmod = formatDate(item.modified);
-      const imageUrl = absoluteMediaUrl(item.image);
-      const imageXml = imageUrl
-        ? `\n    <image:image>\n      <image:loc>${escapeXml(imageUrl)}</image:loc>\n    </image:image>`
-        : "";
-
-      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>${imageXml}\n  </url>`;
-    })
-    .join("\n");
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urlsXml}
-</urlset>`;
+  return buildUrlSetXml(entries);
 }
 
 export async function getSitemapIndexXml(): Promise<string> {
@@ -229,7 +255,12 @@ export async function getSitemapIndexXml(): Promise<string> {
     return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>`;
   }
 
-  const mergedPages = await getMergedSitemapPageEntries();
+  const [mergedPages, caseStudyEntries, postEntries] = await Promise.all([
+    getMergedSitemapPageEntries(),
+    getMergedSitemapCaseStudyEntries(),
+    getMergedSitemapPostEntries(),
+  ]);
+
   const pageDates = mergedPages
     .map((p) => new Date(p.lastmod).getTime())
     .filter((t) => !Number.isNaN(t));
@@ -238,15 +269,14 @@ export async function getSitemapIndexXml(): Promise<string> {
       ? new Date(Math.max(...pageDates)).toISOString()
       : new Date().toISOString();
 
-  const caseStudyDates = caseStudyDetails
-    .map((c) => new Date(c.seo.lastModified).getTime())
+  const caseStudyDates = caseStudyEntries
+    .map((c) => new Date(c.modified).getTime())
     .filter((t) => !Number.isNaN(t));
   const maxCaseStudyDate =
     caseStudyDates.length > 0
       ? new Date(Math.max(...caseStudyDates)).toISOString()
       : new Date().toISOString();
 
-  const postEntries = await getMergedSitemapPostEntries();
   const postDates = postEntries
     .map((b) => new Date(b.modified).getTime())
     .filter((t) => !Number.isNaN(t));
