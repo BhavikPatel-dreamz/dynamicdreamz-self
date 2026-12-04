@@ -155,7 +155,17 @@ import { PrivacyPolicyPage } from "@/components/sections/privacy-policy-page";
 import { TermsOfServicePage } from "@/components/sections/terms-of-service-page";
 import { ThankYouPage } from "@/components/sections/thank-you-page";
 import { NationalLocationsSection } from "@/components/sections/national-locations-section";
+import { BlogsPage } from "@/components/blog/BlogHubFeed";
+import { CaseStudiesListing } from "@/components/case-studies/CaseStudyHubFilterGrid";
+import {
+  blogsPageContent,
+  type BlogArchiveArticle,
+  type BlogArchiveCategoryValue,
+} from "@/content/blogs";
+import { caseStudiesContent } from "@/content/case-studies";
+import { caseStudiesUiCopy } from "@/content/case-studies-ui";
 
+import type { CaseStudyItem } from "@/types/case-study";
 import type { WorkPlatform } from "@/content/our-work";
 
 // Common CMS Types
@@ -2143,7 +2153,49 @@ export type CmsSectionBlock =
   | BlockPrivacyPolicy
   | BlockTermsOfService
   | BlockThankYou
-  | BlockNationalLocations;
+  | BlockNationalLocations
+  | BlockCaseStudiesArchive
+  | BlockBlogsArchive;
+
+export interface BlockCaseStudiesArchive {
+  __component?: string;
+  blockType?: string;
+  id?: string | number;
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  technologies?: readonly { label: string; id?: string }[];
+  industries?: readonly { label: string; id?: string }[];
+  ui?: {
+    searchPlaceholder?: string;
+    allTechnologies?: string;
+    allIndustries?: string;
+    clearFilters?: string;
+    viewCaseStudy?: string;
+    empty?: string;
+  };
+}
+
+export interface BlockBlogsArchive {
+  __component?: string;
+  blockType?: string;
+  id?: string | number;
+  heroTitle?: string;
+  allCategoryLabel?: string;
+  categoriesLabel?: string;
+  categories?: readonly {
+    label: string;
+    value: BlogArchiveCategoryValue;
+    id?: string;
+  }[];
+  search?: {
+    label?: string;
+    placeholder?: string;
+    submitLabel?: string;
+    noResults?: string;
+  };
+  paginationLabel?: string;
+}
 
 // ---------------------------------------------------------------------------
 // BlockRenderer Component
@@ -2152,6 +2204,13 @@ export type CmsSectionBlock =
 export interface BlockRendererProps {
   sections?: readonly CmsSectionBlock[] | null;
   testimonials?: readonly HappyClientTestimonialItem[];
+  caseStudiesItems?: readonly CaseStudyItem[];
+  blogsArchiveProps?: {
+    allArticles: readonly BlogArchiveArticle[];
+    query: string;
+    activeCategory?: BlogArchiveCategoryValue;
+    currentPage: number;
+  };
 }
 
 async function CmsTestimonialsCarousel({
@@ -2214,7 +2273,12 @@ function mapHeroGalleryMedia(
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 }
 
-export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
+export function BlockRenderer({
+  sections,
+  testimonials,
+  caseStudiesItems,
+  blogsArchiveProps,
+}: BlockRendererProps) {
   if (!sections || !Array.isArray(sections) || sections.length === 0) {
     return null;
   }
@@ -2429,6 +2493,8 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                 548,
                 323,
               );
+              const isCaseStudiesLive =
+                shBlock.showcaseLayout === "caseStudiesLive";
               return (
                 <OurWorkHeroSection
                   key={blockKey}
@@ -2439,10 +2505,18 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                     primaryCta,
                     secondaryCta,
                   }}
+                  fullBleedShowcaseAtTablet={isCaseStudiesLive}
                   layout={shBlock.showcaseLayout || "ourWork"}
-                  hideShowcaseOnMobile={shBlock.hideShowcaseOnMobile ?? true}
-                  showcaseImages={showcaseItems}
-                  proofLogos={badges}
+                  typography={isCaseStudiesLive ? "liveMontserrat" : "default"}
+                  hideShowcaseOnMobile={
+                    isCaseStudiesLive
+                      ? false
+                      : (shBlock.hideShowcaseOnMobile ?? true)
+                  }
+                  showcaseImages={
+                    showcaseItems.length > 0 ? showcaseItems : undefined
+                  }
+                  proofLogos={badges.length > 0 ? badges : undefined}
                 />
               );
             }
@@ -6274,6 +6348,120 @@ export function BlockRenderer({ sections, testimonials }: BlockRendererProps) {
                     : undefined,
                   sectionId: nlBlock.sectionId || undefined,
                   items: locations,
+                }}
+              />
+            );
+          }
+
+          case "case-studies-archive": {
+            const csArchiveBlock = block as BlockCaseStudiesArchive;
+            const blockTechs = (csArchiveBlock.technologies ?? [])
+              .map((t) => t.label?.trim())
+              .filter((v): v is string => Boolean(v));
+            const blockInds = (csArchiveBlock.industries ?? [])
+              .map((i) => i.label?.trim())
+              .filter((v): v is string => Boolean(v));
+
+            return (
+              <CaseStudiesListing
+                key={blockKey}
+                content={{
+                  sectionTitle: {
+                    eyebrow:
+                      csArchiveBlock.eyebrow?.trim() ||
+                      caseStudiesContent.sectionTitle.eyebrow,
+                    heading:
+                      csArchiveBlock.heading?.trim() ||
+                      caseStudiesContent.sectionTitle.heading,
+                    description:
+                      csArchiveBlock.description?.trim() ||
+                      caseStudiesContent.sectionTitle.description,
+                  },
+                  filter: {
+                    technologies:
+                      blockTechs.length > 0
+                        ? blockTechs
+                        : caseStudiesContent.filter.technologies,
+                    industries:
+                      blockInds.length > 0
+                        ? blockInds
+                        : caseStudiesContent.filter.industries,
+                  },
+                  items: caseStudiesItems ?? caseStudiesContent.items,
+                }}
+                ui={{
+                  ...caseStudiesUiCopy,
+                  searchPlaceholder:
+                    csArchiveBlock.ui?.searchPlaceholder?.trim() ||
+                    caseStudiesUiCopy.searchPlaceholder,
+                  allTechnologies:
+                    csArchiveBlock.ui?.allTechnologies?.trim() ||
+                    caseStudiesUiCopy.allTechnologies,
+                  allIndustries:
+                    csArchiveBlock.ui?.allIndustries?.trim() ||
+                    caseStudiesUiCopy.allIndustries,
+                  clearFilters:
+                    csArchiveBlock.ui?.clearFilters?.trim() ||
+                    caseStudiesUiCopy.clearFilters,
+                  viewCaseStudy:
+                    csArchiveBlock.ui?.viewCaseStudy?.trim() ||
+                    caseStudiesUiCopy.viewCaseStudy,
+                  empty:
+                    csArchiveBlock.ui?.empty?.trim() || caseStudiesUiCopy.empty,
+                }}
+              />
+            );
+          }
+
+          case "blogs-archive": {
+            const bArchiveBlock = block as BlockBlogsArchive;
+            const cmsCategories = (bArchiveBlock.categories ?? [])
+              .filter((c) => Boolean(c?.label?.trim() && c?.value))
+              .map((c) => ({
+                label: c.label.trim(),
+                value: c.value,
+                href: `/blogs/?category=${c.value}`,
+              }));
+
+            return (
+              <BlogsPage
+                key={blockKey}
+                allArticles={blogsArchiveProps?.allArticles ?? []}
+                query={blogsArchiveProps?.query ?? ""}
+                activeCategory={blogsArchiveProps?.activeCategory}
+                currentPage={blogsArchiveProps?.currentPage ?? 1}
+                pageContent={{
+                  heroTitle:
+                    bArchiveBlock.heroTitle?.trim() ||
+                    blogsPageContent.heroTitle,
+                  allCategoryLabel:
+                    bArchiveBlock.allCategoryLabel?.trim() ||
+                    blogsPageContent.allCategoryLabel,
+                  categoriesLabel:
+                    bArchiveBlock.categoriesLabel?.trim() ||
+                    blogsPageContent.categoriesLabel,
+                  categories:
+                    cmsCategories.length > 0
+                      ? cmsCategories
+                      : blogsPageContent.categories,
+                  search: {
+                    action: blogsPageContent.search.action,
+                    label:
+                      bArchiveBlock.search?.label?.trim() ||
+                      blogsPageContent.search.label,
+                    placeholder:
+                      bArchiveBlock.search?.placeholder?.trim() ||
+                      blogsPageContent.search.placeholder,
+                    submitLabel:
+                      bArchiveBlock.search?.submitLabel?.trim() ||
+                      blogsPageContent.search.submitLabel,
+                    noResults:
+                      bArchiveBlock.search?.noResults?.trim() ||
+                      blogsPageContent.search.noResults,
+                  },
+                  paginationLabel:
+                    bArchiveBlock.paginationLabel?.trim() ||
+                    blogsPageContent.paginationLabel,
                 }}
               />
             );

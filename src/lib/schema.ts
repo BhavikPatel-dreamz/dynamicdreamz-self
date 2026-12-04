@@ -1608,13 +1608,15 @@ export function createResourcesPageSchema() {
 type BlogsPageSchemaOptions = {
   pagePath?: string;
   itemOffset?: number;
+  seo?: PageSeoConfig;
 };
 
 export function createBlogsPageSchema(
   articles: readonly BlogArchiveArticle[] = blogArchiveArticles,
   options: BlogsPageSchemaOptions = {},
 ) {
-  const pagePath = options.pagePath ?? pageSeo.blogs.path;
+  const seo = options.seo ?? pageSeo.blogs;
+  const pagePath = options.pagePath ?? seo.path;
   const pageUrl = absoluteUrl(pagePath);
   const pageId = pageUrl + "#webpage";
   const breadcrumbId = pageUrl + "#breadcrumb";
@@ -1629,7 +1631,9 @@ export function createBlogsPageSchema(
       url: absoluteUrl(article.href),
       headline: article.title,
       datePublished: article.date,
-      ...(article.image ? { image: absoluteUrl(article.image) } : {}),
+      ...(article.image
+        ? { image: absoluteMediaUrl(article.image) ?? absoluteUrl(article.image) }
+        : {}),
       articleSection: article.category,
       publisher: { "@id": organizationId },
       inLanguage: "en-US",
@@ -1652,20 +1656,20 @@ export function createBlogsPageSchema(
         "@type": "CollectionPage",
         "@id": pageId,
         url: pageUrl,
-        name: pageSeo.blogs.title,
-        description: pageSeo.blogs.description,
-        datePublished: pageSeo.blogs.publishedTime,
-        dateModified: pageSeo.blogs.modifiedTime,
+        name: seo.title,
+        description: seo.description,
+        datePublished: seo.publishedTime,
+        dateModified: seo.modifiedTime,
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": itemListId },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: absoluteUrl(pageSeo.blogs.image.path),
-          width: pageSeo.blogs.image.width,
-          height: pageSeo.blogs.image.height,
-          caption: pageSeo.blogs.image.alt,
+          url: absoluteMediaUrl(seo.image.path) ?? absoluteUrl(seo.image.path),
+          width: seo.image.width,
+          height: seo.image.height,
+          caption: seo.image.alt,
         },
         inLanguage: "en-US",
       },
@@ -1680,7 +1684,7 @@ export function createBlogsPageSchema(
       {
         "@type": "ItemList",
         "@id": itemListId,
-        name: pageSeo.blogs.title,
+        name: seo.title,
         itemListOrder: "https://schema.org/ItemListOrderDescending",
         numberOfItems: articles.length,
         itemListElement: articleItems,
@@ -2925,6 +2929,7 @@ export function createShopifyCroPageSchema() {
 
 export function createCaseStudiesPageSchema(
   items: readonly CaseStudyItem[] = caseStudiesContent.items,
+  seo: PageSeoConfig = pageSeo.caseStudies,
 ) {
   const caseStudyItems = items.map((item, index) => ({
     "@type": "ListItem",
@@ -2957,10 +2962,10 @@ export function createCaseStudiesPageSchema(
         "@type": "CollectionPage",
         "@id": caseStudiesPageId,
         url: caseStudiesPageUrl,
-        name: pageSeo.caseStudies.title,
-        description: pageSeo.caseStudies.description,
-        datePublished: pageSeo.caseStudies.publishedTime,
-        dateModified: pageSeo.caseStudies.modifiedTime,
+        name: seo.title,
+        description: seo.description,
+        datePublished: seo.publishedTime,
+        dateModified: seo.modifiedTime,
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
         breadcrumb: { "@id": caseStudiesBreadcrumbId },
@@ -2974,10 +2979,10 @@ export function createCaseStudiesPageSchema(
         },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: absoluteUrl(pageSeo.caseStudies.image.path),
-          width: pageSeo.caseStudies.image.width,
-          height: pageSeo.caseStudies.image.height,
-          caption: pageSeo.caseStudies.image.alt,
+          url: absoluteMediaUrl(seo.image.path) ?? absoluteUrl(seo.image.path),
+          width: seo.image.width,
+          height: seo.image.height,
+          caption: seo.image.alt,
         },
         inLanguage: "en-US",
       },

@@ -108,10 +108,14 @@ export interface Config {
   globals: {
     navigation: Navigation;
     'site-settings': SiteSetting;
+    'case-studies-page': CaseStudiesPage;
+    'blogs-page': BlogsPage;
   };
   globalsSelect: {
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'case-studies-page': CaseStudiesPageSelect<false> | CaseStudiesPageSelect<true>;
+    'blogs-page': BlogsPageSelect<false> | BlogsPageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -6870,6 +6874,4686 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies-page".
+ */
+export interface CaseStudiesPage {
+  id: number;
+  /**
+   * Reorder or add modular sections for /case-studies/ (e.g. Service Hero, Brand Partners, Case Studies Archive Grid, CTA Banners, FAQs, Testimonials).
+   */
+  sections?:
+    | (
+        | {
+            eyebrow?: string | null;
+            heading?: string | null;
+            description?: string | null;
+            /**
+             * Filter options shown in the Technology dropdown. Leave empty to use the default 8 technologies.
+             */
+            technologies?:
+              | {
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Filter options shown in the Industry dropdown. Leave empty to use the default 7 industries.
+             */
+            industries?:
+              | {
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            ui?: {
+              searchPlaceholder?: string | null;
+              allTechnologies?: string | null;
+              allIndustries?: string | null;
+              clearFilters?: string | null;
+              viewCaseStudy?: string | null;
+              empty?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'case-studies-archive';
+          }
+        | {
+            variant:
+              | 'video'
+              | 'tablet-slider'
+              | 'image'
+              | 'reviews'
+              | 'centered'
+              | 'home'
+              | 'text-only'
+              | 'theme'
+              | 'about'
+              | 'career'
+              | 'life'
+              | 'our-work'
+              | 'resources'
+              | 'buy-hours'
+              | 'industry'
+              | 'mobile-app';
+            mobileBadgeLayout?: ('divided' | 'row') | null;
+            heroComponent?: ('auto' | 'service-hero' | 'service-hero-video') | null;
+            bodyLayout?: ('default' | 'compact') | null;
+            tabletMediaVisibility?: ('auto' | 'hidden' | 'inline' | 'inline-70') | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            containerVariant?: ('default' | 'compactMobile') | null;
+            wrapperClassName?: string | null;
+            eyebrow?: string | null;
+            eyebrows?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            title: string;
+            titleAccent?: string | null;
+            titleAccentTag?: ('i' | 'span') | null;
+            titleAccentPosition?: ('end' | 'start') | null;
+            subtitle?: string | null;
+            lead?: string | null;
+            description?: string | null;
+            secondaryDescription?: string | null;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            primaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+              ariaLabel?: string | null;
+              target?: ('_self' | '_blank') | null;
+            };
+            highlightsHeading?: string | null;
+            highlights?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            pricingHeading?: {
+              prefix?: string | null;
+              accent?: string | null;
+              suffix?: string | null;
+            };
+            packages?:
+              | {
+                  hours: number;
+                  rate: number;
+                  previousRate: number;
+                  cost: number;
+                  previousCost: number;
+                  purchaseHref: string;
+                  id?: string | null;
+                }[]
+              | null;
+            deliveryTitle?: string | null;
+            statistics?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            titleBeforeTeamwork?: string | null;
+            teamwork?: string | null;
+            titleAfterTeamwork?: string | null;
+            showcaseLayout?: ('ourWork' | 'caseStudiesLive' | 'default') | null;
+            hideShowcaseOnMobile?: boolean | null;
+            video?: (number | null) | Media;
+            /**
+             * e.g. /assets/home/why-dynamic-dreamz.mp4 or CDN URL
+             */
+            videoSrc?: string | null;
+            videoPoster?: (number | null) | Media;
+            /**
+             * e.g. /assets/services/hero-video-poster.webp
+             */
+            videoPosterSrc?: string | null;
+            videoLogo?: {
+              logo?: (number | null) | Media;
+              src?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+            };
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
+            imageWidth?: number | null;
+            imageHeight?: number | null;
+            imageBlend?: ('normal' | 'darken') | null;
+            imageAlignment?: ('center' | 'bottom') | null;
+            slides?:
+              | {
+                  image?: (number | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            topBadge?: {
+              image?: (number | null) | Media;
+              src?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+            };
+            bottomBadge?: {
+              image?: (number | null) | Media;
+              src?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+            };
+            bgShape?: (number | null) | Media;
+            bgShapeSrc?: string | null;
+            showReviews?: boolean | null;
+            maxWidth?: ('default' | 'wide') | null;
+            coBranding?: {
+              enabled?: boolean | null;
+              leftLogo?: {
+                logo?: (number | null) | Media;
+                src?: string | null;
+                alt?: string | null;
+                width?: number | null;
+                height?: number | null;
+              };
+              separator?: {
+                logo?: (number | null) | Media;
+                src?: string | null;
+                alt?: string | null;
+                width?: number | null;
+                height?: number | null;
+              };
+              rightLogo?: {
+                logo?: (number | null) | Media;
+                src?: string | null;
+                alt?: string | null;
+                width?: number | null;
+                height?: number | null;
+              };
+            };
+            scrollingImages?:
+              | {
+                  image?: (number | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            showcaseImages?:
+              | {
+                  image?: (number | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            badges?:
+              | {
+                  logo?: (number | null) | Media;
+                  src?: string | null;
+                  name?: string | null;
+                  alt?: string | null;
+                  href?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'service-hero';
+          }
+        | {
+            variant?:
+              ('slider' | 'grid' | 'home' | 'shopify-hours' | 'integrations' | 'tools-grid' | 'tech-stack') | null;
+            eyebrow?: string | null;
+            heading?: string | null;
+            description?: string | null;
+            slug?: string | null;
+            ariaLabel?: string | null;
+            toolsStyle?: ('boxed' | 'unboxed') | null;
+            density?: ('standard' | 'compact' | 'flexible') | null;
+            mobileSpacing?: ('standard' | 'spacious') | null;
+            showHeading?: boolean | null;
+            brands?:
+              | {
+                  name?: string | null;
+                  row?: ('1' | '2' | '3') | null;
+                  logo?: (number | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  href?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            techCategories?:
+              | {
+                  category: string;
+                  technologies?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'brand-partners';
+          }
+        | {
+            eyebrow?: string | null;
+            heading?: string | null;
+            description?: string | null;
+            idPrefix?: string | null;
+            sectionId?: string | null;
+            containerVariant?: ('default' | 'compactMobile') | null;
+            variant?: ('split' | 'home') | null;
+            iconVariant?: ('circle-cross' | 'default') | null;
+            animateOnReveal?: boolean | null;
+            lazyAccordion?: boolean | null;
+            faqs?:
+              | {
+                  question: string;
+                  answer?: string | null;
+                  answerParts?:
+                    | {
+                        text: string;
+                        strong?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  listPosition?: ('after' | 'before') | null;
+                  listItems?:
+                    | {
+                        label?: string | null;
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  secondaryAnswer?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq-accordion';
+          }
+        | {
+            variant?: ('gradient' | 'image' | 'white-label' | 'home-white-label' | 'two-col-cta') | null;
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            descriptionSize?: ('default' | 'compact') | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            backgroundImage?: (number | null) | Media;
+            backgroundImageSrc?: string | null;
+            imagePosition?: ('left' | 'right') | null;
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
+            bullets?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta-banner';
+          }
+        | {
+            eyebrow?: string | null;
+            heading?: string | null;
+            description?: string | null;
+            variant?: ('classic' | 'client-stories' | 'home') | null;
+            hasTopPadding?: boolean | null;
+            sectionId?: string | null;
+            /**
+             * Leave empty to automatically display testimonials from the global Testimonials collection (recommended).
+             */
+            items?:
+              | {
+                  name: string;
+                  company?: string | null;
+                  quote: string;
+                  videoId?: string | null;
+                  image?: (number | null) | Media;
+                  imageSrc?: string | null;
+                  imageAlt?: string | null;
+                  logo?: (number | null) | Media;
+                  logoSrc?: string | null;
+                  logoAlt?: string | null;
+                  logoWidth?: number | null;
+                  logoHeight?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonials-carousel';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            variant?:
+              | (
+                  | 'stage-services'
+                  | 'theme-boxes'
+                  | 'agency-services'
+                  | 'migration-services'
+                  | 'ai-services'
+                  | 'app-features'
+                  | 'industries-grid'
+                  | 'theme-catalog'
+                )
+              | null;
+            cardVariant?: ('green' | 'yellow' | 'transparent' | 'services-box') | null;
+            columns?: ('2' | '3' | '4') | null;
+            headerLayout?: ('centered' | 'split' | 'stacked') | null;
+            sectionId?: string | null;
+            className?: string | null;
+            catalogTheme?: ('pista' | 'white') | null;
+            sharedIconName?: string | null;
+            hideCta?: boolean | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            ctaAriaLabel?: string | null;
+            themeSlug?: string | null;
+            iconKind?: ('feature' | 'benefit' | 'service') | null;
+            removeBottomPadding?: boolean | null;
+            sixCards?: boolean | null;
+            lastColFull?: boolean | null;
+            isRoundedNumber?: boolean | null;
+            bottomNote?: string | null;
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
+            preserveBreaks?: boolean | null;
+            banner?: {
+              badge?: string | null;
+              title?: string | null;
+              description?: string | null;
+              ctaLabel?: string | null;
+              ctaHref?: string | null;
+            };
+            services?:
+              | {
+                  tag?: string | null;
+                  number?: string | null;
+                  badge?: string | null;
+                  title: string;
+                  description?: string | null;
+                  pills?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  bullets?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  iconName?: string | null;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  ctaLabel?: string | null;
+                  ctaHref?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'services-grid';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            variant?: ('default' | 'liveGrid' | 'case-studies-slider' | 'case-studies-cards') | null;
+            sectionId?: string | null;
+            removeTopPadding?: boolean | null;
+            removeBottomPadding?: boolean | null;
+            category?: string | null;
+            columns?: ('4' | '3' | '2') | null;
+            headerLayout?: ('split' | 'centered') | null;
+            cardVariant?: ('default' | 'ourWorkRefresh') | null;
+            hideCta?: boolean | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            secondaryCtaLabel?: string | null;
+            secondaryCtaHref?: string | null;
+            platformMark?: {
+              image?: (number | null) | Media;
+              src?: string | null;
+              width?: number | null;
+              height?: number | null;
+            };
+            items?:
+              | {
+                  name: string;
+                  href?: string | null;
+                  image?: (number | null) | Media;
+                  imageSrc?: string | null;
+                  imageAlt?: string | null;
+                  category?: string | null;
+                  description?: string | null;
+                  ctaLabel?: string | null;
+                  metrics?: string | null;
+                  tags?: string | null;
+                  platformMark?: {
+                    image?: (number | null) | Media;
+                    src?: string | null;
+                    width?: number | null;
+                    height?: number | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'portfolio-showcase';
+          }
+        | {
+            eyebrow?: string | null;
+            heading?: string | null;
+            description?: string | null;
+            secondaryDescription?: string | null;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            cta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            variant?:
+              | (
+                  | 'counters-bar'
+                  | 'city-counters'
+                  | 'team-boxes'
+                  | 'shopify-plus-proof'
+                  | 'why-choose-migration'
+                  | 'why-choose-boxes'
+                  | 'white-label-counters'
+                  | 'credential-evidence'
+                )
+              | null;
+            columns?: ('3' | '4' | '5') | null;
+            theme?: ('light' | 'white' | 'dark' | 'warm') | null;
+            eyebrowVariant?: ('dash' | 'pill') | null;
+            sectionId?: string | null;
+            themeSlug?: string | null;
+            counters?:
+              | {
+                  value: string;
+                  suffix?: string | null;
+                  label: string;
+                  subLabel?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            boxes?:
+              | {
+                  number?: string | null;
+                  title?: string | null;
+                  description?: string | null;
+                  badgeText?: string | null;
+                  iconName?: string | null;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  href?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            note?: string | null;
+            partnerHeading?: string | null;
+            partnerDescription?: string | null;
+            partnerLogo?: (number | null) | Media;
+            partnerLogoSrc?: string | null;
+            partnerLogoAlt?: string | null;
+            logoHref?: string | null;
+            partnerLink?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'proof-stats';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            note?: string | null;
+            variant?:
+              | (
+                  | 'development-process'
+                  | 'migration-grid'
+                  | 'horizontal-process'
+                  | 'numbered-timeline'
+                  | 'migration-process'
+                  | 'app-process'
+                  | 'white-label-process'
+                )
+              | null;
+            columns?: ('4' | '3') | null;
+            eyebrowVariant?: ('dash' | 'pill') | null;
+            isBgTransparent?: boolean | null;
+            cardVariant?: ('pista' | 'white') | null;
+            sectionId?: string | null;
+            headingId?: string | null;
+            className?: string | null;
+            removeTopPadding?: boolean | null;
+            removeBottomPadding?: boolean | null;
+            steps?:
+              | {
+                  step?: string | null;
+                  title: string;
+                  secondaryTitle?: string | null;
+                  description?: string | null;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  bullets?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'process-timeline';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            variant?: ('tiers' | 'hours') | null;
+            plans?:
+              | {
+                  label: string;
+                  badge?: string | null;
+                  price: string;
+                  period?: string | null;
+                  description?: string | null;
+                  bullets?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  ctaLabel?: string | null;
+                  ctaHref?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pricing-table';
+          }
+        | {
+            heading: string;
+            subheading?: string | null;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            listItems?:
+              | {
+                  item: string;
+                  id?: string | null;
+                }[]
+              | null;
+            variant?: ('green' | 'cream') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text-box';
+          }
+        | {
+            form: number | Form;
+            enableIntro?: boolean | null;
+            introContent?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            eyebrow?: string | null;
+            title?: string | null;
+            description?: string | null;
+            containerWidth?: ('standard' | 'narrow' | 'wide') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form-block';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description: string;
+            quickLinks?:
+              | {
+                  label: string;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact-hero';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description: string;
+            /**
+             * Select a custom form created in Form Builder, or leave empty to use the standard contact form.
+             */
+            form?: (number | null) | Form;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact-form';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description: string;
+            directionsLabel?: string | null;
+            offices?:
+              | {
+                  city: string;
+                  address: string;
+                  phone: string;
+                  phoneHref: string;
+                  directionsHref: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact-offices';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            sales?: {
+              label?: string | null;
+              email?: string | null;
+              phone?: string | null;
+              phoneHref?: string | null;
+            };
+            hr?: {
+              label?: string | null;
+              email?: string | null;
+              phone?: string | null;
+              phoneHref?: string | null;
+              actionLabel?: string | null;
+              actionHref?: string | null;
+            };
+            discoveryCall?: {
+              label?: string | null;
+              actionLabel?: string | null;
+              actionHref?: string | null;
+              description?: string | null;
+            };
+            social?: {
+              label?: string | null;
+              profiles?:
+                | {
+                    name: string;
+                    label: string;
+                    href: string;
+                    id?: string | null;
+                  }[]
+                | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact-details';
+          }
+        | {
+            heroTitle?: string | null;
+            heroDescription?: string | null;
+            formTitle?: string | null;
+            /**
+             * Select the Request a Quote form created in Form Builder.
+             */
+            form?: (number | null) | Form;
+            counters?:
+              | {
+                  label: string;
+                  count: string;
+                  unit?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            badges?:
+              | {
+                  href?: string | null;
+                  ariaLabel?: string | null;
+                  logo?: (number | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            testimonials?:
+              | {
+                  name: string;
+                  quote: string;
+                  avatar?: (number | null) | Media;
+                  avatarSrc?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            budgetOptions?:
+              | {
+                  option: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'request-quote-hero';
+          }
+        | {
+            heading: string;
+            phoneLabel?: string | null;
+            phoneNumber?: string | null;
+            phoneHref?: string | null;
+            emailLabel?: string | null;
+            emailAddress?: string | null;
+            emailHref?: string | null;
+            note?: string | null;
+            /**
+             * Select the Career Apply Now form created in Form Builder.
+             */
+            form?: (number | null) | Form;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'career-apply';
+          }
+        | {
+            title?: string | null;
+            description?: string | null;
+            milestones: {
+              year?: string | null;
+              description?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'about-timeline';
+          }
+        | {
+            eyebrow?: string | null;
+            title?: string | null;
+            description?: string | null;
+            founders: {
+              name: string;
+              role: string;
+              bio?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              linkedin?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'about-founders';
+          }
+        | {
+            eyebrow?: string | null;
+            title?: string | null;
+            description?: string | null;
+            images: {
+              caption?: string | null;
+              image?: (number | null) | Media;
+              src?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'life-gallery';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description?: string | null;
+            filters: {
+              filterId: string;
+              label: string;
+              id?: string | null;
+            }[];
+            projects: {
+              projectId: string;
+              platform: 'shopify' | 'wordpress' | 'apps' | 'magento' | 'bigCommerce' | 'woocommerce' | 'medusa';
+              name: string;
+              category: string;
+              href?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              platformMark?: {
+                image?: (number | null) | Media;
+                src?: string | null;
+                width?: number | null;
+                height?: number | null;
+              };
+              appLinks?:
+                | {
+                    label: string;
+                    href: string;
+                    icon?: (number | null) | Media;
+                    iconSrc?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'our-work-projects';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            badge?: string | null;
+            items: {
+              title: string;
+              points?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              note: string;
+              cta: string;
+              href: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hours-comparison';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  title: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  alt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-barriers';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            theme?: ('white' | 'cyan') | null;
+            sectionId?: string | null;
+            className?: string | null;
+            items?:
+              | {
+                  number?: string | null;
+                  title?: string | null;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'evaluation-framework';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            columns?:
+              | {
+                  label: string;
+                  isWinner?: boolean | null;
+                  kicker?: string | null;
+                  pill?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  feature: string;
+                  inHouse: string;
+                  freelancer: string;
+                  partner: string;
+                  id?: string | null;
+                }[]
+              | null;
+            primaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'white-label-delivery';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            approaches?:
+              | {
+                  badge?: string | null;
+                  title: string;
+                  description?: string | null;
+                  points?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  isHighlighted?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            proofs?:
+              | {
+                  title: string;
+                  description?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'b2b-architecture';
+          }
+        | {
+            title?: string | null;
+            description?: string | null;
+            points?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            categories?:
+              | {
+                  title: string;
+                  links?:
+                    | {
+                        title: string;
+                        href: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'resources-hub';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'theme-features-banner';
+          }
+        | {
+            variant?: ('default' | 'dark-green') | null;
+            eyebrow?: string | null;
+            heading: string;
+            description: string;
+            callout?: string | null;
+            cta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            address?: {
+              title?: string | null;
+              address?: string | null;
+              link?: {
+                label?: string | null;
+                href?: string | null;
+              };
+            };
+            tools?:
+              | {
+                  name: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ai-empowered-delivery';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            intro?: string | null;
+            paragraphs: {
+              text: string;
+              id?: string | null;
+            }[];
+            video?: (number | null) | Media;
+            videoSrc?: string | null;
+            poster?: (number | null) | Media;
+            posterSrc?: string | null;
+            counters: {
+              value: string;
+              label: string;
+              note?: string | null;
+              tone?: ('green' | 'stone' | 'peach' | 'lime') | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'home-shopify-plus-agency';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            solutions: {
+              title: string;
+              summary: string;
+              body: string;
+              href: string;
+              cta: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'home-commerce-solutions';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            projects: {
+              name: string;
+              technology: string;
+              href: string;
+              mediaType: 'image' | 'video';
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              video?: (number | null) | Media;
+              videoSrc?: string | null;
+              videoPoster?: (number | null) | Media;
+              videoPosterSrc?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'home-selected-work';
+          }
+        | {
+            title: string;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            insights: {
+              title: string;
+              href: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              width?: number | null;
+              height?: number | null;
+              date: string;
+              displayDate: string;
+              category?: string | null;
+              categoryHref?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'home-insights';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items: {
+              tabId: string;
+              label: string;
+              eyebrow?: string | null;
+              title: string;
+              description: string;
+              details?:
+                | {
+                    label: string;
+                    value: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'credential-tabs';
+          }
+        | {
+            heading: string;
+            description?: string | null;
+            href: string;
+            items: {
+              kind?: ('text' | 'rating' | 'image') | null;
+              label: string;
+              value?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'partner-directory-proof';
+          }
+        | {
+            heading: string;
+            description?: string | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            points: {
+              text: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-assessment';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items: {
+              scenarioId?: string | null;
+              title?: string | null;
+              subtitle?: string | null;
+              kicker?: string | null;
+              heading: string;
+              description: string;
+              features?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              meta?: string | null;
+              primaryCtaLabel?: string | null;
+              primaryCtaHref?: string | null;
+              secondaryCtaLabel?: string | null;
+              secondaryCtaHref?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'support-scenarios';
+          }
+        | {
+            title: string;
+            description: string;
+            caption?: string | null;
+            videoId?: string | null;
+            videoTitle?: string | null;
+            poster?: (number | null) | Media;
+            posterSrc?: string | null;
+            posterAlt?: string | null;
+            overlay?: (number | null) | Media;
+            overlaySrc?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'about-story';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            values: {
+              title: string;
+              description: string;
+              iconName: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'about-values';
+          }
+        | {
+            variant?: ('culture' | 'hiring') | null;
+            title: string;
+            description?: string | null;
+            cta?: string | null;
+            href?: string | null;
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
+            values?:
+              | {
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'life-culture-hiring';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description?: string | null;
+            locations: {
+              slug: 'surat' | 'ahmedabad';
+              label: string;
+              id?: string | null;
+            }[];
+            jobs: {
+              slug: string;
+              title: string;
+              applicationTitle: string;
+              experience: string;
+              jobType: string;
+              postedOn: string;
+              postedDate: string;
+              positions: number;
+              locations?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              iconAlt?: string | null;
+              summary: string;
+              /**
+               * Upload a job description PDF directly in CMS (takes priority over the fallback path below).
+               */
+              jobDescriptionPdf?: (number | null) | Document;
+              /**
+               * Optional local fallback path (e.g. /assets/career/jobs/role.pdf) used when no PDF is uploaded above.
+               */
+              jobDescription?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'career-opportunities';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items: {
+              text: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hours-tasks';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            tableHeaders?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  title: string;
+                  subtitle?: string | null;
+                  appBuilder: string;
+                  custom: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mobile-app-comparison';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            tags?:
+              | {
+                  tag: string;
+                  id?: string | null;
+                }[]
+              | null;
+            urlMappings?:
+              | {
+                  source: string;
+                  statusCode?: string | null;
+                  target: string;
+                  id?: string | null;
+                }[]
+              | null;
+            checks?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'seo-safe-migration';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            approaches?:
+              | {
+                  badge?: string | null;
+                  title?: string | null;
+                  description?: string | null;
+                  logo?: (number | null) | Media;
+                  logoSrc?: string | null;
+                  logoAlt?: string | null;
+                  isHighlighted?: boolean | null;
+                  points?:
+                    | {
+                        text?: string | null;
+                        label?: string | null;
+                        value?: string | null;
+                        ratingImage?: (number | null) | Media;
+                        ratingImageSrc?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'theme-customization-approach';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            titleAlign?: ('left' | 'center') | null;
+            variant?: ('cards' | 'default') | null;
+            steps?:
+              | {
+                  stepNumber: string;
+                  title: string;
+                  description?: string | null;
+                  subBoxes?:
+                    | {
+                        title?: string | null;
+                        description?: string | null;
+                        items?:
+                          | {
+                              text: string;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  categories?:
+                    | {
+                        title?: string | null;
+                        items?:
+                          | {
+                              text: string;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'migration-process';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description: string;
+            items?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'industry-custom-dev';
+          }
+        | {
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  title?: string | null;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'shopify-app-benefits';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            cards?:
+              | {
+                  tag?: string | null;
+                  title: string;
+                  description: string;
+                  showBadges?: boolean | null;
+                  badges?:
+                    | {
+                        logo?: (number | null) | Media;
+                        src?: string | null;
+                        alt?: string | null;
+                        href?: string | null;
+                        width?: number | null;
+                        height?: number | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'shopify-mobile-app-dtc';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            columns?: ('4' | '3') | null;
+            sectionId?: string | null;
+            moments?:
+              | {
+                  step: string;
+                  title: string;
+                  description: string;
+                  points?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'shopify-mobile-app-experience';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            ctaAriaLabel?: string | null;
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+              ariaLabel?: string | null;
+            };
+            androidIcon?: (number | null) | Media;
+            androidIconSrc?: string | null;
+            iosIcon?: (number | null) | Media;
+            iosIconSrc?: string | null;
+            items?:
+              | {
+                  name: string;
+                  category?: string | null;
+                  image?: (number | null) | Media;
+                  imageSrc?: string | null;
+                  imageAlt?: string | null;
+                  href?: string | null;
+                  appStoreUrl?: string | null;
+                  playStoreUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mobile-app-work';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  label: string;
+                  title: string;
+                  description: string;
+                  stack: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'architecture-patterns';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            introText?: string | null;
+            highlightedText?: string | null;
+            bodyText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'tech-keywords';
+          }
+        | {
+            title: string;
+            apps?:
+              | {
+                  title: string;
+                  additionalInfo?: string | null;
+                  description?: string | null;
+                  image?: (number | null) | Media;
+                  imageSrc?: string | null;
+                  alt?: string | null;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'shopify-apps-directory';
+          }
+        | {
+            items?:
+              | {
+                  topicId: string;
+                  label: string;
+                  heading: string;
+                  introParagraphs?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  paragraphs?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  bullets?:
+                    | {
+                        label: string;
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  closingParagraphs?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'risks-shopify-topics';
+          }
+        | {
+            title: string;
+            description: string;
+            items?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'design-reasons';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description?: string | null;
+            idPrefix?: string | null;
+            showCta?: boolean | null;
+            ctaLabel?: string | null;
+            services?:
+              | {
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  href?: string | null;
+                  linkLabel?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'white-label-services';
+          }
+        | {
+            stats?:
+              | {
+                  value: string;
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'white-label-stats';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            reasons?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'white-label-why';
+          }
+        | {
+            sectionId?: string | null;
+            eyebrow?: string | null;
+            heading: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            features?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            buttons?:
+              | {
+                  label: string;
+                  href: string;
+                  ariaLabel?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            meta?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
+            imageWidth?: number | null;
+            imageHeight?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'b2b-smart-b2b';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'verified-knowledge';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            items?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'certified-agency-support';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  eyebrow?: string | null;
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'certified-services';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            beforeBadge?: string | null;
+            beforeMetrics: {
+              label: string;
+              value: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
+            beforeTotalLabel?: string | null;
+            beforeTotalValue?: string | null;
+            afterBadge?: string | null;
+            afterMetrics: {
+              label: string;
+              value: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
+            afterTotalLabel?: string | null;
+            afterTotalValue?: string | null;
+            footerText?: string | null;
+            footerHighlight?: string | null;
+            footerSuffix?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-revenue-impact';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  alt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-services';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            steps?:
+              | {
+                  number?: string | null;
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-process';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            points?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            tagline?: string | null;
+            removeTopPadding?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-why';
+          }
+        | {
+            heading: string;
+            items?:
+              | {
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  alt?: string | null;
+                  features?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  ctaLabel: string;
+                  ctaHref: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-engagement';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            hideCtas?: boolean | null;
+            primaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+              variant?: ('arrowLink' | 'outline') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'team-behind-it';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            cards?:
+              | {
+                  tag: string;
+                  heading: string;
+                  description: string;
+                  pill: string;
+                  ctaLabel: string;
+                  ctaHref: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'how-agencies-use';
+          }
+        | {
+            keyManagers: {
+              name: string;
+              role: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
+            departmentLeaders: {
+              name: string;
+              role: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'about-team';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description?: string | null;
+            viewCaseStudyLabel?: string | null;
+            items: {
+              slug: string;
+              category: string;
+              industry?: string | null;
+              title: string;
+              excerpt?: string | null;
+              chips?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'our-work-case-studies';
+          }
+        | {
+            title: string;
+            articles: {
+              title: string;
+              href: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              width?: number | null;
+              height?: number | null;
+              date: string;
+              displayDate: string;
+              category?: string | null;
+              categoryHref?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'resources-blog';
+          }
+        | {
+            title: string;
+            subtitle?: string | null;
+            paragraphs: {
+              text: string;
+              id?: string | null;
+            }[];
+            videoId?: string | null;
+            videoTitle?: string | null;
+            poster?: (number | null) | Media;
+            posterSrc?: string | null;
+            videoPosterAlt?: string | null;
+            overlay?: (number | null) | Media;
+            overlaySrc?: string | null;
+            starIcon?: (number | null) | Media;
+            starIconSrc?: string | null;
+            reviews: {
+              name: string;
+              href: string;
+              reviews: string;
+              rating: string;
+              logo?: (number | null) | Media;
+              logoSrc?: string | null;
+              logoWidth?: number | null;
+              logoHeight?: number | null;
+              logoClassName?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'resources-story';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            stats: {
+              value: number;
+              suffix?: string | null;
+              label: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'resources-trust';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description?: string | null;
+            host: {
+              name: string;
+              role: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+            };
+            benefits: {
+              icon: string;
+              title: string;
+              description: string;
+              id?: string | null;
+            }[];
+            calendar: {
+              heading?: string | null;
+              details?: string | null;
+              iframeTitle?: string | null;
+              src: string;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'book-discovery-call';
+          }
+        | {
+            title: string;
+            checkIcon?: (number | null) | Media;
+            checkIconSrc?: string | null;
+            links: {
+              label: string;
+              href: string;
+              children?:
+                | {
+                    label: string;
+                    href: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'site-map';
+          }
+        | {
+            heroTitle: string;
+            sections: {
+              title: string;
+              level?: ('2' | '3') | null;
+              paragraphs?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              items?:
+                | {
+                    parts?:
+                      | {
+                          text: string;
+                          strong?: boolean | null;
+                          id?: string | null;
+                        }[]
+                      | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            contactLabels?: {
+              email?: string | null;
+              phone?: string | null;
+              address?: string | null;
+            };
+            contact?: {
+              name?: string | null;
+              email?: string | null;
+              phone?: string | null;
+              phoneHref?: string | null;
+              address?: string | null;
+              addressHref?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'privacy-policy';
+          }
+        | {
+            heroTitle: string;
+            intro: string;
+            sections: {
+              title: string;
+              paragraphs?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              items?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              closingParagraphs?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            contactEmail: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'terms-of-service';
+          }
+        | {
+            buttonPlacement: 'above-contact' | 'below-contact';
+            heading: string;
+            descriptionLine1: string;
+            descriptionLine2: string;
+            homeCta: {
+              label: string;
+              href: string;
+            };
+            contactPhone: {
+              label: string;
+              href: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              iconAlt?: string | null;
+            };
+            contactEmail: {
+              label: string;
+              href: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              iconAlt?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'thank-you';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            locations?:
+              | {
+                  region: string;
+                  label: string;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'national-locations';
+          }
+      )[]
+    | null;
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+    /**
+     * Optional SEO keywords override. Leave empty to use the default keywords.
+     */
+    keywords?:
+      | {
+          keyword: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Optional Open Graph / Twitter image override.
+     */
+    metaImage?: (number | null) | Media;
+    metaImageAlt?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blogs-page".
+ */
+export interface BlogsPage {
+  id: number;
+  /**
+   * Reorder or add modular sections for /blogs/ (including the Blogs Archive Hero & Feed plus any CTA, FAQ, Testimonials, or Brand blocks).
+   */
+  sections?:
+    | (
+        | {
+            heroTitle?: string | null;
+            allCategoryLabel?: string | null;
+            categoriesLabel?: string | null;
+            /**
+             * Category filter pills shown above the blog grid. Leave empty to use default tabs (Shopify, WordPress, eCommerce, Faqs).
+             */
+            categories?:
+              | {
+                  label: string;
+                  value: 'shopify' | 'wordpress' | 'ecommerce' | 'big-commerce' | 'faqs';
+                  id?: string | null;
+                }[]
+              | null;
+            search?: {
+              label?: string | null;
+              placeholder?: string | null;
+              submitLabel?: string | null;
+              noResults?: string | null;
+            };
+            paginationLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogs-archive';
+          }
+        | {
+            variant:
+              | 'video'
+              | 'tablet-slider'
+              | 'image'
+              | 'reviews'
+              | 'centered'
+              | 'home'
+              | 'text-only'
+              | 'theme'
+              | 'about'
+              | 'career'
+              | 'life'
+              | 'our-work'
+              | 'resources'
+              | 'buy-hours'
+              | 'industry'
+              | 'mobile-app';
+            mobileBadgeLayout?: ('divided' | 'row') | null;
+            heroComponent?: ('auto' | 'service-hero' | 'service-hero-video') | null;
+            bodyLayout?: ('default' | 'compact') | null;
+            tabletMediaVisibility?: ('auto' | 'hidden' | 'inline' | 'inline-70') | null;
+            backgroundColor?: ('cream' | 'white') | null;
+            containerVariant?: ('default' | 'compactMobile') | null;
+            wrapperClassName?: string | null;
+            eyebrow?: string | null;
+            eyebrows?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            title: string;
+            titleAccent?: string | null;
+            titleAccentTag?: ('i' | 'span') | null;
+            titleAccentPosition?: ('end' | 'start') | null;
+            subtitle?: string | null;
+            lead?: string | null;
+            description?: string | null;
+            secondaryDescription?: string | null;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            primaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+              ariaLabel?: string | null;
+              target?: ('_self' | '_blank') | null;
+            };
+            highlightsHeading?: string | null;
+            highlights?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            pricingHeading?: {
+              prefix?: string | null;
+              accent?: string | null;
+              suffix?: string | null;
+            };
+            packages?:
+              | {
+                  hours: number;
+                  rate: number;
+                  previousRate: number;
+                  cost: number;
+                  previousCost: number;
+                  purchaseHref: string;
+                  id?: string | null;
+                }[]
+              | null;
+            deliveryTitle?: string | null;
+            statistics?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            titleBeforeTeamwork?: string | null;
+            teamwork?: string | null;
+            titleAfterTeamwork?: string | null;
+            showcaseLayout?: ('ourWork' | 'caseStudiesLive' | 'default') | null;
+            hideShowcaseOnMobile?: boolean | null;
+            video?: (number | null) | Media;
+            /**
+             * e.g. /assets/home/why-dynamic-dreamz.mp4 or CDN URL
+             */
+            videoSrc?: string | null;
+            videoPoster?: (number | null) | Media;
+            /**
+             * e.g. /assets/services/hero-video-poster.webp
+             */
+            videoPosterSrc?: string | null;
+            videoLogo?: {
+              logo?: (number | null) | Media;
+              src?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+            };
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
+            imageWidth?: number | null;
+            imageHeight?: number | null;
+            imageBlend?: ('normal' | 'darken') | null;
+            imageAlignment?: ('center' | 'bottom') | null;
+            slides?:
+              | {
+                  image?: (number | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            topBadge?: {
+              image?: (number | null) | Media;
+              src?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+            };
+            bottomBadge?: {
+              image?: (number | null) | Media;
+              src?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+            };
+            bgShape?: (number | null) | Media;
+            bgShapeSrc?: string | null;
+            showReviews?: boolean | null;
+            maxWidth?: ('default' | 'wide') | null;
+            coBranding?: {
+              enabled?: boolean | null;
+              leftLogo?: {
+                logo?: (number | null) | Media;
+                src?: string | null;
+                alt?: string | null;
+                width?: number | null;
+                height?: number | null;
+              };
+              separator?: {
+                logo?: (number | null) | Media;
+                src?: string | null;
+                alt?: string | null;
+                width?: number | null;
+                height?: number | null;
+              };
+              rightLogo?: {
+                logo?: (number | null) | Media;
+                src?: string | null;
+                alt?: string | null;
+                width?: number | null;
+                height?: number | null;
+              };
+            };
+            scrollingImages?:
+              | {
+                  image?: (number | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            showcaseImages?:
+              | {
+                  image?: (number | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            badges?:
+              | {
+                  logo?: (number | null) | Media;
+                  src?: string | null;
+                  name?: string | null;
+                  alt?: string | null;
+                  href?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'service-hero';
+          }
+        | {
+            variant?:
+              ('slider' | 'grid' | 'home' | 'shopify-hours' | 'integrations' | 'tools-grid' | 'tech-stack') | null;
+            eyebrow?: string | null;
+            heading?: string | null;
+            description?: string | null;
+            slug?: string | null;
+            ariaLabel?: string | null;
+            toolsStyle?: ('boxed' | 'unboxed') | null;
+            density?: ('standard' | 'compact' | 'flexible') | null;
+            mobileSpacing?: ('standard' | 'spacious') | null;
+            showHeading?: boolean | null;
+            brands?:
+              | {
+                  name?: string | null;
+                  row?: ('1' | '2' | '3') | null;
+                  logo?: (number | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  href?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            techCategories?:
+              | {
+                  category: string;
+                  technologies?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'brand-partners';
+          }
+        | {
+            eyebrow?: string | null;
+            heading?: string | null;
+            description?: string | null;
+            idPrefix?: string | null;
+            sectionId?: string | null;
+            containerVariant?: ('default' | 'compactMobile') | null;
+            variant?: ('split' | 'home') | null;
+            iconVariant?: ('circle-cross' | 'default') | null;
+            animateOnReveal?: boolean | null;
+            lazyAccordion?: boolean | null;
+            faqs?:
+              | {
+                  question: string;
+                  answer?: string | null;
+                  answerParts?:
+                    | {
+                        text: string;
+                        strong?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  listPosition?: ('after' | 'before') | null;
+                  listItems?:
+                    | {
+                        label?: string | null;
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  secondaryAnswer?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq-accordion';
+          }
+        | {
+            variant?: ('gradient' | 'image' | 'white-label' | 'home-white-label' | 'two-col-cta') | null;
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            descriptionSize?: ('default' | 'compact') | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            backgroundImage?: (number | null) | Media;
+            backgroundImageSrc?: string | null;
+            imagePosition?: ('left' | 'right') | null;
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
+            bullets?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta-banner';
+          }
+        | {
+            eyebrow?: string | null;
+            heading?: string | null;
+            description?: string | null;
+            variant?: ('classic' | 'client-stories' | 'home') | null;
+            hasTopPadding?: boolean | null;
+            sectionId?: string | null;
+            /**
+             * Leave empty to automatically display testimonials from the global Testimonials collection (recommended).
+             */
+            items?:
+              | {
+                  name: string;
+                  company?: string | null;
+                  quote: string;
+                  videoId?: string | null;
+                  image?: (number | null) | Media;
+                  imageSrc?: string | null;
+                  imageAlt?: string | null;
+                  logo?: (number | null) | Media;
+                  logoSrc?: string | null;
+                  logoAlt?: string | null;
+                  logoWidth?: number | null;
+                  logoHeight?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonials-carousel';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            variant?:
+              | (
+                  | 'stage-services'
+                  | 'theme-boxes'
+                  | 'agency-services'
+                  | 'migration-services'
+                  | 'ai-services'
+                  | 'app-features'
+                  | 'industries-grid'
+                  | 'theme-catalog'
+                )
+              | null;
+            cardVariant?: ('green' | 'yellow' | 'transparent' | 'services-box') | null;
+            columns?: ('2' | '3' | '4') | null;
+            headerLayout?: ('centered' | 'split' | 'stacked') | null;
+            sectionId?: string | null;
+            className?: string | null;
+            catalogTheme?: ('pista' | 'white') | null;
+            sharedIconName?: string | null;
+            hideCta?: boolean | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            ctaAriaLabel?: string | null;
+            themeSlug?: string | null;
+            iconKind?: ('feature' | 'benefit' | 'service') | null;
+            removeBottomPadding?: boolean | null;
+            sixCards?: boolean | null;
+            lastColFull?: boolean | null;
+            isRoundedNumber?: boolean | null;
+            bottomNote?: string | null;
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
+            preserveBreaks?: boolean | null;
+            banner?: {
+              badge?: string | null;
+              title?: string | null;
+              description?: string | null;
+              ctaLabel?: string | null;
+              ctaHref?: string | null;
+            };
+            services?:
+              | {
+                  tag?: string | null;
+                  number?: string | null;
+                  badge?: string | null;
+                  title: string;
+                  description?: string | null;
+                  pills?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  bullets?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  iconName?: string | null;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  ctaLabel?: string | null;
+                  ctaHref?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'services-grid';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            variant?: ('default' | 'liveGrid' | 'case-studies-slider' | 'case-studies-cards') | null;
+            sectionId?: string | null;
+            removeTopPadding?: boolean | null;
+            removeBottomPadding?: boolean | null;
+            category?: string | null;
+            columns?: ('4' | '3' | '2') | null;
+            headerLayout?: ('split' | 'centered') | null;
+            cardVariant?: ('default' | 'ourWorkRefresh') | null;
+            hideCta?: boolean | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            secondaryCtaLabel?: string | null;
+            secondaryCtaHref?: string | null;
+            platformMark?: {
+              image?: (number | null) | Media;
+              src?: string | null;
+              width?: number | null;
+              height?: number | null;
+            };
+            items?:
+              | {
+                  name: string;
+                  href?: string | null;
+                  image?: (number | null) | Media;
+                  imageSrc?: string | null;
+                  imageAlt?: string | null;
+                  category?: string | null;
+                  description?: string | null;
+                  ctaLabel?: string | null;
+                  metrics?: string | null;
+                  tags?: string | null;
+                  platformMark?: {
+                    image?: (number | null) | Media;
+                    src?: string | null;
+                    width?: number | null;
+                    height?: number | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'portfolio-showcase';
+          }
+        | {
+            eyebrow?: string | null;
+            heading?: string | null;
+            description?: string | null;
+            secondaryDescription?: string | null;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            cta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            variant?:
+              | (
+                  | 'counters-bar'
+                  | 'city-counters'
+                  | 'team-boxes'
+                  | 'shopify-plus-proof'
+                  | 'why-choose-migration'
+                  | 'why-choose-boxes'
+                  | 'white-label-counters'
+                  | 'credential-evidence'
+                )
+              | null;
+            columns?: ('3' | '4' | '5') | null;
+            theme?: ('light' | 'white' | 'dark' | 'warm') | null;
+            eyebrowVariant?: ('dash' | 'pill') | null;
+            sectionId?: string | null;
+            themeSlug?: string | null;
+            counters?:
+              | {
+                  value: string;
+                  suffix?: string | null;
+                  label: string;
+                  subLabel?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            boxes?:
+              | {
+                  number?: string | null;
+                  title?: string | null;
+                  description?: string | null;
+                  badgeText?: string | null;
+                  iconName?: string | null;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  href?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            note?: string | null;
+            partnerHeading?: string | null;
+            partnerDescription?: string | null;
+            partnerLogo?: (number | null) | Media;
+            partnerLogoSrc?: string | null;
+            partnerLogoAlt?: string | null;
+            logoHref?: string | null;
+            partnerLink?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'proof-stats';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            note?: string | null;
+            variant?:
+              | (
+                  | 'development-process'
+                  | 'migration-grid'
+                  | 'horizontal-process'
+                  | 'numbered-timeline'
+                  | 'migration-process'
+                  | 'app-process'
+                  | 'white-label-process'
+                )
+              | null;
+            columns?: ('4' | '3') | null;
+            eyebrowVariant?: ('dash' | 'pill') | null;
+            isBgTransparent?: boolean | null;
+            cardVariant?: ('pista' | 'white') | null;
+            sectionId?: string | null;
+            headingId?: string | null;
+            className?: string | null;
+            removeTopPadding?: boolean | null;
+            removeBottomPadding?: boolean | null;
+            steps?:
+              | {
+                  step?: string | null;
+                  title: string;
+                  secondaryTitle?: string | null;
+                  description?: string | null;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  bullets?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'process-timeline';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            variant?: ('tiers' | 'hours') | null;
+            plans?:
+              | {
+                  label: string;
+                  badge?: string | null;
+                  price: string;
+                  period?: string | null;
+                  description?: string | null;
+                  bullets?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  ctaLabel?: string | null;
+                  ctaHref?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pricing-table';
+          }
+        | {
+            heading: string;
+            subheading?: string | null;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            listItems?:
+              | {
+                  item: string;
+                  id?: string | null;
+                }[]
+              | null;
+            variant?: ('green' | 'cream') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text-box';
+          }
+        | {
+            form: number | Form;
+            enableIntro?: boolean | null;
+            introContent?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            eyebrow?: string | null;
+            title?: string | null;
+            description?: string | null;
+            containerWidth?: ('standard' | 'narrow' | 'wide') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form-block';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description: string;
+            quickLinks?:
+              | {
+                  label: string;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact-hero';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description: string;
+            /**
+             * Select a custom form created in Form Builder, or leave empty to use the standard contact form.
+             */
+            form?: (number | null) | Form;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact-form';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description: string;
+            directionsLabel?: string | null;
+            offices?:
+              | {
+                  city: string;
+                  address: string;
+                  phone: string;
+                  phoneHref: string;
+                  directionsHref: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact-offices';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            sales?: {
+              label?: string | null;
+              email?: string | null;
+              phone?: string | null;
+              phoneHref?: string | null;
+            };
+            hr?: {
+              label?: string | null;
+              email?: string | null;
+              phone?: string | null;
+              phoneHref?: string | null;
+              actionLabel?: string | null;
+              actionHref?: string | null;
+            };
+            discoveryCall?: {
+              label?: string | null;
+              actionLabel?: string | null;
+              actionHref?: string | null;
+              description?: string | null;
+            };
+            social?: {
+              label?: string | null;
+              profiles?:
+                | {
+                    name: string;
+                    label: string;
+                    href: string;
+                    id?: string | null;
+                  }[]
+                | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact-details';
+          }
+        | {
+            heroTitle?: string | null;
+            heroDescription?: string | null;
+            formTitle?: string | null;
+            /**
+             * Select the Request a Quote form created in Form Builder.
+             */
+            form?: (number | null) | Form;
+            counters?:
+              | {
+                  label: string;
+                  count: string;
+                  unit?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            badges?:
+              | {
+                  href?: string | null;
+                  ariaLabel?: string | null;
+                  logo?: (number | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            testimonials?:
+              | {
+                  name: string;
+                  quote: string;
+                  avatar?: (number | null) | Media;
+                  avatarSrc?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            budgetOptions?:
+              | {
+                  option: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'request-quote-hero';
+          }
+        | {
+            heading: string;
+            phoneLabel?: string | null;
+            phoneNumber?: string | null;
+            phoneHref?: string | null;
+            emailLabel?: string | null;
+            emailAddress?: string | null;
+            emailHref?: string | null;
+            note?: string | null;
+            /**
+             * Select the Career Apply Now form created in Form Builder.
+             */
+            form?: (number | null) | Form;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'career-apply';
+          }
+        | {
+            title?: string | null;
+            description?: string | null;
+            milestones: {
+              year?: string | null;
+              description?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'about-timeline';
+          }
+        | {
+            eyebrow?: string | null;
+            title?: string | null;
+            description?: string | null;
+            founders: {
+              name: string;
+              role: string;
+              bio?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              linkedin?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'about-founders';
+          }
+        | {
+            eyebrow?: string | null;
+            title?: string | null;
+            description?: string | null;
+            images: {
+              caption?: string | null;
+              image?: (number | null) | Media;
+              src?: string | null;
+              alt?: string | null;
+              width?: number | null;
+              height?: number | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'life-gallery';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description?: string | null;
+            filters: {
+              filterId: string;
+              label: string;
+              id?: string | null;
+            }[];
+            projects: {
+              projectId: string;
+              platform: 'shopify' | 'wordpress' | 'apps' | 'magento' | 'bigCommerce' | 'woocommerce' | 'medusa';
+              name: string;
+              category: string;
+              href?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              platformMark?: {
+                image?: (number | null) | Media;
+                src?: string | null;
+                width?: number | null;
+                height?: number | null;
+              };
+              appLinks?:
+                | {
+                    label: string;
+                    href: string;
+                    icon?: (number | null) | Media;
+                    iconSrc?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'our-work-projects';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            badge?: string | null;
+            items: {
+              title: string;
+              points?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              note: string;
+              cta: string;
+              href: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hours-comparison';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  title: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  alt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-barriers';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            theme?: ('white' | 'cyan') | null;
+            sectionId?: string | null;
+            className?: string | null;
+            items?:
+              | {
+                  number?: string | null;
+                  title?: string | null;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'evaluation-framework';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            columns?:
+              | {
+                  label: string;
+                  isWinner?: boolean | null;
+                  kicker?: string | null;
+                  pill?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  feature: string;
+                  inHouse: string;
+                  freelancer: string;
+                  partner: string;
+                  id?: string | null;
+                }[]
+              | null;
+            primaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'white-label-delivery';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            approaches?:
+              | {
+                  badge?: string | null;
+                  title: string;
+                  description?: string | null;
+                  points?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  isHighlighted?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            proofs?:
+              | {
+                  title: string;
+                  description?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'b2b-architecture';
+          }
+        | {
+            title?: string | null;
+            description?: string | null;
+            points?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            categories?:
+              | {
+                  title: string;
+                  links?:
+                    | {
+                        title: string;
+                        href: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'resources-hub';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'theme-features-banner';
+          }
+        | {
+            variant?: ('default' | 'dark-green') | null;
+            eyebrow?: string | null;
+            heading: string;
+            description: string;
+            callout?: string | null;
+            cta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            address?: {
+              title?: string | null;
+              address?: string | null;
+              link?: {
+                label?: string | null;
+                href?: string | null;
+              };
+            };
+            tools?:
+              | {
+                  name: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ai-empowered-delivery';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            intro?: string | null;
+            paragraphs: {
+              text: string;
+              id?: string | null;
+            }[];
+            video?: (number | null) | Media;
+            videoSrc?: string | null;
+            poster?: (number | null) | Media;
+            posterSrc?: string | null;
+            counters: {
+              value: string;
+              label: string;
+              note?: string | null;
+              tone?: ('green' | 'stone' | 'peach' | 'lime') | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'home-shopify-plus-agency';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            solutions: {
+              title: string;
+              summary: string;
+              body: string;
+              href: string;
+              cta: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'home-commerce-solutions';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            projects: {
+              name: string;
+              technology: string;
+              href: string;
+              mediaType: 'image' | 'video';
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              video?: (number | null) | Media;
+              videoSrc?: string | null;
+              videoPoster?: (number | null) | Media;
+              videoPosterSrc?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'home-selected-work';
+          }
+        | {
+            title: string;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            insights: {
+              title: string;
+              href: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              width?: number | null;
+              height?: number | null;
+              date: string;
+              displayDate: string;
+              category?: string | null;
+              categoryHref?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'home-insights';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items: {
+              tabId: string;
+              label: string;
+              eyebrow?: string | null;
+              title: string;
+              description: string;
+              details?:
+                | {
+                    label: string;
+                    value: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'credential-tabs';
+          }
+        | {
+            heading: string;
+            description?: string | null;
+            href: string;
+            items: {
+              kind?: ('text' | 'rating' | 'image') | null;
+              label: string;
+              value?: string | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'partner-directory-proof';
+          }
+        | {
+            heading: string;
+            description?: string | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            points: {
+              text: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-assessment';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items: {
+              scenarioId?: string | null;
+              title?: string | null;
+              subtitle?: string | null;
+              kicker?: string | null;
+              heading: string;
+              description: string;
+              features?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              meta?: string | null;
+              primaryCtaLabel?: string | null;
+              primaryCtaHref?: string | null;
+              secondaryCtaLabel?: string | null;
+              secondaryCtaHref?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'support-scenarios';
+          }
+        | {
+            title: string;
+            description: string;
+            caption?: string | null;
+            videoId?: string | null;
+            videoTitle?: string | null;
+            poster?: (number | null) | Media;
+            posterSrc?: string | null;
+            posterAlt?: string | null;
+            overlay?: (number | null) | Media;
+            overlaySrc?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'about-story';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            values: {
+              title: string;
+              description: string;
+              iconName: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'about-values';
+          }
+        | {
+            variant?: ('culture' | 'hiring') | null;
+            title: string;
+            description?: string | null;
+            cta?: string | null;
+            href?: string | null;
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
+            values?:
+              | {
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'life-culture-hiring';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description?: string | null;
+            locations: {
+              slug: 'surat' | 'ahmedabad';
+              label: string;
+              id?: string | null;
+            }[];
+            jobs: {
+              slug: string;
+              title: string;
+              applicationTitle: string;
+              experience: string;
+              jobType: string;
+              postedOn: string;
+              postedDate: string;
+              positions: number;
+              locations?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              iconAlt?: string | null;
+              summary: string;
+              /**
+               * Upload a job description PDF directly in CMS (takes priority over the fallback path below).
+               */
+              jobDescriptionPdf?: (number | null) | Document;
+              /**
+               * Optional local fallback path (e.g. /assets/career/jobs/role.pdf) used when no PDF is uploaded above.
+               */
+              jobDescription?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'career-opportunities';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items: {
+              text: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hours-tasks';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            tableHeaders?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  title: string;
+                  subtitle?: string | null;
+                  appBuilder: string;
+                  custom: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mobile-app-comparison';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            tags?:
+              | {
+                  tag: string;
+                  id?: string | null;
+                }[]
+              | null;
+            urlMappings?:
+              | {
+                  source: string;
+                  statusCode?: string | null;
+                  target: string;
+                  id?: string | null;
+                }[]
+              | null;
+            checks?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'seo-safe-migration';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            approaches?:
+              | {
+                  badge?: string | null;
+                  title?: string | null;
+                  description?: string | null;
+                  logo?: (number | null) | Media;
+                  logoSrc?: string | null;
+                  logoAlt?: string | null;
+                  isHighlighted?: boolean | null;
+                  points?:
+                    | {
+                        text?: string | null;
+                        label?: string | null;
+                        value?: string | null;
+                        ratingImage?: (number | null) | Media;
+                        ratingImageSrc?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'theme-customization-approach';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            titleAlign?: ('left' | 'center') | null;
+            variant?: ('cards' | 'default') | null;
+            steps?:
+              | {
+                  stepNumber: string;
+                  title: string;
+                  description?: string | null;
+                  subBoxes?:
+                    | {
+                        title?: string | null;
+                        description?: string | null;
+                        items?:
+                          | {
+                              text: string;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  categories?:
+                    | {
+                        title?: string | null;
+                        items?:
+                          | {
+                              text: string;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'migration-process';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description: string;
+            items?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'industry-custom-dev';
+          }
+        | {
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  title?: string | null;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'shopify-app-benefits';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            cards?:
+              | {
+                  tag?: string | null;
+                  title: string;
+                  description: string;
+                  showBadges?: boolean | null;
+                  badges?:
+                    | {
+                        logo?: (number | null) | Media;
+                        src?: string | null;
+                        alt?: string | null;
+                        href?: string | null;
+                        width?: number | null;
+                        height?: number | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'shopify-mobile-app-dtc';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            columns?: ('4' | '3') | null;
+            sectionId?: string | null;
+            moments?:
+              | {
+                  step: string;
+                  title: string;
+                  description: string;
+                  points?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'shopify-mobile-app-experience';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            ctaAriaLabel?: string | null;
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+              ariaLabel?: string | null;
+            };
+            androidIcon?: (number | null) | Media;
+            androidIconSrc?: string | null;
+            iosIcon?: (number | null) | Media;
+            iosIconSrc?: string | null;
+            items?:
+              | {
+                  name: string;
+                  category?: string | null;
+                  image?: (number | null) | Media;
+                  imageSrc?: string | null;
+                  imageAlt?: string | null;
+                  href?: string | null;
+                  appStoreUrl?: string | null;
+                  playStoreUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mobile-app-work';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  label: string;
+                  title: string;
+                  description: string;
+                  stack: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'architecture-patterns';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            introText?: string | null;
+            highlightedText?: string | null;
+            bodyText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'tech-keywords';
+          }
+        | {
+            title: string;
+            apps?:
+              | {
+                  title: string;
+                  additionalInfo?: string | null;
+                  description?: string | null;
+                  image?: (number | null) | Media;
+                  imageSrc?: string | null;
+                  alt?: string | null;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'shopify-apps-directory';
+          }
+        | {
+            items?:
+              | {
+                  topicId: string;
+                  label: string;
+                  heading: string;
+                  introParagraphs?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  paragraphs?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  bullets?:
+                    | {
+                        label: string;
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  closingParagraphs?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'risks-shopify-topics';
+          }
+        | {
+            title: string;
+            description: string;
+            items?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'design-reasons';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description?: string | null;
+            idPrefix?: string | null;
+            showCta?: boolean | null;
+            ctaLabel?: string | null;
+            services?:
+              | {
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  href?: string | null;
+                  linkLabel?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'white-label-services';
+          }
+        | {
+            stats?:
+              | {
+                  value: string;
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'white-label-stats';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            reasons?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'white-label-why';
+          }
+        | {
+            sectionId?: string | null;
+            eyebrow?: string | null;
+            heading: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            features?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            buttons?:
+              | {
+                  label: string;
+                  href: string;
+                  ariaLabel?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            meta?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            imageSrc?: string | null;
+            imageAlt?: string | null;
+            imageWidth?: number | null;
+            imageHeight?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'b2b-smart-b2b';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  iconAlt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'verified-knowledge';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            items?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'certified-agency-support';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  eyebrow?: string | null;
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'certified-services';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            beforeBadge?: string | null;
+            beforeMetrics: {
+              label: string;
+              value: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
+            beforeTotalLabel?: string | null;
+            beforeTotalValue?: string | null;
+            afterBadge?: string | null;
+            afterMetrics: {
+              label: string;
+              value: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
+            afterTotalLabel?: string | null;
+            afterTotalValue?: string | null;
+            footerText?: string | null;
+            footerHighlight?: string | null;
+            footerSuffix?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-revenue-impact';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            items?:
+              | {
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  alt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-services';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            steps?:
+              | {
+                  number?: string | null;
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-process';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            points?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            tagline?: string | null;
+            removeTopPadding?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-why';
+          }
+        | {
+            heading: string;
+            items?:
+              | {
+                  title: string;
+                  description: string;
+                  icon?: (number | null) | Media;
+                  iconSrc?: string | null;
+                  alt?: string | null;
+                  features?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  ctaLabel: string;
+                  ctaHref: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cro-engagement';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            hideCtas?: boolean | null;
+            primaryCta?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondaryCta?: {
+              label?: string | null;
+              href?: string | null;
+              variant?: ('arrowLink' | 'outline') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'team-behind-it';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            cards?:
+              | {
+                  tag: string;
+                  heading: string;
+                  description: string;
+                  pill: string;
+                  ctaLabel: string;
+                  ctaHref: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'how-agencies-use';
+          }
+        | {
+            keyManagers: {
+              name: string;
+              role: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
+            departmentLeaders: {
+              name: string;
+              role: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'about-team';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description?: string | null;
+            viewCaseStudyLabel?: string | null;
+            items: {
+              slug: string;
+              category: string;
+              industry?: string | null;
+              title: string;
+              excerpt?: string | null;
+              chips?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'our-work-case-studies';
+          }
+        | {
+            title: string;
+            articles: {
+              title: string;
+              href: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              width?: number | null;
+              height?: number | null;
+              date: string;
+              displayDate: string;
+              category?: string | null;
+              categoryHref?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'resources-blog';
+          }
+        | {
+            title: string;
+            subtitle?: string | null;
+            paragraphs: {
+              text: string;
+              id?: string | null;
+            }[];
+            videoId?: string | null;
+            videoTitle?: string | null;
+            poster?: (number | null) | Media;
+            posterSrc?: string | null;
+            videoPosterAlt?: string | null;
+            overlay?: (number | null) | Media;
+            overlaySrc?: string | null;
+            starIcon?: (number | null) | Media;
+            starIconSrc?: string | null;
+            reviews: {
+              name: string;
+              href: string;
+              reviews: string;
+              rating: string;
+              logo?: (number | null) | Media;
+              logoSrc?: string | null;
+              logoWidth?: number | null;
+              logoHeight?: number | null;
+              logoClassName?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'resources-story';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            stats: {
+              value: number;
+              suffix?: string | null;
+              label: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'resources-trust';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            description?: string | null;
+            host: {
+              name: string;
+              role: string;
+              image?: (number | null) | Media;
+              imageSrc?: string | null;
+              imageAlt?: string | null;
+            };
+            benefits: {
+              icon: string;
+              title: string;
+              description: string;
+              id?: string | null;
+            }[];
+            calendar: {
+              heading?: string | null;
+              details?: string | null;
+              iframeTitle?: string | null;
+              src: string;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'book-discovery-call';
+          }
+        | {
+            title: string;
+            checkIcon?: (number | null) | Media;
+            checkIconSrc?: string | null;
+            links: {
+              label: string;
+              href: string;
+              children?:
+                | {
+                    label: string;
+                    href: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'site-map';
+          }
+        | {
+            heroTitle: string;
+            sections: {
+              title: string;
+              level?: ('2' | '3') | null;
+              paragraphs?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              items?:
+                | {
+                    parts?:
+                      | {
+                          text: string;
+                          strong?: boolean | null;
+                          id?: string | null;
+                        }[]
+                      | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            contactLabels?: {
+              email?: string | null;
+              phone?: string | null;
+              address?: string | null;
+            };
+            contact?: {
+              name?: string | null;
+              email?: string | null;
+              phone?: string | null;
+              phoneHref?: string | null;
+              address?: string | null;
+              addressHref?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'privacy-policy';
+          }
+        | {
+            heroTitle: string;
+            intro: string;
+            sections: {
+              title: string;
+              paragraphs?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              items?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              closingParagraphs?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[];
+            contactEmail: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'terms-of-service';
+          }
+        | {
+            buttonPlacement: 'above-contact' | 'below-contact';
+            heading: string;
+            descriptionLine1: string;
+            descriptionLine2: string;
+            homeCta: {
+              label: string;
+              href: string;
+            };
+            contactPhone: {
+              label: string;
+              href: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              iconAlt?: string | null;
+            };
+            contactEmail: {
+              label: string;
+              href: string;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
+              iconAlt?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'thank-you';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            locations?:
+              | {
+                  region: string;
+                  label: string;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'national-locations';
+          }
+      )[]
+    | null;
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+    titleSuffix?: string | null;
+    pagePrefix?: string | null;
+    categorySuffix?: string | null;
+    /**
+     * Optional SEO keywords override. Leave empty to use the default keywords.
+     */
+    keywords?:
+      | {
+          keyword: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Optional Open Graph / Twitter image override.
+     */
+    metaImage?: (number | null) | Media;
+    metaImageAlt?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation_select".
  */
 export interface NavigationSelect<T extends boolean = true> {
@@ -6950,6 +11634,4935 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         directionsHref?: T;
         latitude?: T;
         longitude?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies-page_select".
+ */
+export interface CaseStudiesPageSelect<T extends boolean = true> {
+  sections?:
+    | T
+    | {
+        'case-studies-archive'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              technologies?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              industries?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              ui?:
+                | T
+                | {
+                    searchPlaceholder?: T;
+                    allTechnologies?: T;
+                    allIndustries?: T;
+                    clearFilters?: T;
+                    viewCaseStudy?: T;
+                    empty?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'service-hero'?:
+          | T
+          | {
+              variant?: T;
+              mobileBadgeLayout?: T;
+              heroComponent?: T;
+              bodyLayout?: T;
+              tabletMediaVisibility?: T;
+              backgroundColor?: T;
+              containerVariant?: T;
+              wrapperClassName?: T;
+              eyebrow?: T;
+              eyebrows?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              title?: T;
+              titleAccent?: T;
+              titleAccentTag?: T;
+              titleAccentPosition?: T;
+              subtitle?: T;
+              lead?: T;
+              description?: T;
+              secondaryDescription?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              primaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    ariaLabel?: T;
+                    target?: T;
+                  };
+              highlightsHeading?: T;
+              highlights?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              pricingHeading?:
+                | T
+                | {
+                    prefix?: T;
+                    accent?: T;
+                    suffix?: T;
+                  };
+              packages?:
+                | T
+                | {
+                    hours?: T;
+                    rate?: T;
+                    previousRate?: T;
+                    cost?: T;
+                    previousCost?: T;
+                    purchaseHref?: T;
+                    id?: T;
+                  };
+              deliveryTitle?: T;
+              statistics?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              titleBeforeTeamwork?: T;
+              teamwork?: T;
+              titleAfterTeamwork?: T;
+              showcaseLayout?: T;
+              hideShowcaseOnMobile?: T;
+              video?: T;
+              videoSrc?: T;
+              videoPoster?: T;
+              videoPosterSrc?: T;
+              videoLogo?:
+                | T
+                | {
+                    logo?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                  };
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
+              imageWidth?: T;
+              imageHeight?: T;
+              imageBlend?: T;
+              imageAlignment?: T;
+              slides?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              topBadge?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                  };
+              bottomBadge?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                  };
+              bgShape?: T;
+              bgShapeSrc?: T;
+              showReviews?: T;
+              maxWidth?: T;
+              coBranding?:
+                | T
+                | {
+                    enabled?: T;
+                    leftLogo?:
+                      | T
+                      | {
+                          logo?: T;
+                          src?: T;
+                          alt?: T;
+                          width?: T;
+                          height?: T;
+                        };
+                    separator?:
+                      | T
+                      | {
+                          logo?: T;
+                          src?: T;
+                          alt?: T;
+                          width?: T;
+                          height?: T;
+                        };
+                    rightLogo?:
+                      | T
+                      | {
+                          logo?: T;
+                          src?: T;
+                          alt?: T;
+                          width?: T;
+                          height?: T;
+                        };
+                  };
+              scrollingImages?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              showcaseImages?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              badges?:
+                | T
+                | {
+                    logo?: T;
+                    src?: T;
+                    name?: T;
+                    alt?: T;
+                    href?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'brand-partners'?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              slug?: T;
+              ariaLabel?: T;
+              toolsStyle?: T;
+              density?: T;
+              mobileSpacing?: T;
+              showHeading?: T;
+              brands?:
+                | T
+                | {
+                    name?: T;
+                    row?: T;
+                    logo?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              techCategories?:
+                | T
+                | {
+                    category?: T;
+                    technologies?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'faq-accordion'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              idPrefix?: T;
+              sectionId?: T;
+              containerVariant?: T;
+              variant?: T;
+              iconVariant?: T;
+              animateOnReveal?: T;
+              lazyAccordion?: T;
+              faqs?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    answerParts?:
+                      | T
+                      | {
+                          text?: T;
+                          strong?: T;
+                          id?: T;
+                        };
+                    listPosition?: T;
+                    listItems?:
+                      | T
+                      | {
+                          label?: T;
+                          text?: T;
+                          id?: T;
+                        };
+                    secondaryAnswer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cta-banner'?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              descriptionSize?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              backgroundImage?: T;
+              backgroundImageSrc?: T;
+              imagePosition?: T;
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
+              bullets?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'testimonials-carousel'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              variant?: T;
+              hasTopPadding?: T;
+              sectionId?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    company?: T;
+                    quote?: T;
+                    videoId?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    logo?: T;
+                    logoSrc?: T;
+                    logoAlt?: T;
+                    logoWidth?: T;
+                    logoHeight?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'services-grid'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              variant?: T;
+              cardVariant?: T;
+              columns?: T;
+              headerLayout?: T;
+              sectionId?: T;
+              className?: T;
+              catalogTheme?: T;
+              sharedIconName?: T;
+              hideCta?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              ctaAriaLabel?: T;
+              themeSlug?: T;
+              iconKind?: T;
+              removeBottomPadding?: T;
+              sixCards?: T;
+              lastColFull?: T;
+              isRoundedNumber?: T;
+              bottomNote?: T;
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
+              preserveBreaks?: T;
+              banner?:
+                | T
+                | {
+                    badge?: T;
+                    title?: T;
+                    description?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                  };
+              services?:
+                | T
+                | {
+                    tag?: T;
+                    number?: T;
+                    badge?: T;
+                    title?: T;
+                    description?: T;
+                    pills?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    bullets?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    iconName?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'portfolio-showcase'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              variant?: T;
+              sectionId?: T;
+              removeTopPadding?: T;
+              removeBottomPadding?: T;
+              category?: T;
+              columns?: T;
+              headerLayout?: T;
+              cardVariant?: T;
+              hideCta?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              secondaryCtaLabel?: T;
+              secondaryCtaHref?: T;
+              platformMark?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    width?: T;
+                    height?: T;
+                  };
+              items?:
+                | T
+                | {
+                    name?: T;
+                    href?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    category?: T;
+                    description?: T;
+                    ctaLabel?: T;
+                    metrics?: T;
+                    tags?: T;
+                    platformMark?:
+                      | T
+                      | {
+                          image?: T;
+                          src?: T;
+                          width?: T;
+                          height?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'proof-stats'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              secondaryDescription?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              variant?: T;
+              columns?: T;
+              theme?: T;
+              eyebrowVariant?: T;
+              sectionId?: T;
+              themeSlug?: T;
+              counters?:
+                | T
+                | {
+                    value?: T;
+                    suffix?: T;
+                    label?: T;
+                    subLabel?: T;
+                    id?: T;
+                  };
+              boxes?:
+                | T
+                | {
+                    number?: T;
+                    title?: T;
+                    description?: T;
+                    badgeText?: T;
+                    iconName?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              note?: T;
+              partnerHeading?: T;
+              partnerDescription?: T;
+              partnerLogo?: T;
+              partnerLogoSrc?: T;
+              partnerLogoAlt?: T;
+              logoHref?: T;
+              partnerLink?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'process-timeline'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              note?: T;
+              variant?: T;
+              columns?: T;
+              eyebrowVariant?: T;
+              isBgTransparent?: T;
+              cardVariant?: T;
+              sectionId?: T;
+              headingId?: T;
+              className?: T;
+              removeTopPadding?: T;
+              removeBottomPadding?: T;
+              steps?:
+                | T
+                | {
+                    step?: T;
+                    title?: T;
+                    secondaryTitle?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    bullets?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'pricing-table'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              variant?: T;
+              plans?:
+                | T
+                | {
+                    label?: T;
+                    badge?: T;
+                    price?: T;
+                    period?: T;
+                    description?: T;
+                    bullets?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'text-box'?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              listItems?:
+                | T
+                | {
+                    item?: T;
+                    id?: T;
+                  };
+              variant?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'form-block'?:
+          | T
+          | {
+              form?: T;
+              enableIntro?: T;
+              introContent?: T;
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              containerWidth?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'contact-hero'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              quickLinks?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'contact-form'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              form?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'contact-offices'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              directionsLabel?: T;
+              offices?:
+                | T
+                | {
+                    city?: T;
+                    address?: T;
+                    phone?: T;
+                    phoneHref?: T;
+                    directionsHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'contact-details'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              sales?:
+                | T
+                | {
+                    label?: T;
+                    email?: T;
+                    phone?: T;
+                    phoneHref?: T;
+                  };
+              hr?:
+                | T
+                | {
+                    label?: T;
+                    email?: T;
+                    phone?: T;
+                    phoneHref?: T;
+                    actionLabel?: T;
+                    actionHref?: T;
+                  };
+              discoveryCall?:
+                | T
+                | {
+                    label?: T;
+                    actionLabel?: T;
+                    actionHref?: T;
+                    description?: T;
+                  };
+              social?:
+                | T
+                | {
+                    label?: T;
+                    profiles?:
+                      | T
+                      | {
+                          name?: T;
+                          label?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'request-quote-hero'?:
+          | T
+          | {
+              heroTitle?: T;
+              heroDescription?: T;
+              formTitle?: T;
+              form?: T;
+              counters?:
+                | T
+                | {
+                    label?: T;
+                    count?: T;
+                    unit?: T;
+                    id?: T;
+                  };
+              badges?:
+                | T
+                | {
+                    href?: T;
+                    ariaLabel?: T;
+                    logo?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              testimonials?:
+                | T
+                | {
+                    name?: T;
+                    quote?: T;
+                    avatar?: T;
+                    avatarSrc?: T;
+                    id?: T;
+                  };
+              budgetOptions?:
+                | T
+                | {
+                    option?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'career-apply'?:
+          | T
+          | {
+              heading?: T;
+              phoneLabel?: T;
+              phoneNumber?: T;
+              phoneHref?: T;
+              emailLabel?: T;
+              emailAddress?: T;
+              emailHref?: T;
+              note?: T;
+              form?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'about-timeline'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              milestones?:
+                | T
+                | {
+                    year?: T;
+                    description?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'about-founders'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              founders?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    bio?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    alt?: T;
+                    linkedin?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'life-gallery'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              images?:
+                | T
+                | {
+                    caption?: T;
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'our-work-projects'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              filters?:
+                | T
+                | {
+                    filterId?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              projects?:
+                | T
+                | {
+                    projectId?: T;
+                    platform?: T;
+                    name?: T;
+                    category?: T;
+                    href?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    platformMark?:
+                      | T
+                      | {
+                          image?: T;
+                          src?: T;
+                          width?: T;
+                          height?: T;
+                        };
+                    appLinks?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                          icon?: T;
+                          iconSrc?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'hours-comparison'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              badge?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    points?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    note?: T;
+                    cta?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cro-barriers'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'evaluation-framework'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              theme?: T;
+              sectionId?: T;
+              className?: T;
+              items?:
+                | T
+                | {
+                    number?: T;
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'white-label-delivery'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              columns?:
+                | T
+                | {
+                    label?: T;
+                    isWinner?: T;
+                    kicker?: T;
+                    pill?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    feature?: T;
+                    inHouse?: T;
+                    freelancer?: T;
+                    partner?: T;
+                    id?: T;
+                  };
+              primaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'b2b-architecture'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              approaches?:
+                | T
+                | {
+                    badge?: T;
+                    title?: T;
+                    description?: T;
+                    points?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    isHighlighted?: T;
+                    id?: T;
+                  };
+              proofs?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'resources-hub'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              points?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              categories?:
+                | T
+                | {
+                    title?: T;
+                    links?:
+                      | T
+                      | {
+                          title?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'theme-features-banner'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'ai-empowered-delivery'?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              callout?: T;
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              address?:
+                | T
+                | {
+                    title?: T;
+                    address?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                        };
+                  };
+              tools?:
+                | T
+                | {
+                    name?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'home-shopify-plus-agency'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              intro?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              video?: T;
+              videoSrc?: T;
+              poster?: T;
+              posterSrc?: T;
+              counters?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    note?: T;
+                    tone?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'home-commerce-solutions'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              solutions?:
+                | T
+                | {
+                    title?: T;
+                    summary?: T;
+                    body?: T;
+                    href?: T;
+                    cta?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'home-selected-work'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              projects?:
+                | T
+                | {
+                    name?: T;
+                    technology?: T;
+                    href?: T;
+                    mediaType?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    video?: T;
+                    videoSrc?: T;
+                    videoPoster?: T;
+                    videoPosterSrc?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'home-insights'?:
+          | T
+          | {
+              title?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              insights?:
+                | T
+                | {
+                    title?: T;
+                    href?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    width?: T;
+                    height?: T;
+                    date?: T;
+                    displayDate?: T;
+                    category?: T;
+                    categoryHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'credential-tabs'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    tabId?: T;
+                    label?: T;
+                    eyebrow?: T;
+                    title?: T;
+                    description?: T;
+                    details?:
+                      | T
+                      | {
+                          label?: T;
+                          value?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'partner-directory-proof'?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              href?: T;
+              items?:
+                | T
+                | {
+                    kind?: T;
+                    label?: T;
+                    value?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cro-assessment'?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              points?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'support-scenarios'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    scenarioId?: T;
+                    title?: T;
+                    subtitle?: T;
+                    kicker?: T;
+                    heading?: T;
+                    description?: T;
+                    features?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    meta?: T;
+                    primaryCtaLabel?: T;
+                    primaryCtaHref?: T;
+                    secondaryCtaLabel?: T;
+                    secondaryCtaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'about-story'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              caption?: T;
+              videoId?: T;
+              videoTitle?: T;
+              poster?: T;
+              posterSrc?: T;
+              posterAlt?: T;
+              overlay?: T;
+              overlaySrc?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'about-values'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              values?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    iconName?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'life-culture-hiring'?:
+          | T
+          | {
+              variant?: T;
+              title?: T;
+              description?: T;
+              cta?: T;
+              href?: T;
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
+              values?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'career-opportunities'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              locations?:
+                | T
+                | {
+                    slug?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              jobs?:
+                | T
+                | {
+                    slug?: T;
+                    title?: T;
+                    applicationTitle?: T;
+                    experience?: T;
+                    jobType?: T;
+                    postedOn?: T;
+                    postedDate?: T;
+                    positions?: T;
+                    locations?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    summary?: T;
+                    jobDescriptionPdf?: T;
+                    jobDescription?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'hours-tasks'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'mobile-app-comparison'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              tableHeaders?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    title?: T;
+                    subtitle?: T;
+                    appBuilder?: T;
+                    custom?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'seo-safe-migration'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              tags?:
+                | T
+                | {
+                    tag?: T;
+                    id?: T;
+                  };
+              urlMappings?:
+                | T
+                | {
+                    source?: T;
+                    statusCode?: T;
+                    target?: T;
+                    id?: T;
+                  };
+              checks?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'theme-customization-approach'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              approaches?:
+                | T
+                | {
+                    badge?: T;
+                    title?: T;
+                    description?: T;
+                    logo?: T;
+                    logoSrc?: T;
+                    logoAlt?: T;
+                    isHighlighted?: T;
+                    points?:
+                      | T
+                      | {
+                          text?: T;
+                          label?: T;
+                          value?: T;
+                          ratingImage?: T;
+                          ratingImageSrc?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'migration-process'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              titleAlign?: T;
+              variant?: T;
+              steps?:
+                | T
+                | {
+                    stepNumber?: T;
+                    title?: T;
+                    description?: T;
+                    subBoxes?:
+                      | T
+                      | {
+                          title?: T;
+                          description?: T;
+                          items?:
+                            | T
+                            | {
+                                text?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    categories?:
+                      | T
+                      | {
+                          title?: T;
+                          items?:
+                            | T
+                            | {
+                                text?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'industry-custom-dev'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'shopify-app-benefits'?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'shopify-mobile-app-dtc'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    tag?: T;
+                    title?: T;
+                    description?: T;
+                    showBadges?: T;
+                    badges?:
+                      | T
+                      | {
+                          logo?: T;
+                          src?: T;
+                          alt?: T;
+                          href?: T;
+                          width?: T;
+                          height?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'shopify-mobile-app-experience'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              columns?: T;
+              sectionId?: T;
+              moments?:
+                | T
+                | {
+                    step?: T;
+                    title?: T;
+                    description?: T;
+                    points?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'mobile-app-work'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              ctaAriaLabel?: T;
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    ariaLabel?: T;
+                  };
+              androidIcon?: T;
+              androidIconSrc?: T;
+              iosIcon?: T;
+              iosIconSrc?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    category?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    href?: T;
+                    appStoreUrl?: T;
+                    playStoreUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'architecture-patterns'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    label?: T;
+                    title?: T;
+                    description?: T;
+                    stack?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'tech-keywords'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              introText?: T;
+              highlightedText?: T;
+              bodyText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'shopify-apps-directory'?:
+          | T
+          | {
+              title?: T;
+              apps?:
+                | T
+                | {
+                    title?: T;
+                    additionalInfo?: T;
+                    description?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    alt?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'risks-shopify-topics'?:
+          | T
+          | {
+              items?:
+                | T
+                | {
+                    topicId?: T;
+                    label?: T;
+                    heading?: T;
+                    introParagraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    paragraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    bullets?:
+                      | T
+                      | {
+                          label?: T;
+                          text?: T;
+                          id?: T;
+                        };
+                    closingParagraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'design-reasons'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'white-label-services'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              idPrefix?: T;
+              showCta?: T;
+              ctaLabel?: T;
+              services?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    href?: T;
+                    linkLabel?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'white-label-stats'?:
+          | T
+          | {
+              stats?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'white-label-why'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              reasons?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'b2b-smart-b2b'?:
+          | T
+          | {
+              sectionId?: T;
+              eyebrow?: T;
+              heading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              features?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    ariaLabel?: T;
+                    id?: T;
+                  };
+              meta?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
+              imageWidth?: T;
+              imageHeight?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'verified-knowledge'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'certified-agency-support'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'certified-services'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    eyebrow?: T;
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cro-revenue-impact'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              beforeBadge?: T;
+              beforeMetrics?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              beforeTotalLabel?: T;
+              beforeTotalValue?: T;
+              afterBadge?: T;
+              afterMetrics?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              afterTotalLabel?: T;
+              afterTotalValue?: T;
+              footerText?: T;
+              footerHighlight?: T;
+              footerSuffix?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'cro-services'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cro-process'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              steps?:
+                | T
+                | {
+                    number?: T;
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cro-why'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              points?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              tagline?: T;
+              removeTopPadding?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'cro-engagement'?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    alt?: T;
+                    features?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'team-behind-it'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              hideCtas?: T;
+              primaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    variant?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'how-agencies-use'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    tag?: T;
+                    heading?: T;
+                    description?: T;
+                    pill?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'about-team'?:
+          | T
+          | {
+              keyManagers?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              departmentLeaders?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'our-work-case-studies'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              viewCaseStudyLabel?: T;
+              items?:
+                | T
+                | {
+                    slug?: T;
+                    category?: T;
+                    industry?: T;
+                    title?: T;
+                    excerpt?: T;
+                    chips?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'resources-blog'?:
+          | T
+          | {
+              title?: T;
+              articles?:
+                | T
+                | {
+                    title?: T;
+                    href?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    width?: T;
+                    height?: T;
+                    date?: T;
+                    displayDate?: T;
+                    category?: T;
+                    categoryHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'resources-story'?:
+          | T
+          | {
+              title?: T;
+              subtitle?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              videoId?: T;
+              videoTitle?: T;
+              poster?: T;
+              posterSrc?: T;
+              videoPosterAlt?: T;
+              overlay?: T;
+              overlaySrc?: T;
+              starIcon?: T;
+              starIconSrc?: T;
+              reviews?:
+                | T
+                | {
+                    name?: T;
+                    href?: T;
+                    reviews?: T;
+                    rating?: T;
+                    logo?: T;
+                    logoSrc?: T;
+                    logoWidth?: T;
+                    logoHeight?: T;
+                    logoClassName?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'resources-trust'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              stats?:
+                | T
+                | {
+                    value?: T;
+                    suffix?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'book-discovery-call'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              host?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                  };
+              benefits?:
+                | T
+                | {
+                    icon?: T;
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              calendar?:
+                | T
+                | {
+                    heading?: T;
+                    details?: T;
+                    iframeTitle?: T;
+                    src?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'site-map'?:
+          | T
+          | {
+              title?: T;
+              checkIcon?: T;
+              checkIconSrc?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    children?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'privacy-policy'?:
+          | T
+          | {
+              heroTitle?: T;
+              sections?:
+                | T
+                | {
+                    title?: T;
+                    level?: T;
+                    paragraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    items?:
+                      | T
+                      | {
+                          parts?:
+                            | T
+                            | {
+                                text?: T;
+                                strong?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              contactLabels?:
+                | T
+                | {
+                    email?: T;
+                    phone?: T;
+                    address?: T;
+                  };
+              contact?:
+                | T
+                | {
+                    name?: T;
+                    email?: T;
+                    phone?: T;
+                    phoneHref?: T;
+                    address?: T;
+                    addressHref?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'terms-of-service'?:
+          | T
+          | {
+              heroTitle?: T;
+              intro?: T;
+              sections?:
+                | T
+                | {
+                    title?: T;
+                    paragraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    items?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    closingParagraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              contactEmail?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'thank-you'?:
+          | T
+          | {
+              buttonPlacement?: T;
+              heading?: T;
+              descriptionLine1?: T;
+              descriptionLine2?: T;
+              homeCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              contactPhone?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                  };
+              contactEmail?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'national-locations'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              locations?:
+                | T
+                | {
+                    region?: T;
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        keywords?:
+          | T
+          | {
+              keyword?: T;
+              id?: T;
+            };
+        metaImage?: T;
+        metaImageAlt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blogs-page_select".
+ */
+export interface BlogsPageSelect<T extends boolean = true> {
+  sections?:
+    | T
+    | {
+        'blogs-archive'?:
+          | T
+          | {
+              heroTitle?: T;
+              allCategoryLabel?: T;
+              categoriesLabel?: T;
+              categories?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              search?:
+                | T
+                | {
+                    label?: T;
+                    placeholder?: T;
+                    submitLabel?: T;
+                    noResults?: T;
+                  };
+              paginationLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'service-hero'?:
+          | T
+          | {
+              variant?: T;
+              mobileBadgeLayout?: T;
+              heroComponent?: T;
+              bodyLayout?: T;
+              tabletMediaVisibility?: T;
+              backgroundColor?: T;
+              containerVariant?: T;
+              wrapperClassName?: T;
+              eyebrow?: T;
+              eyebrows?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              title?: T;
+              titleAccent?: T;
+              titleAccentTag?: T;
+              titleAccentPosition?: T;
+              subtitle?: T;
+              lead?: T;
+              description?: T;
+              secondaryDescription?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              primaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    ariaLabel?: T;
+                    target?: T;
+                  };
+              highlightsHeading?: T;
+              highlights?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              pricingHeading?:
+                | T
+                | {
+                    prefix?: T;
+                    accent?: T;
+                    suffix?: T;
+                  };
+              packages?:
+                | T
+                | {
+                    hours?: T;
+                    rate?: T;
+                    previousRate?: T;
+                    cost?: T;
+                    previousCost?: T;
+                    purchaseHref?: T;
+                    id?: T;
+                  };
+              deliveryTitle?: T;
+              statistics?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              titleBeforeTeamwork?: T;
+              teamwork?: T;
+              titleAfterTeamwork?: T;
+              showcaseLayout?: T;
+              hideShowcaseOnMobile?: T;
+              video?: T;
+              videoSrc?: T;
+              videoPoster?: T;
+              videoPosterSrc?: T;
+              videoLogo?:
+                | T
+                | {
+                    logo?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                  };
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
+              imageWidth?: T;
+              imageHeight?: T;
+              imageBlend?: T;
+              imageAlignment?: T;
+              slides?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              topBadge?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                  };
+              bottomBadge?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                  };
+              bgShape?: T;
+              bgShapeSrc?: T;
+              showReviews?: T;
+              maxWidth?: T;
+              coBranding?:
+                | T
+                | {
+                    enabled?: T;
+                    leftLogo?:
+                      | T
+                      | {
+                          logo?: T;
+                          src?: T;
+                          alt?: T;
+                          width?: T;
+                          height?: T;
+                        };
+                    separator?:
+                      | T
+                      | {
+                          logo?: T;
+                          src?: T;
+                          alt?: T;
+                          width?: T;
+                          height?: T;
+                        };
+                    rightLogo?:
+                      | T
+                      | {
+                          logo?: T;
+                          src?: T;
+                          alt?: T;
+                          width?: T;
+                          height?: T;
+                        };
+                  };
+              scrollingImages?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              showcaseImages?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              badges?:
+                | T
+                | {
+                    logo?: T;
+                    src?: T;
+                    name?: T;
+                    alt?: T;
+                    href?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'brand-partners'?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              slug?: T;
+              ariaLabel?: T;
+              toolsStyle?: T;
+              density?: T;
+              mobileSpacing?: T;
+              showHeading?: T;
+              brands?:
+                | T
+                | {
+                    name?: T;
+                    row?: T;
+                    logo?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              techCategories?:
+                | T
+                | {
+                    category?: T;
+                    technologies?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'faq-accordion'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              idPrefix?: T;
+              sectionId?: T;
+              containerVariant?: T;
+              variant?: T;
+              iconVariant?: T;
+              animateOnReveal?: T;
+              lazyAccordion?: T;
+              faqs?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    answerParts?:
+                      | T
+                      | {
+                          text?: T;
+                          strong?: T;
+                          id?: T;
+                        };
+                    listPosition?: T;
+                    listItems?:
+                      | T
+                      | {
+                          label?: T;
+                          text?: T;
+                          id?: T;
+                        };
+                    secondaryAnswer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cta-banner'?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              descriptionSize?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              backgroundImage?: T;
+              backgroundImageSrc?: T;
+              imagePosition?: T;
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
+              bullets?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'testimonials-carousel'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              variant?: T;
+              hasTopPadding?: T;
+              sectionId?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    company?: T;
+                    quote?: T;
+                    videoId?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    logo?: T;
+                    logoSrc?: T;
+                    logoAlt?: T;
+                    logoWidth?: T;
+                    logoHeight?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'services-grid'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              variant?: T;
+              cardVariant?: T;
+              columns?: T;
+              headerLayout?: T;
+              sectionId?: T;
+              className?: T;
+              catalogTheme?: T;
+              sharedIconName?: T;
+              hideCta?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              ctaAriaLabel?: T;
+              themeSlug?: T;
+              iconKind?: T;
+              removeBottomPadding?: T;
+              sixCards?: T;
+              lastColFull?: T;
+              isRoundedNumber?: T;
+              bottomNote?: T;
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
+              preserveBreaks?: T;
+              banner?:
+                | T
+                | {
+                    badge?: T;
+                    title?: T;
+                    description?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                  };
+              services?:
+                | T
+                | {
+                    tag?: T;
+                    number?: T;
+                    badge?: T;
+                    title?: T;
+                    description?: T;
+                    pills?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    bullets?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    iconName?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'portfolio-showcase'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              variant?: T;
+              sectionId?: T;
+              removeTopPadding?: T;
+              removeBottomPadding?: T;
+              category?: T;
+              columns?: T;
+              headerLayout?: T;
+              cardVariant?: T;
+              hideCta?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              secondaryCtaLabel?: T;
+              secondaryCtaHref?: T;
+              platformMark?:
+                | T
+                | {
+                    image?: T;
+                    src?: T;
+                    width?: T;
+                    height?: T;
+                  };
+              items?:
+                | T
+                | {
+                    name?: T;
+                    href?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    category?: T;
+                    description?: T;
+                    ctaLabel?: T;
+                    metrics?: T;
+                    tags?: T;
+                    platformMark?:
+                      | T
+                      | {
+                          image?: T;
+                          src?: T;
+                          width?: T;
+                          height?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'proof-stats'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              secondaryDescription?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              variant?: T;
+              columns?: T;
+              theme?: T;
+              eyebrowVariant?: T;
+              sectionId?: T;
+              themeSlug?: T;
+              counters?:
+                | T
+                | {
+                    value?: T;
+                    suffix?: T;
+                    label?: T;
+                    subLabel?: T;
+                    id?: T;
+                  };
+              boxes?:
+                | T
+                | {
+                    number?: T;
+                    title?: T;
+                    description?: T;
+                    badgeText?: T;
+                    iconName?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              note?: T;
+              partnerHeading?: T;
+              partnerDescription?: T;
+              partnerLogo?: T;
+              partnerLogoSrc?: T;
+              partnerLogoAlt?: T;
+              logoHref?: T;
+              partnerLink?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'process-timeline'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              note?: T;
+              variant?: T;
+              columns?: T;
+              eyebrowVariant?: T;
+              isBgTransparent?: T;
+              cardVariant?: T;
+              sectionId?: T;
+              headingId?: T;
+              className?: T;
+              removeTopPadding?: T;
+              removeBottomPadding?: T;
+              steps?:
+                | T
+                | {
+                    step?: T;
+                    title?: T;
+                    secondaryTitle?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    bullets?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'pricing-table'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              variant?: T;
+              plans?:
+                | T
+                | {
+                    label?: T;
+                    badge?: T;
+                    price?: T;
+                    period?: T;
+                    description?: T;
+                    bullets?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'text-box'?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              listItems?:
+                | T
+                | {
+                    item?: T;
+                    id?: T;
+                  };
+              variant?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'form-block'?:
+          | T
+          | {
+              form?: T;
+              enableIntro?: T;
+              introContent?: T;
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              containerWidth?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'contact-hero'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              quickLinks?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'contact-form'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              form?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'contact-offices'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              directionsLabel?: T;
+              offices?:
+                | T
+                | {
+                    city?: T;
+                    address?: T;
+                    phone?: T;
+                    phoneHref?: T;
+                    directionsHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'contact-details'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              sales?:
+                | T
+                | {
+                    label?: T;
+                    email?: T;
+                    phone?: T;
+                    phoneHref?: T;
+                  };
+              hr?:
+                | T
+                | {
+                    label?: T;
+                    email?: T;
+                    phone?: T;
+                    phoneHref?: T;
+                    actionLabel?: T;
+                    actionHref?: T;
+                  };
+              discoveryCall?:
+                | T
+                | {
+                    label?: T;
+                    actionLabel?: T;
+                    actionHref?: T;
+                    description?: T;
+                  };
+              social?:
+                | T
+                | {
+                    label?: T;
+                    profiles?:
+                      | T
+                      | {
+                          name?: T;
+                          label?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'request-quote-hero'?:
+          | T
+          | {
+              heroTitle?: T;
+              heroDescription?: T;
+              formTitle?: T;
+              form?: T;
+              counters?:
+                | T
+                | {
+                    label?: T;
+                    count?: T;
+                    unit?: T;
+                    id?: T;
+                  };
+              badges?:
+                | T
+                | {
+                    href?: T;
+                    ariaLabel?: T;
+                    logo?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              testimonials?:
+                | T
+                | {
+                    name?: T;
+                    quote?: T;
+                    avatar?: T;
+                    avatarSrc?: T;
+                    id?: T;
+                  };
+              budgetOptions?:
+                | T
+                | {
+                    option?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'career-apply'?:
+          | T
+          | {
+              heading?: T;
+              phoneLabel?: T;
+              phoneNumber?: T;
+              phoneHref?: T;
+              emailLabel?: T;
+              emailAddress?: T;
+              emailHref?: T;
+              note?: T;
+              form?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'about-timeline'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              milestones?:
+                | T
+                | {
+                    year?: T;
+                    description?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'about-founders'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              founders?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    bio?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    alt?: T;
+                    linkedin?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'life-gallery'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              images?:
+                | T
+                | {
+                    caption?: T;
+                    image?: T;
+                    src?: T;
+                    alt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'our-work-projects'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              filters?:
+                | T
+                | {
+                    filterId?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              projects?:
+                | T
+                | {
+                    projectId?: T;
+                    platform?: T;
+                    name?: T;
+                    category?: T;
+                    href?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    platformMark?:
+                      | T
+                      | {
+                          image?: T;
+                          src?: T;
+                          width?: T;
+                          height?: T;
+                        };
+                    appLinks?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                          icon?: T;
+                          iconSrc?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'hours-comparison'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              badge?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    points?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    note?: T;
+                    cta?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cro-barriers'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'evaluation-framework'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              theme?: T;
+              sectionId?: T;
+              className?: T;
+              items?:
+                | T
+                | {
+                    number?: T;
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'white-label-delivery'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              columns?:
+                | T
+                | {
+                    label?: T;
+                    isWinner?: T;
+                    kicker?: T;
+                    pill?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    feature?: T;
+                    inHouse?: T;
+                    freelancer?: T;
+                    partner?: T;
+                    id?: T;
+                  };
+              primaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'b2b-architecture'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              approaches?:
+                | T
+                | {
+                    badge?: T;
+                    title?: T;
+                    description?: T;
+                    points?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    isHighlighted?: T;
+                    id?: T;
+                  };
+              proofs?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'resources-hub'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              points?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              categories?:
+                | T
+                | {
+                    title?: T;
+                    links?:
+                      | T
+                      | {
+                          title?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'theme-features-banner'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'ai-empowered-delivery'?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              callout?: T;
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              address?:
+                | T
+                | {
+                    title?: T;
+                    address?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                        };
+                  };
+              tools?:
+                | T
+                | {
+                    name?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'home-shopify-plus-agency'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              intro?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              video?: T;
+              videoSrc?: T;
+              poster?: T;
+              posterSrc?: T;
+              counters?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    note?: T;
+                    tone?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'home-commerce-solutions'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              solutions?:
+                | T
+                | {
+                    title?: T;
+                    summary?: T;
+                    body?: T;
+                    href?: T;
+                    cta?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'home-selected-work'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              projects?:
+                | T
+                | {
+                    name?: T;
+                    technology?: T;
+                    href?: T;
+                    mediaType?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    video?: T;
+                    videoSrc?: T;
+                    videoPoster?: T;
+                    videoPosterSrc?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'home-insights'?:
+          | T
+          | {
+              title?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              insights?:
+                | T
+                | {
+                    title?: T;
+                    href?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    width?: T;
+                    height?: T;
+                    date?: T;
+                    displayDate?: T;
+                    category?: T;
+                    categoryHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'credential-tabs'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    tabId?: T;
+                    label?: T;
+                    eyebrow?: T;
+                    title?: T;
+                    description?: T;
+                    details?:
+                      | T
+                      | {
+                          label?: T;
+                          value?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'partner-directory-proof'?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              href?: T;
+              items?:
+                | T
+                | {
+                    kind?: T;
+                    label?: T;
+                    value?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cro-assessment'?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              points?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'support-scenarios'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    scenarioId?: T;
+                    title?: T;
+                    subtitle?: T;
+                    kicker?: T;
+                    heading?: T;
+                    description?: T;
+                    features?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    meta?: T;
+                    primaryCtaLabel?: T;
+                    primaryCtaHref?: T;
+                    secondaryCtaLabel?: T;
+                    secondaryCtaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'about-story'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              caption?: T;
+              videoId?: T;
+              videoTitle?: T;
+              poster?: T;
+              posterSrc?: T;
+              posterAlt?: T;
+              overlay?: T;
+              overlaySrc?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'about-values'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              values?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    iconName?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'life-culture-hiring'?:
+          | T
+          | {
+              variant?: T;
+              title?: T;
+              description?: T;
+              cta?: T;
+              href?: T;
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
+              values?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'career-opportunities'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              locations?:
+                | T
+                | {
+                    slug?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              jobs?:
+                | T
+                | {
+                    slug?: T;
+                    title?: T;
+                    applicationTitle?: T;
+                    experience?: T;
+                    jobType?: T;
+                    postedOn?: T;
+                    postedDate?: T;
+                    positions?: T;
+                    locations?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    summary?: T;
+                    jobDescriptionPdf?: T;
+                    jobDescription?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'hours-tasks'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'mobile-app-comparison'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              tableHeaders?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    title?: T;
+                    subtitle?: T;
+                    appBuilder?: T;
+                    custom?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'seo-safe-migration'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              tags?:
+                | T
+                | {
+                    tag?: T;
+                    id?: T;
+                  };
+              urlMappings?:
+                | T
+                | {
+                    source?: T;
+                    statusCode?: T;
+                    target?: T;
+                    id?: T;
+                  };
+              checks?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'theme-customization-approach'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              approaches?:
+                | T
+                | {
+                    badge?: T;
+                    title?: T;
+                    description?: T;
+                    logo?: T;
+                    logoSrc?: T;
+                    logoAlt?: T;
+                    isHighlighted?: T;
+                    points?:
+                      | T
+                      | {
+                          text?: T;
+                          label?: T;
+                          value?: T;
+                          ratingImage?: T;
+                          ratingImageSrc?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'migration-process'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              titleAlign?: T;
+              variant?: T;
+              steps?:
+                | T
+                | {
+                    stepNumber?: T;
+                    title?: T;
+                    description?: T;
+                    subBoxes?:
+                      | T
+                      | {
+                          title?: T;
+                          description?: T;
+                          items?:
+                            | T
+                            | {
+                                text?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    categories?:
+                      | T
+                      | {
+                          title?: T;
+                          items?:
+                            | T
+                            | {
+                                text?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'industry-custom-dev'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'shopify-app-benefits'?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'shopify-mobile-app-dtc'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    tag?: T;
+                    title?: T;
+                    description?: T;
+                    showBadges?: T;
+                    badges?:
+                      | T
+                      | {
+                          logo?: T;
+                          src?: T;
+                          alt?: T;
+                          href?: T;
+                          width?: T;
+                          height?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'shopify-mobile-app-experience'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              columns?: T;
+              sectionId?: T;
+              moments?:
+                | T
+                | {
+                    step?: T;
+                    title?: T;
+                    description?: T;
+                    points?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'mobile-app-work'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              ctaAriaLabel?: T;
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    ariaLabel?: T;
+                  };
+              androidIcon?: T;
+              androidIconSrc?: T;
+              iosIcon?: T;
+              iosIconSrc?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    category?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    href?: T;
+                    appStoreUrl?: T;
+                    playStoreUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'architecture-patterns'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    label?: T;
+                    title?: T;
+                    description?: T;
+                    stack?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'tech-keywords'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              introText?: T;
+              highlightedText?: T;
+              bodyText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'shopify-apps-directory'?:
+          | T
+          | {
+              title?: T;
+              apps?:
+                | T
+                | {
+                    title?: T;
+                    additionalInfo?: T;
+                    description?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    alt?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'risks-shopify-topics'?:
+          | T
+          | {
+              items?:
+                | T
+                | {
+                    topicId?: T;
+                    label?: T;
+                    heading?: T;
+                    introParagraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    paragraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    bullets?:
+                      | T
+                      | {
+                          label?: T;
+                          text?: T;
+                          id?: T;
+                        };
+                    closingParagraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'design-reasons'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'white-label-services'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              idPrefix?: T;
+              showCta?: T;
+              ctaLabel?: T;
+              services?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    href?: T;
+                    linkLabel?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'white-label-stats'?:
+          | T
+          | {
+              stats?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'white-label-why'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              reasons?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'b2b-smart-b2b'?:
+          | T
+          | {
+              sectionId?: T;
+              eyebrow?: T;
+              heading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              features?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    ariaLabel?: T;
+                    id?: T;
+                  };
+              meta?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              image?: T;
+              imageSrc?: T;
+              imageAlt?: T;
+              imageWidth?: T;
+              imageHeight?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'verified-knowledge'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'certified-agency-support'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'certified-services'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    eyebrow?: T;
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cro-revenue-impact'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              beforeBadge?: T;
+              beforeMetrics?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              beforeTotalLabel?: T;
+              beforeTotalValue?: T;
+              afterBadge?: T;
+              afterMetrics?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              afterTotalLabel?: T;
+              afterTotalValue?: T;
+              footerText?: T;
+              footerHighlight?: T;
+              footerSuffix?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'cro-services'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cro-process'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              steps?:
+                | T
+                | {
+                    number?: T;
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'cro-why'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              points?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              tagline?: T;
+              removeTopPadding?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'cro-engagement'?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    alt?: T;
+                    features?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'team-behind-it'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              hideCtas?: T;
+              primaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    variant?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'how-agencies-use'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              cards?:
+                | T
+                | {
+                    tag?: T;
+                    heading?: T;
+                    description?: T;
+                    pill?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'about-team'?:
+          | T
+          | {
+              keyManagers?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              departmentLeaders?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'our-work-case-studies'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              viewCaseStudyLabel?: T;
+              items?:
+                | T
+                | {
+                    slug?: T;
+                    category?: T;
+                    industry?: T;
+                    title?: T;
+                    excerpt?: T;
+                    chips?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'resources-blog'?:
+          | T
+          | {
+              title?: T;
+              articles?:
+                | T
+                | {
+                    title?: T;
+                    href?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    width?: T;
+                    height?: T;
+                    date?: T;
+                    displayDate?: T;
+                    category?: T;
+                    categoryHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'resources-story'?:
+          | T
+          | {
+              title?: T;
+              subtitle?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              videoId?: T;
+              videoTitle?: T;
+              poster?: T;
+              posterSrc?: T;
+              videoPosterAlt?: T;
+              overlay?: T;
+              overlaySrc?: T;
+              starIcon?: T;
+              starIconSrc?: T;
+              reviews?:
+                | T
+                | {
+                    name?: T;
+                    href?: T;
+                    reviews?: T;
+                    rating?: T;
+                    logo?: T;
+                    logoSrc?: T;
+                    logoWidth?: T;
+                    logoHeight?: T;
+                    logoClassName?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'resources-trust'?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              stats?:
+                | T
+                | {
+                    value?: T;
+                    suffix?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'book-discovery-call'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              host?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                  };
+              benefits?:
+                | T
+                | {
+                    icon?: T;
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              calendar?:
+                | T
+                | {
+                    heading?: T;
+                    details?: T;
+                    iframeTitle?: T;
+                    src?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'site-map'?:
+          | T
+          | {
+              title?: T;
+              checkIcon?: T;
+              checkIconSrc?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    children?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'privacy-policy'?:
+          | T
+          | {
+              heroTitle?: T;
+              sections?:
+                | T
+                | {
+                    title?: T;
+                    level?: T;
+                    paragraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    items?:
+                      | T
+                      | {
+                          parts?:
+                            | T
+                            | {
+                                text?: T;
+                                strong?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              contactLabels?:
+                | T
+                | {
+                    email?: T;
+                    phone?: T;
+                    address?: T;
+                  };
+              contact?:
+                | T
+                | {
+                    name?: T;
+                    email?: T;
+                    phone?: T;
+                    phoneHref?: T;
+                    address?: T;
+                    addressHref?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'terms-of-service'?:
+          | T
+          | {
+              heroTitle?: T;
+              intro?: T;
+              sections?:
+                | T
+                | {
+                    title?: T;
+                    paragraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    items?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    closingParagraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              contactEmail?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'thank-you'?:
+          | T
+          | {
+              buttonPlacement?: T;
+              heading?: T;
+              descriptionLine1?: T;
+              descriptionLine2?: T;
+              homeCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              contactPhone?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                  };
+              contactEmail?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    icon?: T;
+                    iconSrc?: T;
+                    iconAlt?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'national-locations'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              locations?:
+                | T
+                | {
+                    region?: T;
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        titleSuffix?: T;
+        pagePrefix?: T;
+        categorySuffix?: T;
+        keywords?:
+          | T
+          | {
+              keyword?: T;
+              id?: T;
+            };
+        metaImage?: T;
+        metaImageAlt?: T;
       };
   updatedAt?: T;
   createdAt?: T;

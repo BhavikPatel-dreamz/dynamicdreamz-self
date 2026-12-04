@@ -1,51 +1,60 @@
-import { OurWorkHeroSection } from "@/components/sections/our-work/our-work-hero-section";
-import { CaseStudiesListing } from "@/components/case-studies/CaseStudyHubFilterGrid";
+import type { Metadata } from "next";
+
+import { BlockRenderer } from "@/components/RenderBlocks";
+import { caseStudiesContent } from "@/content/case-studies";
+import { createPageMetadata } from "@/data/seo";
 import {
-  caseStudiesBrandLogos,
-  caseStudiesBrandSection,
-  caseStudiesContent,
-} from "@/content/case-studies";
-import { pageMetadata } from "@/data/seo";
-import {
+  adaptPayloadCaseStudiesPage,
   adaptPayloadCaseStudiesToItems,
+  getPayloadAdaptedTestimonials,
   getPayloadCaseStudies,
+  getPayloadCaseStudiesPage,
 } from "@/lib/payload";
 import { createCaseStudiesPageSchema, serializeJsonLd } from "@/lib/schema";
-import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 
-export const metadata = pageMetadata.caseStudies;
 export const revalidate = 3600;
 
+export async function generateMetadata(): Promise<Metadata> {
+  const cmsPage = await getPayloadCaseStudiesPage();
+  const pageData = adaptPayloadCaseStudiesPage(cmsPage);
+  return createPageMetadata(pageData.seoConfig);
+}
+
 export default async function CaseStudiesRoute() {
-  const payloadStudies = await getPayloadCaseStudies();
+  const [payloadStudies, cmsPage] = await Promise.all([
+    getPayloadCaseStudies(),
+    getPayloadCaseStudiesPage(),
+  ]);
+
   const items =
     payloadStudies && payloadStudies.length > 0
       ? adaptPayloadCaseStudiesToItems(payloadStudies)
       : caseStudiesContent.items;
+  const pageData = adaptPayloadCaseStudiesPage(cmsPage);
 
-  const content = { ...caseStudiesContent, items };
+  const hasTestimonials = pageData.sections.some(
+    (s) => s.blockType === "testimonials-carousel",
+  );
+  const testimonials = hasTestimonials
+    ? await getPayloadAdaptedTestimonials()
+    : undefined;
 
   return (
     <main id="main-content" data-page="case-studies">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(createCaseStudiesPageSchema(items)),
+          __html: serializeJsonLd(
+            createCaseStudiesPageSchema(items, pageData.seoConfig),
+          ),
         }}
       />
       <div className="overflow-x-clip" data-page="case-studies">
-        <OurWorkHeroSection
-          content={caseStudiesContent.hero}
-          fullBleedShowcaseAtTablet
-          layout="caseStudiesLive"
-          typography="liveMontserrat"
+        <BlockRenderer
+          sections={pageData.sections}
+          caseStudiesItems={items}
+          testimonials={testimonials}
         />
-        <IndustryBrandsSection
-          content={caseStudiesBrandSection}
-          heading={caseStudiesBrandSection.heading}
-          items={caseStudiesBrandLogos}
-        />
-        <CaseStudiesListing content={content} />
       </div>
     </main>
   );

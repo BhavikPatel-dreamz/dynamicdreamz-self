@@ -1,3 +1,14 @@
+export type CaseStudiesListingUiCopy = {
+  empty: string;
+  loadingMore: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  allTechnologies: string;
+  allIndustries: string;
+  clearFilters: string;
+  viewCaseStudy: string;
+};
+
 export const caseStudiesUiCopy = {
   empty: "No Case Study Found!",
   loadingMore: "Loading more case studies…",

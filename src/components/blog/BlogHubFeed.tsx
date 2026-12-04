@@ -4,6 +4,7 @@ import {
   blogsPageContent,
   type BlogArchiveArticle,
   type BlogArchiveCategoryValue,
+  type BlogsPageContentConfig,
 } from "@/content/blogs";
 
 export type BlogsPageProps = {
@@ -11,6 +12,7 @@ export type BlogsPageProps = {
   query: string;
   activeCategory?: BlogArchiveCategoryValue;
   currentPage?: number;
+  pageContent?: BlogsPageContentConfig;
 };
 
 export function BlogsPage({
@@ -18,7 +20,10 @@ export function BlogsPage({
   query,
   activeCategory,
   currentPage = 1,
+  pageContent,
 }: BlogsPageProps) {
+  const content = pageContent ?? blogsPageContent;
+
   return (
     <div className="font-sans">
       <div className="inner-hero-sec relative overflow-hidden bg-[#fbeed5] pt-40 pb-[85px] max-[992px]:pt-[140px] max-[992px]:pb-[46px]">
@@ -28,7 +33,7 @@ export function BlogsPage({
               id="blogs-page-title"
               className="font-montreal-medium text-[50px] max-w-[770px] mx-auto font-normal leading-[60px] text-[#282828] max-[992px]:text-[30px] max-[768px]:leading-[40px]"
             >
-              {blogsPageContent.heroTitle}
+              {content.heroTitle}
             </h1>
           </div>
         </Container>
@@ -37,14 +42,14 @@ export function BlogsPage({
       <BlogsArchiveSection
         key={`${query}|${activeCategory ?? ""}|${currentPage}`}
         allArticles={allArticles}
-        search={blogsPageContent.search}
+        search={content.search}
         initialQuery={query}
-        allCategoryLabel={blogsPageContent.allCategoryLabel}
-        categories={blogsPageContent.categories}
-        categoriesLabel={blogsPageContent.categoriesLabel}
+        allCategoryLabel={content.allCategoryLabel}
+        categories={content.categories}
+        categoriesLabel={content.categoriesLabel}
         initialCategory={activeCategory}
         initialPage={currentPage}
-        paginationLabel={blogsPageContent.paginationLabel}
+        paginationLabel={content.paginationLabel}
       />
     </div>
   );

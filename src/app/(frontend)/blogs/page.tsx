@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { BlogsPage } from "@/components/blog/BlogHubFeed";
+import { BlockRenderer } from "@/components/RenderBlocks";
 import {
   BLOGS_PAGE_SIZE,
   blogArchiveArticles,
-  blogsMetadataCopy,
   filterBlogArchiveArticlesList,
   normalizeBlogArchiveCategory,
 } from "@/content/blogs";
-import { pageMetadata } from "@/data/seo";
-import { getPayloadBlogArchiveArticles } from "@/lib/payload";
+import { createPageMetadata } from "@/data/seo";
+import {
+  adaptPayloadBlogsPage,
+  getPayloadAdaptedTestimonials,
+  getPayloadBlogArchiveArticles,
+  getPayloadBlogsPage,
+} from "@/lib/payload";
 import { createBlogsPageSchema, serializeJsonLd } from "@/lib/schema";
 import { resolveSearchRobots } from "@/lib/search-indexing";
 import { absoluteUrl } from "@/lib/seo";
@@ -26,20 +30,25 @@ function firstValue(value: string | string[] | undefined) {
 }
 
 export async function generateMetadata({ searchParams }: BlogsRouteProps): Promise<Metadata> {
-  const params = await searchParams;
+  const [params, cmsBlogsPage] = await Promise.all([
+    searchParams,
+    getPayloadBlogsPage(),
+  ]);
+  const { metadataCopy, seoConfig } = adaptPayloadBlogsPage(cmsBlogsPage);
+  const base = createPageMetadata(seoConfig);
+
   const page = Number(firstValue(params.page));
   const category = firstValue(params.category).trim();
   const search = firstValue(params.s).trim();
-  const base = pageMetadata.blogs;
 
   const validPage = Number.isInteger(page) && page > 1 ? page : 1;
 
   let title = base.title;
   if (category) {
     const formattedCat = category.charAt(0).toUpperCase() + category.slice(1);
-    title = `${formattedCat}${blogsMetadataCopy.categorySuffix}`;
+    title = `${formattedCat}${metadataCopy.categorySuffix}`;
   } else if (validPage > 1) {
-    title = `${blogsMetadataCopy.pagePrefix}${validPage}${blogsMetadataCopy.titleSuffix}`;
+    title = `${metadataCopy.pagePrefix}${validPage}${metadataCopy.titleSuffix}`;
   }
 
   const queryParams = new URLSearchParams();
@@ -59,19 +68,23 @@ export async function generateMetadata({ searchParams }: BlogsRouteProps): Promi
       canonical: absoluteUrl(canonicalPath),
     },
     robots: resolveSearchRobots(
-      search ? { index: false, follow: true } : base.robots,
+      search ? { index: false, follow: true } : seoConfig.robots,
     ),
   };
 }
 
-
 export default async function BlogsRoute({ searchParams }: BlogsRouteProps) {
-  const params = await searchParams;
+  const [params, payloadArticles, cmsBlogsPage] = await Promise.all([
+    searchParams,
+    getPayloadBlogArchiveArticles(),
+    getPayloadBlogsPage(),
+  ]);
+
   const query = firstValue(params.s).trim();
   const requestedCategory = firstValue(params.category).toLowerCase();
   const activeCategory = normalizeBlogArchiveCategory(requestedCategory);
+  const pageData = adaptPayloadBlogsPage(cmsBlogsPage);
 
-  const payloadArticles = await getPayloadBlogArchiveArticles();
   const allArticles =
     payloadArticles.length > 0 ? payloadArticles : blogArchiveArticles;
   const filteredArticles = filterBlogArchiveArticlesList(
@@ -89,19 +102,35 @@ export default async function BlogsRoute({ searchParams }: BlogsRouteProps) {
   const articles = filteredArticles.slice(start, start + BLOGS_PAGE_SIZE);
   const itemOffset = start;
 
+  const hasTestimonials = pageData.sections.some(
+    (s) => s.blockType === "testimonials-carousel",
+  );
+  const testimonials = hasTestimonials
+    ? await getPayloadAdaptedTestimonials()
+    : undefined;
+
   return (
     <main id="main-content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(createBlogsPageSchema(articles, { itemOffset })),
+          __html: serializeJsonLd(
+            createBlogsPageSchema(articles, {
+              itemOffset,
+              seo: pageData.seoConfig,
+            }),
+          ),
         }}
       />
-      <BlogsPage
-        allArticles={allArticles}
-        query={query}
-        activeCategory={activeCategory}
-        currentPage={currentPage}
+      <BlockRenderer
+        sections={pageData.sections}
+        blogsArchiveProps={{
+          allArticles,
+          query,
+          activeCategory,
+          currentPage,
+        }}
+        testimonials={testimonials}
       />
     </main>
   );

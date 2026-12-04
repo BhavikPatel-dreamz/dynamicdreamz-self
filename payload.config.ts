@@ -19,6 +19,8 @@ import { Pages } from "./src/payload/collections/Pages";
 
 import { Navigation } from "./src/payload/globals/Navigation";
 import { SiteSettings } from "./src/payload/globals/SiteSettings";
+import { CaseStudiesPage } from "./src/payload/globals/CaseStudiesPage";
+import { BlogsPage } from "./src/payload/globals/BlogsPage";
 import { mediaServerStorage } from "./adapter/src/index";
 import { ATTRIBUTION_FIELDS, resolveServerAttribution } from "./src/lib/attribution";
 import { attachFormUploadsToEmail } from "./src/payload/hooks/attachFormUploadsToEmail";
@@ -111,6 +113,8 @@ export default buildConfig({
   globals: [
     Navigation,
     SiteSettings,
+    CaseStudiesPage,
+    BlogsPage,
   ],
   plugins: [
     formBuilderPlugin({

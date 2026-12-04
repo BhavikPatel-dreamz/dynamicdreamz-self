@@ -5,7 +5,9 @@ import { formatCaseStudyRoutePath, normalizeCaseStudySlug } from "@/lib/case-stu
 import { normalizeIsoDateOnly } from "@/lib/date";
 import { formatPageRoutePath } from "@/lib/page-slug";
 import {
+  getPayloadBlogsPage,
   getPayloadCaseStudies,
+  getPayloadCaseStudiesPage,
   getPayloadPosts,
   getPayloadPublishedPages,
   resolveMediaUrl,
@@ -54,6 +56,31 @@ interface SitemapPageEntry {
   image?: string | null;
 }
 
+function mergeSitemapPageOverride(
+  entriesByPath: Map<string, SitemapPageEntry>,
+  path: string,
+  updatedAt?: string | null,
+  metaImage?: Parameters<typeof resolveMediaUrl>[0],
+): void {
+  const existing = entriesByPath.get(path);
+  if (!existing) return;
+  const cmsImage = resolveMediaUrl(metaImage, "") || null;
+  const docUpdatedAt =
+    typeof updatedAt === "string" && updatedAt ? updatedAt : existing.lastmod;
+  const existingTs = existing.lastmod ? new Date(existing.lastmod).getTime() : Number.NaN;
+  const docTs = new Date(docUpdatedAt).getTime();
+  const lastmod =
+    !Number.isNaN(existingTs) && (Number.isNaN(docTs) || existingTs > docTs)
+      ? existing.lastmod
+      : docUpdatedAt;
+
+  entriesByPath.set(path, {
+    path,
+    lastmod,
+    image: cmsImage || existing.image || null,
+  });
+}
+
 async function getMergedSitemapPageEntries(): Promise<SitemapPageEntry[]> {
   const entriesByPath = new Map<string, SitemapPageEntry>();
 
@@ -72,7 +99,11 @@ async function getMergedSitemapPageEntries(): Promise<SitemapPageEntry[]> {
     });
   }
 
-  const payloadPages = await getPayloadPublishedPages();
+  const [payloadPages, caseStudiesPageDoc, blogsPageDoc] = await Promise.all([
+    getPayloadPublishedPages(),
+    getPayloadCaseStudiesPage(),
+    getPayloadBlogsPage(),
+  ]);
   for (const doc of payloadPages) {
     if (!doc || typeof doc.slug !== "string" || !doc.slug.trim()) continue;
     const path = formatPageRoutePath(doc.slug);
@@ -101,6 +132,23 @@ async function getMergedSitemapPageEntries(): Promise<SitemapPageEntry[]> {
       lastmod,
       image: cmsImage || existing?.image || null,
     });
+  }
+
+  if (caseStudiesPageDoc) {
+    mergeSitemapPageOverride(
+      entriesByPath,
+      "/case-studies/",
+      caseStudiesPageDoc.updatedAt,
+      caseStudiesPageDoc.seo?.metaImage,
+    );
+  }
+  if (blogsPageDoc) {
+    mergeSitemapPageOverride(
+      entriesByPath,
+      "/blogs/",
+      blogsPageDoc.updatedAt,
+      blogsPageDoc.seo?.metaImage,
+    );
   }
 
   const eligiblePages = Array.from(entriesByPath.values());

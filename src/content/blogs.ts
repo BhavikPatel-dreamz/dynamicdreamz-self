@@ -20,9 +20,24 @@ export type BlogArchiveArticle = {
 };
 
 export type BlogArchiveCategory = {
-  label: BlogArchiveArticle["category"];
+  label: string;
   value: BlogArchiveCategoryValue;
   href: string;
+};
+
+export type BlogsPageContentConfig = {
+  heroTitle: string;
+  search: {
+    action: string;
+    label: string;
+    placeholder: string;
+    submitLabel: string;
+    noResults: string;
+  };
+  allCategoryLabel: string;
+  categoriesLabel: string;
+  categories: readonly BlogArchiveCategory[];
+  paginationLabel: string;
 };
 
 export type BlogArchivePaginationItem = {

@@ -7,7 +7,10 @@ import { TextArrowLink } from "@/components/ui/text-arrow-link";
 
 import { Container } from "@/components/ui/container";
 import { SplitSectionHeading } from "@/components/ui/split-section-heading";
-import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import {
+  caseStudiesUiCopy,
+  type CaseStudiesListingUiCopy,
+} from "@/content/case-studies-ui";
 import type { CaseStudyItem } from "@/types/case-study";
 
 type CaseStudiesListingProps = {
@@ -16,12 +19,14 @@ type CaseStudiesListingProps = {
     items: readonly CaseStudyItem[];
     sectionTitle: { eyebrow?: string; heading: string; description: string };
   };
+  ui?: Partial<CaseStudiesListingUiCopy>;
 };
 
 const BATCH_SIZE = 10;
 
-export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
+export function CaseStudiesListing({ content, ui }: CaseStudiesListingProps) {
   const { filter, items, sectionTitle } = content;
+  const labels = { ...caseStudiesUiCopy, ...ui };
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTech, setSelectedTech] = useState("");
   const [selectedIndustry, setSelectedIndustry] = useState("");
@@ -171,12 +176,12 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
             <div className="mx-auto max-w-[1170px] max-[768px]:px-4">
               <div className="cs-filter grid grid-cols-[minmax(260px,1fr)_260px_260px] items-center gap-3 rounded-[20px] border-[1.5px] border-[rgba(18,18,18,0.1)] bg-white p-[13px] shadow-[0_8px_30px_rgba(40,40,40,0.04)] max-[992px]:grid-cols-2 max-[992px]:gap-[13px] max-[768px]:grid-cols-1 max-[768px]:gap-2.5 max-[768px]:p-[15px] max-[768px]:rounded-[10px]">
                 <label className="cs-search relative w-full max-[992px]:col-span-2 max-[768px]:col-span-1">
-                  <span className="sr-only">{caseStudiesUiCopy.searchLabel}</span>
-                  <input value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setVisibleCount(BATCH_SIZE); }} type="search" placeholder={caseStudiesUiCopy.searchPlaceholder} className="h-[50px] max-[768px]:h-[44px] w-full rounded-[10px] border border-[rgba(40,40,40,0.12)] bg-[rgba(255,255,255,0.05)] pl-11 pr-4 font-sans text-sm font-medium text-[#282828] outline-none placeholder:text-[#282828]/80 focus:border-[#ad5151]" />
+                  <span className="sr-only">{labels.searchLabel}</span>
+                  <input value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setVisibleCount(BATCH_SIZE); }} type="search" placeholder={labels.searchPlaceholder} className="h-[50px] max-[768px]:h-[44px] w-full rounded-[10px] border border-[rgba(40,40,40,0.12)] bg-[rgba(255,255,255,0.05)] pl-11 pr-4 font-sans text-sm font-medium text-[#282828] outline-none placeholder:text-[#282828]/80 focus:border-[#ad5151]" />
                   <svg aria-hidden="true" viewBox="0 0 20 20" className="pointer-events-none absolute top-1/2 left-[15px] size-5 -translate-y-1/2 text-[#ad5151]" fill="none"><path d="m17.5 17.5-3.62-3.62M15.83 9.17a6.67 6.67 0 1 1-13.33 0 6.67 6.67 0 0 1 13.33 0Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
                 </label>
-                <FilterMenu id={techId} label={caseStudiesUiCopy.allTechnologies} value={selectedTech} options={filter.technologies} open={openMenu === "technology"} onToggle={() => setOpenMenu(openMenu === "technology" ? null : "technology")} onSelect={(value) => { setSelectedTech(value); setVisibleCount(BATCH_SIZE); setOpenMenu(null); }} />
-                <FilterMenu id={industryId} label={caseStudiesUiCopy.allIndustries} value={selectedIndustry} options={filter.industries} open={openMenu === "industry"} onToggle={() => setOpenMenu(openMenu === "industry" ? null : "industry")} onSelect={(value) => { setSelectedIndustry(value); setVisibleCount(BATCH_SIZE); setOpenMenu(null); }} />
+                <FilterMenu id={techId} label={labels.allTechnologies} value={selectedTech} options={filter.technologies} open={openMenu === "technology"} onToggle={() => setOpenMenu(openMenu === "technology" ? null : "technology")} onSelect={(value) => { setSelectedTech(value); setVisibleCount(BATCH_SIZE); setOpenMenu(null); }} />
+                <FilterMenu id={industryId} label={labels.allIndustries} value={selectedIndustry} options={filter.industries} open={openMenu === "industry"} onToggle={() => setOpenMenu(openMenu === "industry" ? null : "industry")} onSelect={(value) => { setSelectedIndustry(value); setVisibleCount(BATCH_SIZE); setOpenMenu(null); }} />
               </div>
               {hasFilters && (
                 <div className="clear_filter text-right">
@@ -186,7 +191,7 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
                     className="mt-[15px] ml-auto flex w-fit cursor-pointer items-center gap-[5px] text-base font-semibold text-[#ad5151] transition-colors hover:text-[#282828] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ad5151]"
                   >
                     <svg aria-hidden="true" viewBox="0 0 32 32" className="size-5 shrink-0" fill="none"><path d="M5.33333 10.6667C7.204 6.72 11.284 4 16 4C17.5759 4 19.1363 4.31039 20.5922 4.91345C22.0481 5.5165 23.371 6.40042 24.4853 7.51472C25.5996 8.62902 26.4835 9.95189 27.0866 11.4078C27.6896 12.8637 28 14.4241 28 16C28 17.5759 27.6896 19.1363 27.0866 20.5922C26.4835 22.0481 25.5996 23.371 24.4853 24.4853C23.371 25.5996 22.0481 26.4835 20.5922 27.0866C19.1363 27.6896 17.5759 28 16 28C12.8174 28 9.76516 26.7357 7.51472 24.4853C5.26428 22.2348 4 19.1826 4 16M4 4V12H12" stroke="currentColor" strokeWidth="2.66667" /></svg>
-                    {caseStudiesUiCopy.clearFilters}
+                    {labels.clearFilters}
                   </button>
                 </div>
               )}
@@ -198,7 +203,7 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
               <div className="section_title_with_eyebrow cs-section-title mt-[54px] mb-0 border-t border-black/10 pt-[54px] max-[992px]:mt-5 max-[992px]:pt-5" />
               <div className="cs-listing-main m-0 flex flex-wrap justify-between">
                 <h2 className="not-found m-0 w-full text-center font-montreal-medium text-[20px] leading-normal font-normal text-[#282828] max-[1200px]:text-[16px]">
-                  {caseStudiesUiCopy.empty}
+                  {labels.empty}
                 </h2>
               </div>
             </>
@@ -215,7 +220,7 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
                 variant="left"
               />
               <div className="cs-listing-main -mb-5 flex flex-wrap justify-between max-[992px]:mb-0">
-                {visibleItems.map((item) => <CaseStudyCard key={item.slug} item={item} />)}
+                {visibleItems.map((item) => <CaseStudyCard key={item.slug} item={item} viewLabel={labels.viewCaseStudy} />)}
               </div>
             </>
           )}
@@ -230,7 +235,7 @@ export function CaseStudiesListing({ content }: CaseStudiesListingProps) {
                   <div
                     id="cs-loading"
                     className="size-14 animate-spin rounded-full border-[6px] border-[rgba(173,81,81,0.2)] border-t-[#ad5151]"
-                    aria-label={caseStudiesUiCopy.loadingMore}
+                    aria-label={labels.loadingMore}
                   />
                 </div>
               )}
@@ -246,7 +251,7 @@ function FilterMenu({ id, label, value, options, open, onToggle, onSelect }: { i
   return <div className="dropdown_menu relative min-w-[190px]"><button type="button" className="flex h-[50px] max-[768px]:h-[44px] w-full items-center justify-between rounded-[10px] border border-[rgba(40,40,40,0.12)] bg-[rgba(254,254,254,0.93)] px-4 py-3 text-left font-montserrat text-sm font-semibold text-[#282828cc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ad5151]" aria-haspopup="listbox" aria-expanded={open} aria-controls={id} onClick={onToggle}><span className="truncate">{value || label}</span><svg aria-hidden="true" viewBox="0 0 10 6" className={`size-2.5 transition-transform ${open ? "rotate-180" : ""}`} fill="none"><path d="m1 1 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg></button>{open && <ul id={id} role="listbox" className="absolute top-[calc(100%+5px)] left-0 z-30 max-h-[272px] w-full overflow-y-auto rounded-[5px] border border-[#efefef] bg-white py-3 shadow-[2px_6px_19px_rgba(0,0,0,0.08)]">{["", ...options].map((option) => <li key={option || label} role="option" aria-selected={value === option} onClick={() => onSelect(option)} className={`cursor-pointer px-4 py-2.5 text-sm font-medium text-[#282828]/80 transition-colors hover:bg-[#f4f4f4] ${value === option ? "bg-[#f4f4f4] font-semibold" : ""}`}>{option || label}</li>)}</ul>}</div>;
 }
 
-function CaseStudyCard({ item }: { item: CaseStudyItem }) {
+function CaseStudyCard({ item, viewLabel }: { item: CaseStudyItem; viewLabel: string }) {
   return (
     <article
       data-aos="fade-up"
@@ -316,7 +321,7 @@ function CaseStudyCard({ item }: { item: CaseStudyItem }) {
                 className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ad5151]"
                 href={item.href}
               >
-                {caseStudiesUiCopy.viewCaseStudy}
+                {viewLabel}
               </TextArrowLink>
             </div>
           </div>

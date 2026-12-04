@@ -1,7 +1,7 @@
-import type { CSSProperties } from "react";
+// import type { CSSProperties } from "react";
 
-import styles from "@/components/sections/about/about-counter-stats.module.css";
-import { aboutSectionCopy } from "@/content/about";
+// import styles from "@/components/sections/about/about-counter-stats.module.css";
+// import { aboutSectionCopy } from "@/content/about";
 
 type AboutStatistic = {
   label: string;
@@ -12,18 +12,18 @@ type AboutCounterStatsProps = {
   statistics: readonly AboutStatistic[];
 };
 
-function createRibbon(target: number, digitIndex: number) {
-  if (digitIndex === 0) {
-    return Array.from({ length: target + 1 }, (_, index) => index);
-  }
+// function createRibbon(target: number, digitIndex: number) {
+//   if (digitIndex === 0) {
+//     return Array.from({ length: target + 1 }, (_, index) => index);
+//   }
 
-  const turns = 30;
-  return Array.from({ length: turns + 1 }, (_, index) => {
-    if (index === 0) return 0;
-    if (index === turns) return target;
-    return (index * 7 + digitIndex * 3) % 10;
-  });
-}
+//   const turns = 30;
+//   return Array.from({ length: turns + 1 }, (_, index) => {
+//     if (index === 0) return 0;
+//     if (index === turns) return target;
+//     return (index * 7 + digitIndex * 3) % 10;
+//   });
+// }
 
 // function OdometerNumber({ value }: { value: string }) {
 //   const digits = value.split("").map((digit, index) => createRibbon(Number(digit), index));

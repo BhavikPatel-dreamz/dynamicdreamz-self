@@ -12,18 +12,31 @@ import type { FooterLinkItem } from "@/components/layout/Footer";
 import type {
   Post,
   CaseStudy,
+  CaseStudiesPage as PayloadCaseStudiesPageDoc,
+  BlogsPage as PayloadBlogsPageDoc,
   Navigation,
   Media,
   Testimonial,
 } from "@/types/payload-types";
+import type { CmsSectionBlock } from "@/components/RenderBlocks";
 import {
   BLOG_PLACEHOLDER_IMAGE,
   BLOG_PLACEHOLDER_IMAGE_HEIGHT,
   BLOG_PLACEHOLDER_IMAGE_WIDTH,
+  blogsMetadataCopy,
+  blogsPageContent,
   filterBlogArchiveArticlesList,
   type BlogArchiveArticle,
   type BlogArchiveCategoryValue,
 } from "@/content/blogs";
+import { caseStudiesBrandLogos } from "@/content/brands";
+import {
+  caseStudiesBrandSection,
+  caseStudiesContent,
+} from "@/content/case-studies";
+import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { proofLogos as defaultProofLogos, showcaseImages as defaultShowcaseImages } from "@/content/home";
+import { pageSeo, type PageSeoConfig } from "@/data/seo";
 import type {
   BlogPostDetail,
   BlogPostNavigationItem,
@@ -86,6 +99,46 @@ export const getPayloadSiteSettings = cache(async function getPayloadSiteSetting
     return null;
   }
 });
+
+const getCachedPayloadCaseStudiesPage = unstable_cache(
+  async () => {
+    const payload = await getPayload({ config });
+    return await payload.findGlobal({ slug: "case-studies-page", depth: 2 });
+  },
+  ["payload-case-studies-page"],
+  { tags: ["case-studies-page"], revalidate: 3600 },
+);
+
+export const getPayloadCaseStudiesPage = cache(
+  async function getPayloadCaseStudiesPage(): Promise<PayloadCaseStudiesPageDoc | null> {
+    try {
+      return await getCachedPayloadCaseStudiesPage();
+    } catch (err) {
+      console.warn("Payload getPayloadCaseStudiesPage warning:", err);
+      return null;
+    }
+  },
+);
+
+const getCachedPayloadBlogsPage = unstable_cache(
+  async () => {
+    const payload = await getPayload({ config });
+    return await payload.findGlobal({ slug: "blogs-page", depth: 2 });
+  },
+  ["payload-blogs-page"],
+  { tags: ["blogs-page"], revalidate: 3600 },
+);
+
+export const getPayloadBlogsPage = cache(
+  async function getPayloadBlogsPage(): Promise<PayloadBlogsPageDoc | null> {
+    try {
+      return await getCachedPayloadBlogsPage();
+    } catch (err) {
+      console.warn("Payload getPayloadBlogsPage warning:", err);
+      return null;
+    }
+  },
+);
 
 const INTERNAL_FILE_EXTENSION_PATTERN = /\.[a-zA-Z0-9]+$/;
 
@@ -207,6 +260,187 @@ export function adaptPayloadFooterBottomLinks(
     label: link.label,
     href: normalizeInternalHref(link.href),
   }));
+}
+
+export type AdaptedCaseStudiesPageData = {
+  sections: readonly CmsSectionBlock[];
+  seoConfig: PageSeoConfig;
+  updatedAt?: string;
+};
+
+const defaultCaseStudiesSections: readonly CmsSectionBlock[] = [
+  {
+    blockType: "service-hero",
+    variant: "our-work",
+    showcaseLayout: "caseStudiesLive",
+    hideShowcaseOnMobile: false,
+    eyebrow: caseStudiesContent.hero.eyebrow,
+    title: caseStudiesContent.hero.title,
+    description: caseStudiesContent.hero.description,
+    primaryCta: caseStudiesContent.hero.primaryCta,
+    secondaryCta: caseStudiesContent.hero.secondaryCta,
+    showcaseImages: defaultShowcaseImages.map((img) => ({
+      src: img.src,
+      alt: img.alt,
+      width: img.width ?? 548,
+      height: img.height ?? 323,
+    })),
+    badges: defaultProofLogos.map((logo) => ({
+      src: logo.src,
+      alt: logo.alt,
+      href: logo.href,
+      width: logo.width ?? 136,
+      height: logo.height ?? 44,
+    })),
+  },
+  {
+    blockType: "brand-partners",
+    variant: "grid",
+    density: "compact",
+    mobileSpacing: "standard",
+    showHeading: true,
+    slug: caseStudiesBrandSection.slug,
+    heading: caseStudiesBrandSection.heading,
+    brands: caseStudiesBrandLogos.map((logo) => ({
+      src: logo.src,
+      alt: logo.alt,
+      href: logo.href,
+      width: logo.width ?? 140,
+      height: logo.height ?? 40,
+    })),
+  },
+  {
+    blockType: "case-studies-archive",
+    eyebrow: caseStudiesContent.sectionTitle.eyebrow,
+    heading: caseStudiesContent.sectionTitle.heading,
+    description: caseStudiesContent.sectionTitle.description,
+    technologies: caseStudiesContent.filter.technologies.map((label) => ({ label })),
+    industries: caseStudiesContent.filter.industries.map((label) => ({ label })),
+    ui: caseStudiesUiCopy,
+  },
+];
+
+export function adaptPayloadCaseStudiesPage(
+  doc?: PayloadCaseStudiesPageDoc | null,
+): AdaptedCaseStudiesPageData {
+  const baseSeo = pageSeo.caseStudies;
+
+  const seoKeywords = (doc?.seo?.keywords ?? [])
+    .map((k) => k.keyword?.trim())
+    .filter(Boolean);
+  const metaImageUrl = resolveMediaUrl(doc?.seo?.metaImage);
+  const seoImage = metaImageUrl
+    ? {
+        path: metaImageUrl,
+        width: resolveMediaWidth(doc?.seo?.metaImage, baseSeo.image.width) || baseSeo.image.width,
+        height: resolveMediaHeight(doc?.seo?.metaImage, baseSeo.image.height) || baseSeo.image.height,
+        alt:
+          doc?.seo?.metaImageAlt?.trim() ||
+          resolveMediaAlt(doc?.seo?.metaImage, doc?.seo?.metaTitle || baseSeo.title) ||
+          baseSeo.image.alt,
+      }
+    : {
+        ...baseSeo.image,
+        alt: doc?.seo?.metaImageAlt?.trim() || baseSeo.image.alt,
+      };
+
+  const cmsSections =
+    doc?.sections && doc.sections.length > 0
+      ? (doc.sections as unknown as readonly CmsSectionBlock[])
+      : defaultCaseStudiesSections;
+
+  return {
+    sections: cmsSections,
+    seoConfig: {
+      ...baseSeo,
+      title: doc?.seo?.metaTitle?.trim() || baseSeo.title,
+      description: doc?.seo?.metaDescription?.trim() || baseSeo.description,
+      keywords: seoKeywords.length > 0 ? seoKeywords : [...baseSeo.keywords],
+      modifiedTime: doc?.updatedAt || baseSeo.modifiedTime,
+      image: seoImage,
+    },
+    updatedAt: doc?.updatedAt || undefined,
+  };
+}
+
+export type AdaptedBlogsPageData = {
+  sections: readonly CmsSectionBlock[];
+  metadataCopy: {
+    titleSuffix: string;
+    pagePrefix: string;
+    categorySuffix: string;
+  };
+  seoConfig: PageSeoConfig;
+  updatedAt?: string;
+};
+
+const defaultBlogsSections: readonly CmsSectionBlock[] = [
+  {
+    blockType: "blogs-archive",
+    heroTitle: blogsPageContent.heroTitle,
+    allCategoryLabel: blogsPageContent.allCategoryLabel,
+    categoriesLabel: blogsPageContent.categoriesLabel,
+    categories: blogsPageContent.categories.map((c) => ({
+      label: c.label,
+      value: c.value,
+    })),
+    search: {
+      label: blogsPageContent.search.label,
+      placeholder: blogsPageContent.search.placeholder,
+      submitLabel: blogsPageContent.search.submitLabel,
+      noResults: blogsPageContent.search.noResults,
+    },
+    paginationLabel: blogsPageContent.paginationLabel,
+  },
+];
+
+export function adaptPayloadBlogsPage(
+  doc?: PayloadBlogsPageDoc | null,
+): AdaptedBlogsPageData {
+  const baseSeo = pageSeo.blogs;
+
+  const seoKeywords = (doc?.seo?.keywords ?? [])
+    .map((k) => k.keyword?.trim())
+    .filter(Boolean);
+  const metaImageUrl = resolveMediaUrl(doc?.seo?.metaImage);
+  const seoImage = metaImageUrl
+    ? {
+        path: metaImageUrl,
+        width: resolveMediaWidth(doc?.seo?.metaImage, baseSeo.image.width) || baseSeo.image.width,
+        height: resolveMediaHeight(doc?.seo?.metaImage, baseSeo.image.height) || baseSeo.image.height,
+        alt:
+          doc?.seo?.metaImageAlt?.trim() ||
+          resolveMediaAlt(doc?.seo?.metaImage, doc?.seo?.metaTitle || baseSeo.title) ||
+          baseSeo.image.alt,
+      }
+    : {
+        ...baseSeo.image,
+        alt: doc?.seo?.metaImageAlt?.trim() || baseSeo.image.alt,
+      };
+
+  const cmsSections =
+    doc?.sections && doc.sections.length > 0
+      ? (doc.sections as unknown as readonly CmsSectionBlock[])
+      : defaultBlogsSections;
+
+  return {
+    sections: cmsSections,
+    metadataCopy: {
+      titleSuffix: doc?.seo?.titleSuffix || blogsMetadataCopy.titleSuffix,
+      pagePrefix: doc?.seo?.pagePrefix || blogsMetadataCopy.pagePrefix,
+      categorySuffix:
+        doc?.seo?.categorySuffix || blogsMetadataCopy.categorySuffix,
+    },
+    seoConfig: {
+      ...baseSeo,
+      title: doc?.seo?.metaTitle?.trim() || baseSeo.title,
+      description: doc?.seo?.metaDescription?.trim() || baseSeo.description,
+      keywords: seoKeywords.length > 0 ? seoKeywords : [...baseSeo.keywords],
+      modifiedTime: doc?.updatedAt || baseSeo.modifiedTime,
+      image: seoImage,
+    },
+    updatedAt: doc?.updatedAt || undefined,
+  };
 }
 
 const postArchiveSelect = {
