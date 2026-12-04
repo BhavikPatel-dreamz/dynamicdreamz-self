@@ -63,6 +63,7 @@ export async function submitToIndexNow(
         "Content-Type": "application/json; charset=utf-8",
       },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(5000),
     });
 
     // 200 OK or 202 Accepted indicate successful submission
@@ -87,4 +88,17 @@ export async function submitToIndexNow(
       error: err instanceof Error ? err.message : "Network error contacting IndexNow.",
     };
   }
+}
+
+/**
+ * Fires IndexNow submission asynchronously without blocking CMS saves or throwing.
+ */
+export function queueIndexNowSubmission(urls: string | readonly string[]): void {
+  if (!isSearchIndexingEnabled()) {
+    return;
+  }
+
+  void submitToIndexNow(urls).catch((err) => {
+    console.warn("[indexnow] Async submission failed:", err);
+  });
 }

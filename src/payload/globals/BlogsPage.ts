@@ -7,6 +7,7 @@ import {
   BlogsArchiveBlock,
   scopeBlockForGlobal,
 } from "@/payload/globals/archiveBlocks";
+import { queueIndexNowSubmission } from "@/lib/indexnow";
 import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 
 const BLOGS_GLOBAL_BLOCKS = [
@@ -23,12 +24,18 @@ export const BlogsPage: GlobalConfig = {
   },
   hooks: {
     afterChange: [
-      () => {
+      ({ req }) => {
         safeRevalidatePath("/blogs/");
         safeRevalidatePath("/page-sitemap.xml");
         safeRevalidatePath("/sitemap_index.xml");
         safeRevalidatePath("/sitemap.xml");
+        safeRevalidatePath("/llms.txt");
+        safeRevalidatePath("/llms-full.txt");
         safeRevalidateTag("blogs-page");
+
+        if (req?.context?.skipIndexNow !== true) {
+          queueIndexNowSubmission(["/blogs/"]);
+        }
       },
     ],
   },

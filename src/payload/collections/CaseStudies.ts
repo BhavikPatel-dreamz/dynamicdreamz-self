@@ -4,6 +4,7 @@ import {
   normalizeCaseStudySlug,
   validateCaseStudySlug,
 } from "@/lib/case-study-slug";
+import { queueIndexNowSubmission } from "@/lib/indexnow";
 import { previewDraftPath } from "@/lib/preview-url";
 import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 
@@ -20,6 +21,8 @@ function revalidateCaseStudyRoutes(slugs: Array<string | null | undefined>): voi
   safeRevalidatePath("/case-study-sitemap.xml");
   safeRevalidatePath("/sitemap_index.xml");
   safeRevalidatePath("/sitemap.xml");
+  safeRevalidatePath("/llms.txt");
+  safeRevalidatePath("/llms-full.txt");
   safeRevalidateTag("case-studies");
 }
 
@@ -46,12 +49,20 @@ export const CaseStudies: CollectionConfig = {
   },
   hooks: {
     afterChange: [
-      ({ doc, previousDoc }) => {
+      ({ doc, previousDoc, req }) => {
         const previousSlug =
           previousDoc?.slug && previousDoc.slug !== doc?.slug
             ? previousDoc.slug
             : null;
         revalidateCaseStudyRoutes([doc?.slug, previousSlug]);
+
+        const normalized = normalizeCaseStudySlug(doc?.slug);
+        if (normalized && req?.context?.skipIndexNow !== true) {
+          queueIndexNowSubmission([
+            "/case-studies/",
+            formatCaseStudyRoutePath(normalized),
+          ]);
+        }
       },
     ],
     afterDelete: [

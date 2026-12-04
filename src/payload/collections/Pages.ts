@@ -81,6 +81,7 @@ import { PrivacyPolicyBlock } from "@/payload/blocks/PrivacyPolicyBlock";
 import { TermsOfServiceBlock } from "@/payload/blocks/TermsOfServiceBlock";
 import { ThankYouBlock } from "@/payload/blocks/ThankYouBlock";
 import { NationalLocationsBlock } from "@/payload/blocks/NationalLocationsBlock";
+import { queueIndexNowSubmission } from "@/lib/indexnow";
 import {
   formatPageRoutePath,
   normalizePageSlug,
@@ -93,6 +94,8 @@ function revalidatePageSitemaps(): void {
   safeRevalidatePath("/page-sitemap.xml");
   safeRevalidatePath("/sitemap_index.xml");
   safeRevalidatePath("/sitemap.xml");
+  safeRevalidatePath("/llms.txt");
+  safeRevalidatePath("/llms-full.txt");
   safeRevalidateTag("pages");
 }
 
@@ -130,7 +133,7 @@ export const Pages: CollectionConfig = {
   },
   hooks: {
     afterChange: [
-      ({ doc, previousDoc }) => {
+      ({ doc, previousDoc, req }) => {
         const isOrWasPublished =
           doc?._status === "published" ||
           previousDoc?._status === "published";
@@ -146,6 +149,16 @@ export const Pages: CollectionConfig = {
           safeRevalidatePath(formatPageRoutePath(previousDoc.slug));
         }
         revalidatePageSitemaps();
+
+        if (
+          doc?._status === "published" &&
+          !doc?.seo?.preventIndexing &&
+          doc?.slug &&
+          !String(doc.slug).startsWith("thank-you-") &&
+          req?.context?.skipIndexNow !== true
+        ) {
+          queueIndexNowSubmission([formatPageRoutePath(doc.slug)]);
+        }
       },
     ],
     afterDelete: [

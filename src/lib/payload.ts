@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
@@ -9,11 +10,13 @@ import {
   type NavigationGroup,
 } from "@/data/navigation";
 import type { FooterAwardItem, FooterLinkItem } from "@/components/layout/Footer";
+import type { ThankYouPageContent } from "@/components/sections/thank-you-page";
 import type {
   Post,
   CaseStudy,
   CaseStudiesPage as PayloadCaseStudiesPageDoc,
   BlogsPage as PayloadBlogsPageDoc,
+  NotFoundPage as PayloadNotFoundPageDoc,
   Navigation,
   Media,
   Testimonial,
@@ -35,8 +38,9 @@ import {
   caseStudiesContent,
 } from "@/content/case-studies";
 import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { notFoundCopy } from "@/content/common";
 import { proofLogos as defaultProofLogos, showcaseImages as defaultShowcaseImages } from "@/content/home";
-import { pageSeo, type PageSeoConfig } from "@/data/seo";
+import { notFoundMetadata, pageSeo, type PageSeoConfig } from "@/data/seo";
 import type {
   BlogPostDetail,
   BlogPostNavigationItem,
@@ -135,6 +139,26 @@ export const getPayloadBlogsPage = cache(
       return await getCachedPayloadBlogsPage();
     } catch (err) {
       console.warn("Payload getPayloadBlogsPage warning:", err);
+      return null;
+    }
+  },
+);
+
+const getCachedPayloadNotFoundPage = unstable_cache(
+  async () => {
+    const payload = await getPayload({ config });
+    return await payload.findGlobal({ slug: "not-found-page", depth: 2 });
+  },
+  ["payload-not-found-page"],
+  { tags: ["not-found-page"], revalidate: 3600 },
+);
+
+export const getPayloadNotFoundPage = cache(
+  async function getPayloadNotFoundPage(): Promise<PayloadNotFoundPageDoc | null> {
+    try {
+      return await getCachedPayloadNotFoundPage();
+    } catch (err) {
+      console.warn("Payload getPayloadNotFoundPage warning:", err);
       return null;
     }
   },
@@ -434,6 +458,98 @@ export function adaptPayloadCaseStudiesPage(
       image: seoImage,
     },
     updatedAt: doc?.updatedAt || undefined,
+  };
+}
+
+export function adaptPayloadNotFoundPage(
+  doc?: PayloadNotFoundPageDoc | null,
+): { content: ThankYouPageContent; metadata: Metadata } {
+  const illWidth =
+    typeof doc?.illustration?.width === "number" && doc.illustration.width > 0
+      ? doc.illustration.width
+      : undefined;
+  const illHeight =
+    typeof doc?.illustration?.height === "number" && doc.illustration.height > 0
+      ? doc.illustration.height
+      : undefined;
+
+  const rawHomeHref = doc?.homeCta?.href?.trim() || notFoundCopy.homeCta.href;
+  const homeHref = rawHomeHref.startsWith("/")
+    ? normalizeInternalHref(rawHomeHref)
+    : rawHomeHref;
+
+  const content: ThankYouPageContent = {
+    heading: doc?.heading?.trim() || notFoundCopy.heading,
+    illustration: {
+      src:
+        resolveMediaUrl(doc?.illustration?.image) ||
+        notFoundCopy.illustration.src,
+      alt:
+        doc?.illustration?.alt?.trim() ||
+        resolveMediaAlt(doc?.illustration?.image, "") ||
+        notFoundCopy.illustration.alt,
+      width:
+        illWidth ??
+        resolveMediaWidth(doc?.illustration?.image, notFoundCopy.illustration.width) ??
+        notFoundCopy.illustration.width,
+      height:
+        illHeight ??
+        resolveMediaHeight(doc?.illustration?.image, notFoundCopy.illustration.height) ??
+        notFoundCopy.illustration.height,
+    },
+    descriptionLine1:
+      doc?.descriptionLine1?.trim() || notFoundCopy.descriptionLine1,
+    descriptionLine2: doc?.descriptionLine2?.trim() || undefined,
+    homeCta: {
+      label: doc?.homeCta?.label?.trim() || notFoundCopy.homeCta.label,
+      href: homeHref || "/",
+    },
+    contactHeading:
+      doc?.contactHeading?.trim() || notFoundCopy.contactHeading,
+    contact: {
+      phone: {
+        label:
+          doc?.contact?.phone?.label?.trim() || notFoundCopy.contact.phone.label,
+        href:
+          doc?.contact?.phone?.href?.trim() || notFoundCopy.contact.phone.href,
+        icon:
+          resolveMediaUrl(doc?.contact?.phone?.icon) ||
+          notFoundCopy.contact.phone.icon,
+        iconAlt:
+          doc?.contact?.phone?.iconAlt?.trim() ||
+          resolveMediaAlt(doc?.contact?.phone?.icon, "") ||
+          notFoundCopy.contact.phone.iconAlt,
+      },
+      email: {
+        label:
+          doc?.contact?.email?.label?.trim() || notFoundCopy.contact.email.label,
+        href:
+          doc?.contact?.email?.href?.trim() || notFoundCopy.contact.email.href,
+        icon:
+          resolveMediaUrl(doc?.contact?.email?.icon) ||
+          notFoundCopy.contact.email.icon,
+        iconAlt:
+          doc?.contact?.email?.iconAlt?.trim() ||
+          resolveMediaAlt(doc?.contact?.email?.icon, "") ||
+          notFoundCopy.contact.email.iconAlt,
+      },
+    },
+  };
+
+  const metaTitle = doc?.seo?.metaTitle?.trim();
+  const metaDescription = doc?.seo?.metaDescription?.trim();
+
+  return {
+    content,
+    metadata: {
+      ...notFoundMetadata,
+      ...(metaTitle ? { title: { absolute: metaTitle } } : {}),
+      ...(metaDescription ? { description: metaDescription } : {}),
+      robots: {
+        index: false,
+        follow: false,
+      },
+    },
   };
 }
 

@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { queueIndexNowSubmission } from "@/lib/indexnow";
 import { previewDraftPath } from "@/lib/preview-url";
 import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 import { blogContentBlocks } from "@/payload/blocks/blog";
@@ -28,31 +29,51 @@ export const Posts: CollectionConfig = {
   },
   hooks: {
     afterChange: [
-      ({ doc, previousDoc }) => {
-        if (doc?.slug) {
-          safeRevalidatePath(`/blogs/${doc.slug}/`);
+      ({ doc, previousDoc, req }) => {
+        const normalizedSlug =
+          typeof doc?.slug === "string"
+            ? doc.slug.trim().replace(/^\/+|\/+$/g, "")
+            : "";
+        if (normalizedSlug) {
+          safeRevalidatePath(`/blogs/${normalizedSlug}/`);
         }
-        if (previousDoc?.slug && previousDoc.slug !== doc?.slug) {
-          safeRevalidatePath(`/blogs/${previousDoc.slug}/`);
+        const previousSlug =
+          typeof previousDoc?.slug === "string"
+            ? previousDoc.slug.trim().replace(/^\/+|\/+$/g, "")
+            : "";
+        if (previousSlug && previousSlug !== normalizedSlug) {
+          safeRevalidatePath(`/blogs/${previousSlug}/`);
         }
         safeRevalidatePath("/blogs/");
         safeRevalidatePath("/");
         safeRevalidatePath("/post-sitemap.xml");
         safeRevalidatePath("/sitemap_index.xml");
         safeRevalidatePath("/sitemap.xml");
+        safeRevalidatePath("/llms.txt");
+        safeRevalidatePath("/llms-full.txt");
         safeRevalidateTag("posts");
+
+        if (normalizedSlug && req?.context?.skipIndexNow !== true) {
+          queueIndexNowSubmission(["/blogs/", `/blogs/${normalizedSlug}/`]);
+        }
       },
     ],
     afterDelete: [
       ({ doc }) => {
-        if (doc?.slug) {
-          safeRevalidatePath(`/blogs/${doc.slug}/`);
+        const normalizedSlug =
+          typeof doc?.slug === "string"
+            ? doc.slug.trim().replace(/^\/+|\/+$/g, "")
+            : "";
+        if (normalizedSlug) {
+          safeRevalidatePath(`/blogs/${normalizedSlug}/`);
         }
         safeRevalidatePath("/blogs/");
         safeRevalidatePath("/");
         safeRevalidatePath("/post-sitemap.xml");
         safeRevalidatePath("/sitemap_index.xml");
         safeRevalidatePath("/sitemap.xml");
+        safeRevalidatePath("/llms.txt");
+        safeRevalidatePath("/llms-full.txt");
         safeRevalidateTag("posts");
       },
     ],

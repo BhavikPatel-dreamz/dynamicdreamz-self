@@ -14,6 +14,8 @@ export const SiteSettings: GlobalConfig = {
       () => {
         safeRevalidatePath("/", "layout");
         safeRevalidatePath("/");
+        safeRevalidatePath("/llms.txt");
+        safeRevalidatePath("/llms-full.txt");
         safeRevalidateTag("site-settings");
       },
     ],

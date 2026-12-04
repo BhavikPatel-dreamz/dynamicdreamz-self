@@ -110,12 +110,14 @@ export interface Config {
     'site-settings': SiteSetting;
     'case-studies-page': CaseStudiesPage;
     'blogs-page': BlogsPage;
+    'not-found-page': NotFoundPage;
   };
   globalsSelect: {
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'case-studies-page': CaseStudiesPageSelect<false> | CaseStudiesPageSelect<true>;
     'blogs-page': BlogsPageSelect<false> | BlogsPageSelect<true>;
+    'not-found-page': NotFoundPageSelect<false> | NotFoundPageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -11599,6 +11601,47 @@ export interface BlogsPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "not-found-page".
+ */
+export interface NotFoundPage {
+  id: number;
+  heading: string;
+  illustration?: {
+    image?: (number | null) | Media;
+    alt?: string | null;
+    width?: number | null;
+    height?: number | null;
+  };
+  descriptionLine1: string;
+  descriptionLine2?: string | null;
+  homeCta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  contactHeading?: string | null;
+  contact?: {
+    phone?: {
+      label?: string | null;
+      href?: string | null;
+      icon?: (number | null) | Media;
+      iconAlt?: string | null;
+    };
+    email?: {
+      label?: string | null;
+      href?: string | null;
+      icon?: (number | null) | Media;
+      iconAlt?: string | null;
+    };
+  };
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation_select".
  */
 export interface NavigationSelect<T extends boolean = true> {
@@ -16655,6 +16698,59 @@ export interface BlogsPageSelect<T extends boolean = true> {
             };
         metaImage?: T;
         metaImageAlt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "not-found-page_select".
+ */
+export interface NotFoundPageSelect<T extends boolean = true> {
+  heading?: T;
+  illustration?:
+    | T
+    | {
+        image?: T;
+        alt?: T;
+        width?: T;
+        height?: T;
+      };
+  descriptionLine1?: T;
+  descriptionLine2?: T;
+  homeCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  contactHeading?: T;
+  contact?:
+    | T
+    | {
+        phone?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              icon?: T;
+              iconAlt?: T;
+            };
+        email?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              icon?: T;
+              iconAlt?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
       };
   updatedAt?: T;
   createdAt?: T;

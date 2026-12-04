@@ -21,6 +21,7 @@ import { Navigation } from "./src/payload/globals/Navigation";
 import { SiteSettings } from "./src/payload/globals/SiteSettings";
 import { CaseStudiesPage } from "./src/payload/globals/CaseStudiesPage";
 import { BlogsPage } from "./src/payload/globals/BlogsPage";
+import { NotFoundPage } from "./src/payload/globals/NotFoundPage";
 import { mediaServerStorage } from "./adapter/src/index";
 import { ATTRIBUTION_FIELDS, resolveServerAttribution } from "./src/lib/attribution";
 import { attachFormUploadsToEmail } from "./src/payload/hooks/attachFormUploadsToEmail";
@@ -115,6 +116,7 @@ export default buildConfig({
     SiteSettings,
     CaseStudiesPage,
     BlogsPage,
+    NotFoundPage,
   ],
   plugins: [
     formBuilderPlugin({
