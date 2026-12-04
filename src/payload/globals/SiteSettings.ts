@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { siteChromeCopy } from "@/content/common";
+import { defaultLlmsProfile } from "@/content/llms";
 import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 
 export const SiteSettings: GlobalConfig = {
@@ -140,6 +141,119 @@ export const SiteSettings: GlobalConfig = {
         { name: "directionsHref", type: "text" },
         { name: "latitude", type: "number" },
         { name: "longitude", type: "number" },
+      ],
+    },
+    {
+      name: "skipToContentLabel",
+      type: "text",
+      label: "Accessibility Skip-to-Content Link Label",
+      defaultValue: siteChromeCopy.skipToContent,
+    },
+    {
+      name: "llmsProfile",
+      type: "group",
+      label: "LLMs Profile (/llms.txt & /llms-full.txt Content)",
+      admin: {
+        description:
+          "Controls core entity descriptions, metrics, services, tech stack, and regional coverage rendered dynamically on /llms.txt and /llms-full.txt.",
+      },
+      fields: [
+        { name: "title", type: "text", defaultValue: defaultLlmsProfile.title },
+        { name: "summary", type: "textarea", defaultValue: defaultLlmsProfile.summary },
+        { name: "fullTitle", type: "text", defaultValue: defaultLlmsProfile.fullTitle },
+        { name: "fullSummary", type: "textarea", defaultValue: defaultLlmsProfile.fullSummary },
+        { name: "foundingYear", type: "text", defaultValue: defaultLlmsProfile.foundingYear },
+        { name: "operatingExperience", type: "text", defaultValue: defaultLlmsProfile.operatingExperience },
+        { name: "partnerStatus", type: "text", defaultValue: defaultLlmsProfile.partnerStatus },
+        { name: "bigcommerceDirectoryUrl", type: "text", defaultValue: defaultLlmsProfile.bigcommerceDirectoryUrl },
+        { name: "githubOrganizationUrl", type: "text", defaultValue: defaultLlmsProfile.githubOrganizationUrl },
+        {
+          name: "proofMetrics",
+          type: "array",
+          dbName: "ss_llms_met",
+          label: "Authoritative Proof Metrics",
+          fields: [
+            { name: "shortLabel", type: "text", required: true },
+            { name: "shortValue", type: "text", required: true },
+            { name: "fullLabel", type: "text", label: "Full-Spec Label Override (Optional)" },
+            { name: "fullValue", type: "text", label: "Full-Spec Value Override (Optional)" },
+          ],
+        },
+        {
+          name: "coreServices",
+          type: "array",
+          dbName: "ss_llms_srv",
+          label: "Core Services (/llms.txt)",
+          fields: [
+            { name: "title", type: "text", required: true },
+            { name: "path", type: "text", required: true },
+            { name: "description", type: "textarea", required: true },
+          ],
+        },
+        {
+          name: "specializedMigrations",
+          type: "array",
+          dbName: "ss_llms_mig",
+          label: "Specialized Migrations (/llms.txt)",
+          fields: [
+            { name: "title", type: "text", required: true },
+            { name: "path", type: "text", required: true },
+            { name: "description", type: "textarea", required: true },
+          ],
+        },
+        {
+          name: "extendedCapabilities",
+          type: "array",
+          dbName: "ss_llms_cap",
+          label: "Extended Capabilities (/llms.txt)",
+          fields: [
+            { name: "title", type: "text", required: true },
+            { name: "path", type: "text", required: true },
+            { name: "description", type: "textarea", required: true },
+          ],
+        },
+        {
+          name: "flagshipCaseStudies",
+          type: "array",
+          dbName: "ss_llms_cs",
+          label: "Flagship Case Studies (/llms.txt)",
+          fields: [
+            { name: "title", type: "text", required: true },
+            { name: "slug", type: "text", required: true },
+            { name: "summary", type: "textarea", required: true },
+          ],
+        },
+        {
+          name: "detailedCapabilities",
+          type: "array",
+          dbName: "ss_llms_det",
+          label: "Full Technical Vertical Details (/llms-full.txt Section 2)",
+          fields: [
+            { name: "heading", type: "text", required: true },
+            { name: "path", type: "text", required: true },
+            { name: "bodyMarkdown", type: "textarea", required: true },
+          ],
+        },
+        {
+          name: "techStack",
+          type: "array",
+          dbName: "ss_llms_tech",
+          label: "Technology Stack (/llms-full.txt Section 3)",
+          fields: [
+            { name: "category", type: "text", required: true },
+            { name: "items", type: "textarea", required: true },
+          ],
+        },
+        {
+          name: "serviceReach",
+          type: "array",
+          dbName: "ss_llms_geo",
+          label: "Geographic Service Reach (/llms-full.txt Section 4)",
+          fields: [
+            { name: "region", type: "text", required: true },
+            { name: "details", type: "textarea", required: true },
+          ],
+        },
       ],
     },
   ],

@@ -6930,6 +6930,84 @@ export interface SiteSetting {
     latitude?: number | null;
     longitude?: number | null;
   };
+  skipToContentLabel?: string | null;
+  /**
+   * Controls core entity descriptions, metrics, services, tech stack, and regional coverage rendered dynamically on /llms.txt and /llms-full.txt.
+   */
+  llmsProfile?: {
+    title?: string | null;
+    summary?: string | null;
+    fullTitle?: string | null;
+    fullSummary?: string | null;
+    foundingYear?: string | null;
+    operatingExperience?: string | null;
+    partnerStatus?: string | null;
+    bigcommerceDirectoryUrl?: string | null;
+    githubOrganizationUrl?: string | null;
+    proofMetrics?:
+      | {
+          shortLabel: string;
+          shortValue: string;
+          fullLabel?: string | null;
+          fullValue?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    coreServices?:
+      | {
+          title: string;
+          path: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    specializedMigrations?:
+      | {
+          title: string;
+          path: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    extendedCapabilities?:
+      | {
+          title: string;
+          path: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    flagshipCaseStudies?:
+      | {
+          title: string;
+          slug: string;
+          summary: string;
+          id?: string | null;
+        }[]
+      | null;
+    detailedCapabilities?:
+      | {
+          heading: string;
+          path: string;
+          bodyMarkdown: string;
+          id?: string | null;
+        }[]
+      | null;
+    techStack?:
+      | {
+          category: string;
+          items: string;
+          id?: string | null;
+        }[]
+      | null;
+    serviceReach?:
+      | {
+          region: string;
+          details: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -9273,6 +9351,41 @@ export interface CaseStudiesPage {
     metaImage?: (number | null) | Media;
     metaImageAlt?: string | null;
   };
+  detailUi?: {
+    visitWebsite?: string | null;
+    exploreCaseStudy?: string | null;
+    exploreAria?: string | null;
+    downloadAppStore?: string | null;
+    downloadGooglePlay?: string | null;
+    appStoreBadge?: (number | null) | Media;
+    playStoreBadge?: (number | null) | Media;
+    facts?: {
+      project?: string | null;
+      industry?: string | null;
+      technology?: string | null;
+      location?: string | null;
+    };
+    keyMetricsHeading?: string | null;
+    challengeEyebrow?: string | null;
+    challengeHeading?: string | null;
+    solutionsEyebrow?: string | null;
+    solutionsHeading?: string | null;
+    archEyebrow?: string | null;
+    coreRuleLabel?: string | null;
+    archArrow?: string | null;
+    featuresEyebrow?: string | null;
+    featuresHeading?: string | null;
+    perfEyebrow?: string | null;
+    teamEyebrow?: string | null;
+    deliveryEyebrow?: string | null;
+    deliveryHeading?: string | null;
+    serviceDelivered?: string | null;
+    takeawayEyebrow?: string | null;
+    relatedEyebrow?: string | null;
+    relatedHeading?: string | null;
+    relatedDesc?: string | null;
+    viewCaseStudy?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -11610,6 +11723,34 @@ export interface BlogsPage {
     metaImage?: (number | null) | Media;
     metaImageAlt?: string | null;
   };
+  detailUi?: {
+    goBack?: string | null;
+    metaSeparator?: string | null;
+    shareHeading?: string | null;
+    shareLabels?: {
+      facebook?: string | null;
+      x?: string | null;
+      linkedin?: string | null;
+    };
+    postedInPrefix?: string | null;
+    previousLabel?: string | null;
+    nextLabel?: string | null;
+    postNavigationLabel?: string | null;
+    tableOfContents?: string | null;
+    tableOfContentsToggle?: string | null;
+    authorLinkedinLabel?: string | null;
+    googleBadge?: {
+      url?: string | null;
+      ariaLabel?: string | null;
+      prefix?: string | null;
+      brand?: string | null;
+      line2?: string | null;
+      line3?: string | null;
+    };
+    relatedEyebrow?: string | null;
+    relatedHeading?: string | null;
+    relatedDescription?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -11783,6 +11924,83 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         directionsHref?: T;
         latitude?: T;
         longitude?: T;
+      };
+  skipToContentLabel?: T;
+  llmsProfile?:
+    | T
+    | {
+        title?: T;
+        summary?: T;
+        fullTitle?: T;
+        fullSummary?: T;
+        foundingYear?: T;
+        operatingExperience?: T;
+        partnerStatus?: T;
+        bigcommerceDirectoryUrl?: T;
+        githubOrganizationUrl?: T;
+        proofMetrics?:
+          | T
+          | {
+              shortLabel?: T;
+              shortValue?: T;
+              fullLabel?: T;
+              fullValue?: T;
+              id?: T;
+            };
+        coreServices?:
+          | T
+          | {
+              title?: T;
+              path?: T;
+              description?: T;
+              id?: T;
+            };
+        specializedMigrations?:
+          | T
+          | {
+              title?: T;
+              path?: T;
+              description?: T;
+              id?: T;
+            };
+        extendedCapabilities?:
+          | T
+          | {
+              title?: T;
+              path?: T;
+              description?: T;
+              id?: T;
+            };
+        flagshipCaseStudies?:
+          | T
+          | {
+              title?: T;
+              slug?: T;
+              summary?: T;
+              id?: T;
+            };
+        detailedCapabilities?:
+          | T
+          | {
+              heading?: T;
+              path?: T;
+              bodyMarkdown?: T;
+              id?: T;
+            };
+        techStack?:
+          | T
+          | {
+              category?: T;
+              items?: T;
+              id?: T;
+            };
+        serviceReach?:
+          | T
+          | {
+              region?: T;
+              details?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -14250,6 +14468,45 @@ export interface CaseStudiesPageSelect<T extends boolean = true> {
         metaImage?: T;
         metaImageAlt?: T;
       };
+  detailUi?:
+    | T
+    | {
+        visitWebsite?: T;
+        exploreCaseStudy?: T;
+        exploreAria?: T;
+        downloadAppStore?: T;
+        downloadGooglePlay?: T;
+        appStoreBadge?: T;
+        playStoreBadge?: T;
+        facts?:
+          | T
+          | {
+              project?: T;
+              industry?: T;
+              technology?: T;
+              location?: T;
+            };
+        keyMetricsHeading?: T;
+        challengeEyebrow?: T;
+        challengeHeading?: T;
+        solutionsEyebrow?: T;
+        solutionsHeading?: T;
+        archEyebrow?: T;
+        coreRuleLabel?: T;
+        archArrow?: T;
+        featuresEyebrow?: T;
+        featuresHeading?: T;
+        perfEyebrow?: T;
+        teamEyebrow?: T;
+        deliveryEyebrow?: T;
+        deliveryHeading?: T;
+        serviceDelivered?: T;
+        takeawayEyebrow?: T;
+        relatedEyebrow?: T;
+        relatedHeading?: T;
+        relatedDesc?: T;
+        viewCaseStudy?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -16712,6 +16969,40 @@ export interface BlogsPageSelect<T extends boolean = true> {
             };
         metaImage?: T;
         metaImageAlt?: T;
+      };
+  detailUi?:
+    | T
+    | {
+        goBack?: T;
+        metaSeparator?: T;
+        shareHeading?: T;
+        shareLabels?:
+          | T
+          | {
+              facebook?: T;
+              x?: T;
+              linkedin?: T;
+            };
+        postedInPrefix?: T;
+        previousLabel?: T;
+        nextLabel?: T;
+        postNavigationLabel?: T;
+        tableOfContents?: T;
+        tableOfContentsToggle?: T;
+        authorLinkedinLabel?: T;
+        googleBadge?:
+          | T
+          | {
+              url?: T;
+              ariaLabel?: T;
+              prefix?: T;
+              brand?: T;
+              line2?: T;
+              line3?: T;
+            };
+        relatedEyebrow?: T;
+        relatedHeading?: T;
+        relatedDescription?: T;
       };
   updatedAt?: T;
   createdAt?: T;

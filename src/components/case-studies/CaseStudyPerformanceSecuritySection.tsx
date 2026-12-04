@@ -1,10 +1,11 @@
 import { Container } from "@/components/ui/container";
 import { SplitSectionHeading } from "@/components/ui/split-section-heading";
-import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { caseStudiesUiCopy, type CaseStudiesUiCopy } from "@/content/case-studies-ui";
 import type { CaseStudyPerformanceSecurity } from "@/types/case-study";
 
 type CaseStudyPerformanceSecuritySectionProps = {
   performanceSecurity?: CaseStudyPerformanceSecurity;
+  uiCopy?: CaseStudiesUiCopy;
 };
 
 /**
@@ -13,13 +14,14 @@ type CaseStudyPerformanceSecuritySectionProps = {
  */
 export function CaseStudyPerformanceSecuritySection({
   performanceSecurity,
+  uiCopy = caseStudiesUiCopy,
 }: CaseStudyPerformanceSecuritySectionProps) {
   if (!performanceSecurity) {
     return null;
   }
 
   const eyebrow =
-    performanceSecurity.eyebrow || caseStudiesUiCopy.performanceSecurityEyebrow;
+    performanceSecurity.eyebrow || uiCopy.performanceSecurityEyebrow;
   const hasRightCol = Boolean(
     performanceSecurity.rightTitle ||
       performanceSecurity.rightDescription ||

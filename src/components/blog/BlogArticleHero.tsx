@@ -2,7 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { Container } from "@/components/ui/container";
-import { blogDetailUiCopy, getRelatedBlogPosts } from "@/content/blog-post-details";
+import {
+  blogDetailUiCopy,
+  getRelatedBlogPosts,
+  type BlogDetailUiCopy,
+} from "@/content/blog-post-details";
 import { siteConfig } from "@/data/site";
 import { normalizeIsoDateOnly } from "@/lib/date";
 import { absoluteUrl } from "@/lib/seo";
@@ -51,26 +55,30 @@ function GoogleIcon() {
   );
 }
 
-function GooglePreferredBadge() {
+function GooglePreferredBadge({
+  uiCopy = blogDetailUiCopy,
+}: {
+  uiCopy?: BlogDetailUiCopy;
+}) {
   return (
     <div className="right-badge flex w-[300px] shrink-0 justify-end max-[1200px]:mt-6 max-[1200px]:w-full max-[1200px]:justify-start">
       <div className="badge">
         <a
-          href={blogDetailUiCopy.googleBadgeUrl}
+          href={uiCopy.googleBadgeUrl}
           target="_blank"
           rel="nofollow noopener noreferrer"
-          aria-label={blogDetailUiCopy.googleBadgeAriaLabel}
+          aria-label={uiCopy.googleBadgeAriaLabel}
           className="relative inline-flex items-center overflow-hidden rounded-[20px] p-[2px] text-[#282828] transition-shadow duration-300 hover:shadow-[0_8px_20px_rgba(24,30,23,0.08),0_2px_6px_rgba(24,30,23,0.08)] before:absolute before:inset-0 before:bg-[conic-gradient(#4285f4,#ea4335,#fbbc05,#34a853,#4285f4)]"
         >
           <div className="relative z-10 inline-flex items-center rounded-[20px] bg-white p-[15px]">
             <GoogleIcon />
             <span className="block w-[calc(100%-40px)] pl-[15px] text-[16px] font-semibold leading-[1.3] text-[#282828] max-[768px]:w-[calc(100%-36px)] max-[768px]:pl-3 max-[768px]:text-[14px]">
-              {blogDetailUiCopy.googleBadgePrefix}
-              <strong className="font-bold">{blogDetailUiCopy.googleBadgeBrand}</strong>
+              {uiCopy.googleBadgePrefix}
+              <strong className="font-bold">{uiCopy.googleBadgeBrand}</strong>
               <br />
-              {blogDetailUiCopy.googleBadgeLine2}
+              {uiCopy.googleBadgeLine2}
               <br />
-              {blogDetailUiCopy.googleBadgeLine3}
+              {uiCopy.googleBadgeLine3}
             </span>
           </div>
         </a>
@@ -79,7 +87,13 @@ function GooglePreferredBadge() {
   );
 }
 
-export function BlogArticleHero({ post }: { post: BlogPostDetail }) {
+export function BlogArticleHero({
+  post,
+  uiCopy = blogDetailUiCopy,
+}: {
+  post: BlogPostDetail;
+  uiCopy?: BlogDetailUiCopy;
+}) {
   const formattedDate = normalizeIsoDateOnly(post.date, post.date);
 
   return (
@@ -90,7 +104,7 @@ export function BlogArticleHero({ post }: { post: BlogPostDetail }) {
           className="group mb-[42px] inline-flex items-center gap-2 rounded-sm text-[16px] font-bold text-[#15190f] transition-colors duration-300 hover:text-brand-red focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red"
         >
           <BackArrow />
-          {blogDetailUiCopy.goBack}
+          {uiCopy.goBack}
         </Link>
       </Container>
 
@@ -120,7 +134,7 @@ export function BlogArticleHero({ post }: { post: BlogPostDetail }) {
                 {post.author ? <span> {post.author.name}</span> : null}
               </div>
             </div>
-            <GooglePreferredBadge />
+            <GooglePreferredBadge uiCopy={uiCopy} />
           </div>
         </Container>
       </header>
@@ -168,24 +182,30 @@ function XIcon() {
   );
 }
 
-function ShareLinks({ post }: { post: BlogPostDetail }) {
+function ShareLinks({
+  post,
+  uiCopy = blogDetailUiCopy,
+}: {
+  post: BlogPostDetail;
+  uiCopy?: BlogDetailUiCopy;
+}) {
   const pageUrl = absoluteUrl(`/blogs/${post.slug}/`);
   const encodedUrl = encodeURIComponent(pageUrl);
   const encodedTitle = encodeURIComponent(post.title);
   const links = [
     {
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-      label: blogDetailUiCopy.shareLabels.facebook,
+      label: uiCopy.shareLabels.facebook,
       icon: <FacebookIcon />,
     },
     {
       href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
-      label: blogDetailUiCopy.shareLabels.x,
+      label: uiCopy.shareLabels.x,
       icon: <XIcon />,
     },
     {
       href: `https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle}`,
-      label: blogDetailUiCopy.shareLabels.linkedin,
+      label: uiCopy.shareLabels.linkedin,
       icon: <ShareLinkedInIcon />,
     },
   ];
@@ -216,8 +236,16 @@ function NavArrow({ direction }: { direction: "previous" | "next" }) {
   );
 }
 
-function PostNavigationLink({ item, direction }: { item: BlogPostNavigationItem; direction: "previous" | "next" }) {
-  const label = direction === "previous" ? blogDetailUiCopy.previousLabel : blogDetailUiCopy.nextLabel;
+function PostNavigationLink({
+  item,
+  direction,
+  uiCopy = blogDetailUiCopy,
+}: {
+  item: BlogPostNavigationItem;
+  direction: "previous" | "next";
+  uiCopy?: BlogDetailUiCopy;
+}) {
+  const label = direction === "previous" ? uiCopy.previousLabel : uiCopy.nextLabel;
   return (
     <Link
       href={`/blogs/${item.slug}/`}
@@ -233,13 +261,19 @@ function PostNavigationLink({ item, direction }: { item: BlogPostNavigationItem;
   );
 }
 
-function PostNavigation({ post }: { post: BlogPostDetail }) {
+function PostNavigation({
+  post,
+  uiCopy = blogDetailUiCopy,
+}: {
+  post: BlogPostDetail;
+  uiCopy?: BlogDetailUiCopy;
+}) {
   if (!post.previous && !post.next) return null;
   return (
     <Container>
-      <nav className="nav-links mx-[-15px] grid grid-cols-2 gap-0 pt-6 max-[768px]:pt-4" aria-label={blogDetailUiCopy.postNavigationLabel}>
-        {post.previous ? <PostNavigationLink item={post.previous} direction="previous" /> : <span />}
-        {post.next ? <PostNavigationLink item={post.next} direction="next" /> : <span />}
+      <nav className="nav-links mx-[-15px] grid grid-cols-2 gap-0 pt-6 max-[768px]:pt-4" aria-label={uiCopy.postNavigationLabel}>
+        {post.previous ? <PostNavigationLink item={post.previous} direction="previous" uiCopy={uiCopy} /> : <span />}
+        {post.next ? <PostNavigationLink item={post.next} direction="next" uiCopy={uiCopy} /> : <span />}
       </nav>
     </Container>
   );
@@ -248,14 +282,19 @@ function PostNavigation({ post }: { post: BlogPostDetail }) {
 export type BlogDetailPageProps = {
   post: BlogPostDetail;
   relatedPosts?: readonly BlogCardItem[];
+  uiCopy?: BlogDetailUiCopy;
 };
 
-export function BlogDetailPage({ post, relatedPosts }: BlogDetailPageProps) {
+export function BlogDetailPage({
+  post,
+  relatedPosts,
+  uiCopy = blogDetailUiCopy,
+}: BlogDetailPageProps) {
   const activeRelatedPosts = relatedPosts ?? getRelatedBlogPosts(post);
 
   return (
     <div className="single-blog overflow-x-clip pt-[100px] max-[992px]:pt-[140px]">
-      <BlogArticleHero post={post} />
+      <BlogArticleHero post={post} uiCopy={uiCopy} />
 
       <div className="entry-content">
         <div className="container blog_container mx-auto max-w-[750px] px-4 md:px-5">
@@ -263,8 +302,8 @@ export function BlogDetailPage({ post, relatedPosts }: BlogDetailPageProps) {
           {post.toc.length ? (
             <BlogTableOfContents
               items={post.toc}
-              title={blogDetailUiCopy.tableOfContents}
-              toggleLabel={blogDetailUiCopy.tableOfContentsToggle}
+              title={uiCopy.tableOfContents}
+              toggleLabel={uiCopy.tableOfContentsToggle}
             />
           ) : null}
           <BlogContentRenderer blocks={post.contentAfterToc} />
@@ -273,25 +312,25 @@ export function BlogDetailPage({ post, relatedPosts }: BlogDetailPageProps) {
         <footer className="entry-footer mt-4">
           <Container>
             <div className="pb-0 text-[14px] font-small leading-6 text-[#535353]">
-              <span>{blogDetailUiCopy.postedInPrefix} </span>
+              <span>{uiCopy.postedInPrefix} </span>
               <Link className="transition-colors duration-300 text-[#252c15] hover:text-[#ad5151]" href={post.categoryHref}>{post.category}</Link>
             </div>
           </Container>
         </footer>
       </div>
 
-      <BlogAuthorBioBox post={post} />
+      <BlogAuthorBioBox post={post} uiCopy={uiCopy} />
 
       <Container>
         <div className="mt-[42px] mb-[24px] flex items-center justify-between border-y border-[#efefef] py-[11px]">
-          <h2 className="m-0 font-montreal-medium text-[18px] font-normal leading-7 text-[#282828] max-[768px]:text-[16px]">{blogDetailUiCopy.shareHeading}</h2>
-          <ShareLinks post={post} />
+          <h2 className="m-0 font-montreal-medium text-[18px] font-normal leading-7 text-[#282828] max-[768px]:text-[16px]">{uiCopy.shareHeading}</h2>
+          <ShareLinks post={post} uiCopy={uiCopy} />
         </div>
       </Container>
 
-      <PostNavigation post={post} />
+      <PostNavigation post={post} uiCopy={uiCopy} />
 
-      <BlogRelatedSection posts={activeRelatedPosts} />
+      <BlogRelatedSection posts={activeRelatedPosts} uiCopy={uiCopy} />
     </div>
   );
 }

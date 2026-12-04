@@ -9,7 +9,34 @@ import {
 } from "@/content/blogs";
 import type { BlogPostDetail } from "@/types/blog-post";
 
-export const blogDetailUiCopy = {
+export type BlogDetailUiCopy = {
+  goBack: string;
+  metaSeparator: string;
+  shareHeading: string;
+  shareLabels: {
+    facebook: string;
+    x: string;
+    linkedin: string;
+  };
+  postedInPrefix: string;
+  previousLabel: string;
+  nextLabel: string;
+  postNavigationLabel: string;
+  tableOfContents: string;
+  tableOfContentsToggle: string;
+  authorLinkedinLabel: string;
+  googleBadgeUrl: string;
+  googleBadgeAriaLabel: string;
+  googleBadgePrefix: string;
+  googleBadgeBrand: string;
+  googleBadgeLine2: string;
+  googleBadgeLine3: string;
+  relatedEyebrow: string;
+  relatedHeading: string;
+  relatedDescription: string;
+};
+
+export const blogDetailUiCopy: BlogDetailUiCopy = {
   goBack: "Go back",
   metaSeparator: "·",
   shareHeading: "Share this article",
@@ -34,7 +61,7 @@ export const blogDetailUiCopy = {
   relatedEyebrow: "Latest Insights",
   relatedHeading: "Related Blogs",
   relatedDescription: "Explore practical Shopify, eCommerce, and conversion insights to help you make better decisions for your online store.",
-} as const;
+};
 
 export const blogPostIndex = blogPostIndexJson;
 export const blogPostSlugs = blogPostIndex.map((post) => post.slug);

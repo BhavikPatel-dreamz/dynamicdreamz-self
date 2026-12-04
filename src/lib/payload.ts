@@ -37,7 +37,7 @@ import {
   caseStudiesBrandSection,
   caseStudiesContent,
 } from "@/content/case-studies";
-import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { caseStudiesUiCopy, type CaseStudiesUiCopy } from "@/content/case-studies-ui";
 import { notFoundCopy } from "@/content/common";
 import { proofLogos as defaultProofLogos, showcaseImages as defaultShowcaseImages } from "@/content/home";
 import { notFoundMetadata, pageSeo, type PageSeoConfig } from "@/data/seo";
@@ -46,6 +46,7 @@ import type {
   BlogPostNavigationItem,
   BlogContentBlock,
 } from "@/types/blog-post";
+import { blogDetailUiCopy, type BlogDetailUiCopy } from "@/content/blog-post-details";
 import {
   blogPostChronologicalNavItems,
   resolveBlogPostNavigation,
@@ -630,6 +631,89 @@ export function adaptPayloadBlogsPage(
       image: seoImage,
     },
     updatedAt: doc?.updatedAt || undefined,
+  };
+}
+
+function cleanText(raw: string | null | undefined, fallback: string): string {
+  const trimmed = raw?.trim();
+  return trimmed ? trimmed : fallback;
+}
+
+export function adaptPayloadBlogDetailUi(
+  doc?: PayloadBlogsPageDoc | null,
+): BlogDetailUiCopy {
+  const ui = doc?.detailUi;
+  if (!ui) return blogDetailUiCopy;
+
+  return {
+    goBack: cleanText(ui.goBack, blogDetailUiCopy.goBack),
+    metaSeparator: cleanText(ui.metaSeparator, blogDetailUiCopy.metaSeparator),
+    shareHeading: cleanText(ui.shareHeading, blogDetailUiCopy.shareHeading),
+    shareLabels: {
+      facebook: cleanText(ui.shareLabels?.facebook, blogDetailUiCopy.shareLabels.facebook),
+      x: cleanText(ui.shareLabels?.x, blogDetailUiCopy.shareLabels.x),
+      linkedin: cleanText(ui.shareLabels?.linkedin, blogDetailUiCopy.shareLabels.linkedin),
+    },
+    postedInPrefix: cleanText(ui.postedInPrefix, blogDetailUiCopy.postedInPrefix),
+    previousLabel: cleanText(ui.previousLabel, blogDetailUiCopy.previousLabel),
+    nextLabel: cleanText(ui.nextLabel, blogDetailUiCopy.nextLabel),
+    postNavigationLabel: cleanText(ui.postNavigationLabel, blogDetailUiCopy.postNavigationLabel),
+    tableOfContents: cleanText(ui.tableOfContents, blogDetailUiCopy.tableOfContents),
+    tableOfContentsToggle: cleanText(ui.tableOfContentsToggle, blogDetailUiCopy.tableOfContentsToggle),
+    authorLinkedinLabel: cleanText(ui.authorLinkedinLabel, blogDetailUiCopy.authorLinkedinLabel),
+    googleBadgeUrl: cleanText(ui.googleBadge?.url, blogDetailUiCopy.googleBadgeUrl),
+    googleBadgeAriaLabel: cleanText(ui.googleBadge?.ariaLabel, blogDetailUiCopy.googleBadgeAriaLabel),
+    googleBadgePrefix: ui.googleBadge?.prefix || blogDetailUiCopy.googleBadgePrefix,
+    googleBadgeBrand: cleanText(ui.googleBadge?.brand, blogDetailUiCopy.googleBadgeBrand),
+    googleBadgeLine2: cleanText(ui.googleBadge?.line2, blogDetailUiCopy.googleBadgeLine2),
+    googleBadgeLine3: cleanText(ui.googleBadge?.line3, blogDetailUiCopy.googleBadgeLine3),
+    relatedEyebrow: cleanText(ui.relatedEyebrow, blogDetailUiCopy.relatedEyebrow),
+    relatedHeading: cleanText(ui.relatedHeading, blogDetailUiCopy.relatedHeading),
+    relatedDescription: cleanText(ui.relatedDescription, blogDetailUiCopy.relatedDescription),
+  };
+}
+
+export function adaptPayloadCaseStudyDetailUi(
+  doc?: PayloadCaseStudiesPageDoc | null,
+): CaseStudiesUiCopy {
+  const ui = doc?.detailUi;
+  if (!ui) return caseStudiesUiCopy;
+
+  return {
+    ...caseStudiesUiCopy,
+    viewCaseStudy: cleanText(ui.viewCaseStudy, caseStudiesUiCopy.viewCaseStudy),
+    visitWebsite: cleanText(ui.visitWebsite, caseStudiesUiCopy.visitWebsite),
+    downloadAppStore: cleanText(ui.downloadAppStore, caseStudiesUiCopy.downloadAppStore),
+    downloadGooglePlay: cleanText(ui.downloadGooglePlay, caseStudiesUiCopy.downloadGooglePlay),
+    appStoreBadgeSrc: resolveMediaUrl(ui.appStoreBadge) || caseStudiesUiCopy.appStoreBadgeSrc,
+    playStoreBadgeSrc: resolveMediaUrl(ui.playStoreBadge) || caseStudiesUiCopy.playStoreBadgeSrc,
+    exploreCaseStudy: cleanText(ui.exploreCaseStudy, caseStudiesUiCopy.exploreCaseStudy),
+    exploreCaseStudyAriaLabel: cleanText(ui.exploreAria, caseStudiesUiCopy.exploreCaseStudyAriaLabel),
+    facts: {
+      project: cleanText(ui.facts?.project, caseStudiesUiCopy.facts.project),
+      industry: cleanText(ui.facts?.industry, caseStudiesUiCopy.facts.industry),
+      technology: cleanText(ui.facts?.technology, caseStudiesUiCopy.facts.technology),
+      location: cleanText(ui.facts?.location, caseStudiesUiCopy.facts.location),
+    },
+    keyMetricsHeading: cleanText(ui.keyMetricsHeading, caseStudiesUiCopy.keyMetricsHeading),
+    challengeEyebrow: cleanText(ui.challengeEyebrow, caseStudiesUiCopy.challengeEyebrow),
+    challengeHeading: cleanText(ui.challengeHeading, caseStudiesUiCopy.challengeHeading),
+    solutionsEyebrow: cleanText(ui.solutionsEyebrow, caseStudiesUiCopy.solutionsEyebrow),
+    solutionsHeading: cleanText(ui.solutionsHeading, caseStudiesUiCopy.solutionsHeading),
+    platformArchitectureEyebrow: cleanText(ui.archEyebrow, caseStudiesUiCopy.platformArchitectureEyebrow),
+    coreRuleLabel: cleanText(ui.coreRuleLabel, caseStudiesUiCopy.coreRuleLabel),
+    architectureArrow: cleanText(ui.archArrow, caseStudiesUiCopy.architectureArrow),
+    featuresEyebrow: cleanText(ui.featuresEyebrow, caseStudiesUiCopy.featuresEyebrow),
+    featuresHeading: cleanText(ui.featuresHeading, caseStudiesUiCopy.featuresHeading),
+    performanceSecurityEyebrow: cleanText(ui.perfEyebrow, caseStudiesUiCopy.performanceSecurityEyebrow),
+    teamProcessEyebrow: cleanText(ui.teamEyebrow, caseStudiesUiCopy.teamProcessEyebrow),
+    deliveryEyebrow: cleanText(ui.deliveryEyebrow, caseStudiesUiCopy.deliveryEyebrow),
+    deliveryHeading: cleanText(ui.deliveryHeading, caseStudiesUiCopy.deliveryHeading),
+    serviceDelivered: cleanText(ui.serviceDelivered, caseStudiesUiCopy.serviceDelivered),
+    projectTakeawayEyebrow: cleanText(ui.takeawayEyebrow, caseStudiesUiCopy.projectTakeawayEyebrow),
+    relatedEyebrow: cleanText(ui.relatedEyebrow, caseStudiesUiCopy.relatedEyebrow),
+    relatedHeading: cleanText(ui.relatedHeading, caseStudiesUiCopy.relatedHeading),
+    relatedDescription: cleanText(ui.relatedDesc, caseStudiesUiCopy.relatedDescription),
   };
 }
 

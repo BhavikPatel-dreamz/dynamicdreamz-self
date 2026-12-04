@@ -9,7 +9,56 @@ export type CaseStudiesListingUiCopy = {
   viewCaseStudy: string;
 };
 
-export const caseStudiesUiCopy = {
+export type CaseStudiesUiCopy = {
+  empty: string;
+  loadingMore: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  allTechnologies: string;
+  allIndustries: string;
+  clearFilters: string;
+  viewCaseStudy: string;
+  goBack: string;
+  colors: string;
+  typeface: string;
+  visitWebsite: string;
+  downloadAppStore: string;
+  downloadGooglePlay: string;
+  appStoreBadgeSrc: string;
+  playStoreBadgeSrc: string;
+  exploreCaseStudy: string;
+  exploreCaseStudyAriaLabel: string;
+  facts: {
+    project: string;
+    industry: string;
+    technology: string;
+    location: string;
+  };
+  keyMetricsHeading: string;
+  challengeEyebrow: string;
+  challengeHeading: string;
+  solutionsEyebrow: string;
+  solutionsHeading: string;
+  platformArchitectureEyebrow: string;
+  coreRuleLabel: string;
+  architectureArrow: string;
+  featuresEyebrow: string;
+  featuresHeading: string;
+  performanceSecurityEyebrow: string;
+  teamProcessEyebrow: string;
+  deliveryEyebrow: string;
+  deliveryHeading: string;
+  serviceDelivered: string;
+  projectTakeawayEyebrow: string;
+  relatedEyebrow: string;
+  relatedHeading: string;
+  relatedDescription: string;
+  showing: string;
+  project: string;
+  projects: string;
+};
+
+export const caseStudiesUiCopy: CaseStudiesUiCopy = {
   empty: "No Case Study Found!",
   loadingMore: "Loading more case studies…",
   searchLabel: "Search case studies",
@@ -57,4 +106,4 @@ export const caseStudiesUiCopy = {
   showing: "Showing",
   project: "project",
   projects: "projects",
-} as const;
+};

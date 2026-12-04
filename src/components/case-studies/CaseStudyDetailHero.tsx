@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SmartLink } from "@/components/ui/smart-link";
-import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { caseStudiesUiCopy, type CaseStudiesUiCopy } from "@/content/case-studies-ui";
 import { getCaseStudyBySlug } from "@/content/case-study-details";
 import { cn } from "@/lib/class-names";
 import type { CaseStudyDetail, CaseStudyRelatedItem } from "@/types/case-study";
@@ -29,9 +29,13 @@ import { CaseStudyRelated } from "./RelatedCaseStudiesSection";
 
 type CaseStudyHeroProps = {
   caseStudy: CaseStudyDetail;
+  uiCopy?: CaseStudiesUiCopy;
 };
 
-export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
+export function CaseStudyHero({
+  caseStudy,
+  uiCopy = caseStudiesUiCopy,
+}: CaseStudyHeroProps) {
   const eyebrowBadges =
     caseStudy.heroEyebrows && caseStudy.heroEyebrows.length > 0
       ? caseStudy.heroEyebrows
@@ -83,8 +87,8 @@ export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
                         className="platform-logo inline-flex"
                       >
                         <Image
-                          src={caseStudiesUiCopy.appStoreBadgeSrc}
-                          alt={caseStudiesUiCopy.downloadAppStore}
+                          src={uiCopy.appStoreBadgeSrc}
+                          alt={uiCopy.downloadAppStore}
                           width={123}
                           height={41}
                           className="h-[41px] w-[123px]"
@@ -98,8 +102,8 @@ export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
                         className="platform-logo inline-flex"
                       >
                         <Image
-                          src={caseStudiesUiCopy.playStoreBadgeSrc}
-                          alt={caseStudiesUiCopy.downloadGooglePlay}
+                          src={uiCopy.playStoreBadgeSrc}
+                          alt={uiCopy.downloadGooglePlay}
                           width={130}
                           height={41}
                           className="h-[41px] w-[130px]"
@@ -112,19 +116,19 @@ export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
                     href={caseStudy.websiteUrl}
                     external
                     variant="primary"
-                    aria-label={caseStudiesUiCopy.visitWebsite}
+                    aria-label={uiCopy.visitWebsite}
                     className="max-[576px]:w-full"
                   >
-                    {caseStudiesUiCopy.visitWebsite}
+                    {uiCopy.visitWebsite}
                   </ButtonLink>
                 ) : null}
                 <ButtonLink
                   href="#explore"
                   variant="outline"
-                  aria-label={caseStudiesUiCopy.exploreCaseStudyAriaLabel}
+                  aria-label={uiCopy.exploreCaseStudyAriaLabel}
                   className="max-[576px]:w-full"
                 >
-                  {caseStudiesUiCopy.exploreCaseStudy}
+                  {uiCopy.exploreCaseStudy}
                 </ButtonLink>
               </div>
             </div>
@@ -151,27 +155,32 @@ export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
 type CaseStudyAllInfoProps = {
   caseStudy: CaseStudyDetail;
   id?: string;
+  uiCopy?: CaseStudiesUiCopy;
 };
 
-export function CaseStudyAllInfo({ caseStudy, id }: CaseStudyAllInfoProps) {
+export function CaseStudyAllInfo({
+  caseStudy,
+  id,
+  uiCopy = caseStudiesUiCopy,
+}: CaseStudyAllInfoProps) {
   const items = [
     {
-      label: caseStudiesUiCopy.facts.project,
+      label: uiCopy.facts.project,
       value: caseStudy.projectTitle || caseStudy.title,
       isPrimary: true,
     },
     {
-      label: caseStudiesUiCopy.facts.industry,
+      label: uiCopy.facts.industry,
       value: caseStudy.industry,
       isPrimary: false,
     },
     {
-      label: caseStudiesUiCopy.facts.technology,
+      label: uiCopy.facts.technology,
       value: caseStudy.technology,
       isPrimary: false,
     },
     {
-      label: caseStudiesUiCopy.facts.location,
+      label: uiCopy.facts.location,
       value: caseStudy.location,
       isPrimary: false,
     },
@@ -184,7 +193,7 @@ export function CaseStudyAllInfo({ caseStudy, id }: CaseStudyAllInfoProps) {
         "border-b border-[rgba(40,40,40,0.11)] bg-white max-[768px]:border-b-0",
         id ? "scroll-mt-20" : undefined,
       )}
-      aria-label={caseStudiesUiCopy.keyMetricsHeading}
+      aria-label={uiCopy.keyMetricsHeading}
     >
       <Container>
         <div className="flex flex-wrap">
@@ -213,6 +222,7 @@ export function CaseStudyAllInfo({ caseStudy, id }: CaseStudyAllInfoProps) {
 
 export type CaseStudyDetailPageProps = {
   caseStudy: CaseStudyDetail;
+  uiCopy?: CaseStudiesUiCopy;
 };
 
 function resolveStaticRelatedItems(
@@ -237,7 +247,10 @@ function resolveStaticRelatedItems(
     }));
 }
 
-export function CaseStudyDetailPage({ caseStudy }: CaseStudyDetailPageProps) {
+export function CaseStudyDetailPage({
+  caseStudy,
+  uiCopy = caseStudiesUiCopy,
+}: CaseStudyDetailPageProps) {
   const hasKeyMetrics = Boolean(
     caseStudy.keyMetrics?.items && caseStudy.keyMetrics.items.length > 0,
   );
@@ -256,10 +269,11 @@ export function CaseStudyDetailPage({ caseStudy }: CaseStudyDetailPageProps) {
 
   return (
     <div className="single-case-study overflow-x-clip">
-      <CaseStudyHero caseStudy={caseStudy} />
+      <CaseStudyHero caseStudy={caseStudy} uiCopy={uiCopy} />
       <CaseStudyAllInfo
         caseStudy={caseStudy}
         id={hasChallenge ? undefined : "explore"}
+        uiCopy={uiCopy}
       />
       {caseStudy.keyMetrics && (
         <CaseStudyKeyMetrics keyMetrics={caseStudy.keyMetrics} />
@@ -270,19 +284,21 @@ export function CaseStudyDetailPage({ caseStudy }: CaseStudyDetailPageProps) {
           hasKeyMetrics={hasKeyMetrics}
         />
       )}
-      <CaseStudyChallenge challenge={caseStudy.challenge} />
-      <CaseStudySolutions solutions={caseStudy.solutions} />
+      <CaseStudyChallenge challenge={caseStudy.challenge} uiCopy={uiCopy} />
+      <CaseStudySolutions solutions={caseStudy.solutions} uiCopy={uiCopy} />
       {caseStudy.platformArchitecture && (
         <CaseStudyPlatformArchitectureSection
           platformArchitecture={caseStudy.platformArchitecture}
+          uiCopy={uiCopy}
         />
       )}
       {caseStudy.keyFeatures && (
-        <CaseStudyKeyFeatures keyFeatures={caseStudy.keyFeatures} />
+        <CaseStudyKeyFeatures keyFeatures={caseStudy.keyFeatures} uiCopy={uiCopy} />
       )}
       {caseStudy.performanceSecurity && (
         <CaseStudyPerformanceSecuritySection
           performanceSecurity={caseStudy.performanceSecurity}
+          uiCopy={uiCopy}
         />
       )}
       {caseStudy.showcaseBottom && (
@@ -294,21 +310,23 @@ export function CaseStudyDetailPage({ caseStudy }: CaseStudyDetailPageProps) {
       {caseStudy.measuredResults && (
         <CaseStudyMeasuredResultsSection
           measuredResults={caseStudy.measuredResults}
+          uiCopy={uiCopy}
         />
       )}
       {caseStudy.teamProcess && (
-        <CaseStudyTeamProcessSection teamProcess={caseStudy.teamProcess} />
+        <CaseStudyTeamProcessSection teamProcess={caseStudy.teamProcess} uiCopy={uiCopy} />
       )}
-      <CaseStudyServiceDelivered projectDelivery={caseStudy.projectDelivery} />
+      <CaseStudyServiceDelivered projectDelivery={caseStudy.projectDelivery} uiCopy={uiCopy} />
       {caseStudy.projectTakeaway && (
         <CaseStudyProjectTakeawaySection
           projectTakeaway={caseStudy.projectTakeaway}
+          uiCopy={uiCopy}
         />
       )}
       {caseStudy.customSections && (
         <CaseStudyCustomSections sections={caseStudy.customSections} />
       )}
-      <CaseStudyRelated items={relatedItems} />
+      <CaseStudyRelated items={relatedItems} uiCopy={uiCopy} />
     </div>
   );
 }

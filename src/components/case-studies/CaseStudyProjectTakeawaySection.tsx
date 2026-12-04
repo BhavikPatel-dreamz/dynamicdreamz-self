@@ -1,10 +1,11 @@
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { caseStudiesUiCopy, type CaseStudiesUiCopy } from "@/content/case-studies-ui";
 import type { CaseStudyProjectTakeaway } from "@/types/case-study";
 
 type CaseStudyProjectTakeawaySectionProps = {
   projectTakeaway?: CaseStudyProjectTakeaway;
+  uiCopy?: CaseStudiesUiCopy;
 };
 
 /**
@@ -13,13 +14,14 @@ type CaseStudyProjectTakeawaySectionProps = {
  */
 export function CaseStudyProjectTakeawaySection({
   projectTakeaway,
+  uiCopy = caseStudiesUiCopy,
 }: CaseStudyProjectTakeawaySectionProps) {
   if (!projectTakeaway || projectTakeaway.paragraphs.length === 0) {
     return null;
   }
 
   const eyebrow =
-    projectTakeaway.eyebrow || caseStudiesUiCopy.projectTakeawayEyebrow;
+    projectTakeaway.eyebrow || uiCopy.projectTakeawayEyebrow;
 
   return (
     <section

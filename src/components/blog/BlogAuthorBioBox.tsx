@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import { Container } from "@/components/ui/container";
-import { blogDetailUiCopy } from "@/content/blog-post-details";
+import { blogDetailUiCopy, type BlogDetailUiCopy } from "@/content/blog-post-details";
 import type { BlogPostDetail } from "@/types/blog-post";
 
 function LinkedInIcon() {
@@ -21,7 +21,13 @@ function LinkedInIcon() {
   );
 }
 
-export function BlogAuthorBioBox({ post }: { post: BlogPostDetail }) {
+export function BlogAuthorBioBox({
+  post,
+  uiCopy = blogDetailUiCopy,
+}: {
+  post: BlogPostDetail;
+  uiCopy?: BlogDetailUiCopy;
+}) {
   if (!post.author) return null;
 
   return (
@@ -52,7 +58,7 @@ export function BlogAuthorBioBox({ post }: { post: BlogPostDetail }) {
                   href={post.author.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={blogDetailUiCopy.authorLinkedinLabel}
+                  aria-label={uiCopy.authorLinkedinLabel}
                   className="group/author-li ml-2.5 inline-block"
                 >
                   <LinkedInIcon />

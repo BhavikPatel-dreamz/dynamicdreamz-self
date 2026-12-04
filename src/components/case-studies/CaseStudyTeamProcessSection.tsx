@@ -1,10 +1,11 @@
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { caseStudiesUiCopy, type CaseStudiesUiCopy } from "@/content/case-studies-ui";
 import type { CaseStudyTeamProcess } from "@/types/case-study";
 
 type CaseStudyTeamProcessSectionProps = {
   teamProcess?: CaseStudyTeamProcess;
+  uiCopy?: CaseStudiesUiCopy;
 };
 
 /**
@@ -13,12 +14,13 @@ type CaseStudyTeamProcessSectionProps = {
  */
 export function CaseStudyTeamProcessSection({
   teamProcess,
+  uiCopy = caseStudiesUiCopy,
 }: CaseStudyTeamProcessSectionProps) {
   if (!teamProcess) {
     return null;
   }
 
-  const eyebrow = teamProcess.eyebrow || caseStudiesUiCopy.teamProcessEyebrow;
+  const eyebrow = teamProcess.eyebrow || uiCopy.teamProcessEyebrow;
   const processParagraphs = teamProcess.processDescription
     ? teamProcess.processDescription.split(/\n{2,}/).filter(Boolean)
     : [];

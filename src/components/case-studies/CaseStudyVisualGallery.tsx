@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { caseStudiesUiCopy, type CaseStudiesUiCopy } from "@/content/case-studies-ui";
 import type {
   CaseStudyCustomSection,
   CaseStudyKeyFeatures as KeyFeaturesType,
@@ -103,15 +103,19 @@ export function CaseStudyCustomSections({ sections }: CaseStudyCustomSectionsPro
 
 type CaseStudyKeyFeaturesProps = {
   keyFeatures?: KeyFeaturesType;
+  uiCopy?: CaseStudiesUiCopy;
 };
 
-export function CaseStudyKeyFeatures({ keyFeatures }: CaseStudyKeyFeaturesProps) {
+export function CaseStudyKeyFeatures({
+  keyFeatures,
+  uiCopy = caseStudiesUiCopy,
+}: CaseStudyKeyFeaturesProps) {
   if (!keyFeatures || !keyFeatures.items || keyFeatures.items.length === 0) {
     return null;
   }
 
-  const eyebrow = keyFeatures.eyebrow || caseStudiesUiCopy.featuresEyebrow;
-  const heading = keyFeatures.heading || caseStudiesUiCopy.featuresHeading;
+  const eyebrow = keyFeatures.eyebrow || uiCopy.featuresEyebrow;
+  const heading = keyFeatures.heading || uiCopy.featuresHeading;
 
   const gridColsClass = keyFeatures.isTwoColumn
     ? "grid-cols-2 max-[1200px]:grid-cols-1"
@@ -214,17 +218,19 @@ export function CaseStudyKeyFeatures({ keyFeatures }: CaseStudyKeyFeaturesProps)
 
 type CaseStudyServiceDeliveredProps = {
   projectDelivery?: DeliveryType;
+  uiCopy?: CaseStudiesUiCopy;
 };
 
 export function CaseStudyServiceDelivered({
   projectDelivery,
+  uiCopy = caseStudiesUiCopy,
 }: CaseStudyServiceDeliveredProps) {
   if (!projectDelivery || !projectDelivery.items || projectDelivery.items.length === 0) {
     return null;
   }
 
-  const eyebrow = projectDelivery.eyebrow || caseStudiesUiCopy.deliveryEyebrow;
-  const heading = projectDelivery.heading || caseStudiesUiCopy.deliveryHeading;
+  const eyebrow = projectDelivery.eyebrow || uiCopy.deliveryEyebrow;
+  const heading = projectDelivery.heading || uiCopy.deliveryHeading;
   const totalItems = projectDelivery.items.length;
 
   return (
@@ -266,7 +272,7 @@ export function CaseStudyServiceDelivered({
                     }`}
                   >
                     <span className="mb-3 block font-montserrat text-[12px] font-medium uppercase leading-none text-[#535353]">
-                      {item.category || caseStudiesUiCopy.serviceDelivered}
+                      {item.category || uiCopy.serviceDelivered}
                     </span>
                     <h3 className="m-0 font-montreal-medium text-[16px] font-normal leading-[22.36px] text-[#282828]">
                       {item.name}

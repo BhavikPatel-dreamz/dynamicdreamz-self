@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
 import { SplitSectionHeading } from "@/components/ui/split-section-heading";
-import { blogDetailUiCopy } from "@/content/blog-post-details";
+import { blogDetailUiCopy, type BlogDetailUiCopy } from "@/content/blog-post-details";
 import { BLOG_PLACEHOLDER_IMAGE } from "@/content/blogs";
 import { cn } from "@/lib/class-names";
 
@@ -176,9 +176,13 @@ export function BlogCard({
 
 type BlogRelatedSectionProps = {
   posts: readonly BlogCardItem[];
+  uiCopy?: BlogDetailUiCopy;
 };
 
-export function BlogRelatedSection({ posts }: BlogRelatedSectionProps) {
+export function BlogRelatedSection({
+  posts,
+  uiCopy = blogDetailUiCopy,
+}: BlogRelatedSectionProps) {
   if (!posts || posts.length === 0) return null;
 
   return (
@@ -189,9 +193,9 @@ export function BlogRelatedSection({ posts }: BlogRelatedSectionProps) {
       <Container>
         <SplitSectionHeading
           className="mb-10 max-[992px]:mb-8"
-          description={blogDetailUiCopy.relatedDescription}
-          eyebrow={blogDetailUiCopy.relatedEyebrow}
-          heading={blogDetailUiCopy.relatedHeading}
+          description={uiCopy.relatedDescription}
+          eyebrow={uiCopy.relatedEyebrow}
+          heading={uiCopy.relatedHeading}
           headingId="related-blogs-title"
           variant="left"
         />

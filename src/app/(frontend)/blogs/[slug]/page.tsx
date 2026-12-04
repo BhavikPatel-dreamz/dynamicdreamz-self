@@ -8,9 +8,11 @@ import { blogPostIndex, getBlogPostBySlug, getRelatedBlogPosts } from "@/content
 import { createPageMetadata, type PageSeoConfig } from "@/data/seo";
 import { toIsoUtcTimestamp } from "@/lib/date";
 import {
+  adaptPayloadBlogDetailUi,
   adaptPayloadPostToBlogPostDetail,
   getPayloadAdjacentPosts,
   getPayloadBlogArchiveArticles,
+  getPayloadBlogsPage,
   getPayloadPostBySlug,
 } from "@/lib/payload";
 import { createBlogPostDetailPageSchema, serializeJsonLd } from "@/lib/schema";
@@ -81,10 +83,12 @@ export default async function BlogRoute({ params }: BlogRouteProps) {
 
   if (!rawPayloadPost && !fallbackPost) notFound();
 
-  const [adjacentPosts, payloadArchiveArticles] = await Promise.all([
+  const [adjacentPosts, payloadArchiveArticles, cmsBlogsPage] = await Promise.all([
     rawPayloadPost ? getPayloadAdjacentPosts(slug) : Promise.resolve(undefined),
     getPayloadBlogArchiveArticles(),
+    getPayloadBlogsPage(),
   ]);
+  const uiCopy = adaptPayloadBlogDetailUi(cmsBlogsPage);
 
   const post = rawPayloadPost
     ? adaptPayloadPostToBlogPostDetail(rawPayloadPost, fallbackPost, adjacentPosts)
@@ -105,7 +109,7 @@ export default async function BlogRoute({ params }: BlogRouteProps) {
         }}
       />
       {draft.isEnabled ? <RefreshRouteOnSave /> : null}
-      <BlogDetailPage post={post} relatedPosts={relatedPosts} />
+      <BlogDetailPage post={post} relatedPosts={relatedPosts} uiCopy={uiCopy} />
     </main>
   );
 }

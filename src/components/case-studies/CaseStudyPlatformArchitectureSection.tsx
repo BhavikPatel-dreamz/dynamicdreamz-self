@@ -1,11 +1,12 @@
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { caseStudiesUiCopy, type CaseStudiesUiCopy } from "@/content/case-studies-ui";
 import { cn } from "@/lib/class-names";
 import type { CaseStudyPlatformArchitecture } from "@/types/case-study";
 
 type CaseStudyPlatformArchitectureSectionProps = {
   platformArchitecture?: CaseStudyPlatformArchitecture;
+  uiCopy?: CaseStudiesUiCopy;
 };
 
 /**
@@ -14,13 +15,14 @@ type CaseStudyPlatformArchitectureSectionProps = {
  */
 export function CaseStudyPlatformArchitectureSection({
   platformArchitecture,
+  uiCopy = caseStudiesUiCopy,
 }: CaseStudyPlatformArchitectureSectionProps) {
   if (!platformArchitecture || platformArchitecture.flowRows.length === 0) {
     return null;
   }
 
   const eyebrow =
-    platformArchitecture.eyebrow || caseStudiesUiCopy.platformArchitectureEyebrow;
+    platformArchitecture.eyebrow || uiCopy.platformArchitectureEyebrow;
   const descriptionParagraphs = platformArchitecture.description
     ? platformArchitecture.description.split(/\n{2,}/).filter(Boolean)
     : [];
@@ -58,7 +60,7 @@ export function CaseStudyPlatformArchitectureSection({
             {platformArchitecture.coreRuleText ? (
               <div className="core-rule">
                 <span className="mb-2.5 block font-sans text-sm font-semibold leading-6 text-[#535353]">
-                  {platformArchitecture.coreRuleLabel || caseStudiesUiCopy.coreRuleLabel}
+                  {platformArchitecture.coreRuleLabel || uiCopy.coreRuleLabel}
                 </span>
                 <p className="m-0 border-l-2 border-[#ad5151] bg-[#ad5151]/[0.07] px-3 py-[7px] font-sans text-[13px] font-medium leading-6 text-[#535353]">
                   {platformArchitecture.coreRuleText}
@@ -111,7 +113,7 @@ export function CaseStudyPlatformArchitectureSection({
                       aria-hidden="true"
                       className="arch-arrow text-center text-[18px] font-bold leading-6 text-[#ad5151]"
                     >
-                      {caseStudiesUiCopy.architectureArrow}
+                      {uiCopy.architectureArrow}
                     </div>
                   ) : null}
                 </div>

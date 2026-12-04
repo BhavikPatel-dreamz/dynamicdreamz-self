@@ -51,7 +51,7 @@ export async function FrontendDocumentShell({
             className="fixed top-3 left-3 z-[1000] -translate-y-[170%] rounded-[30px] bg-ink px-4 py-2.5 font-bold text-white transition-transform duration-160 focus:translate-y-0"
             href="#main-content"
           >
-            {siteChromeCopy.skipToContent}
+            {settingsData?.skipToContentLabel?.trim() || siteChromeCopy.skipToContent}
           </a>
           <SiteHeader
             contactEmail={settingsData?.email}

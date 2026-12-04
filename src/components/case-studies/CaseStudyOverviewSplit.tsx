@@ -1,7 +1,7 @@
 import React from "react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { caseStudiesUiCopy, type CaseStudiesUiCopy } from "@/content/case-studies-ui";
 import { cn } from "@/lib/class-names";
 import type {
   CaseStudyChallenge as ChallengeType,
@@ -36,13 +36,19 @@ function getChallengeBorderClasses(index: number, count: number) {
   );
 }
 
-export function CaseStudyChallenge({ challenge }: { challenge?: ChallengeType }) {
+export function CaseStudyChallenge({
+  challenge,
+  uiCopy = caseStudiesUiCopy,
+}: {
+  challenge?: ChallengeType;
+  uiCopy?: CaseStudiesUiCopy;
+}) {
   if (!challenge || !challenge.items || challenge.items.length === 0) {
     return null;
   }
 
-  const eyebrow = challenge.eyebrow || caseStudiesUiCopy.challengeEyebrow;
-  const heading = challenge.heading || caseStudiesUiCopy.challengeHeading;
+  const eyebrow = challenge.eyebrow || uiCopy.challengeEyebrow;
+  const heading = challenge.heading || uiCopy.challengeHeading;
 
   const count = challenge.items.length;
   let gridColsClass = "grid-cols-4 max-[768px]:grid-cols-1";
@@ -105,13 +111,19 @@ export function CaseStudyChallenge({ challenge }: { challenge?: ChallengeType })
   );
 }
 
-export function CaseStudySolutions({ solutions }: { solutions?: SolutionsType }) {
+export function CaseStudySolutions({
+  solutions,
+  uiCopy = caseStudiesUiCopy,
+}: {
+  solutions?: SolutionsType;
+  uiCopy?: CaseStudiesUiCopy;
+}) {
   if (!solutions || !solutions.items || solutions.items.length === 0) {
     return null;
   }
 
-  const eyebrow = solutions.eyebrow || caseStudiesUiCopy.solutionsEyebrow;
-  const heading = solutions.heading || caseStudiesUiCopy.solutionsHeading;
+  const eyebrow = solutions.eyebrow || uiCopy.solutionsEyebrow;
+  const heading = solutions.heading || uiCopy.solutionsHeading;
 
   return (
     <section
@@ -161,13 +173,18 @@ export function CaseStudySolutions({ solutions }: { solutions?: SolutionsType })
 export type CaseStudyOverviewSplitProps = {
   challenge?: ChallengeType;
   solutions?: SolutionsType;
+  uiCopy?: CaseStudiesUiCopy;
 };
 
-export function CaseStudyOverviewSplit({ challenge, solutions }: CaseStudyOverviewSplitProps) {
+export function CaseStudyOverviewSplit({
+  challenge,
+  solutions,
+  uiCopy = caseStudiesUiCopy,
+}: CaseStudyOverviewSplitProps) {
   return (
     <>
-      {challenge && <CaseStudyChallenge challenge={challenge} />}
-      {solutions && <CaseStudySolutions solutions={solutions} />}
+      {challenge && <CaseStudyChallenge challenge={challenge} uiCopy={uiCopy} />}
+      {solutions && <CaseStudySolutions solutions={solutions} uiCopy={uiCopy} />}
     </>
   );
 }

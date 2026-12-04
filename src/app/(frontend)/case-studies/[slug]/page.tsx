@@ -8,7 +8,9 @@ import { caseStudyDetails, getCaseStudyBySlug } from "@/content/case-study-detai
 import { createPageMetadata, type PageSeoConfig } from "@/data/seo";
 import { formatCaseStudyRoutePath } from "@/lib/case-study-slug";
 import {
+  adaptPayloadCaseStudyDetailUi,
   adaptPayloadCaseStudyToDetail,
+  getPayloadCaseStudiesPage,
   getPayloadCaseStudyBySlug,
 } from "@/lib/payload";
 import { createCaseStudyDetailPageSchema, serializeJsonLd } from "@/lib/schema";
@@ -67,7 +69,10 @@ export async function generateMetadata({ params }: CaseStudyRouteProps): Promise
 export default async function CaseStudyRoute({ params }: CaseStudyRouteProps) {
   const { slug } = await params;
   const draft = await draftMode();
-  const rawPayloadCaseStudy = await getPayloadCaseStudyBySlug(slug, { preview: draft.isEnabled });
+  const [rawPayloadCaseStudy, cmsCaseStudiesPage] = await Promise.all([
+    getPayloadCaseStudyBySlug(slug, { preview: draft.isEnabled }),
+    getPayloadCaseStudiesPage(),
+  ]);
   const fallbackCaseStudy = getCaseStudyBySlug(slug);
 
   const caseStudy = rawPayloadCaseStudy
@@ -75,6 +80,8 @@ export default async function CaseStudyRoute({ params }: CaseStudyRouteProps) {
     : fallbackCaseStudy;
 
   if (!caseStudy) notFound();
+
+  const uiCopy = adaptPayloadCaseStudyDetailUi(cmsCaseStudiesPage);
 
   return (
     <main id="main-content" data-page="case-study-detail">
@@ -85,7 +92,7 @@ export default async function CaseStudyRoute({ params }: CaseStudyRouteProps) {
         }}
       />
       {draft.isEnabled ? <RefreshRouteOnSave /> : null}
-      <CaseStudyDetailPage caseStudy={caseStudy} />
+      <CaseStudyDetailPage caseStudy={caseStudy} uiCopy={uiCopy} />
     </main>
   );
 }

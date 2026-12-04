@@ -3,16 +3,20 @@ import Link from "next/link";
 import { TextArrowLink } from "@/components/ui/text-arrow-link";
 
 import { Container } from "@/components/ui/container";
-import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { caseStudiesUiCopy, type CaseStudiesUiCopy } from "@/content/case-studies-ui";
 import { cn } from "@/lib/class-names";
 import type { CaseStudyRelatedItem } from "@/types/case-study";
 import { SplitSectionHeading } from "../ui/split-section-heading";
 
 type CaseStudyRelatedProps = {
   items?: readonly CaseStudyRelatedItem[];
+  uiCopy?: CaseStudiesUiCopy;
 };
 
-export function CaseStudyRelated({ items }: CaseStudyRelatedProps) {
+export function CaseStudyRelated({
+  items,
+  uiCopy = caseStudiesUiCopy,
+}: CaseStudyRelatedProps) {
   if (!items || items.length === 0) {
     return null;
   }
@@ -27,10 +31,10 @@ export function CaseStudyRelated({ items }: CaseStudyRelatedProps) {
     >
       <Container>
         <SplitSectionHeading
-          heading={caseStudiesUiCopy.relatedHeading}
+          heading={uiCopy.relatedHeading}
           headingId="related-case-studies-heading"
-          description={caseStudiesUiCopy.relatedDescription}
-          eyebrow={caseStudiesUiCopy.relatedEyebrow}
+          description={uiCopy.relatedDescription}
+          eyebrow={uiCopy.relatedEyebrow}
           variant="left"
         />
 
@@ -107,7 +111,7 @@ export function CaseStudyRelated({ items }: CaseStudyRelatedProps) {
                           className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ad5151]"
                           href={href}
                         >
-                          {caseStudiesUiCopy.viewCaseStudy}
+                          {uiCopy.viewCaseStudy}
                         </TextArrowLink>
                       </div>
                     </div>
