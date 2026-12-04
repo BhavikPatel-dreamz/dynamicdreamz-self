@@ -6795,19 +6795,43 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface Navigation {
   id: number;
+  /**
+   * Optional logo override shown in the header and mobile menu drawer.
+   */
+  headerLogo?: (number | null) | Media;
+  headerLogoAlt?: string | null;
+  headerCta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  headerContactLink?: {
+    label?: string | null;
+    href?: string | null;
+  };
   headerNav?:
     | {
         title: string;
         href?: string | null;
+        columns?: ('1' | '2' | '3') | null;
+        variant?: ('default' | 'work') | null;
         subItems?:
           | {
               label: string;
               href: string;
               description?: string | null;
               badge?: string | null;
+              ctaLabel?: string | null;
+              icon?: (number | null) | Media;
+              iconSrc?: string | null;
               id?: string | null;
             }[]
           | null;
+        promo?: {
+          title?: string | null;
+          details?: string | null;
+          ctaLabel?: string | null;
+          ctaHref?: string | null;
+        };
         id?: string | null;
       }[]
     | null;
@@ -6821,6 +6845,20 @@ export interface Navigation {
               id?: string | null;
             }[]
           | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Partner and review badges rendered in the footer strip. Leave empty to use default badges.
+   */
+  footerAwards?:
+    | {
+        logo?: (number | null) | Media;
+        src?: string | null;
+        alt: string;
+        href: string;
+        width?: number | null;
+        height?: number | null;
         id?: string | null;
       }[]
     | null;
@@ -6843,6 +6881,12 @@ export interface SiteSetting {
   id: number;
   phone: string;
   whatsappNumber: string;
+  whatsappWidget?: {
+    enabled?: boolean | null;
+    prompt?: string | null;
+    cta?: string | null;
+    ariaLabel?: string | null;
+  };
   email: string;
   skype?: string | null;
   address?: string | null;
@@ -6850,6 +6894,7 @@ export interface SiteSetting {
     | {
         platform: 'linkedin' | 'twitter' | 'facebook' | 'instagram' | 'clutch' | 'shopify';
         url: string;
+        showInFooter?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -11557,11 +11602,27 @@ export interface BlogsPage {
  * via the `definition` "navigation_select".
  */
 export interface NavigationSelect<T extends boolean = true> {
+  headerLogo?: T;
+  headerLogoAlt?: T;
+  headerCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  headerContactLink?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
   headerNav?:
     | T
     | {
         title?: T;
         href?: T;
+        columns?: T;
+        variant?: T;
         subItems?:
           | T
           | {
@@ -11569,7 +11630,18 @@ export interface NavigationSelect<T extends boolean = true> {
               href?: T;
               description?: T;
               badge?: T;
+              ctaLabel?: T;
+              icon?: T;
+              iconSrc?: T;
               id?: T;
+            };
+        promo?:
+          | T
+          | {
+              title?: T;
+              details?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
             };
         id?: T;
       };
@@ -11584,6 +11656,17 @@ export interface NavigationSelect<T extends boolean = true> {
               href?: T;
               id?: T;
             };
+        id?: T;
+      };
+  footerAwards?:
+    | T
+    | {
+        logo?: T;
+        src?: T;
+        alt?: T;
+        href?: T;
+        width?: T;
+        height?: T;
         id?: T;
       };
   footerBottomLinks?:
@@ -11605,6 +11688,14 @@ export interface NavigationSelect<T extends boolean = true> {
 export interface SiteSettingsSelect<T extends boolean = true> {
   phone?: T;
   whatsappNumber?: T;
+  whatsappWidget?:
+    | T
+    | {
+        enabled?: T;
+        prompt?: T;
+        cta?: T;
+        ariaLabel?: T;
+      };
   email?: T;
   skype?: T;
   address?: T;
@@ -11613,6 +11704,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         platform?: T;
         url?: T;
+        showInFooter?: T;
         id?: T;
       };
   suratOffice?:

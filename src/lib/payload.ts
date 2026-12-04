@@ -8,7 +8,7 @@ import {
   type PrimaryNavigationGroup,
   type NavigationGroup,
 } from "@/data/navigation";
-import type { FooterLinkItem } from "@/components/layout/Footer";
+import type { FooterAwardItem, FooterLinkItem } from "@/components/layout/Footer";
 import type {
   Post,
   CaseStudy,
@@ -67,7 +67,7 @@ import caseStudiesItemsJson from "@/content/case-studies-items.json";
 const getCachedPayloadNavigation = unstable_cache(
   async () => {
     const payload = await getPayload({ config });
-    return await payload.findGlobal({ slug: "navigation" });
+    return await payload.findGlobal({ slug: "navigation", depth: 2 });
   },
   ["payload-navigation"],
   { tags: ["navigation"], revalidate: 3600 },
@@ -177,45 +177,115 @@ export function adaptPayloadNavToPrimary(
             const localItem = localMatch?.items.find(
               (li) => li.href === normalizedHref || li.label.toLowerCase() === item.label.toLowerCase(),
             );
-            const iconSrc = "iconSrc" in item && typeof item.iconSrc === "string" && item.iconSrc ? item.iconSrc : undefined;
-            const ctaLabel = "ctaLabel" in item && typeof item.ctaLabel === "string" && item.ctaLabel ? item.ctaLabel : undefined;
+            const uploadedIcon = resolveMediaUrl(item.icon);
+            const fallbackIconSrc =
+              item.iconSrc ||
+              localItem?.icon?.src ||
+              "/assets/navigation/header/shopify-development.svg";
             return {
               label: item.label,
               href: normalizedHref,
               description: item.description || localItem?.description || "",
               badge: item.badge || localItem?.badge,
-              ctaLabel: ctaLabel || localItem?.ctaLabel,
-              icon: iconSrc
-                ? { src: iconSrc, width: 20, height: 20 }
-                : localItem?.icon || {
-                    src: "/assets/navigation/header/shopify-development.svg",
-                    width: 20,
-                    height: 20,
-                  },
+              ctaLabel: item.ctaLabel || localItem?.ctaLabel,
+              icon: {
+                src: uploadedIcon || fallbackIconSrc,
+                width: resolveMediaWidth(item.icon, localItem?.icon?.width ?? 20) || 20,
+                height: resolveMediaHeight(item.icon, localItem?.icon?.height ?? 20) || 20,
+              },
             };
           })
         : localMatch?.items || [];
 
-    const groupColumns = "columns" in group && typeof group.columns === "number" ? (group.columns as 1 | 2 | 3) : undefined;
-    const groupVariant = "variant" in group && typeof group.variant === "string" ? (group.variant as "default" | "work") : undefined;
-    const promoData = "promo" in group && group.promo && typeof group.promo === "object" && "title" in group.promo && group.promo.title
+    const parsedColumns = Number(group.columns);
+    const columns: 1 | 2 | 3 =
+      parsedColumns === 1 || parsedColumns === 2 || parsedColumns === 3
+        ? parsedColumns
+        : localMatch?.columns || 2;
+    const variant: "default" | "work" =
+      group.variant === "work" || group.variant === "default"
+        ? group.variant
+        : localMatch?.variant || "default";
+    const promoData = group.promo?.title
       ? {
-          title: String(group.promo.title),
-          details: String("details" in group.promo ? group.promo.details || "" : ""),
-          ctaLabel: String("ctaLabel" in group.promo ? group.promo.ctaLabel || "" : ""),
-          ctaHref: normalizeInternalHref(String("ctaHref" in group.promo ? group.promo.ctaHref || "" : "")),
+          title: group.promo.title,
+          details: group.promo.details || "",
+          ctaLabel: group.promo.ctaLabel || "",
+          ctaHref: group.promo.ctaHref ? normalizeInternalHref(group.promo.ctaHref) : "",
         }
       : localMatch?.promo;
 
     return {
       label: group.title,
       slug: localMatch?.slug || groupSlug,
-      columns: groupColumns || localMatch?.columns || 2,
-      variant: groupVariant || localMatch?.variant || "default",
+      columns,
+      variant,
       items,
       promo: promoData,
     };
   });
+}
+
+export function adaptPayloadHeaderChrome(navData?: Navigation | null): {
+  logo: string | null;
+  logoAlt?: string;
+  ctaLabel: string | null;
+  ctaHref: string | null;
+  contactLabel: string | null;
+  contactHref: string | null;
+} {
+  const logo = resolveMediaUrl(navData?.headerLogo) || null;
+  const logoAlt =
+    navData?.headerLogoAlt?.trim() ||
+    resolveMediaAlt(navData?.headerLogo, "") ||
+    undefined;
+  const ctaLabel = navData?.headerCta?.label?.trim() || null;
+  const rawCtaHref = navData?.headerCta?.href?.trim();
+  const ctaHref = rawCtaHref
+    ? rawCtaHref.startsWith("/")
+      ? normalizeInternalHref(rawCtaHref)
+      : rawCtaHref
+    : null;
+  const contactLabel = navData?.headerContactLink?.label?.trim() || null;
+  const rawContactHref = navData?.headerContactLink?.href?.trim();
+  const contactHref = rawContactHref
+    ? rawContactHref.startsWith("/")
+      ? normalizeInternalHref(rawContactHref)
+      : rawContactHref
+    : null;
+
+  return {
+    logo,
+    logoAlt,
+    ctaLabel,
+    ctaHref,
+    contactLabel,
+    contactHref,
+  };
+}
+
+export function adaptPayloadFooterAwards(
+  awards?: Navigation["footerAwards"],
+): FooterAwardItem[] | null {
+  if (!awards || !Array.isArray(awards) || awards.length === 0) {
+    return null;
+  }
+
+  const resolved = awards
+    .map((item): FooterAwardItem | null => {
+      const src = resolveMediaUrl(item.logo) || item.src || "";
+      if (!src) return null;
+      return {
+        src,
+        alt: resolveMediaAlt(item.logo, item.alt) || item.alt,
+        href: item.href,
+        width: resolveMediaWidth(item.logo, item.width ?? 140) || 140,
+        height: resolveMediaHeight(item.logo, item.height ?? 44) || 44,
+      };
+    })
+    .filter((item): item is FooterAwardItem => Boolean(item));
+
+  return resolved.length > 0 ? resolved : null;
 }
 
 export function adaptPayloadFooterColumns(

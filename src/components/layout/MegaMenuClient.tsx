@@ -173,19 +173,23 @@ function MenuPanel({ group, pathname }: { group: PrimaryNavigationGroup; pathnam
         ))}
       </ul>
 
-      {group.promo ? (
+      {group.promo && group.promo.title ? (
         <div className="mt-3 flex items-center justify-between gap-3.5 border-t border-black/12 pt-[15px] text-xs leading-[166.182%] tracking-[-0.24px] text-[#282828]">
           <p>
             <strong className="font-bold">{group.promo.title}</strong>
-            <span className="font-normal"> · {group.promo.details}</span>
+            {group.promo.details ? (
+              <span className="font-normal"> · {group.promo.details}</span>
+            ) : null}
           </p>
-          <SmartLink
-            className="inline-flex shrink-0 items-center font-bold uppercase hover:text-[#ad5151] focus-visible:text-[#ad5151]"
-            href={group.promo.ctaHref}
-          >
-            {group.promo.ctaLabel}
-            <span className="ml-[5px]"><ArrowIcon /></span>
-          </SmartLink>
+          {group.promo.ctaHref && group.promo.ctaLabel ? (
+            <SmartLink
+              className="inline-flex shrink-0 items-center font-bold uppercase hover:text-[#ad5151] focus-visible:text-[#ad5151]"
+              href={group.promo.ctaHref}
+            >
+              {group.promo.ctaLabel}
+              <span className="ml-[5px]"><ArrowIcon /></span>
+            </SmartLink>
+          ) : null}
         </div>
       ) : null}
     </div>
@@ -194,9 +198,15 @@ function MenuPanel({ group, pathname }: { group: PrimaryNavigationGroup; pathnam
 
 export interface DesktopNavigationProps {
   navigation?: PrimaryNavigationGroup[];
+  contactLabel?: string | null;
+  contactHref?: string | null;
 }
 
-export function DesktopNavigation({ navigation }: DesktopNavigationProps = {}) {
+export function DesktopNavigation({
+  navigation,
+  contactLabel,
+  contactHref,
+}: DesktopNavigationProps = {}) {
   const isMounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -207,6 +217,8 @@ export function DesktopNavigation({ navigation }: DesktopNavigationProps = {}) {
   const pathname = usePathname();
   const normalizedPathname = pathname === "/" ? pathname : pathname.replace(/\/$/, "");
   const groups = navigation && navigation.length > 0 ? navigation : primaryNavigation;
+  const effectiveContactLabel = contactLabel || siteChromeCopy.contactUs;
+  const effectiveContactHref = contactHref || siteConfig.contactPath;
 
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
@@ -282,13 +294,13 @@ export function DesktopNavigation({ navigation }: DesktopNavigationProps = {}) {
           <SmartLink
             className={cn(
               "flex items-center font-montserrat text-[13px] leading-[normal] font-medium whitespace-nowrap text-[#282828] hover:text-[#ad5151] min-[1400px]:text-sm",
-              isNavigationLinkActive(siteConfig.contactPath, normalizedPathname) && "text-[#ad5151]",
+              isNavigationLinkActive(effectiveContactHref, normalizedPathname) && "text-[#ad5151]",
             )}
-            href={siteConfig.contactPath}
+            href={effectiveContactHref}
             prefetch={false}
-            aria-current={isNavigationLinkActive(siteConfig.contactPath, normalizedPathname) ? "page" : undefined}
+            aria-current={isNavigationLinkActive(effectiveContactHref, normalizedPathname) ? "page" : undefined}
           >
-            {siteChromeCopy.contactUs}
+            {effectiveContactLabel}
           </SmartLink>
         </li>
       </ul>
@@ -326,9 +338,20 @@ const topLevelLinkClass =
 export interface MobileNavigationProps {
   navigation?: PrimaryNavigationGroup[];
   contactEmail?: string;
+  logo?: string | null;
+  logoAlt?: string;
+  contactLabel?: string | null;
+  contactHref?: string | null;
 }
 
-export function MobileNavigation({ navigation, contactEmail }: MobileNavigationProps = {}) {
+export function MobileNavigation({
+  navigation,
+  contactEmail,
+  logo,
+  logoAlt,
+  contactLabel,
+  contactHref,
+}: MobileNavigationProps = {}) {
   const isMounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -343,6 +366,10 @@ export function MobileNavigation({ navigation, contactEmail }: MobileNavigationP
   const normalizedPathname = pathname === "/" ? pathname : pathname.replace(/\/$/, "");
   const groups = navigation && navigation.length > 0 ? navigation : primaryNavigation;
   const email = contactEmail || siteConfig.email;
+  const effectiveLogo = logo || siteConfig.logo;
+  const effectiveLogoAlt = logoAlt || "Dynamic Dreamz - Shopify Platinum Partner";
+  const effectiveContactLabel = contactLabel || siteChromeCopy.contactUs;
+  const effectiveContactHref = contactHref || siteConfig.contactPath;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -433,8 +460,8 @@ export function MobileNavigation({ navigation, contactEmail }: MobileNavigationP
           <Link href="/" aria-label="Dynamic Dreamz home" onClick={closeMenu}>
             <Image
               className="flex h-auto w-[225px] max-[768px]:w-[170px] max-[379px]:w-[150px]"
-              src={siteConfig.logo}
-              alt="Dynamic Dreamz - Shopify Platinum Partner"
+              src={effectiveLogo}
+              alt={effectiveLogoAlt}
               width={257}
               height={39}
             />
@@ -510,20 +537,24 @@ export function MobileNavigation({ navigation, contactEmail }: MobileNavigationP
                         })}
                       </ul>
 
-                      {group.promo ? (
+                      {group.promo && group.promo.title ? (
                         <div className="mt-2.5 flex flex-col items-start gap-2.5 border-t border-black/12 pt-2.5 text-xs leading-[166.182%] tracking-[-0.24px] text-[#282828]">
                           <p>
                             <strong className="font-bold">{group.promo.title}</strong>
-                            <span> · {group.promo.details}</span>
+                            {group.promo.details ? (
+                              <span> · {group.promo.details}</span>
+                            ) : null}
                           </p>
-                          <SmartLink
-                            className="inline-flex items-center font-bold uppercase hover:text-[#ad5151] focus-visible:text-[#ad5151]"
-                            href={group.promo.ctaHref}
-                            onClick={closeMenu}
-                          >
-                            {group.promo.ctaLabel}
-                            <span className="ml-[5px]"><ArrowIcon /></span>
-                          </SmartLink>
+                          {group.promo.ctaHref && group.promo.ctaLabel ? (
+                            <SmartLink
+                              className="inline-flex items-center font-bold uppercase hover:text-[#ad5151] focus-visible:text-[#ad5151]"
+                              href={group.promo.ctaHref}
+                              onClick={closeMenu}
+                            >
+                              {group.promo.ctaLabel}
+                              <span className="ml-[5px]"><ArrowIcon /></span>
+                            </SmartLink>
+                          ) : null}
                         </div>
                       ) : null}
                     </div>
@@ -536,13 +567,13 @@ export function MobileNavigation({ navigation, contactEmail }: MobileNavigationP
               <SmartLink
                 className={cn(
                   topLevelLinkClass,
-                  isNavigationLinkActive(siteConfig.contactPath, normalizedPathname) && "text-[#ad5151]",
+                  isNavigationLinkActive(effectiveContactHref, normalizedPathname) && "text-[#ad5151]",
                 )}
-                href={siteConfig.contactPath}
-                aria-current={isNavigationLinkActive(siteConfig.contactPath, normalizedPathname) ? "page" : undefined}
+                href={effectiveContactHref}
+                aria-current={isNavigationLinkActive(effectiveContactHref, normalizedPathname) ? "page" : undefined}
                 onClick={closeMenu}
               >
-                {siteChromeCopy.contactUs}
+                {effectiveContactLabel}
               </SmartLink>
             </li>
             <li className="py-6">

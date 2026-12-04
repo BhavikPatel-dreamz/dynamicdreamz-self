@@ -46,6 +46,47 @@ function InstagramIcon() {
   );
 }
 
+function TwitterIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none">
+      <path
+        d="M15.4 2h2.8l-6.1 7 7.2 9.5h-5.6l-4.4-5.8L4.2 18.5H1.4l6.5-7.4L1 2h5.7l4 5.3L15.4 2Zm-1 14.8h1.5L5.9 3.6H4.3l10.1 13.2Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none">
+      <path
+        d="M18 10a8 8 0 1 0-9.25 7.903v-5.59H6.719V10H8.75V8.238c0-2.005 1.194-3.113 3.022-3.113.875 0 1.79.156 1.79.156V7.25h-1.008c-.994 0-1.304.617-1.304 1.25V10h2.219l-.355 2.313H11.25v5.59A8.002 8.002 0 0 0 18 10Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function GlobeBadgeIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none">
+      <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.7" />
+      <ellipse cx="10" cy="10" rx="3.5" ry="8" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M2.5 10h15" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+function renderSocialPlatformIcon(platform: string) {
+  const normalized = platform.toLowerCase();
+  if (normalized.includes("instagram")) return <InstagramIcon />;
+  if (normalized.includes("linkedin")) return <LinkedinIcon />;
+  if (normalized.includes("twitter") || normalized === "x") return <TwitterIcon />;
+  if (normalized.includes("facebook")) return <FacebookIcon />;
+  return <GlobeBadgeIcon />;
+}
+
 import { cn } from "@/lib/class-names";
 import type { NavigationGroup } from "@/data/navigation";
 
@@ -54,9 +95,18 @@ export interface FooterLinkItem {
   href: string;
 }
 
+export interface FooterAwardItem {
+  href: string;
+  src: string;
+  alt: string;
+  width: number;
+  height?: number;
+}
+
 export interface SocialLinkItem {
   platform: string;
   url: string;
+  showInFooter?: boolean | null;
 }
 
 function SocialLinks({
@@ -66,30 +116,32 @@ function SocialLinks({
   className?: string;
   socialLinks?: SocialLinkItem[] | null;
 }) {
-  // Live site only displays 2 social links in the footer: LinkedIn and Instagram
-  const activeLinks = socialLinks?.filter((item) => {
-    const platform = item.platform.toLowerCase();
-    return platform.includes("linkedin") || platform.includes("instagram");
-  });
+  const hasFooterToggle = Boolean(
+    socialLinks?.some((item) => typeof item.showInFooter === "boolean"),
+  );
+  // Preserve live LinkedIn + Instagram defaults when no explicit CMS showInFooter flags are set
+  const activeLinks = hasFooterToggle
+    ? socialLinks?.filter((item) => Boolean(item.showInFooter))
+    : socialLinks?.filter((item) => {
+        const platform = item.platform.toLowerCase();
+        return platform.includes("linkedin") || platform.includes("instagram");
+      });
 
   if (activeLinks && activeLinks.length > 0) {
     return (
       <div className={`flex items-center gap-2.5 ${className}`}>
-        {activeLinks.map((item) => {
-          const isInsta = item.platform.toLowerCase().includes("instagram");
-          return (
-            <a
-              key={`${item.platform}-${item.url}`}
-              className="flex transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red"
-              href={item.url}
-              target="_blank"
-              rel="nofollow noopener noreferrer"
-              aria-label={`Dynamic Dreamz on ${item.platform}`}
-            >
-              {isInsta ? <InstagramIcon /> : <LinkedinIcon />}
-            </a>
-          );
-        })}
+        {activeLinks.map((item) => (
+          <a
+            key={`${item.platform}-${item.url}`}
+            className="flex transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red"
+            href={item.url}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            aria-label={`Dynamic Dreamz on ${item.platform}`}
+          >
+            {renderSocialPlatformIcon(item.platform)}
+          </a>
+        ))}
       </div>
     );
   }
@@ -178,9 +230,18 @@ function MoreServices({
   phoneHref?: string;
   socialLinks?: SocialLinkItem[] | null;
 }) {
+  const extraColumns = navigation.slice(6);
+
   return (
     <div className="flex flex-col gap-[15px]">
       <FooterMenu index={5} navigation={navigation} />
+      {extraColumns.map((group, offset) => (
+        <FooterMenu
+          key={`${group.label}-${offset}`}
+          index={6 + offset}
+          navigation={navigation}
+        />
+      ))}
       <ContactDetails
         email={email}
         phoneDisplay={phoneDisplay}
@@ -194,6 +255,7 @@ function MoreServices({
 export interface SiteFooterProps {
   footerColumns?: NavigationGroup[] | null;
   footerBottomLinks?: FooterLinkItem[] | null;
+  footerAwards?: readonly FooterAwardItem[] | null;
   socialLinks?: SocialLinkItem[] | null;
   contactEmail?: string | null;
   contactPhone?: string | null;
@@ -203,6 +265,7 @@ export interface SiteFooterProps {
 export function SiteFooter({
   footerColumns,
   footerBottomLinks,
+  footerAwards: footerAwardsProp,
   socialLinks,
   contactEmail,
   contactPhone,
@@ -217,6 +280,8 @@ export function SiteFooter({
   const effectiveNavigation: NavigationGroup[] =
     footerColumns && footerColumns.length > 0 ? footerColumns : footerNavigation;
 
+  const effectiveAwards =
+    footerAwardsProp && footerAwardsProp.length > 0 ? footerAwardsProp : footerAwards;
   const effectiveSocial = socialLinks;
   const effectiveBottomLinks = footerBottomLinks;
   const effectiveCopyright = copyrightText;
@@ -258,20 +323,20 @@ export function SiteFooter({
 
       <Container aria-label="Partner and review profiles">
         <div className="grid grid-cols-6 gap-3 pt-[50px] max-[992px]:grid-cols-2 max-[992px]:gap-5 max-[992px]:pt-[35px] max-[768px]:pt-[30px]">
-          {footerAwards.map((award) => (
+          {effectiveAwards.map((award) => (
             <a
               className="flex h-[81px] items-center justify-center rounded-[20px] bg-white px-[18px] py-4 max-[1200px]:h-[70px] max-[992px]:h-[81px] max-[992px]:rounded-[10px] max-[768px]:h-[60px] max-[768px]:border max-[768px]:border-[#efefef]/20 max-[768px]:px-[13px] max-[768px]:py-[5px]"
               href={award.href}
               target="_blank"
               rel="nofollow noopener noreferrer"
-              key={award.src}
+              key={`${award.src}-${award.href}`}
               aria-label={award.alt}
             >
               <Image
                 src={award.src}
                 alt={award.alt}
                 width={award.width}
-                height={48}
+                height={award.height ?? 48}
                 className="h-12 w-auto max-w-full object-contain max-[1200px]:h-[38px] max-[992px]:h-12 max-[768px]:h-10"
                 style={{ maxWidth: `min(100%, ${award.width}px)` }}
               />

@@ -1,4 +1,6 @@
 import type { GlobalConfig } from "payload";
+
+import { siteChromeCopy } from "@/content/common";
 import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 
 export const SiteSettings: GlobalConfig = {
@@ -30,6 +32,37 @@ export const SiteSettings: GlobalConfig = {
       label: "WhatsApp Number (Digits only, e.g. 919327642007)",
       defaultValue: "919327642007",
       required: true,
+    },
+    {
+      name: "whatsappWidget",
+      type: "group",
+      label: "Floating WhatsApp Widget Copy",
+      fields: [
+        {
+          name: "enabled",
+          type: "checkbox",
+          defaultValue: true,
+          label: "Show Floating WhatsApp Widget",
+        },
+        {
+          name: "prompt",
+          type: "text",
+          defaultValue: siteChromeCopy.contactWidget.prompt,
+          label: "Top Prompt Line",
+        },
+        {
+          name: "cta",
+          type: "text",
+          defaultValue: siteChromeCopy.contactWidget.cta,
+          label: "Bold CTA Line",
+        },
+        {
+          name: "ariaLabel",
+          type: "text",
+          defaultValue: siteChromeCopy.contactWidget.ariaLabel,
+          label: "Accessible Link Label",
+        },
+      ],
     },
     {
       name: "email",
@@ -72,6 +105,12 @@ export const SiteSettings: GlobalConfig = {
           name: "url",
           type: "text",
           required: true,
+        },
+        {
+          name: "showInFooter",
+          type: "checkbox",
+          defaultValue: false,
+          label: "Show Icon in Site Footer",
         },
       ],
     },

@@ -11,11 +11,32 @@ import { HeaderScrollBehavior } from "./HeaderScrollBehavior";
 import { DesktopNavigation, MobileNavigation } from "./MegaMenuClient";
 
 // ── 2. ContactWidget ──
-export function ContactWidget({ whatsappNumber }: { whatsappNumber?: string | null } = {}) {
+export interface ContactWidgetProps {
+  whatsappNumber?: string | null;
+  enabled?: boolean | null;
+  prompt?: string | null;
+  ctaLabel?: string | null;
+  ariaLabel?: string | null;
+}
+
+export function ContactWidget({
+  whatsappNumber,
+  enabled = true,
+  prompt,
+  ctaLabel,
+  ariaLabel,
+}: ContactWidgetProps = {}) {
+  if (enabled === false) {
+    return null;
+  }
+
   const cleanNumber = whatsappNumber ? whatsappNumber.replace(/[^0-9]/g, "") : null;
   const href = cleanNumber
     ? `https://api.whatsapp.com/send/?phone=${cleanNumber}`
     : siteConfig.whatsappHref;
+  const effectivePrompt = prompt || siteChromeCopy.contactWidget.prompt;
+  const effectiveCta = ctaLabel || siteChromeCopy.contactWidget.cta;
+  const effectiveAriaLabel = ariaLabel || siteChromeCopy.contactWidget.ariaLabel;
 
   return (
     <div className="whatsapp-widget fixed right-5 bottom-[15px] max-[768px]:bottom-[10px] z-110 [&_a]:[transition:all_.3s_ease]">
@@ -24,7 +45,7 @@ export function ContactWidget({ whatsappNumber }: { whatsappNumber?: string | nu
         href={href}
         target="_blank"
         rel="nofollow noopener noreferrer"
-        aria-label={siteChromeCopy.contactWidget.ariaLabel}
+        aria-label={effectiveAriaLabel}
       >
         <span className="flex size-[55px] shrink-0 items-center justify-center max-[1200px]:size-10">
           <svg
@@ -51,9 +72,9 @@ export function ContactWidget({ whatsappNumber }: { whatsappNumber?: string | nu
         <span className="mr-2 h-[55px] max-[1200px]:h-[45px] w-px shrink-0 bg-white/50 max-[768px]:h-[35px]" aria-hidden="true" />
         <span className="whatsapp-content flex flex-col leading-[1.2]">
           <small className="mb-[5px] text-[12px] font-semibold max-[768px]:mb-[3px] max-[768px]:text-[11px]">
-            {siteChromeCopy.contactWidget.prompt}
+            {effectivePrompt}
           </small>
-          <strong className="text-[18px] font-bold leading-[1.1] max-[1200px]:text-[16px] max-[768px]:text-sm">{siteChromeCopy.contactWidget.cta}</strong>
+          <strong className="text-[18px] font-bold leading-[1.1] max-[1200px]:text-[16px] max-[768px]:text-sm">{effectiveCta}</strong>
         </span>
       </a>
     </div>
@@ -67,6 +88,8 @@ export interface SiteHeaderProps {
   logoAlt?: string;
   ctaLabel?: string | null;
   ctaHref?: string | null;
+  contactLabel?: string | null;
+  contactHref?: string | null;
   contactEmail?: string;
 }
 
@@ -76,6 +99,8 @@ export function SiteHeader({
   logoAlt,
   ctaLabel,
   ctaHref,
+  contactLabel,
+  contactHref,
   contactEmail,
 }: SiteHeaderProps = {}) {
   const effectiveLogo = logo || siteConfig.logo;
@@ -90,7 +115,14 @@ export function SiteHeader({
       <HeaderScrollBehavior />
       <Container className="relative flex items-center justify-between gap-0">
         <div className="flex items-center justify-center">
-          <MobileNavigation navigation={effectiveNav} contactEmail={contactEmail} />
+          <MobileNavigation
+            navigation={effectiveNav}
+            contactEmail={contactEmail}
+            logo={effectiveLogo}
+            logoAlt={effectiveLogoAlt}
+            contactLabel={contactLabel}
+            contactHref={contactHref}
+          />
 
           <Link
             className="inline-flex shrink-0 -translate-y-[2.5px] max-[1200px]:mr-auto max-[1200px]:translate-y-0"
@@ -113,7 +145,11 @@ export function SiteHeader({
         </div>
 
         <div>
-          <DesktopNavigation navigation={effectiveNav} />
+          <DesktopNavigation
+            navigation={effectiveNav}
+            contactLabel={contactLabel}
+            contactHref={contactHref}
+          />
         </div>
 
         <div className="header-btn shrink-0 ml-5 min-[1400px]:ml-6 min-[1400px]:[&_a]:py-[15px] min-[1400px]:[&_a]:px-6 min-[1400px]:[&_a]:text-[16px] min-[1400px]:[&_a]:min-h-[49px] min-[1400px]:[&_a]:h-[49px] max-[1400px]:[&_a]:px-5 max-[1400px]:[&_a]:py-[13px] max-[1400px]:[&_a]:text-[14px] max-[1400px]:[&_a]:min-h-[44px] max-[1400px]:[&_a]:h-[44px] min-[992px]:max-[1200px]:[&_a]:px-[14px] min-[992px]:max-[1200px]:[&_a]:py-[9px] min-[992px]:max-[1200px]:[&_a]:text-[13px] min-[992px]:max-[1200px]:[&_a]:min-h-0 min-[992px]:max-[1200px]:[&_a]:h-auto max-[992px]:[&_a]:px-5 max-[992px]:[&_a]:py-[13px] max-[992px]:[&_a]:text-[14px] max-[992px]:[&_a]:min-h-[44px] max-[992px]:[&_a]:h-[44px] max-[379px]:[&_a]:px-[10px] max-[379px]:[&_a]:py-[8px] max-[379px]:[&_a]:text-[10px] max-[379px]:[&_a]:min-h-0 max-[379px]:[&_a]:h-auto">

@@ -7,8 +7,10 @@ import { ContactWidget, SiteHeader } from "@/components/layout/Header";
 import { SiteFooter } from "@/components/layout/Footer";
 import { siteChromeCopy } from "@/content/common";
 import {
+  adaptPayloadFooterAwards,
   adaptPayloadFooterBottomLinks,
   adaptPayloadFooterColumns,
+  adaptPayloadHeaderChrome,
   adaptPayloadNavToPrimary,
   getPayloadNavigation,
   getPayloadSiteSettings,
@@ -32,7 +34,9 @@ export async function FrontendDocumentShell({
   ]);
 
   const navigation = adaptPayloadNavToPrimary(navData?.headerNav);
+  const headerChrome = adaptPayloadHeaderChrome(navData);
   const footerColumns = adaptPayloadFooterColumns(navData?.footerColumns);
+  const footerAwards = adaptPayloadFooterAwards(navData?.footerAwards);
   const footerBottomLinks = adaptPayloadFooterBottomLinks(navData?.footerBottomLinks);
 
   return (
@@ -52,17 +56,30 @@ export async function FrontendDocumentShell({
           <SiteHeader
             contactEmail={settingsData?.email}
             navigation={navigation}
+            logo={headerChrome.logo}
+            logoAlt={headerChrome.logoAlt}
+            ctaLabel={headerChrome.ctaLabel}
+            ctaHref={headerChrome.ctaHref}
+            contactLabel={headerChrome.contactLabel}
+            contactHref={headerChrome.contactHref}
           />
           {children}
           <SiteFooter
             contactEmail={settingsData?.email}
             contactPhone={settingsData?.phone}
             copyrightText={navData?.copyright}
+            footerAwards={footerAwards}
             footerBottomLinks={footerBottomLinks}
             footerColumns={footerColumns}
             socialLinks={settingsData?.socialLinks}
           />
-          <ContactWidget whatsappNumber={settingsData?.whatsappNumber} />
+          <ContactWidget
+            whatsappNumber={settingsData?.whatsappNumber}
+            enabled={settingsData?.whatsappWidget?.enabled}
+            prompt={settingsData?.whatsappWidget?.prompt}
+            ctaLabel={settingsData?.whatsappWidget?.cta}
+            ariaLabel={settingsData?.whatsappWidget?.ariaLabel}
+          />
         </AOSProvider>
       </body>
     </html>
