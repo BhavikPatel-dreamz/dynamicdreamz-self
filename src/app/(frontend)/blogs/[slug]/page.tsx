@@ -17,6 +17,7 @@ import {
   getPayloadUnpublishedPostSlugs,
 } from "@/lib/payload";
 import { createBlogPostDetailPageSchema, serializeJsonLd } from "@/lib/schema";
+import { blockedSearchRobots } from "@/lib/search-indexing";
 
 type BlogRouteProps = {
   params: Promise<{ slug: string }>;
@@ -75,6 +76,7 @@ export async function generateMetadata({ params }: BlogRouteProps): Promise<Meta
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    ...(post.seo.preventIndexing ? { robots: blockedSearchRobots } : {}),
   };
 
   return createPageMetadata(page);

@@ -291,6 +291,9 @@ export interface Testimonial {
 export interface Post {
   id: number;
   title: string;
+  /**
+   * Single lowercase kebab-case segment (e.g. "shopify-cro-checklist"). Uppercase, spaces, and slashes are normalized automatically.
+   */
   slug: string;
   date: string;
   displayDate?: string | null;
@@ -340,6 +343,7 @@ export interface Post {
           }
         | {
             image: number | Media;
+            alt?: string | null;
             caption?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -444,6 +448,7 @@ export interface Post {
           }
         | {
             image: number | Media;
+            alt?: string | null;
             caption?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -513,6 +518,7 @@ export interface Post {
      */
     canonicalUrl?: string | null;
     metaImage?: (number | null) | Media;
+    preventIndexing?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -3300,6 +3306,10 @@ export interface Form {
       }[]
     | null;
   /**
+   * Stable system key used by server actions (e.g. "contact-us", "request-quote", "career-apply-now").
+   */
+  formKey?: string | null;
+  /**
    * Customize form validation feedback and status messages. Leave default or customize anytime.
    */
   messages?: {
@@ -3363,6 +3373,10 @@ export interface FormSubmission {
         id?: string | null;
       }[]
     | null;
+  leadStatus?: ('new' | 'contacted' | 'in_progress' | 'closed') | null;
+  isSeen?: boolean | null;
+  seenAt?: string | null;
+  isStarred?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -3655,6 +3669,7 @@ export interface PostsSelect<T extends boolean = true> {
           | T
           | {
               image?: T;
+              alt?: T;
               caption?: T;
               id?: T;
               blockName?: T;
@@ -3751,6 +3766,7 @@ export interface PostsSelect<T extends boolean = true> {
           | T
           | {
               image?: T;
+              alt?: T;
               caption?: T;
               id?: T;
               blockName?: T;
@@ -3817,6 +3833,7 @@ export interface PostsSelect<T extends boolean = true> {
         metaDescription?: T;
         canonicalUrl?: T;
         metaImage?: T;
+        preventIndexing?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -6691,6 +6708,7 @@ export interface FormsSelect<T extends boolean = true> {
         attachUploads?: T;
         id?: T;
       };
+  formKey?: T;
   messages?:
     | T
     | {
@@ -6726,6 +6744,10 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
         value?: T;
         id?: T;
       };
+  leadStatus?: T;
+  isSeen?: T;
+  seenAt?: T;
+  isStarred?: T;
   updatedAt?: T;
   createdAt?: T;
 }

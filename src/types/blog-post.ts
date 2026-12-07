@@ -32,6 +32,7 @@ export type BlogPostNavigationItem = {
 export type BlogPostSeo = {
   title: string;
   description: string;
+  preventIndexing?: boolean;
 };
 
 export type BlogInlineNode =

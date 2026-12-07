@@ -4,8 +4,24 @@ import process from "node:process";
 
 const root = process.cwd();
 const blocksDir = path.join(root, "src/payload/blocks");
+const blocksIndexPath = path.join(blocksDir, "index.ts");
 const pagesCollectionPath = path.join(root, "src/payload/collections/Pages.ts");
 const renderBlocksPath = path.join(root, "src/components/RenderBlocks.tsx");
+const blockRenderersDir = path.join(root, "src/components/blocks");
+
+function readCombinedBlockRenderers() {
+  const parts = [fs.readFileSync(renderBlocksPath, "utf-8")];
+  if (fs.existsSync(blockRenderersDir)) {
+    const files = fs
+      .readdirSync(blockRenderersDir)
+      .filter((f) => f.endsWith(".ts") || f.endsWith(".tsx"))
+      .sort();
+    for (const file of files) {
+      parts.push(fs.readFileSync(path.join(blockRenderersDir, file), "utf-8"));
+    }
+  }
+  return parts.join("\n");
+}
 
 function runCheck() {
   console.log("================================================================");
@@ -19,6 +35,10 @@ function runCheck() {
     console.error(`❌ Blocks directory not found at ${blocksDir}`);
     process.exit(1);
   }
+  if (!fs.existsSync(blocksIndexPath)) {
+    console.error(`❌ blocks/index.ts not found at ${blocksIndexPath}`);
+    process.exit(1);
+  }
   if (!fs.existsSync(pagesCollectionPath)) {
     console.error(`❌ Pages.ts not found at ${pagesCollectionPath}`);
     process.exit(1);
@@ -28,8 +48,9 @@ function runCheck() {
     process.exit(1);
   }
 
+  const blocksIndexContent = fs.readFileSync(blocksIndexPath, "utf-8");
   const pagesContent = fs.readFileSync(pagesCollectionPath, "utf-8");
-  const renderBlocksContent = fs.readFileSync(renderBlocksPath, "utf-8");
+  const renderBlocksContent = readCombinedBlockRenderers();
 
   // Read all block files (excluding index.ts and subdirectories like blog)
   const blockFiles = fs
@@ -39,10 +60,16 @@ function runCheck() {
   console.log(`Auditing ${blockFiles.length} Payload CMS blocks across the repository...\n`);
 
   // -------------------------------------------------------------------------
-  // PILLAR 1: BLOCK REGISTRATION IN PAGES.TS AND RENDERBLOCKS.TSX
+  // PILLAR 1: BLOCK REGISTRATION IN BLOCKS/INDEX.TS, PAGES.TS & RENDERBLOCKS
   // -------------------------------------------------------------------------
-  console.log("👉 Pillar 1: Verifying block registration in Pages.ts & RenderBlocks.tsx...");
+  console.log("👉 Pillar 1: Verifying block registration in blocks/index.ts, Pages.ts & RenderBlocks...");
   let registeredCount = 0;
+
+  if (!pagesContent.includes("PAGE_BLOCKS")) {
+    errors.push(
+      "src/payload/collections/Pages.ts must register shared PAGE_BLOCKS from @/payload/blocks!",
+    );
+  }
 
   for (const file of blockFiles) {
     const blockPath = path.join(blocksDir, file);
@@ -60,30 +87,31 @@ function runCheck() {
     const exportMatch = content.match(/export const ([A-Za-z0-9_]+): Block/);
     const exportName = exportMatch ? exportMatch[1] : null;
 
-    // Check Pages.ts registration
-    if (exportName && !pagesContent.includes(exportName)) {
+    // Check blocks/index.ts & Pages.ts registration
+    if (exportName && !blocksIndexContent.includes(exportName)) {
       errors.push(
-        `${file} (export ${exportName}): Block is NOT registered in src/payload/collections/Pages.ts!`
+        `${file} (export ${exportName}): Block is NOT registered in src/payload/blocks/index.ts!`
       );
     }
 
-    // Check RenderBlocks.tsx case handling
+    // Check RenderBlocks + domain renderers case handling
     const casePattern = `case "${slug}":`;
     if (!renderBlocksContent.includes(casePattern)) {
       errors.push(
-        `${file} (slug "${slug}"): Missing case "${slug}": in src/components/RenderBlocks.tsx!`
+        `${file} (slug "${slug}"): Missing case "${slug}": in src/components/RenderBlocks.tsx or src/components/blocks/*.tsx!`
       );
     }
 
     registeredCount++;
   }
-  console.log(`   ✓ ${registeredCount}/${blockFiles.length} blocks verified in Pages.ts and RenderBlocks.tsx.\n`);
+  console.log(`   ✓ ${registeredCount}/${blockFiles.length} blocks verified in PAGE_BLOCKS, Pages.ts, and RenderBlocks.\n`);
 
   // -------------------------------------------------------------------------
-  // PILLAR 2: DUAL-RESOLUTION ASSET INVARIANT (ZERO BROKEN MEDIA FALLBACKS)
+  // PILLAR 2: NATIVE UPLOAD SCHEMA INTEGRITY (AGENTS.md + LEGACY FALLBACK AUDIT)
   // -------------------------------------------------------------------------
-  console.log("👉 Pillar 2: Verifying dual-resolution media fallbacks across all blocks...");
+  console.log("👉 Pillar 2: Verifying native upload media fields across all blocks...");
   let uploadFieldsChecked = 0;
+  let legacyFallbackFieldsCount = 0;
 
   for (const file of blockFiles) {
     const blockPath = path.join(blocksDir, file);
@@ -91,49 +119,38 @@ function runCheck() {
     const slugMatch = content.match(/slug:\s*["']([^"']+)["']/);
     const slug = slugMatch ? slugMatch[1] : file;
 
-    // Find all upload fields in this block
+    // Verify every upload field targets an approved upload collection ("media" or "documents")
     const uploadMatches = [
-      ...content.matchAll(/{\s*(?:[^{}]*?\n)?\s*name:\s*["']([^"']+)["'],\s*type:\s*["']upload["']/g),
+      ...content.matchAll(/name:\s*["']([^"']+)["'],\s*type:\s*["']upload["']([^}]*)}/g),
     ];
 
     for (const match of uploadMatches) {
       const fieldName = match[1];
+      const tail = match[2] || "";
       uploadFieldsChecked++;
-
-      // Invariant: every upload field must have a static fallback field in the block schema
-      const possibleFallbacks = [
-        `"${fieldName}Src"`,
-        `'${fieldName}Src'`,
-        `"${fieldName}Url"`,
-        `'${fieldName}Url'`,
-        `"${fieldName}Fallback"`,
-        `'${fieldName}Fallback'`,
-        '"src"',
-        "'src'",
-        '"iconSrc"',
-        "'iconSrc'",
-        '"logoSrc"',
-        "'logoSrc'",
-        '"imageSrc"',
-        "'imageSrc'",
-        '"posterSrc"',
-        "'posterSrc'",
-        '"avatarSrc"',
-        "'avatarSrc'",
-        '"videoPosterSrc"',
-        "'videoPosterSrc'",
-        ...(fieldName === "jobDescriptionPdf" ? ['"jobDescription"', "'jobDescription'"] : []),
-      ];
-
-      const hasFallback = possibleFallbacks.some((fb) => content.includes(fb));
-      if (!hasFallback) {
+      if (!/relationTo:\s*["'](?:media|documents)["']/.test(tail)) {
         errors.push(
-          `${file} (${slug}): Upload field "${fieldName}" does not have a static fallback text field (e.g. "${fieldName}Src" or "src"). Every upload field MUST have a static fallback.`
+          `${file} (${slug}): Upload field "${fieldName}" must declare relationTo: "media" or "documents".`,
+        );
+      }
+    }
+
+    // Count legacy *Src fallback text fields and ensure none replace a missing upload field
+    const legacySrcMatches = [
+      ...content.matchAll(/name:\s*["']([A-Za-z0-9_]*[Ss]rc)["'],\s*type:\s*["']text["']/g),
+    ];
+    for (const srcMatch of legacySrcMatches) {
+      legacyFallbackFieldsCount++;
+      if (uploadMatches.length === 0) {
+        errors.push(
+          `${file} (${slug}): Plain-text media path field "${srcMatch[1]}" found without a native upload field. Use type: "upload", relationTo: "media".`,
         );
       }
     }
   }
-  console.log(`   ✓ ${uploadFieldsChecked} upload fields verified for static string fallbacks.\n`);
+  console.log(
+    `   ✓ ${uploadFieldsChecked} native upload fields verified (${legacyFallbackFieldsCount} seeded fallback text fields retained).\n`,
+  );
 
   // -------------------------------------------------------------------------
   // PILLAR 3: NO BRITTLE RAW STRING VARIANT CONDITIONS

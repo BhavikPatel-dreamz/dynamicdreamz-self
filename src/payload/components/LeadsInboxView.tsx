@@ -14,6 +14,10 @@ const DELETE_CONFIRM_MODAL_SLUG = "confirm-delete-form-submission";
 export type SubmissionDoc = {
   id: string | number;
   form?: { id: string | number; title?: string } | string | number | null;
+  leadStatus?: LeadStatus | null;
+  isSeen?: boolean | null;
+  seenAt?: string | null;
+  isStarred?: boolean | null;
   submissionData?: Array<{ id?: string; field: string; value: string }> | null;
   submissionUploads?: Array<{
     field: string;
@@ -299,26 +303,30 @@ function parseSubmission(doc: SubmissionDoc): ParsedLead {
     map["years of exp"] ||
     "";
 
-  const statusRaw = (map["status"] || "new").toLowerCase();
+  const statusRaw = (doc.leadStatus || map["status"] || "new").toLowerCase();
   const validStatus: LeadStatus =
     statusRaw === "contacted" || statusRaw === "in_progress" || statusRaw === "closed"
       ? statusRaw
       : "new";
 
-  // Seen / Read tracking
+  // Seen / Read tracking (prefer top-level indexed column; fall back to submissionData)
   const isSeen =
-    map["is_seen"] === "true" ||
-    map["seen"] === "true" ||
-    map["is_read"] === "true" ||
-    map["read"] === "true";
+    typeof doc.isSeen === "boolean"
+      ? doc.isSeen
+      : map["is_seen"] === "true" ||
+        map["seen"] === "true" ||
+        map["is_read"] === "true" ||
+        map["read"] === "true";
 
-  const seenAt = map["seen_at"] || map["read_at"] || undefined;
+  const seenAt = doc.seenAt || map["seen_at"] || map["read_at"] || undefined;
 
-  // Starred / Priority tracking
+  // Starred / Priority tracking (prefer top-level indexed column; fall back to submissionData)
   const isStarred =
-    map["is_starred"] === "true" ||
-    map["starred"] === "true" ||
-    map["favorite"] === "true";
+    typeof doc.isStarred === "boolean"
+      ? doc.isStarred
+      : map["is_starred"] === "true" ||
+        map["starred"] === "true" ||
+        map["favorite"] === "true";
 
   const formTitle =
     typeof doc.form === "object" && doc.form?.title
@@ -456,13 +464,71 @@ function formatLeadDeletionLabel(lead: ParsedLead): string {
   return `#${lead.id}`;
 }
 
-export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => {
+type FormOption = {
+  id: string;
+  title: string;
+};
+
+function appendLeadWhereParams(
+  params: URLSearchParams,
+  options: {
+    tab?: FilterTab;
+    formId?: string;
+    status?: string;
+    search?: string;
+  },
+) {
+  let clauseIndex = 0;
+  const addAndClause = (key: string, op: string, val: string) => {
+    params.set(`where[and][${clauseIndex}][${key}][${op}]`, val);
+    clauseIndex += 1;
+  };
+
+  if (options.tab === "unread") {
+    addAndClause("isSeen", "equals", "false");
+  } else if (options.tab === "starred") {
+    addAndClause("isStarred", "equals", "true");
+  }
+
+  if (options.formId && options.formId !== "all") {
+    addAndClause("form", "equals", options.formId);
+  }
+
+  if (options.status && options.status !== "all") {
+    addAndClause("leadStatus", "equals", options.status);
+  }
+
+  const trimmedSearch = options.search?.trim();
+  if (trimmedSearch) {
+    addAndClause("submissionData.value", "like", trimmedSearch);
+  }
+}
+
+export const LeadsInboxView = (props: {
+  data?: { docs?: SubmissionDoc[]; totalDocs?: number; totalPages?: number };
+}) => {
   const { getEntityConfig } = useConfig();
   const { isModalOpen, openModal } = useModal();
   const { i18n, t } = useTranslation();
 
   const initialDocs = props.data?.docs || [];
   const [rawDocs, setRawDocs] = useState<SubmissionDoc[]>(initialDocs);
+  const [serverTotalDocs, setServerTotalDocs] = useState<number>(
+    props.data?.totalDocs ?? initialDocs.length,
+  );
+  const [serverTotalPages, setServerTotalPages] = useState<number>(
+    props.data?.totalPages ?? 1,
+  );
+  const [tabCounts, setTabCounts] = useState<{
+    all: number;
+    unread: number;
+    starred: number;
+  }>({
+    all: props.data?.totalDocs ?? initialDocs.length,
+    unread: 0,
+    starred: 0,
+  });
+  const [formOptions, setFormOptions] = useState<FormOption[]>([]);
 
   // Active Lead ID currently open in the Centered Dialog Box (null = dialog closed)
   const [activeModalLeadId, setActiveModalLeadId] = useState<string | number | null>(null);
@@ -482,6 +548,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
   );
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
   const [selectedForm, setSelectedForm] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
@@ -506,126 +573,172 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
     }, 3200);
   }, []);
 
-  const fetchLeads = useCallback(async () => {
-    setIsRefreshing(true);
-    try {
-      const res = await fetch("/api/form-submissions?depth=1&limit=500&sort=-createdAt");
-      if (res.ok) {
-        const json = await res.json();
-        if (Array.isArray(json.docs)) {
-          setRawDocs(json.docs);
-          showToast(`Synced ${json.docs.length} lead${json.docs.length === 1 ? "" : "s"}`);
-        }
-      }
-    } catch (err) {
-      console.error("Failed to fetch form submissions:", err);
-      showToast("Error refreshing leads");
-    } finally {
-      setIsRefreshing(false);
-    }
-  }, [showToast]);
-
+  // Debounce server search input asynchronously (never call setState synchronously inside effect)
   useEffect(() => {
-    if (initialDocs.length > 0) return;
+    const trimmed = searchQuery.trim();
+    const timer = setTimeout(
+      () => {
+        setDebouncedSearch(trimmed);
+      },
+      trimmed ? 250 : 0,
+    );
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
-    let isMounted = true;
-    fetch("/api/form-submissions?depth=1&limit=500&sort=-createdAt")
+  // Fetch available forms once for the Form filter dropdown
+  useEffect(() => {
+    let active = true;
+    fetch("/api/forms/?limit=100&depth=0&sort=title")
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
-        if (!isMounted || !json?.docs) return;
-        setRawDocs(json.docs);
+        if (!active || !Array.isArray(json?.docs)) return;
+        setFormOptions(
+          json.docs.map((f: { id: string | number; title?: string }) => ({
+            id: String(f.id),
+            title: f.title || `Form #${f.id}`,
+          })),
+        );
       })
-      .catch((err) => {
-        console.error("Failed to fetch form submissions:", err);
-      });
-
+      .catch(() => {});
     return () => {
-      isMounted = false;
+      active = false;
     };
-  }, [initialDocs.length]);
+  }, []);
 
-  const parsedLeads = useMemo(() => {
-    return rawDocs.map(parseSubmission);
-  }, [rawDocs]);
+  const loadTabCounts = useCallback(async () => {
+    try {
+      const makeCountUrl = (tab: FilterTab) => {
+        const params = new URLSearchParams();
+        appendLeadWhereParams(params, {
+          tab,
+          formId: selectedForm,
+          status: selectedStatus,
+          search: debouncedSearch,
+        });
+        const qs = params.toString();
+        return qs ? `/api/form-submissions/count/?${qs}` : "/api/form-submissions/count/";
+      };
 
-  // Overall counts for tabs
-  const unreadCount = useMemo(() => {
-    return parsedLeads.filter((l) => !l.isSeen).length;
-  }, [parsedLeads]);
+      const [allRes, unreadRes, starredRes] = await Promise.all([
+        fetch(makeCountUrl("all")).then((r) => (r.ok ? r.json() : null)),
+        fetch(makeCountUrl("unread")).then((r) => (r.ok ? r.json() : null)),
+        fetch(makeCountUrl("starred")).then((r) => (r.ok ? r.json() : null)),
+      ]);
 
-  const starredCount = useMemo(() => {
-    return parsedLeads.filter((l) => l.isStarred).length;
-  }, [parsedLeads]);
-
-  // Available unique form titles
-  const formOptions = useMemo(() => {
-    const set = new Set<string>();
-    for (const lead of parsedLeads) {
-      set.add(lead.formTitle);
+      return {
+        all: typeof allRes?.totalDocs === "number" ? allRes.totalDocs : undefined,
+        unread: typeof unreadRes?.totalDocs === "number" ? unreadRes.totalDocs : undefined,
+        starred: typeof starredRes?.totalDocs === "number" ? starredRes.totalDocs : undefined,
+      };
+    } catch {
+      return null;
     }
-    return Array.from(set).sort();
-  }, [parsedLeads]);
+  }, [selectedForm, selectedStatus, debouncedSearch]);
 
-  // Filtered leads based on tab, form, status, and search query
-  const filteredLeads = useMemo(() => {
-    return parsedLeads.filter((lead) => {
-      // Tab filter
-      if (activeTab === "unread" && lead.isSeen) {
-        return false;
-      }
-      if (activeTab === "starred" && !lead.isStarred) {
-        return false;
-      }
-
-      // Form filter
-      if (selectedForm !== "all" && lead.formTitle !== selectedForm) {
-        return false;
-      }
-
-      // Pipeline status filter
-      if (selectedStatus !== "all" && lead.status !== selectedStatus) {
-        return false;
-      }
-
-      // Search query filter
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const haystack = [
-          lead.name,
-          lead.email,
-          lead.phone,
-          lead.company,
-          lead.project,
-          lead.website,
-          lead.budget,
-          lead.position || "",
-          lead.formTitle,
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-      return true;
+  const loadInboxPage = useCallback(async () => {
+    const params = new URLSearchParams({
+      depth: "1",
+      limit: String(pageSize),
+      page: String(page),
+      sort: "-createdAt",
     });
-  }, [parsedLeads, activeTab, selectedForm, selectedStatus, searchQuery]);
+    appendLeadWhereParams(params, {
+      tab: activeTab,
+      formId: selectedForm,
+      status: selectedStatus,
+      search: debouncedSearch,
+    });
 
-  // Reset page to 1 whenever filters change without cascading render in effect
-  const filterKey = `${activeTab}|${selectedForm}|${selectedStatus}|${searchQuery}`;
+    const [listJson, counts] = await Promise.all([
+      fetch(`/api/form-submissions/?${params.toString()}`).then((r) => (r.ok ? r.json() : null)),
+      loadTabCounts(),
+    ]);
+    return { listJson, counts };
+  }, [pageSize, page, activeTab, selectedForm, selectedStatus, debouncedSearch, loadTabCounts]);
+
+  const applyInboxSnapshot = useCallback(
+    (snapshot: { listJson: any; counts: { all?: number; unread?: number; starred?: number } | null }) => {
+      const { listJson, counts } = snapshot;
+      if (counts) {
+        setTabCounts((prev) => ({
+          all: counts.all ?? prev.all,
+          unread: counts.unread ?? prev.unread,
+          starred: counts.starred ?? prev.starred,
+        }));
+      }
+      if (Array.isArray(listJson?.docs)) {
+        setRawDocs(listJson.docs);
+        if (typeof listJson.totalDocs === "number") {
+          setServerTotalDocs(listJson.totalDocs);
+        }
+        if (typeof listJson.totalPages === "number") {
+          setServerTotalPages(Math.max(1, listJson.totalPages));
+        }
+      }
+    },
+    [],
+  );
+
+  const fetchLeads = useCallback(
+    async (notify = false) => {
+      if (notify) setIsRefreshing(true);
+      try {
+        const snapshot = await loadInboxPage();
+        applyInboxSnapshot(snapshot);
+        if (notify && Array.isArray(snapshot.listJson?.docs)) {
+          const total =
+            typeof snapshot.listJson.totalDocs === "number"
+              ? snapshot.listJson.totalDocs
+              : snapshot.listJson.docs.length;
+          showToast(`Synced ${total} lead${total === 1 ? "" : "s"}`);
+        }
+      } catch (err) {
+        console.error("Failed to fetch form submissions:", err);
+        if (notify) showToast("Error refreshing leads");
+      } finally {
+        if (notify) setIsRefreshing(false);
+      }
+    },
+    [loadInboxPage, applyInboxSnapshot, showToast],
+  );
+
+  // Reset to page 1 when filters change
+  const filterKey = `${activeTab}|${selectedForm}|${selectedStatus}|${debouncedSearch}`;
   const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
   if (filterKey !== prevFilterKey) {
     setPrevFilterKey(filterKey);
     setPage(1);
   }
 
-  // Pagination calculation
-  const totalLeads = filteredLeads.length;
-  const totalPages = Math.max(1, Math.ceil(totalLeads / pageSize));
+  useEffect(() => {
+    let cancelled = false;
+    loadInboxPage()
+      .then((snapshot) => {
+        if (cancelled) return;
+        applyInboxSnapshot(snapshot);
+      })
+      .catch((err) => {
+        if (!cancelled) console.error("Failed to fetch form submissions:", err);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [loadInboxPage, applyInboxSnapshot]);
+
+  const parsedLeads = useMemo(() => {
+    return rawDocs.map(parseSubmission);
+  }, [rawDocs]);
+
+  const unreadCount = tabCounts.unread;
+  const starredCount = tabCounts.starred;
+
+  const paginatedLeads = parsedLeads;
+  const totalLeads = serverTotalDocs;
+  const totalPages = Math.max(1, serverTotalPages);
   const currentPage = Math.min(page, totalPages);
   const startIndex = (currentPage - 1) * pageSize;
-  const endIndex = Math.min(startIndex + pageSize, totalLeads);
-  const paginatedLeads = useMemo(() => {
-    return filteredLeads.slice(startIndex, endIndex);
-  }, [filteredLeads, startIndex, endIndex]);
+  const endIndex = startIndex + paginatedLeads.length;
 
   // Active Lead currently shown in the Dialog Box
   const activeModalLead = useMemo(() => {
@@ -633,60 +746,62 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
     return parsedLeads.find((l) => String(l.id) === String(activeModalLeadId)) || null;
   }, [parsedLeads, activeModalLeadId]);
 
-  // Position of active lead in the filtered list (for Previous / Next dialog navigation)
+  // Position of active lead in the current page list (for Previous / Next dialog navigation)
   const currentModalIndex = useMemo(() => {
     if (!activeModalLeadId) return -1;
-    return filteredLeads.findIndex((l) => String(l.id) === String(activeModalLeadId));
-  }, [filteredLeads, activeModalLeadId]);
+    return paginatedLeads.findIndex((l) => String(l.id) === String(activeModalLeadId));
+  }, [paginatedLeads, activeModalLeadId]);
 
   const hasPrevModalLead = currentModalIndex > 0;
   const hasNextModalLead =
-    currentModalIndex >= 0 && currentModalIndex < filteredLeads.length - 1;
+    currentModalIndex >= 0 && currentModalIndex < paginatedLeads.length - 1;
 
   const handlePrevModalLead = useCallback(() => {
     if (hasPrevModalLead) {
-      setActiveModalLeadId(filteredLeads[currentModalIndex - 1].id);
+      setActiveModalLeadId(paginatedLeads[currentModalIndex - 1].id);
     }
-  }, [hasPrevModalLead, filteredLeads, currentModalIndex]);
+  }, [hasPrevModalLead, paginatedLeads, currentModalIndex]);
 
   const handleNextModalLead = useCallback(() => {
     if (hasNextModalLead) {
-      setActiveModalLeadId(filteredLeads[currentModalIndex + 1].id);
+      setActiveModalLeadId(paginatedLeads[currentModalIndex + 1].id);
     }
-  }, [hasNextModalLead, filteredLeads, currentModalIndex]);
+  }, [hasNextModalLead, paginatedLeads, currentModalIndex]);
 
-  // Lead update helper that merges changes into submissionData and patches Payload
+  // Update indexed top-level fields directly on form-submissions without rewriting submissionData arrays
   const updateSubmissionFields = useCallback(
     async (
       leadId: string | number,
-      fieldUpdates: Array<{ field: string; value: string }>,
+      patch: Partial<Pick<SubmissionDoc, "leadStatus" | "isSeen" | "seenAt" | "isStarred">>,
       successMsg?: string,
     ) => {
-      const doc = rawDocs.find((d) => String(d.id) === String(leadId));
-      if (!doc) return;
+      const existingDoc = rawDocs.find((d) => String(d.id) === String(leadId));
+      const existingParsed = parsedLeads.find((l) => String(l.id) === String(leadId));
 
-      const currentData = Array.isArray(doc.submissionData) ? doc.submissionData : [];
-      const updateFieldNames = new Set(fieldUpdates.map((u) => u.field.toLowerCase()));
-
-      const filteredData = currentData.filter(
-        (i) => !updateFieldNames.has(i.field.toLowerCase()),
-      );
-      const updatedSubmissionData = [...filteredData, ...fieldUpdates];
-
-      // Optimistic local state update
+      // Optimistic local state & tab-count updates
       setRawDocs((prev) =>
-        prev.map((d) =>
-          String(d.id) === String(leadId) ? { ...d, submissionData: updatedSubmissionData } : d,
-        ),
+        prev.map((d) => (String(d.id) === String(leadId) ? { ...d, ...patch } : d)),
       );
+      if (existingDoc && existingParsed) {
+        if (typeof patch.isSeen === "boolean" && patch.isSeen !== existingParsed.isSeen) {
+          setTabCounts((prev) => ({
+            ...prev,
+            unread: Math.max(0, prev.unread + (patch.isSeen ? -1 : 1)),
+          }));
+        }
+        if (typeof patch.isStarred === "boolean" && patch.isStarred !== existingParsed.isStarred) {
+          setTabCounts((prev) => ({
+            ...prev,
+            starred: Math.max(0, prev.starred + (patch.isStarred ? 1 : -1)),
+          }));
+        }
+      }
 
       try {
-        const res = await fetch(`/api/form-submissions/${leadId}`, {
+        const res = await fetch(`/api/form-submissions/${leadId}/`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            submissionData: updatedSubmissionData,
-          }),
+          body: JSON.stringify(patch),
         });
 
         if (!res.ok) {
@@ -699,10 +814,10 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
       } catch (err) {
         console.error("Failed to update submission field:", err);
         showToast("Error updating submission");
-        void fetchLeads();
+        void fetchLeads(false);
       }
     },
-    [rawDocs, showToast, fetchLeads],
+    [rawDocs, parsedLeads, showToast, fetchLeads],
   );
 
   // Toggle Seen / Unseen (Read / Unread)
@@ -713,14 +828,12 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
 
       const newSeenState = typeof targetSeen === "boolean" ? targetSeen : !lead.isSeen;
 
-      const fieldUpdates = [
-        { field: "is_seen", value: newSeenState ? "true" : "false" },
-        ...(newSeenState ? [{ field: "seen_at", value: new Date().toISOString() }] : []),
-      ];
-
       await updateSubmissionFields(
         leadId,
-        fieldUpdates,
+        {
+          isSeen: newSeenState,
+          ...(newSeenState ? { seenAt: new Date().toISOString() } : {}),
+        },
         newSeenState ? "Marked as read" : "Marked as unread",
       );
     },
@@ -736,13 +849,9 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
       const newStarredState =
         typeof targetStarred === "boolean" ? targetStarred : !lead.isStarred;
 
-      const fieldUpdates = [
-        { field: "is_starred", value: newStarredState ? "true" : "false" },
-      ];
-
       await updateSubmissionFields(
         leadId,
-        fieldUpdates,
+        { isStarred: newStarredState },
         newStarredState ? "Starred lead" : "Unstarred lead",
       );
     },
@@ -754,7 +863,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
     async (leadId: string | number, newStatus: LeadStatus) => {
       await updateSubmissionFields(
         leadId,
-        [{ field: "status", value: newStatus }],
+        { leadStatus: newStatus },
         `Status set to ${statusLabels[newStatus]}`,
       );
     },
@@ -816,10 +925,21 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
     const ids = Array.from(selectedLeadIds);
     showToast(`Marking ${ids.length} as ${seen ? "read" : "unread"}...`);
 
-    for (const id of ids) {
-      await handleToggleSeen(id, seen);
-    }
+    const patchPayload = seen
+      ? { isSeen: true, seenAt: new Date().toISOString() }
+      : { isSeen: false };
+
+    await Promise.all(
+      ids.map((id) =>
+        fetch(`/api/form-submissions/${id}/`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patchPayload),
+        }),
+      ),
+    );
     setSelectedLeadIds(new Set());
+    await fetchLeads(false);
     showToast(`Updated ${ids.length} inquiries`);
   };
 
@@ -849,13 +969,14 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
     if (pendingDelete.type === "single") {
       const leadId = pendingDelete.lead.id;
       try {
-        const res = await fetch(`/api/form-submissions/${leadId}`, {
+        const res = await fetch(`/api/form-submissions/${leadId}/`, {
           method: "DELETE",
         });
 
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         setRawDocs((prev) => prev.filter((d) => String(d.id) !== String(leadId)));
+        setServerTotalDocs((prev) => Math.max(0, prev - 1));
         setSelectedLeadIds((prev) => {
           const next = new Set<string | number>();
           for (const id of prev) {
@@ -868,6 +989,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
         if (String(activeModalLeadId) === String(leadId)) {
           setActiveModalLeadId(null);
         }
+        void fetchLeads(false);
         showToast("Submission deleted");
       } catch (err) {
         console.error("Failed to delete submission:", err);
@@ -882,7 +1004,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
       let hadFailure = false;
 
       for (const id of targetIds) {
-        const res = await fetch(`/api/form-submissions/${id}`, { method: "DELETE" });
+        const res = await fetch(`/api/form-submissions/${id}/`, { method: "DELETE" });
         if (res.ok) {
           deletedIds.push(id);
         } else {
@@ -905,6 +1027,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
           }
           return next.size === prev.size ? prev : next;
         });
+        void fetchLeads(false);
       }
 
       if (hadFailure) {
@@ -922,7 +1045,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
       console.error("Bulk delete failed:", err);
       showToast("Error during bulk delete");
     }
-  }, [pendingDelete, activeModalLeadId, showToast]);
+  }, [pendingDelete, activeModalLeadId, showToast, fetchLeads]);
 
   // Keyboard navigation: Escape closes dialog; Left/Right/Up/Down/J/K cycles submissions while dialog is open
   useEffect(() => {
@@ -997,7 +1120,47 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
       .catch(() => showToast("Failed to copy"));
   };
 
-  const handleExportCsv = (leadsToExport = filteredLeads) => {
+  const handleExportCsv = async (selectedOnly?: ParsedLead[]) => {
+    let leadsToExport = selectedOnly;
+
+    if (!leadsToExport) {
+      if (serverTotalDocs === 0) {
+        showToast("No leads to export");
+        return;
+      }
+      if (serverTotalPages <= 1 && currentPage === 1) {
+        leadsToExport = parsedLeads;
+      } else {
+        showToast("Preparing full CSV export...");
+        const allDocs: SubmissionDoc[] = [];
+        let exportPage = 1;
+        let maxPages = 1;
+        do {
+          const params = new URLSearchParams({
+            depth: "1",
+            limit: "200",
+            page: String(exportPage),
+            sort: "-createdAt",
+          });
+          appendLeadWhereParams(params, {
+            tab: activeTab,
+            formId: selectedForm,
+            status: selectedStatus,
+            search: debouncedSearch,
+          });
+          const res = await fetch(`/api/form-submissions/?${params.toString()}`);
+          if (!res.ok) break;
+          const json = await res.json();
+          if (Array.isArray(json.docs)) {
+            allDocs.push(...json.docs);
+          }
+          maxPages = typeof json.totalPages === "number" ? json.totalPages : 1;
+          exportPage += 1;
+        } while (exportPage <= maxPages);
+        leadsToExport = allDocs.map(parseSubmission);
+      }
+    }
+
     if (leadsToExport.length === 0) {
       showToast("No leads to export");
       return;
@@ -1821,7 +1984,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
               borderRadius: "12px",
             }}
           >
-            {unreadCount > 0 ? `${unreadCount} unread` : `${parsedLeads.length} total`}
+            {unreadCount > 0 ? `${unreadCount} unread` : `${tabCounts.all} total`}
           </span>
         </div>
 
@@ -1829,7 +1992,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <button
             type="button"
-            onClick={() => handleExportCsv(filteredLeads)}
+            onClick={() => void handleExportCsv()}
             className="dialog-btn"
             style={{ fontSize: "0.875rem", padding: "6px 12px" }}
           >
@@ -1839,7 +2002,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
 
           <button
             type="button"
-            onClick={() => void fetchLeads()}
+            onClick={() => void fetchLeads(true)}
             disabled={isRefreshing}
             className="dialog-btn"
             style={{
@@ -1866,7 +2029,7 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
           >
             <IconInbox size={15} />
             <span>All</span>
-            <span className="tab-badge">{parsedLeads.length}</span>
+            <span className="tab-badge">{tabCounts.all}</span>
           </button>
 
           <button
@@ -1899,9 +2062,9 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
             className="inbox-select"
           >
             <option value="all">All Forms</option>
-            {formOptions.map((title) => (
-              <option key={title} value={title}>
-                {title}
+            {formOptions.map((formOpt) => (
+              <option key={formOpt.id} value={formOpt.id}>
+                {formOpt.title}
               </option>
             ))}
           </select>
@@ -2005,8 +2168,8 @@ export const LeadsInboxView = (props: { data?: { docs?: SubmissionDoc[] } }) => 
             <button
               type="button"
               onClick={() =>
-                handleExportCsv(
-                  filteredLeads.filter((l) => selectedLeadIds.has(l.id)),
+                void handleExportCsv(
+                  paginatedLeads.filter((l) => selectedLeadIds.has(l.id)),
                 )
               }
               style={{

@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { quoteFormCopy } from "@/content/forms";
 import { ATTRIBUTION_FIELDS, resolveServerAttribution } from "@/lib/attribution";
+import { getPayloadFormByKeyOrTitle } from "@/lib/payload";
 
 export type QuoteFormState = {
   status: "idle" | "success" | "error";
@@ -119,16 +120,12 @@ export async function submitQuoteForm(
 
   // Record submission in Payload CMS form-submissions collection
   try {
-    const { getPayload } = await import("payload");
-    const config = (await import("@payload-config")).default;
-    const cmsPayload = await getPayload({ config });
-    const forms = await cmsPayload.find({
-      collection: "forms",
-      where: { title: { equals: "Request a Quote" } },
-      limit: 1,
-    });
-    const formId = forms.docs[0]?.id;
+    const targetForm = await getPayloadFormByKeyOrTitle("request-quote", "Request a Quote");
+    const formId = targetForm?.id;
     if (formId) {
+      const { getPayload } = await import("payload");
+      const config = (await import("@payload-config")).default;
+      const cmsPayload = await getPayload({ config });
       await cmsPayload.create({
         collection: "form-submissions",
         data: {

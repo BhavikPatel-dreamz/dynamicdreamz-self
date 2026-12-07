@@ -138,7 +138,7 @@ export function CmsFormClient({
   useEffect(() => {
     if (typeof form === "number" || (typeof form === "string" && form.trim() !== "")) {
       let isMounted = true;
-      fetch(`/api/forms/${form}`)
+      fetch(`/api/forms/${form}/`)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (isMounted && data && typeof data === "object") {
@@ -243,23 +243,65 @@ export function CmsFormClient({
           errors[field.name] = messages.required;
         }
       } else if (field.blockType === "upload") {
-        const files = formData.getAll(field.name).filter((f): f is File => f instanceof File && f.size > 0);
+        const files = formData
+          .getAll(field.name)
+          .filter((f): f is File => f instanceof File && f.size > 0);
         if (isReq && files.length === 0) {
           errors[field.name] = messages.required;
         } else {
+          const maxBytes =
+            typeof (field as any).maxFileSize === "number" && (field as any).maxFileSize > 0
+              ? (field as any).maxFileSize * 1024 * 1024
+              : 5 * 1024 * 1024;
+          const configuredTypes: string[] = Array.isArray((field as any).mimeTypes)
+            ? (field as any).mimeTypes
+                .map((m: any) => String(m?.mimeType ?? m ?? "").trim().toLowerCase())
+                .filter(Boolean)
+            : [];
+
           for (const f of files) {
-            if (f.size > 5 * 1024 * 1024) {
+            if (f.size > maxBytes) {
               errors[field.name] = messages.fileTooLarge;
               break;
+            }
+            if (configuredTypes.length > 0) {
+              const fileType = (f.type || "").toLowerCase();
+              const fileExt = f.name.includes(".")
+                ? `.${f.name.split(".").pop()?.toLowerCase() || ""}`
+                : "";
+              const matchesType = configuredTypes.some((pattern) => {
+                if (pattern.startsWith(".")) return fileExt === pattern;
+                if (pattern.endsWith("/*")) {
+                  return fileType.startsWith(pattern.slice(0, -1));
+                }
+                return fileType === pattern;
+              });
+              if (!matchesType) {
+                errors[field.name] = messages.invalidFileType;
+                break;
+              }
             }
           }
         }
       } else {
         const strVal = typeof val === "string" ? val.trim() : "";
+        const isPhoneField =
+          field.name === "phone" ||
+          field.name === "tel" ||
+          field.name.toLowerCase().includes("phone");
         if (isReq && !strVal) {
           errors[field.name] = messages.required;
-        } else if (strVal && field.blockType === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(strVal)) {
+        } else if (
+          strVal &&
+          field.blockType === "email" &&
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(strVal)
+        ) {
           errors[field.name] = messages.invalidEmail;
+        } else if (strVal && isPhoneField) {
+          const digits = strVal.replace(/\D/g, "");
+          if (!/^[+\d\s().-]+$/.test(strVal) || digits.length < 7 || digits.length > 15) {
+            errors[field.name] = messages.invalidPhone;
+          }
         }
       }
     }
@@ -310,7 +352,7 @@ export function CmsFormClient({
               for (const file of validFiles) {
                 const fileFormData = new FormData();
                 fileFormData.append("file", file);
-                const upRes = await fetch(`/api/${uploadCollection}`, {
+                const upRes = await fetch(`/api/${uploadCollection}/`, {
                   method: "POST",
                   body: fileFormData,
                 });
@@ -380,7 +422,7 @@ export function CmsFormClient({
             : "https://www.dynamicdreamz.com/career-apply-now",
       });
 
-      const response = await fetch("/api/form-submissions", {
+      const response = await fetch("/api/form-submissions/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

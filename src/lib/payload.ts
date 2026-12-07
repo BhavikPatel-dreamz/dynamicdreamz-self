@@ -732,6 +732,9 @@ const postArchiveSelect = {
   excerpt: true,
   featuredImage: true,
   categories: true,
+  seo: {
+    preventIndexing: true,
+  },
 } as const;
 
 const canonicalNavOrderMap = new Map<string, number>(
@@ -1323,7 +1326,8 @@ export function adaptPayloadBlocksToBlogBlocks(
     } else if (blockType === "blog-image" || blockType === "image") {
       const imgMedia = (block.image ?? block.src) as MediaOrId;
       const src = resolveMediaUrl(imgMedia, typeof block.src === "string" ? block.src : "");
-      const alt = resolveMediaAlt(imgMedia, typeof block.alt === "string" ? block.alt : "");
+      const explicitAlt = typeof block.alt === "string" ? block.alt.trim() : "";
+      const alt = explicitAlt || resolveMediaAlt(imgMedia, "");
       const width = resolveMediaWidth(imgMedia, Number(block.width || 750)) || 750;
       const height = resolveMediaHeight(imgMedia, Number(block.height || 400)) || 400;
       results.push({
@@ -1661,6 +1665,7 @@ export function adaptPayloadPostToBlogPostDetail(
         fallbackDetail?.seo.description ||
         post.excerpt ||
         "",
+      preventIndexing: Boolean(post.seo?.preventIndexing),
     },
     wordCount: words || fallbackDetail?.wordCount || 500,
   };
@@ -2551,4 +2556,44 @@ export const getPayloadForms = cache(async function getPayloadForms(limit = 100)
     return [];
   }
 });
+
+/**
+ * Resolves a CMS form deterministically by its immutable `formKey` first,
+ * falling back to case-insensitive or slugified title matching so admin
+ * display title edits cannot silently break Server Action lead capture.
+ */
+export const getPayloadFormByKeyOrTitle = cache(
+  async function getPayloadFormByKeyOrTitle(formKey: string, fallbackTitle: string) {
+    try {
+      const forms = await getPayloadForms(100);
+      const targetKey = formKey.trim().toLowerCase();
+      const targetTitle = fallbackTitle.trim().toLowerCase();
+
+      const byKey = forms.find(
+        (f) => typeof f.formKey === "string" && f.formKey.trim().toLowerCase() === targetKey,
+      );
+      if (byKey) return byKey;
+
+      const byExactTitle = forms.find(
+        (f) => typeof f.title === "string" && f.title.trim().toLowerCase() === targetTitle,
+      );
+      if (byExactTitle) return byExactTitle;
+
+      return (
+        forms.find(
+          (f) =>
+            typeof f.title === "string" &&
+            f.title
+              .trim()
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-+|-+$/g, "") === targetKey,
+        ) || null
+      );
+    } catch (err) {
+      console.warn(`Payload getPayloadFormByKeyOrTitle(${formKey}) warning:`, err);
+      return null;
+    }
+  },
+);
 

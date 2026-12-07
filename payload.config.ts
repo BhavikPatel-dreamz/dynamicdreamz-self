@@ -255,7 +255,19 @@ export default buildConfig({
             ],
           };
 
-          return [...mappedFields, messagesField];
+          const formKeyField: Field = {
+            name: "formKey",
+            type: "text",
+            label: "Form Key (Immutable Identifier)",
+            unique: true,
+            index: true,
+            admin: {
+              description:
+                'Stable system key used by server actions (e.g. "contact-us", "request-quote", "career-apply-now").',
+            },
+          };
+
+          return [...mappedFields, formKeyField, messagesField];
         },
         hooks: {
           afterChange: [
@@ -286,10 +298,57 @@ export default buildConfig({
           update: ({ req }) => Boolean(req.user),
           delete: ({ req }) => Boolean(req.user),
         },
+        fields: ({ defaultFields }) => [
+          ...defaultFields,
+          {
+            name: "leadStatus",
+            type: "select",
+            label: "Pipeline Status",
+            defaultValue: "new",
+            index: true,
+            enumName: "enum_fs_lead_status",
+            options: [
+              { label: "New", value: "new" },
+              { label: "Contacted", value: "contacted" },
+              { label: "In Progress", value: "in_progress" },
+              { label: "Closed", value: "closed" },
+            ],
+          },
+          {
+            name: "isSeen",
+            type: "checkbox",
+            label: "Seen / Read",
+            defaultValue: false,
+            index: true,
+          },
+          {
+            name: "seenAt",
+            type: "date",
+            label: "Seen At",
+          },
+          {
+            name: "isStarred",
+            type: "checkbox",
+            label: "Starred / Priority",
+            defaultValue: false,
+            index: true,
+          },
+        ],
         hooks: {
           beforeChange: [
-            async ({ data, req, operation }) => {
-              if (operation === "create" && data) {
+            async ({ data, originalDoc, req, operation }) => {
+              if (!data) return data;
+
+              if (data.isSeen === true && !data.seenAt && !originalDoc?.seenAt) {
+                data.seenAt = new Date().toISOString();
+              }
+              if (operation === "create") {
+                if (!data.leadStatus) data.leadStatus = "new";
+                if (typeof data.isSeen !== "boolean") data.isSeen = false;
+                if (typeof data.isStarred !== "boolean") data.isStarred = false;
+              }
+
+              if (operation === "create") {
                 const submissionData = Array.isArray(data.submissionData)
                   ? [...data.submissionData]
                   : [];

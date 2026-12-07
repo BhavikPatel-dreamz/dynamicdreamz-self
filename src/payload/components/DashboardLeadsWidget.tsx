@@ -5,6 +5,10 @@ import type { Payload } from "payload";
 type SubmissionDoc = {
   id: string | number;
   form?: { id: string | number; title?: string } | string | number | null;
+  leadStatus?: "new" | "contacted" | "in_progress" | "closed" | null;
+  isSeen?: boolean | null;
+  seenAt?: string | null;
+  isStarred?: boolean | null;
   submissionData?: Array<{ id?: string; field: string; value: string }> | null;
   createdAt: string;
   updatedAt: string;
@@ -32,12 +36,14 @@ function extractLeadDetails(doc: SubmissionDoc) {
 
   const email = map["email"] || map["email address"] || "";
   const company = map["company"] || map["company name"] || map["business name"] || "";
-  const status = (map["status"] || "new").toLowerCase();
+  const rawStatus = (doc.leadStatus || map["status"] || "new").toLowerCase();
   const isSeen =
-    map["is_seen"] === "true" ||
-    map["seen"] === "true" ||
-    map["is_read"] === "true" ||
-    map["read"] === "true";
+    typeof doc.isSeen === "boolean"
+      ? doc.isSeen
+      : map["is_seen"] === "true" ||
+        map["seen"] === "true" ||
+        map["is_read"] === "true" ||
+        map["read"] === "true";
 
   const formTitle =
     typeof doc.form === "object" && doc.form?.title
@@ -51,7 +57,9 @@ function extractLeadDetails(doc: SubmissionDoc) {
     name: name || "Anonymous Lead",
     email,
     company,
-    status: ["new", "contacted", "in_progress", "closed"].includes(status) ? status : "new",
+    status: ["new", "contacted", "in_progress", "closed"].includes(rawStatus)
+      ? rawStatus
+      : "new",
     isSeen,
     formTitle,
     createdAt: doc.createdAt,
@@ -59,41 +67,65 @@ function extractLeadDetails(doc: SubmissionDoc) {
 }
 
 async function getDashboardData(p: Payload) {
-  const res = await p.find({
-    collection: "form-submissions",
-    depth: 1,
-    limit: 100,
-    sort: "-createdAt",
-  });
+  const oneWeekAgoIso = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
 
-  const docs = res.docs as unknown as SubmissionDoc[];
-  const parsed = docs.map(extractLeadDetails);
+  const [totalRes, newRes, unreadRes, thisWeekRes, recentRes, formsRes] = await Promise.all([
+    p.count({ collection: "form-submissions" }),
+    p.count({
+      collection: "form-submissions",
+      where: { leadStatus: { equals: "new" } },
+    }),
+    p.count({
+      collection: "form-submissions",
+      where: { isSeen: { equals: false } },
+    }),
+    p.count({
+      collection: "form-submissions",
+      where: { createdAt: { greater_than_equal: oneWeekAgoIso } },
+    }),
+    p.find({
+      collection: "form-submissions",
+      depth: 1,
+      limit: 3,
+      sort: "-createdAt",
+    }),
+    p.find({
+      collection: "forms",
+      depth: 0,
+      limit: 50,
+      select: { title: true },
+    }),
+  ]);
 
-  const newCount = parsed.filter((l) => l.status === "new").length;
-  const unreadCount = parsed.filter((l) => !l.isSeen).length;
+  const formCounts = await Promise.all(
+    formsRes.docs.map(async (f) => {
+      const cnt = await p.count({
+        collection: "form-submissions",
+        where: { form: { equals: f.id } },
+      });
+      return {
+        title: f.title || `Form #${f.id}`,
+        count: cnt.totalDocs,
+      };
+    }),
+  );
 
-  const now = Date.now();
-  const oneWeekAgo = now - 7 * 24 * 60 * 60 * 1000;
-  const thisWeekCount = parsed.filter(
-    (l) => new Date(l.createdAt).getTime() >= oneWeekAgo,
-  ).length;
+  const topFormEntry = formCounts
+    .filter((entry) => entry.count > 0)
+    .sort((a, b) => b.count - a.count)[0];
+  const topFormName = topFormEntry ? topFormEntry.title : "None yet";
+  const topFormCount = topFormEntry ? topFormEntry.count : 0;
 
-  const formCounts: Record<string, number> = {};
-  for (const l of parsed) {
-    formCounts[l.formTitle] = (formCounts[l.formTitle] || 0) + 1;
-  }
-  const topFormEntry = Object.entries(formCounts).sort((a, b) => b[1] - a[1])[0];
-  const topFormName = topFormEntry ? topFormEntry[0] : "None yet";
-  const topFormCount = topFormEntry ? topFormEntry[1] : 0;
+  const recentLeads = (recentRes.docs as unknown as SubmissionDoc[]).map(extractLeadDetails);
 
   return {
-    totalDocs: res.totalDocs,
-    newCount,
-    unreadCount,
-    thisWeekCount,
+    totalDocs: totalRes.totalDocs,
+    newCount: newRes.totalDocs,
+    unreadCount: unreadRes.totalDocs,
+    thisWeekCount: thisWeekRes.totalDocs,
     topFormName,
     topFormCount,
-    recentLeads: parsed.slice(0, 3),
+    recentLeads,
   };
 }
 

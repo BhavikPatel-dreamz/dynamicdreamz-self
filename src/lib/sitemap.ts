@@ -276,10 +276,15 @@ async function getMergedSitemapPostEntries(): Promise<SitemapUrlEntry[]> {
   ]);
   const mergedEntries: SitemapUrlEntry[] = [];
   const seenSlugs = new Set<string>();
+  const noIndexSlugs = new Set<string>();
   const unpublishedSet = new Set(unpublishedSlugs);
 
   for (const doc of payloadPosts) {
     if (!doc.slug) continue;
+    if (doc.seo?.preventIndexing) {
+      noIndexSlugs.add(doc.slug);
+      continue;
+    }
     seenSlugs.add(doc.slug);
     const fallback = staticBySlug.get(doc.slug);
     const dateFallback = doc.date
@@ -293,7 +298,7 @@ async function getMergedSitemapPostEntries(): Promise<SitemapUrlEntry[]> {
   }
 
   for (const item of blogPostIndex) {
-    if (seenSlugs.has(item.slug) || unpublishedSet.has(item.slug)) continue;
+    if (seenSlugs.has(item.slug) || noIndexSlugs.has(item.slug) || unpublishedSet.has(item.slug)) continue;
     mergedEntries.push({
       href: item.href,
       modified: item.modified,

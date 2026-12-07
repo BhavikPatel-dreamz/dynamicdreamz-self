@@ -1,13 +1,37 @@
-import type { CollectionConfig } from "payload";
+import type { CollectionConfig, TextFieldSingleValidation } from "payload";
 import { getPostCacheTag } from "@/lib/cache-tags";
 import { queueIndexNowSubmission } from "@/lib/indexnow";
+import { normalizePageSlug } from "@/lib/page-slug";
 import { previewDraftPath } from "@/lib/preview-url";
 import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 import { blogContentBlocks } from "@/payload/blocks/blog";
 
+const POST_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 function normalizePostSlugValue(rawSlug: unknown): string {
-  return typeof rawSlug === "string" ? rawSlug.trim().replace(/^\/+|\/+$/g, "") : "";
+  const normalized = normalizePageSlug(rawSlug);
+  if (!normalized) return "";
+  return normalized.startsWith("blogs/")
+    ? normalized.slice("blogs/".length)
+    : normalized;
 }
+
+const validatePostSlug: TextFieldSingleValidation = (value) => {
+  if (typeof value !== "string" || !value.trim()) {
+    return "Slug is required.";
+  }
+  const normalized = normalizePostSlugValue(value);
+  if (!normalized) {
+    return "Slug is required.";
+  }
+  if (normalized.includes("/")) {
+    return 'Post slug must be a single path segment without "/" (e.g. "shopify-cro-checklist").';
+  }
+  if (!POST_SLUG_PATTERN.test(normalized)) {
+    return "Slug may only contain lowercase letters, numbers, and hyphens.";
+  }
+  return true;
+};
 
 function revalidatePostRoutes(slugs: Array<string | null | undefined>): void {
   for (const rawSlug of slugs) {
@@ -105,7 +129,23 @@ export const Posts: CollectionConfig = {
   },
   fields: [
     { name: "title", type: "text", required: true },
-    { name: "slug", type: "text", required: true, unique: true },
+    {
+      name: "slug",
+      type: "text",
+      required: true,
+      unique: true,
+      admin: {
+        description:
+          'Single lowercase kebab-case segment (e.g. "shopify-cro-checklist"). Uppercase, spaces, and slashes are normalized automatically.',
+      },
+      hooks: {
+        beforeValidate: [
+          ({ value }) =>
+            typeof value === "string" ? normalizePostSlugValue(value) : value,
+        ],
+      },
+      validate: validatePostSlug,
+    },
     { name: "date", type: "date", required: true, index: true },
     { name: "displayDate", type: "text" },
     { name: "featuredImage", type: "upload", relationTo: "media" },
@@ -200,6 +240,12 @@ export const Posts: CollectionConfig = {
           },
         },
         { name: "metaImage", type: "upload", relationTo: "media" },
+        {
+          name: "preventIndexing",
+          type: "checkbox",
+          defaultValue: false,
+          label: "Prevent Search Indexing (noindex, nofollow)",
+        },
       ],
     },
   ],
