@@ -81,6 +81,7 @@ import { PrivacyPolicyBlock } from "@/payload/blocks/PrivacyPolicyBlock";
 import { TermsOfServiceBlock } from "@/payload/blocks/TermsOfServiceBlock";
 import { ThankYouBlock } from "@/payload/blocks/ThankYouBlock";
 import { NationalLocationsBlock } from "@/payload/blocks/NationalLocationsBlock";
+import { getPageCacheTag } from "@/lib/cache-tags";
 import { queueIndexNowSubmission } from "@/lib/indexnow";
 import {
   formatPageRoutePath,
@@ -96,14 +97,22 @@ function revalidatePageSitemaps(): void {
   safeRevalidatePath("/sitemap.xml");
   safeRevalidatePath("/llms.txt");
   safeRevalidatePath("/llms-full.txt");
-  safeRevalidateTag("pages");
+  safeRevalidateTag("pages-index");
 }
 
 export const Pages: CollectionConfig = {
   slug: "pages",
+  defaultPopulate: {
+    title: true,
+    slug: true,
+    seo: {
+      metaTitle: true,
+      parentPage: true,
+    },
+  },
   admin: {
     useAsTitle: "title",
-        defaultColumns: ["title", "slug", "_status", "updatedAt"],
+    defaultColumns: ["title", "slug", "_status", "updatedAt"],
     livePreview: {
       url: ({ data }) => {
         const slug = normalizePageSlug(data?.slug) || "home";
@@ -129,7 +138,7 @@ export const Pages: CollectionConfig = {
   },
   versions: {
     drafts: true,
-    maxPerDoc: 50,
+    maxPerDoc: 15,
   },
   hooks: {
     afterChange: [
@@ -141,12 +150,14 @@ export const Pages: CollectionConfig = {
 
         if (doc?.slug) {
           safeRevalidatePath(formatPageRoutePath(doc.slug));
+          safeRevalidateTag(getPageCacheTag(doc.slug));
         }
         if (
           previousDoc?.slug &&
           normalizePageSlug(previousDoc.slug) !== normalizePageSlug(doc?.slug)
         ) {
           safeRevalidatePath(formatPageRoutePath(previousDoc.slug));
+          safeRevalidateTag(getPageCacheTag(previousDoc.slug));
         }
         revalidatePageSitemaps();
 
@@ -166,6 +177,7 @@ export const Pages: CollectionConfig = {
         if (doc?._status === "published") {
           if (doc?.slug) {
             safeRevalidatePath(formatPageRoutePath(doc.slug));
+            safeRevalidateTag(getPageCacheTag(doc.slug));
           }
           revalidatePageSitemaps();
         }

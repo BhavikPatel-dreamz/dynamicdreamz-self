@@ -1,11 +1,45 @@
 import type { CollectionConfig } from "payload";
+import { getPostCacheTag } from "@/lib/cache-tags";
 import { queueIndexNowSubmission } from "@/lib/indexnow";
 import { previewDraftPath } from "@/lib/preview-url";
 import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 import { blogContentBlocks } from "@/payload/blocks/blog";
 
+function normalizePostSlugValue(rawSlug: unknown): string {
+  return typeof rawSlug === "string" ? rawSlug.trim().replace(/^\/+|\/+$/g, "") : "";
+}
+
+function revalidatePostRoutes(slugs: Array<string | null | undefined>): void {
+  for (const rawSlug of slugs) {
+    const normalized = normalizePostSlugValue(rawSlug);
+    if (normalized) {
+      safeRevalidatePath(`/blogs/${normalized}/`);
+      safeRevalidateTag(getPostCacheTag(normalized));
+    }
+  }
+  safeRevalidatePath("/blogs/");
+  safeRevalidatePath("/resources/");
+  safeRevalidatePath("/");
+  safeRevalidatePath("/post-sitemap.xml");
+  safeRevalidatePath("/sitemap_index.xml");
+  safeRevalidatePath("/sitemap.xml");
+  safeRevalidatePath("/llms.txt");
+  safeRevalidatePath("/llms-full.txt");
+  safeRevalidateTag("posts");
+}
+
 export const Posts: CollectionConfig = {
   slug: "posts",
+  defaultPopulate: {
+    title: true,
+    slug: true,
+    date: true,
+    displayDate: true,
+    excerpt: true,
+    featuredImage: true,
+    categories: true,
+    _status: true,
+  },
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "slug", "categories", "date"],
@@ -36,7 +70,7 @@ export const Posts: CollectionConfig = {
   },
   versions: {
     drafts: true,
-    maxPerDoc: 50,
+    maxPerDoc: 20,
   },
   hooks: {
     afterChange: [
@@ -46,31 +80,12 @@ export const Posts: CollectionConfig = {
           previousDoc?._status === "published";
         if (!isOrWasPublished) return;
 
-        const normalizedSlug =
-          typeof doc?.slug === "string"
-            ? doc.slug.trim().replace(/^\/+|\/+$/g, "")
-            : "";
-        if (normalizedSlug) {
-          safeRevalidatePath(`/blogs/${normalizedSlug}/`);
-        }
-        const previousSlug =
-          typeof previousDoc?.slug === "string"
-            ? previousDoc.slug.trim().replace(/^\/+|\/+$/g, "")
-            : "";
-        if (previousSlug && previousSlug !== normalizedSlug) {
-          safeRevalidatePath(`/blogs/${previousSlug}/`);
-        }
-        safeRevalidatePath("/blogs/");
-        safeRevalidatePath("/blogs/[slug]/", "page");
-        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
-        safeRevalidatePath("/resources/");
-        safeRevalidatePath("/");
-        safeRevalidatePath("/post-sitemap.xml");
-        safeRevalidatePath("/sitemap_index.xml");
-        safeRevalidatePath("/sitemap.xml");
-        safeRevalidatePath("/llms.txt");
-        safeRevalidatePath("/llms-full.txt");
-        safeRevalidateTag("posts");
+        const normalizedSlug = normalizePostSlugValue(doc?.slug);
+        const previousSlug = normalizePostSlugValue(previousDoc?.slug);
+        revalidatePostRoutes([
+          normalizedSlug,
+          previousSlug && previousSlug !== normalizedSlug ? previousSlug : null,
+        ]);
 
         if (
           doc?._status === "published" &&
@@ -84,25 +99,7 @@ export const Posts: CollectionConfig = {
     afterDelete: [
       ({ doc }) => {
         if (doc?._status !== "published") return;
-
-        const normalizedSlug =
-          typeof doc?.slug === "string"
-            ? doc.slug.trim().replace(/^\/+|\/+$/g, "")
-            : "";
-        if (normalizedSlug) {
-          safeRevalidatePath(`/blogs/${normalizedSlug}/`);
-        }
-        safeRevalidatePath("/blogs/");
-        safeRevalidatePath("/blogs/[slug]/", "page");
-        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
-        safeRevalidatePath("/resources/");
-        safeRevalidatePath("/");
-        safeRevalidatePath("/post-sitemap.xml");
-        safeRevalidatePath("/sitemap_index.xml");
-        safeRevalidatePath("/sitemap.xml");
-        safeRevalidatePath("/llms.txt");
-        safeRevalidatePath("/llms-full.txt");
-        safeRevalidateTag("posts");
+        revalidatePostRoutes([normalizePostSlugValue(doc?.slug)]);
       },
     ],
   },

@@ -4,6 +4,7 @@ import {
   normalizeCaseStudySlug,
   validateCaseStudySlug,
 } from "@/lib/case-study-slug";
+import { getCaseStudyCacheTag } from "@/lib/cache-tags";
 import { queueIndexNowSubmission } from "@/lib/indexnow";
 import { previewDraftPath } from "@/lib/preview-url";
 import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
@@ -13,11 +14,10 @@ function revalidateCaseStudyRoutes(slugs: Array<string | null | undefined>): voi
     const normalized = normalizeCaseStudySlug(rawSlug);
     if (normalized) {
       safeRevalidatePath(formatCaseStudyRoutePath(normalized));
+      safeRevalidateTag(getCaseStudyCacheTag(normalized));
     }
   }
   safeRevalidatePath("/case-studies/");
-  safeRevalidatePath("/case-studies/[slug]/", "page");
-  safeRevalidatePath("/(frontend)/case-studies/[slug]/", "page");
   safeRevalidatePath("/our-work/");
   safeRevalidatePath("/");
   safeRevalidatePath("/case-study-sitemap.xml");
@@ -26,10 +26,20 @@ function revalidateCaseStudyRoutes(slugs: Array<string | null | undefined>): voi
   safeRevalidatePath("/llms.txt");
   safeRevalidatePath("/llms-full.txt");
   safeRevalidateTag("case-studies");
+  safeRevalidateTag("case-studies-detail");
 }
 
 export const CaseStudies: CollectionConfig = {
   slug: "case-studies",
+  defaultPopulate: {
+    slug: true,
+    title: true,
+    technology: true,
+    industry: true,
+    heroImage: true,
+    archive: true,
+    _status: true,
+  },
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "slug", "clientName", "industry", "technology"],
@@ -58,7 +68,7 @@ export const CaseStudies: CollectionConfig = {
   },
   versions: {
     drafts: true,
-    maxPerDoc: 50,
+    maxPerDoc: 20,
   },
   hooks: {
     afterChange: [

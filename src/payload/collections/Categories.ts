@@ -1,6 +1,14 @@
 import type { CollectionConfig } from "payload";
 import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 
+function revalidateCategories(): void {
+  safeRevalidatePath("/blogs/");
+  safeRevalidatePath("/blogs/[slug]", "page");
+  safeRevalidatePath("/resources/");
+  safeRevalidateTag("categories");
+  safeRevalidateTag("posts");
+}
+
 export const Categories: CollectionConfig = {
   slug: "categories",
   admin: {
@@ -10,24 +18,8 @@ export const Categories: CollectionConfig = {
     read: () => true,
   },
   hooks: {
-    afterChange: [
-      () => {
-        safeRevalidatePath("/blogs/");
-        safeRevalidatePath("/blogs/[slug]/", "page");
-        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
-        safeRevalidatePath("/resources/");
-        safeRevalidateTag("posts");
-      },
-    ],
-    afterDelete: [
-      () => {
-        safeRevalidatePath("/blogs/");
-        safeRevalidatePath("/blogs/[slug]/", "page");
-        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
-        safeRevalidatePath("/resources/");
-        safeRevalidateTag("posts");
-      },
-    ],
+    afterChange: [revalidateCategories],
+    afterDelete: [revalidateCategories],
   },
   fields: [
     { name: "name", type: "text", required: true },

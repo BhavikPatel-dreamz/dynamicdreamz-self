@@ -5,12 +5,28 @@ import { isExternalHttpUrl } from "@/lib/link-utils";
 import { getBlockBackgroundCategory, shouldCollapseTopPadding } from "@/lib/section-spacing";
 import { mobileAppSharedCopy } from "@/content/common";
 
-// Active Section Components
-import {
-  ContactHeroSection,
-  ContactOfficesSection,
-  ContactDetailsSection,
-} from "@/components/sections/contact-page";
+// Core Hero Components (statically imported for zero-delay above-the-fold LCP)
+import { ContactHeroSection } from "@/components/sections/contact-page";
+import { ServiceHeroSection } from "@/components/sections/service-hero-section";
+import { ServiceHeroVideoSection } from "@/components/sections/service-hero-video-section";
+import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
+import { SplitImageHeroSection } from "@/components/sections/split-image-hero-section";
+import { HomeHeroSection } from "@/components/sections/home/home-hero-section";
+
+// Helpers & Types
+import { normalizeFaqItem } from "@/lib/faq-content";
+import type { HappyClientTestimonialItem } from "@/components/sections/happy-client-card";
+import { getPayloadAdaptedTestimonials } from "@/lib/payload";
+import { resolveMobileAppIcon, resolveServiceIcon, resolveThemeIcon } from "@/lib/theme-icon-resolver";
+import { resolveMigrationIcon } from "@/lib/migration-icon-resolver";
+
+// Dynamically Loaded Section Components
+const ContactOfficesSection = dynamic(() =>
+  import("@/components/sections/contact-page").then((m) => m.ContactOfficesSection),
+);
+const ContactDetailsSection = dynamic(() =>
+  import("@/components/sections/contact-page").then((m) => m.ContactDetailsSection),
+);
 const ContactFormSection = dynamic(() =>
   import("@/components/sections/contact-page").then((m) => m.ContactFormSection),
 );
@@ -25,138 +41,512 @@ const CareerApplyNowPage = dynamic(() =>
     (m) => m.CareerApplyNowPage,
   ),
 );
-import { ServiceHeroSection } from "@/components/sections/service-hero-section";
-import { ServiceHeroVideoSection } from "@/components/sections/service-hero-video-section";
-import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
-import { SplitImageHeroSection } from "@/components/sections/split-image-hero-section";
-import { HomeHeroSection } from "@/components/sections/home/home-hero-section";
-
-// Universal Master Blocks Section Components
-import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
-import { BrandPartnersSection } from "@/components/sections/home/brand-partners-section";
-import { IntegrationsSection } from "@/components/sections/home/integrations-section";
-import { SplitFaqSection } from "@/components/sections/split-faq-section";
-import { normalizeFaqItem } from "@/lib/faq-content";
-import { HomeFaqSection } from "@/components/sections/home/home-faq-section";
-import { CtaBannerSection } from "@/components/sections/cta-banner-section";
-import { ImageCtaSection } from "@/components/sections/image-cta-section";
-import { WhiteLabelFinalCtaSection } from "@/components/sections/white-label/white-label-closing-sections";
-import { HappyClientSection } from "@/components/sections/happy-client-section";
-import type { HappyClientTestimonialItem } from "@/components/sections/happy-client-card";
-import { getPayloadAdaptedTestimonials } from "@/lib/payload";
-import { ShopifyStageServicesSection } from "@/components/sections/shopify-stage-services-section";
-import { ThemeCustomizationServicesSection } from "@/components/sections/theme-customization-services-section";
-import { resolveThemeIcon } from "@/lib/theme-icon-resolver";
-import { AgencyServicesSection } from "@/components/sections/agency-services-section";
-import { ShopifyMigrationServicesSection } from "@/components/sections/shopify-migration/shopify-migration-services-section";
-import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
-import { ProofCounterSection } from "@/components/sections/proof-counter-section";
-import { CityPageCounterSection } from "@/components/sections/city-page-counter-section";
-import { ShopifyTeamBoxesSection } from "@/components/sections/shopify-team-boxes-section";
-import { ShopifyPlusProofSection } from "@/components/sections/shopify-plus-agency/shopify-plus-proof-section";
-import { WhyChooseShopifyMigrationSection } from "@/components/sections/why-choose-shopify-migration-section";
-import { OurDevelopmentProcessSection } from "@/components/sections/our-development-process-section";
-import { ShopifyMigrationNumberedGridSection } from "@/components/sections/shopify-migration/shopify-migration-numbered-grid-section";
-import { ShopifyHorizontalProcessSection } from "@/components/sections/shopify-horizontal-process-section";
-import { NumberedProcessTimelineSection } from "@/components/sections/numbered-process-timeline-section";
-import { PricingTableSection } from "@/components/sections/shopify-plus-agency/pricing-table-section";
-import { AboutTimelineSection } from "@/components/sections/about/about-timeline-section";
-import { AboutFoundersSection } from "@/components/sections/about/about-founders-section";
-import { LifeGallerySection } from "@/components/sections/life-dynamicdreamz/life-gallery-section";
-import { OurWorkProjectsSection } from "@/components/sections/our-work/our-work-projects-section";
-import { ShopifyHoursComparisonSection } from "@/components/sections/buy-shopify-development-hours/shopify-hours-content-sections";
-import { ShopifyCroBarriersSection } from "@/components/sections/shopify-cro/shopify-cro-barriers-section";
-import { EvaluationFrameworkSection } from "@/components/sections/shopify-plus-agency/evaluation-framework-section";
-import { DeliveryModelComparisonSection } from "@/components/sections/white-label-shopify/delivery-model-comparison-section";
-import { ShopifyB2BApproachSection } from "@/components/sections/shopify-b2b/shopify-b2b-approach-section";
-import { ResourcesHubSection } from "@/components/sections/resources/resources-hub-section";
-
-// Extended Master Block Section Components (Phase 2.5 Variants)
-import { ThemeHeroSection } from "@/components/sections/theme-customization/theme-hero-section";
-import { AboutHeroSection } from "@/components/sections/about/about-hero-section";
-import { CareerHeroSection } from "@/components/sections/career/career-hero-section";
-import { LifeHeroSection } from "@/components/sections/life-dynamicdreamz/life-hero-section";
-import { OurWorkHeroSection } from "@/components/sections/our-work/our-work-hero-section";
-import { ResourcesHeroSection } from "@/components/sections/resources/resources-hero-section";
-import { ShopifyHoursHeroSection } from "@/components/sections/buy-shopify-development-hours/shopify-hours-hero-section";
-import { IndustryHeroSection } from "@/components/sections/industry/industry-hero-section";
-import { CityWhyChooseBoxesSection } from "@/components/sections/city-why-choose-boxes-section";
-import { WhiteLabelCounterSection } from "@/components/sections/white-label-shopify/white-label-counter-section";
-import { CredentialEvidenceSection } from "@/components/sections/shopify-certified-developers/credential-evidence-section";
-import { MigrationProcessSection } from "@/components/sections/migration-process-section";
-import { ShopifyAppProcessSection } from "@/components/sections/shopify-mobile-app/shopify-app-process-section";
-import { WhiteLabelToolsSection } from "@/components/sections/white-label/white-label-tools-section";
-import { TechnologiesWorkWithSection } from "@/components/sections/technologies-work-with-section";
-import { AiServicesGridSection } from "@/components/sections/ai-services-grid-section";
-import { ShopifyAppFeaturesSection } from "@/components/sections/shopify-mobile-app/shopify-app-features-section";
-import { IndustriesServedSection } from "@/components/sections/shopify-plus-agency/industries-served-section";
-import { ShopifyThemesGridSection } from "@/components/sections/shopify-theme-customization/shopify-themes-grid-section";
-import { ServicesCaseStudiesSection } from "@/components/sections/services-case-studies-section";
-import { CaseStudyCardsSection } from "@/components/sections/shopify-plus-agency/case-study-cards-section";
-import { WhiteLabelPartnerSection } from "@/components/sections/home/white-label-partner-section";
-import { TwoColImageWithTextSection } from "@/components/sections/two-col-image-with-text-section";
-import { SeoSafeMigrationSection } from "@/components/sections/shopify-migration/seo-safe-migration-section";
-import { ThemeCustomizationApproachSection } from "@/components/sections/theme-customization-approach-section";
-import { resolveMigrationIcon } from "@/lib/migration-icon-resolver";
-import { IndustryCustomDevelopmentSection } from "@/components/sections/industry/industry-custom-development-section";
-
-// Phase 2.5 Signature Block Section Components
-import { ThemeFeaturesBannerSection } from "@/components/sections/theme-customization/theme-features-banner-section";
-import { AiEmpoweredDeliverySection } from "@/components/sections/ai-empowered-delivery-section";
-import { ShopifyPlusAgencySection } from "@/components/sections/home/shopify-plus-agency-section";
-import { CommerceSolutionsSection } from "@/components/sections/home/commerce-solutions-section";
-import { SelectedWorkSection } from "@/components/sections/home/selected-work-section";
-import { InsightsSection } from "@/components/sections/home/insights-section";
-import { CredentialTabsSection } from "@/components/sections/shopify-certified-developers/credential-tabs-section";
-import { PartnerDirectoryProofSection } from "@/components/sections/shopify-certified-developers/partner-directory-proof-section";
-import { ShopifyCroAssessmentSection } from "@/components/sections/shopify-cro/shopify-cro-assessment-section";
-import { ShopifySupportScenariosSection } from "@/components/sections/white-label-shopify/shopify-support-scenarios-section";
-import { AboutStorySection } from "@/components/sections/about/about-story-section";
-import { AboutValuesSection } from "@/components/sections/about/about-values-section";
-import { WorkCultureSection } from "@/components/sections/life-dynamicdreamz/work-culture-section";
-import { LifeHiringSection } from "@/components/sections/life-dynamicdreamz/life-hiring-section";
-import { CareerOpportunitiesSection } from "@/components/sections/career/career-opportunities-section";
-import { ShopifyHoursTasksSection } from "@/components/sections/buy-shopify-development-hours/shopify-hours-content-sections";
-import { ShopifyMobileAppComparisonSection } from "@/components/sections/shopify-mobile-app/shopify-mobile-app-comparison-section";
-import { ShopifyMobileAppHeroSection } from "@/components/sections/shopify-mobile-app/shopify-mobile-app-hero-section";
-import { ShopifyAppBenefitsSection } from "@/components/sections/shopify-mobile-app/shopify-app-benefits-section";
-import { ShopifyMobileAppDtcSection } from "@/components/sections/shopify-mobile-app/shopify-mobile-app-dtc-section";
-import { ShopifyMobileAppExperienceSection } from "@/components/sections/shopify-mobile-app/shopify-mobile-app-experience-section";
-import { ShopifyMobileAppWorkSection } from "@/components/sections/shopify-mobile-app/shopify-mobile-app-work-section";
-import { WhiteLabelProcessSection } from "@/components/sections/white-label/white-label-process-section";
-import { resolveMobileAppIcon, resolveServiceIcon } from "@/lib/theme-icon-resolver";
-import { TextBoxSection } from "@/components/sections/shopify-plus-agency/text-box-section";
-import { RecentArchitecturePatternsSection } from "@/components/sections/recent-architecture-patterns-section";
-import { TechKeywordSection } from "@/components/sections/tech-keyword-section";
-import { ShopifyAppsHeroSection, ShopifyAppsGridSection } from "@/components/sections/shopify-apps-page";
-import { RisksShopifyTopics } from "@/components/sections/risks-shopify-topics";
-import { DesignReasonsSection } from "@/components/sections/white-label-website-design/design-reasons-section";
-import { WhiteLabelServicesSection } from "@/components/sections/white-label/white-label-services-section";
-import { WhiteLabelWhySection } from "@/components/sections/white-label/white-label-proof-section";
-import { ShopifyB2BSmartB2BSection } from "@/components/sections/shopify-b2b/shopify-b2b-smart-b2b-section";
-import { VerifiedKnowledgeSection } from "@/components/sections/shopify-certified-developers/verified-knowledge-section";
-import { CertifiedAgencySupportSection } from "@/components/sections/shopify-certified-developers/certified-agency-support-section";
-import { CertifiedServicesSection } from "@/components/sections/shopify-certified-developers/certified-services-section";
-import { ShopifyCroRevenueImpactSection } from "@/components/sections/shopify-cro/shopify-cro-revenue-impact-section";
-import { ShopifyCroServicesSection } from "@/components/sections/shopify-cro/shopify-cro-services-section";
-import { ShopifyCroProcessSection } from "@/components/sections/shopify-cro/shopify-cro-process-section";
-import { ShopifyCroWhySection } from "@/components/sections/shopify-cro/shopify-cro-why-section";
-import { ShopifyCroEngagementSection } from "@/components/sections/shopify-cro/shopify-cro-engagement-section";
-import { ShopifyTeamBehindItSection } from "@/components/sections/white-label-shopify/shopify-team-behind-it-section";
-import { HowAgenciesUseSection } from "@/components/sections/white-label-shopify/how-agencies-use-section";
-import { AboutTeamSection } from "@/components/sections/about/about-team-section";
-import { OurWorkCaseStudiesSection } from "@/components/sections/our-work/our-work-case-studies-section";
-import { ResourcesBlogSection } from "@/components/sections/resources/resources-blog-section";
-import { ResourcesStorySection } from "@/components/sections/resources/resources-story-section";
-import { ResourcesTrustSection } from "@/components/sections/resources/resources-trust-section";
-import { BookDiscoveryCallPage } from "@/components/sections/book-a-discovery-call-page";
-import { SiteMapPage } from "@/components/sections/site-map-page";
-import { PrivacyPolicyPage } from "@/components/sections/privacy-policy-page";
-import { TermsOfServicePage } from "@/components/sections/terms-of-service-page";
-import { ThankYouPage } from "@/components/sections/thank-you-page";
-import { NationalLocationsSection } from "@/components/sections/national-locations-section";
-import { BlogsPage } from "@/components/blog/BlogHubFeed";
-import { CaseStudiesListing } from "@/components/case-studies/CaseStudyHubFilterGrid";
+const IndustryBrandsSection = dynamic(() =>
+  import("@/components/sections/industry/industry-brands-section").then(
+    (m) => m.IndustryBrandsSection,
+  ),
+);
+const BrandPartnersSection = dynamic(() =>
+  import("@/components/sections/home/brand-partners-section").then((m) => m.BrandPartnersSection),
+);
+const IntegrationsSection = dynamic(() =>
+  import("@/components/sections/home/integrations-section").then((m) => m.IntegrationsSection),
+);
+const SplitFaqSection = dynamic(() =>
+  import("@/components/sections/split-faq-section").then((m) => m.SplitFaqSection),
+);
+const HomeFaqSection = dynamic(() =>
+  import("@/components/sections/home/home-faq-section").then((m) => m.HomeFaqSection),
+);
+const CtaBannerSection = dynamic(() =>
+  import("@/components/sections/cta-banner-section").then((m) => m.CtaBannerSection),
+);
+const ImageCtaSection = dynamic(() =>
+  import("@/components/sections/image-cta-section").then((m) => m.ImageCtaSection),
+);
+const WhiteLabelFinalCtaSection = dynamic(() =>
+  import("@/components/sections/white-label/white-label-closing-sections").then(
+    (m) => m.WhiteLabelFinalCtaSection,
+  ),
+);
+const HappyClientSection = dynamic(() =>
+  import("@/components/sections/happy-client-section").then((m) => m.HappyClientSection),
+);
+const ShopifyStageServicesSection = dynamic(() =>
+  import("@/components/sections/shopify-stage-services-section").then(
+    (m) => m.ShopifyStageServicesSection,
+  ),
+);
+const ThemeCustomizationServicesSection = dynamic(() =>
+  import("@/components/sections/theme-customization-services-section").then(
+    (m) => m.ThemeCustomizationServicesSection,
+  ),
+);
+const AgencyServicesSection = dynamic(() =>
+  import("@/components/sections/agency-services-section").then((m) => m.AgencyServicesSection),
+);
+const ShopifyMigrationServicesSection = dynamic(() =>
+  import("@/components/sections/shopify-migration/shopify-migration-services-section").then(
+    (m) => m.ShopifyMigrationServicesSection,
+  ),
+);
+const PortfolioShowcaseSection = dynamic(() =>
+  import("@/components/sections/portfolio-showcase-section").then(
+    (m) => m.PortfolioShowcaseSection,
+  ),
+);
+const ProofCounterSection = dynamic(() =>
+  import("@/components/sections/proof-counter-section").then((m) => m.ProofCounterSection),
+);
+const CityPageCounterSection = dynamic(() =>
+  import("@/components/sections/city-page-counter-section").then((m) => m.CityPageCounterSection),
+);
+const ShopifyTeamBoxesSection = dynamic(() =>
+  import("@/components/sections/shopify-team-boxes-section").then((m) => m.ShopifyTeamBoxesSection),
+);
+const ShopifyPlusProofSection = dynamic(() =>
+  import("@/components/sections/shopify-plus-agency/shopify-plus-proof-section").then(
+    (m) => m.ShopifyPlusProofSection,
+  ),
+);
+const WhyChooseShopifyMigrationSection = dynamic(() =>
+  import("@/components/sections/why-choose-shopify-migration-section").then(
+    (m) => m.WhyChooseShopifyMigrationSection,
+  ),
+);
+const OurDevelopmentProcessSection = dynamic(() =>
+  import("@/components/sections/our-development-process-section").then(
+    (m) => m.OurDevelopmentProcessSection,
+  ),
+);
+const ShopifyMigrationNumberedGridSection = dynamic(() =>
+  import("@/components/sections/shopify-migration/shopify-migration-numbered-grid-section").then(
+    (m) => m.ShopifyMigrationNumberedGridSection,
+  ),
+);
+const ShopifyHorizontalProcessSection = dynamic(() =>
+  import("@/components/sections/shopify-horizontal-process-section").then(
+    (m) => m.ShopifyHorizontalProcessSection,
+  ),
+);
+const NumberedProcessTimelineSection = dynamic(() =>
+  import("@/components/sections/numbered-process-timeline-section").then(
+    (m) => m.NumberedProcessTimelineSection,
+  ),
+);
+const PricingTableSection = dynamic(() =>
+  import("@/components/sections/shopify-plus-agency/pricing-table-section").then(
+    (m) => m.PricingTableSection,
+  ),
+);
+const AboutTimelineSection = dynamic(() =>
+  import("@/components/sections/about/about-timeline-section").then((m) => m.AboutTimelineSection),
+);
+const AboutFoundersSection = dynamic(() =>
+  import("@/components/sections/about/about-founders-section").then((m) => m.AboutFoundersSection),
+);
+const LifeGallerySection = dynamic(() =>
+  import("@/components/sections/life-dynamicdreamz/life-gallery-section").then(
+    (m) => m.LifeGallerySection,
+  ),
+);
+const OurWorkProjectsSection = dynamic(() =>
+  import("@/components/sections/our-work/our-work-projects-section").then(
+    (m) => m.OurWorkProjectsSection,
+  ),
+);
+const ShopifyHoursComparisonSection = dynamic(() =>
+  import("@/components/sections/buy-shopify-development-hours/shopify-hours-content-sections").then(
+    (m) => m.ShopifyHoursComparisonSection,
+  ),
+);
+const ShopifyCroBarriersSection = dynamic(() =>
+  import("@/components/sections/shopify-cro/shopify-cro-barriers-section").then(
+    (m) => m.ShopifyCroBarriersSection,
+  ),
+);
+const EvaluationFrameworkSection = dynamic(() =>
+  import("@/components/sections/shopify-plus-agency/evaluation-framework-section").then(
+    (m) => m.EvaluationFrameworkSection,
+  ),
+);
+const DeliveryModelComparisonSection = dynamic(() =>
+  import("@/components/sections/white-label-shopify/delivery-model-comparison-section").then(
+    (m) => m.DeliveryModelComparisonSection,
+  ),
+);
+const ShopifyB2BApproachSection = dynamic(() =>
+  import("@/components/sections/shopify-b2b/shopify-b2b-approach-section").then(
+    (m) => m.ShopifyB2BApproachSection,
+  ),
+);
+const ResourcesHubSection = dynamic(() =>
+  import("@/components/sections/resources/resources-hub-section").then((m) => m.ResourcesHubSection),
+);
+const ThemeHeroSection = dynamic(() =>
+  import("@/components/sections/theme-customization/theme-hero-section").then(
+    (m) => m.ThemeHeroSection,
+  ),
+);
+const AboutHeroSection = dynamic(() =>
+  import("@/components/sections/about/about-hero-section").then((m) => m.AboutHeroSection),
+);
+const CareerHeroSection = dynamic(() =>
+  import("@/components/sections/career/career-hero-section").then((m) => m.CareerHeroSection),
+);
+const LifeHeroSection = dynamic(() =>
+  import("@/components/sections/life-dynamicdreamz/life-hero-section").then(
+    (m) => m.LifeHeroSection,
+  ),
+);
+const OurWorkHeroSection = dynamic(() =>
+  import("@/components/sections/our-work/our-work-hero-section").then((m) => m.OurWorkHeroSection),
+);
+const ResourcesHeroSection = dynamic(() =>
+  import("@/components/sections/resources/resources-hero-section").then(
+    (m) => m.ResourcesHeroSection,
+  ),
+);
+const ShopifyHoursHeroSection = dynamic(() =>
+  import("@/components/sections/buy-shopify-development-hours/shopify-hours-hero-section").then(
+    (m) => m.ShopifyHoursHeroSection,
+  ),
+);
+const IndustryHeroSection = dynamic(() =>
+  import("@/components/sections/industry/industry-hero-section").then((m) => m.IndustryHeroSection),
+);
+const CityWhyChooseBoxesSection = dynamic(() =>
+  import("@/components/sections/city-why-choose-boxes-section").then(
+    (m) => m.CityWhyChooseBoxesSection,
+  ),
+);
+const WhiteLabelCounterSection = dynamic(() =>
+  import("@/components/sections/white-label-shopify/white-label-counter-section").then(
+    (m) => m.WhiteLabelCounterSection,
+  ),
+);
+const CredentialEvidenceSection = dynamic(() =>
+  import("@/components/sections/shopify-certified-developers/credential-evidence-section").then(
+    (m) => m.CredentialEvidenceSection,
+  ),
+);
+const MigrationProcessSection = dynamic(() =>
+  import("@/components/sections/migration-process-section").then((m) => m.MigrationProcessSection),
+);
+const ShopifyAppProcessSection = dynamic(() =>
+  import("@/components/sections/shopify-mobile-app/shopify-app-process-section").then(
+    (m) => m.ShopifyAppProcessSection,
+  ),
+);
+const WhiteLabelToolsSection = dynamic(() =>
+  import("@/components/sections/white-label/white-label-tools-section").then(
+    (m) => m.WhiteLabelToolsSection,
+  ),
+);
+const TechnologiesWorkWithSection = dynamic(() =>
+  import("@/components/sections/technologies-work-with-section").then(
+    (m) => m.TechnologiesWorkWithSection,
+  ),
+);
+const AiServicesGridSection = dynamic(() =>
+  import("@/components/sections/ai-services-grid-section").then((m) => m.AiServicesGridSection),
+);
+const ShopifyAppFeaturesSection = dynamic(() =>
+  import("@/components/sections/shopify-mobile-app/shopify-app-features-section").then(
+    (m) => m.ShopifyAppFeaturesSection,
+  ),
+);
+const IndustriesServedSection = dynamic(() =>
+  import("@/components/sections/shopify-plus-agency/industries-served-section").then(
+    (m) => m.IndustriesServedSection,
+  ),
+);
+const ShopifyThemesGridSection = dynamic(() =>
+  import("@/components/sections/shopify-theme-customization/shopify-themes-grid-section").then(
+    (m) => m.ShopifyThemesGridSection,
+  ),
+);
+const ServicesCaseStudiesSection = dynamic(() =>
+  import("@/components/sections/services-case-studies-section").then(
+    (m) => m.ServicesCaseStudiesSection,
+  ),
+);
+const CaseStudyCardsSection = dynamic(() =>
+  import("@/components/sections/shopify-plus-agency/case-study-cards-section").then(
+    (m) => m.CaseStudyCardsSection,
+  ),
+);
+const WhiteLabelPartnerSection = dynamic(() =>
+  import("@/components/sections/home/white-label-partner-section").then(
+    (m) => m.WhiteLabelPartnerSection,
+  ),
+);
+const TwoColImageWithTextSection = dynamic(() =>
+  import("@/components/sections/two-col-image-with-text-section").then(
+    (m) => m.TwoColImageWithTextSection,
+  ),
+);
+const SeoSafeMigrationSection = dynamic(() =>
+  import("@/components/sections/shopify-migration/seo-safe-migration-section").then(
+    (m) => m.SeoSafeMigrationSection,
+  ),
+);
+const ThemeCustomizationApproachSection = dynamic(() =>
+  import("@/components/sections/theme-customization-approach-section").then(
+    (m) => m.ThemeCustomizationApproachSection,
+  ),
+);
+const IndustryCustomDevelopmentSection = dynamic(() =>
+  import("@/components/sections/industry/industry-custom-development-section").then(
+    (m) => m.IndustryCustomDevelopmentSection,
+  ),
+);
+const ThemeFeaturesBannerSection = dynamic(() =>
+  import("@/components/sections/theme-customization/theme-features-banner-section").then(
+    (m) => m.ThemeFeaturesBannerSection,
+  ),
+);
+const AiEmpoweredDeliverySection = dynamic(() =>
+  import("@/components/sections/ai-empowered-delivery-section").then(
+    (m) => m.AiEmpoweredDeliverySection,
+  ),
+);
+const ShopifyPlusAgencySection = dynamic(() =>
+  import("@/components/sections/home/shopify-plus-agency-section").then(
+    (m) => m.ShopifyPlusAgencySection,
+  ),
+);
+const CommerceSolutionsSection = dynamic(() =>
+  import("@/components/sections/home/commerce-solutions-section").then(
+    (m) => m.CommerceSolutionsSection,
+  ),
+);
+const SelectedWorkSection = dynamic(() =>
+  import("@/components/sections/home/selected-work-section").then((m) => m.SelectedWorkSection),
+);
+const InsightsSection = dynamic(() =>
+  import("@/components/sections/home/insights-section").then((m) => m.InsightsSection),
+);
+const CredentialTabsSection = dynamic(() =>
+  import("@/components/sections/shopify-certified-developers/credential-tabs-section").then(
+    (m) => m.CredentialTabsSection,
+  ),
+);
+const PartnerDirectoryProofSection = dynamic(() =>
+  import("@/components/sections/shopify-certified-developers/partner-directory-proof-section").then(
+    (m) => m.PartnerDirectoryProofSection,
+  ),
+);
+const ShopifyCroAssessmentSection = dynamic(() =>
+  import("@/components/sections/shopify-cro/shopify-cro-assessment-section").then(
+    (m) => m.ShopifyCroAssessmentSection,
+  ),
+);
+const ShopifySupportScenariosSection = dynamic(() =>
+  import("@/components/sections/white-label-shopify/shopify-support-scenarios-section").then(
+    (m) => m.ShopifySupportScenariosSection,
+  ),
+);
+const AboutStorySection = dynamic(() =>
+  import("@/components/sections/about/about-story-section").then((m) => m.AboutStorySection),
+);
+const AboutValuesSection = dynamic(() =>
+  import("@/components/sections/about/about-values-section").then((m) => m.AboutValuesSection),
+);
+const WorkCultureSection = dynamic(() =>
+  import("@/components/sections/life-dynamicdreamz/work-culture-section").then(
+    (m) => m.WorkCultureSection,
+  ),
+);
+const LifeHiringSection = dynamic(() =>
+  import("@/components/sections/life-dynamicdreamz/life-hiring-section").then(
+    (m) => m.LifeHiringSection,
+  ),
+);
+const CareerOpportunitiesSection = dynamic(() =>
+  import("@/components/sections/career/career-opportunities-section").then(
+    (m) => m.CareerOpportunitiesSection,
+  ),
+);
+const ShopifyHoursTasksSection = dynamic(() =>
+  import("@/components/sections/buy-shopify-development-hours/shopify-hours-content-sections").then(
+    (m) => m.ShopifyHoursTasksSection,
+  ),
+);
+const ShopifyMobileAppComparisonSection = dynamic(() =>
+  import("@/components/sections/shopify-mobile-app/shopify-mobile-app-comparison-section").then(
+    (m) => m.ShopifyMobileAppComparisonSection,
+  ),
+);
+const ShopifyMobileAppHeroSection = dynamic(() =>
+  import("@/components/sections/shopify-mobile-app/shopify-mobile-app-hero-section").then(
+    (m) => m.ShopifyMobileAppHeroSection,
+  ),
+);
+const ShopifyAppBenefitsSection = dynamic(() =>
+  import("@/components/sections/shopify-mobile-app/shopify-app-benefits-section").then(
+    (m) => m.ShopifyAppBenefitsSection,
+  ),
+);
+const ShopifyMobileAppDtcSection = dynamic(() =>
+  import("@/components/sections/shopify-mobile-app/shopify-mobile-app-dtc-section").then(
+    (m) => m.ShopifyMobileAppDtcSection,
+  ),
+);
+const ShopifyMobileAppExperienceSection = dynamic(() =>
+  import("@/components/sections/shopify-mobile-app/shopify-mobile-app-experience-section").then(
+    (m) => m.ShopifyMobileAppExperienceSection,
+  ),
+);
+const ShopifyMobileAppWorkSection = dynamic(() =>
+  import("@/components/sections/shopify-mobile-app/shopify-mobile-app-work-section").then(
+    (m) => m.ShopifyMobileAppWorkSection,
+  ),
+);
+const WhiteLabelProcessSection = dynamic(() =>
+  import("@/components/sections/white-label/white-label-process-section").then(
+    (m) => m.WhiteLabelProcessSection,
+  ),
+);
+const TextBoxSection = dynamic(() =>
+  import("@/components/sections/shopify-plus-agency/text-box-section").then(
+    (m) => m.TextBoxSection,
+  ),
+);
+const RecentArchitecturePatternsSection = dynamic(() =>
+  import("@/components/sections/recent-architecture-patterns-section").then(
+    (m) => m.RecentArchitecturePatternsSection,
+  ),
+);
+const TechKeywordSection = dynamic(() =>
+  import("@/components/sections/tech-keyword-section").then((m) => m.TechKeywordSection),
+);
+const ShopifyAppsHeroSection = dynamic(() =>
+  import("@/components/sections/shopify-apps-page").then((m) => m.ShopifyAppsHeroSection),
+);
+const ShopifyAppsGridSection = dynamic(() =>
+  import("@/components/sections/shopify-apps-page").then((m) => m.ShopifyAppsGridSection),
+);
+const RisksShopifyTopics = dynamic(() =>
+  import("@/components/sections/risks-shopify-topics").then((m) => m.RisksShopifyTopics),
+);
+const DesignReasonsSection = dynamic(() =>
+  import("@/components/sections/white-label-website-design/design-reasons-section").then(
+    (m) => m.DesignReasonsSection,
+  ),
+);
+const WhiteLabelServicesSection = dynamic(() =>
+  import("@/components/sections/white-label/white-label-services-section").then(
+    (m) => m.WhiteLabelServicesSection,
+  ),
+);
+const WhiteLabelWhySection = dynamic(() =>
+  import("@/components/sections/white-label/white-label-proof-section").then(
+    (m) => m.WhiteLabelWhySection,
+  ),
+);
+const ShopifyB2BSmartB2BSection = dynamic(() =>
+  import("@/components/sections/shopify-b2b/shopify-b2b-smart-b2b-section").then(
+    (m) => m.ShopifyB2BSmartB2BSection,
+  ),
+);
+const VerifiedKnowledgeSection = dynamic(() =>
+  import("@/components/sections/shopify-certified-developers/verified-knowledge-section").then(
+    (m) => m.VerifiedKnowledgeSection,
+  ),
+);
+const CertifiedAgencySupportSection = dynamic(() =>
+  import("@/components/sections/shopify-certified-developers/certified-agency-support-section").then(
+    (m) => m.CertifiedAgencySupportSection,
+  ),
+);
+const CertifiedServicesSection = dynamic(() =>
+  import("@/components/sections/shopify-certified-developers/certified-services-section").then(
+    (m) => m.CertifiedServicesSection,
+  ),
+);
+const ShopifyCroRevenueImpactSection = dynamic(() =>
+  import("@/components/sections/shopify-cro/shopify-cro-revenue-impact-section").then(
+    (m) => m.ShopifyCroRevenueImpactSection,
+  ),
+);
+const ShopifyCroServicesSection = dynamic(() =>
+  import("@/components/sections/shopify-cro/shopify-cro-services-section").then(
+    (m) => m.ShopifyCroServicesSection,
+  ),
+);
+const ShopifyCroProcessSection = dynamic(() =>
+  import("@/components/sections/shopify-cro/shopify-cro-process-section").then(
+    (m) => m.ShopifyCroProcessSection,
+  ),
+);
+const ShopifyCroWhySection = dynamic(() =>
+  import("@/components/sections/shopify-cro/shopify-cro-why-section").then(
+    (m) => m.ShopifyCroWhySection,
+  ),
+);
+const ShopifyCroEngagementSection = dynamic(() =>
+  import("@/components/sections/shopify-cro/shopify-cro-engagement-section").then(
+    (m) => m.ShopifyCroEngagementSection,
+  ),
+);
+const ShopifyTeamBehindItSection = dynamic(() =>
+  import("@/components/sections/white-label-shopify/shopify-team-behind-it-section").then(
+    (m) => m.ShopifyTeamBehindItSection,
+  ),
+);
+const HowAgenciesUseSection = dynamic(() =>
+  import("@/components/sections/white-label-shopify/how-agencies-use-section").then(
+    (m) => m.HowAgenciesUseSection,
+  ),
+);
+const AboutTeamSection = dynamic(() =>
+  import("@/components/sections/about/about-team-section").then((m) => m.AboutTeamSection),
+);
+const OurWorkCaseStudiesSection = dynamic(() =>
+  import("@/components/sections/our-work/our-work-case-studies-section").then(
+    (m) => m.OurWorkCaseStudiesSection,
+  ),
+);
+const ResourcesBlogSection = dynamic(() =>
+  import("@/components/sections/resources/resources-blog-section").then((m) => m.ResourcesBlogSection),
+);
+const ResourcesStorySection = dynamic(() =>
+  import("@/components/sections/resources/resources-story-section").then(
+    (m) => m.ResourcesStorySection,
+  ),
+);
+const ResourcesTrustSection = dynamic(() =>
+  import("@/components/sections/resources/resources-trust-section").then(
+    (m) => m.ResourcesTrustSection,
+  ),
+);
+const BookDiscoveryCallPage = dynamic(() =>
+  import("@/components/sections/book-a-discovery-call-page").then((m) => m.BookDiscoveryCallPage),
+);
+const SiteMapPage = dynamic(() =>
+  import("@/components/sections/site-map-page").then((m) => m.SiteMapPage),
+);
+const PrivacyPolicyPage = dynamic(() =>
+  import("@/components/sections/privacy-policy-page").then((m) => m.PrivacyPolicyPage),
+);
+const TermsOfServicePage = dynamic(() =>
+  import("@/components/sections/terms-of-service-page").then((m) => m.TermsOfServicePage),
+);
+const ThankYouPage = dynamic(() =>
+  import("@/components/sections/thank-you-page").then((m) => m.ThankYouPage),
+);
+const NationalLocationsSection = dynamic(() =>
+  import("@/components/sections/national-locations-section").then(
+    (m) => m.NationalLocationsSection,
+  ),
+);
+const BlogsPage = dynamic(() =>
+  import("@/components/blog/BlogHubFeed").then((m) => m.BlogsPage),
+);
+const CaseStudiesListing = dynamic(() =>
+  import("@/components/case-studies/CaseStudyHubFilterGrid").then((m) => m.CaseStudiesListing),
+);
 import {
   blogsPageContent,
   type BlogArchiveArticle,

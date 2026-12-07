@@ -1,6 +1,12 @@
 import type { CollectionConfig } from "payload";
 import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 
+function revalidateTestimonials(): void {
+  safeRevalidatePath("/");
+  safeRevalidatePath("/case-studies/");
+  safeRevalidateTag("testimonials");
+}
+
 export const Testimonials: CollectionConfig = {
   slug: "testimonials",
   admin: {
@@ -11,26 +17,8 @@ export const Testimonials: CollectionConfig = {
     read: () => true,
   },
   hooks: {
-    afterChange: [
-      () => {
-        safeRevalidatePath("/", "layout");
-        safeRevalidatePath("/");
-        safeRevalidatePath("/case-studies/");
-        safeRevalidatePath("/[...slug]/", "page");
-        safeRevalidatePath("/(frontend)/[...slug]/", "page");
-        safeRevalidateTag("testimonials");
-      },
-    ],
-    afterDelete: [
-      () => {
-        safeRevalidatePath("/", "layout");
-        safeRevalidatePath("/");
-        safeRevalidatePath("/case-studies/");
-        safeRevalidatePath("/[...slug]/", "page");
-        safeRevalidatePath("/(frontend)/[...slug]/", "page");
-        safeRevalidateTag("testimonials");
-      },
-    ],
+    afterChange: [revalidateTestimonials],
+    afterDelete: [revalidateTestimonials],
   },
   fields: [
     { name: "clientName", type: "text", required: true },

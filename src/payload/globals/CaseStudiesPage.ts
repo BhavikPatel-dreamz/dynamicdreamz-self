@@ -2,8 +2,8 @@ import type { GlobalConfig } from "payload";
 
 import { caseStudiesUiCopy } from "@/content/case-studies-ui";
 import { pageSeo } from "@/data/seo";
-import { PAGE_BLOCKS } from "@/payload/blocks";
 import {
+  ARCHIVE_SHARED_BLOCKS,
   CaseStudiesArchiveBlock,
   scopeBlockForGlobal,
 } from "@/payload/globals/archiveBlocks";
@@ -12,7 +12,7 @@ import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 
 const CASE_STUDIES_GLOBAL_BLOCKS = [
   CaseStudiesArchiveBlock,
-  ...PAGE_BLOCKS.map((block) => scopeBlockForGlobal(block, "csp")),
+  ...ARCHIVE_SHARED_BLOCKS.map((block) => scopeBlockForGlobal(block, "csp")),
 ];
 
 export const CaseStudiesPage: GlobalConfig = {
@@ -26,8 +26,7 @@ export const CaseStudiesPage: GlobalConfig = {
     afterChange: [
       ({ req }) => {
         safeRevalidatePath("/case-studies/");
-        safeRevalidatePath("/case-studies/[slug]/", "page");
-        safeRevalidatePath("/(frontend)/case-studies/[slug]/", "page");
+        safeRevalidatePath("/case-studies/[slug]", "page");
         safeRevalidatePath("/page-sitemap.xml");
         safeRevalidatePath("/sitemap_index.xml");
         safeRevalidatePath("/sitemap.xml");

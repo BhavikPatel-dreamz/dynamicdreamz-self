@@ -3,8 +3,8 @@ import type { GlobalConfig } from "payload";
 import { blogDetailUiCopy } from "@/content/blog-post-details";
 import { blogsMetadataCopy } from "@/content/blogs";
 import { pageSeo } from "@/data/seo";
-import { PAGE_BLOCKS } from "@/payload/blocks";
 import {
+  ARCHIVE_SHARED_BLOCKS,
   BlogsArchiveBlock,
   scopeBlockForGlobal,
 } from "@/payload/globals/archiveBlocks";
@@ -13,7 +13,7 @@ import { safeRevalidatePath, safeRevalidateTag } from "@/lib/revalidate";
 
 const BLOGS_GLOBAL_BLOCKS = [
   BlogsArchiveBlock,
-  ...PAGE_BLOCKS.map((block) => scopeBlockForGlobal(block, "blp")),
+  ...ARCHIVE_SHARED_BLOCKS.map((block) => scopeBlockForGlobal(block, "blp")),
 ];
 
 export const BlogsPage: GlobalConfig = {
@@ -27,8 +27,7 @@ export const BlogsPage: GlobalConfig = {
     afterChange: [
       ({ req }) => {
         safeRevalidatePath("/blogs/");
-        safeRevalidatePath("/blogs/[slug]/", "page");
-        safeRevalidatePath("/(frontend)/blogs/[slug]/", "page");
+        safeRevalidatePath("/blogs/[slug]", "page");
         safeRevalidatePath("/page-sitemap.xml");
         safeRevalidatePath("/sitemap_index.xml");
         safeRevalidatePath("/sitemap.xml");

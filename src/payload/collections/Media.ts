@@ -1,5 +1,7 @@
 import type { CollectionConfig } from "payload";
 
+import { safeRevalidateTag } from "@/lib/revalidate";
+
 const getMediaBaseURL = () =>
   (process.env.MEDIA_SERVER_URL || "https://media.dynamicdreamz.net").replace(/\/+$/, "");
 
@@ -27,6 +29,16 @@ export const Media: CollectionConfig = {
         return data;
       },
     ],
+    afterChange: [
+      () => {
+        safeRevalidateTag("media");
+      },
+    ],
+    afterDelete: [
+      () => {
+        safeRevalidateTag("media");
+      },
+    ],
   },
   access: {
     read: () => true,
@@ -37,20 +49,7 @@ export const Media: CollectionConfig = {
       {
         name: "thumbnail",
         width: 400,
-        height: 300,
-        position: "centre",
-      },
-      {
-        name: "card",
-        width: 768,
-        height: 512,
-        position: "centre",
-      },
-      {
-        name: "hero",
-        width: 1920,
-        height: 1080,
-        position: "centre",
+        withoutEnlargement: true,
       },
     ],
     adminThumbnail: ({ doc }) => {

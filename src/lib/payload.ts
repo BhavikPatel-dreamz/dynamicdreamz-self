@@ -59,6 +59,11 @@ import {
   getCaseStudySlugLookupCandidates,
   normalizeCaseStudySlug,
 } from "@/lib/case-study-slug";
+import {
+  getCaseStudyCacheTag,
+  getPageCacheTag,
+  getPostCacheTag,
+} from "@/lib/cache-tags";
 import { formatLongDisplayDate, normalizeIsoDateOnly } from "@/lib/date";
 import { formatPageRoutePath, getPageSlugLookupCandidates } from "@/lib/page-slug";
 import { stripMarkdownFormatting } from "@/lib/text-formatting";
@@ -779,7 +784,7 @@ const getCachedPayloadPublishedPages = unstable_cache(
     return res.docs;
   },
   ["payload-published-pages-sitemap"],
-  { tags: ["pages"], revalidate: 3600 },
+  { tags: ["pages-index", "pages"], revalidate: 3600 },
 );
 
 export async function getPayloadPublishedPages(limit = 1000) {
@@ -848,7 +853,7 @@ const getCachedPayloadUnpublishedPagePaths = unstable_cache(
       .filter(Boolean);
   },
   ["payload-unpublished-pages"],
-  { tags: ["pages"], revalidate: 3600 },
+  { tags: ["pages-index", "pages"], revalidate: 3600 },
 );
 
 export async function getPayloadUnpublishedPagePaths(): Promise<string[]> {
@@ -922,31 +927,68 @@ export async function getPayloadUnpublishedCaseStudySlugs(): Promise<string[]> {
   }
 }
 
+async function fetchPayloadPostBySlug(
+  slug: string,
+  preview: boolean,
+): Promise<CmsLookupResult<Post>> {
+  const payload = await getPayload({ config });
+  const res = await payload.find({
+    collection: "posts",
+    where: { slug: { equals: slug } },
+    draft: preview,
+    overrideAccess: true,
+    limit: 1,
+  });
+  const doc = res.docs[0];
+  if (!doc) return { status: "missing", doc: null };
+  if (!preview && doc._status && doc._status !== "published") {
+    return { status: "unpublished", doc: null };
+  }
+  return { status: "found", doc };
+}
+
+const getCachedRequestPostBySlug = cache(
+  async (slug: string, preview: boolean): Promise<CmsLookupResult<Post>> => {
+    try {
+      if (preview) {
+        return await fetchPayloadPostBySlug(slug, true);
+      }
+      const postTag = getPostCacheTag(slug);
+      const getCachedPost = unstable_cache(
+        async (targetSlug: string) => fetchPayloadPostBySlug(targetSlug, false),
+        ["payload-post-by-slug", postTag],
+        {
+          tags: [postTag, "posts-detail", "authors", "categories", "media"],
+          revalidate: 3600,
+        },
+      );
+      return await getCachedPost(slug);
+    } catch (err) {
+      console.warn(`Payload getPayloadPostBySlug(${slug}) warning:`, err);
+      return { status: "missing", doc: null };
+    }
+  },
+);
+
 export async function getPayloadPostBySlug(
   slug: string,
   options?: { preview?: boolean },
 ): Promise<CmsLookupResult<Post>> {
-  try {
-    const payload = await getPayload({ config });
-    const isPreview = Boolean(options?.preview);
-    const res = await payload.find({
-      collection: "posts",
-      where: { slug: { equals: slug } },
-      draft: isPreview,
-      overrideAccess: true,
-      limit: 1,
-    });
-    const doc = res.docs[0];
-    if (!doc) return { status: "missing", doc: null };
-    if (!isPreview && doc._status && doc._status !== "published") {
-      return { status: "unpublished", doc: null };
-    }
-    return { status: "found", doc };
-  } catch (err) {
-    console.warn(`Payload getPayloadPostBySlug(${slug}) warning:`, err);
-    return { status: "missing", doc: null };
-  }
+  return getCachedRequestPostBySlug(slug, Boolean(options?.preview));
 }
+
+const caseStudyArchiveSelect = {
+  slug: true,
+  title: true,
+  clientName: true,
+  projectTitle: true,
+  technology: true,
+  industry: true,
+  summary: true,
+  heroImage: true,
+  archive: true,
+  updatedAt: true,
+} as const;
 
 const getCachedPayloadCaseStudies = unstable_cache(
   async (limit: number) => {
@@ -958,6 +1000,7 @@ const getCachedPayloadCaseStudies = unstable_cache(
       draft: false,
       where: { _status: { equals: "published" } },
       depth: 1,
+      select: caseStudyArchiveSelect,
     });
     return res.docs;
   },
@@ -976,25 +1019,44 @@ export const getPayloadCaseStudies = cache(
   },
 );
 
+async function fetchPayloadCaseStudyBySlug(
+  slug: string,
+  preview: boolean,
+): Promise<CmsLookupResult<CaseStudy>> {
+  const payload = await getPayload({ config });
+  const candidates = getCaseStudySlugLookupCandidates(slug);
+  const res = await payload.find({
+    collection: "case-studies",
+    where: { slug: { in: candidates } },
+    draft: preview,
+    overrideAccess: true,
+    depth: 2,
+    limit: 1,
+  });
+  const doc = res.docs[0];
+  if (!doc) return { status: "missing", doc: null };
+  if (!preview && doc._status && doc._status !== "published") {
+    return { status: "unpublished", doc: null };
+  }
+  return { status: "found", doc };
+}
+
 const getCachedRequestCaseStudyBySlug = cache(
   async (slug: string, preview: boolean): Promise<CmsLookupResult<CaseStudy>> => {
     try {
-      const payload = await getPayload({ config });
-      const candidates = getCaseStudySlugLookupCandidates(slug);
-      const res = await payload.find({
-        collection: "case-studies",
-        where: { slug: { in: candidates } },
-        draft: preview,
-        overrideAccess: true,
-        depth: 2,
-        limit: 1,
-      });
-      const doc = res.docs[0];
-      if (!doc) return { status: "missing", doc: null };
-      if (!preview && doc._status && doc._status !== "published") {
-        return { status: "unpublished", doc: null };
+      if (preview) {
+        return await fetchPayloadCaseStudyBySlug(slug, true);
       }
-      return { status: "found", doc };
+      const studyTag = getCaseStudyCacheTag(slug);
+      const getCachedStudy = unstable_cache(
+        async (targetSlug: string) => fetchPayloadCaseStudyBySlug(targetSlug, false),
+        ["payload-case-study-by-slug", studyTag],
+        {
+          tags: [studyTag, "case-studies-detail", "testimonials", "media"],
+          revalidate: 3600,
+        },
+      );
+      return await getCachedStudy(slug);
     } catch (err) {
       console.warn(`Payload getPayloadCaseStudyBySlug(${slug}) warning:`, err);
       return { status: "missing", doc: null };
@@ -1009,31 +1071,50 @@ export async function getPayloadCaseStudyBySlug(
   return getCachedRequestCaseStudyBySlug(slug, Boolean(options?.preview));
 }
 
+async function fetchPayloadPageBySlug(
+  slug: string,
+  preview: boolean,
+): Promise<CmsLookupResult<Page>> {
+  const payload = await getPayload({ config });
+  const slugCandidates = getPageSlugLookupCandidates(slug);
+  const res = await payload.find({
+    collection: "pages",
+    where: { slug: { in: slugCandidates } },
+    draft: preview,
+    overrideAccess: true,
+    // Page blocks contain nested Media and collection relationships (for
+    // example, Happy Clients -> Testimonial -> avatar/logo). Populate them
+    // before BlockRenderer adapts the values into the existing React UI.
+    depth: 2,
+    limit: 1,
+  });
+  const doc = res.docs[0];
+  if (!doc) return { status: "missing", doc: null };
+  if (!preview && doc._status && doc._status !== "published") {
+    return { status: "unpublished", doc: null };
+  }
+  return { status: "found", doc };
+}
+
 export const getPayloadPageBySlug = cache(async function getPayloadPageBySlug(
   slug: string,
   options?: { preview?: boolean },
 ): Promise<CmsLookupResult<Page>> {
   try {
-    const payload = await getPayload({ config });
-    const slugCandidates = getPageSlugLookupCandidates(slug);
     const isPreview = Boolean(options?.preview);
-    const res = await payload.find({
-      collection: "pages",
-      where: { slug: { in: slugCandidates } },
-      draft: isPreview,
-      overrideAccess: true,
-      // Page blocks contain nested Media and collection relationships (for
-      // example, Happy Clients -> Testimonial -> avatar/logo). Populate them
-      // before BlockRenderer adapts the values into the existing React UI.
-      depth: 2,
-      limit: 1,
-    });
-    const doc = res.docs[0];
-    if (!doc) return { status: "missing", doc: null };
-    if (!isPreview && doc._status && doc._status !== "published") {
-      return { status: "unpublished", doc: null };
+    if (isPreview) {
+      return await fetchPayloadPageBySlug(slug, true);
     }
-    return { status: "found", doc };
+    const pageTag = getPageCacheTag(slug);
+    const getCachedPage = unstable_cache(
+      async (targetSlug: string) => fetchPayloadPageBySlug(targetSlug, false),
+      ["payload-page-by-slug", pageTag],
+      {
+        tags: [pageTag, "pages", "forms", "media"],
+        revalidate: 3600,
+      },
+    );
+    return await getCachedPage(slug);
   } catch (err) {
     console.warn(`Payload getPayloadPageBySlug(${slug}) warning:`, err);
     return { status: "missing", doc: null };
@@ -1092,6 +1173,33 @@ export function resolveMediaHeight(media?: MediaOrId, fallback?: number): number
   return fallback;
 }
 
+const getCachedPayloadMediaUrlMap = unstable_cache(
+  async (sortedFilenames: string[]): Promise<Record<string, string>> => {
+    const payload = await getPayload({ config });
+    const res = await payload.find({
+      collection: "media",
+      where: {
+        filename: { in: sortedFilenames },
+      },
+      depth: 0,
+      select: {
+        filename: true,
+        url: true,
+      },
+      limit: sortedFilenames.length,
+    });
+    const map: Record<string, string> = {};
+    for (const doc of res.docs) {
+      if (doc.filename && doc.url) {
+        map[doc.filename] = doc.url;
+      }
+    }
+    return map;
+  },
+  ["payload-media-url-map"],
+  { tags: ["media"], revalidate: 3600 },
+);
+
 /**
  * Fetches a filename-to-URL map from Payload's Media collection so non-CMS
  * fallback routes can serve uploaded media-server assets while retaining local
@@ -1101,21 +1209,8 @@ export const getPayloadMediaUrlMap = cache(
   async (filenames: readonly string[]): Promise<Record<string, string>> => {
     if (filenames.length === 0) return {};
     try {
-      const payload = await getPayload({ config });
-      const res = await payload.find({
-        collection: "media",
-        where: {
-          filename: { in: [...filenames] },
-        },
-        limit: filenames.length,
-      });
-      const map: Record<string, string> = {};
-      for (const doc of res.docs) {
-        if (doc.filename && doc.url) {
-          map[doc.filename] = doc.url;
-        }
-      }
-      return map;
+      const sorted = Array.from(new Set(filenames)).sort();
+      return await getCachedPayloadMediaUrlMap(sorted);
     } catch (err) {
       console.warn("Payload getPayloadMediaUrlMap warning:", err);
       return {};
@@ -1706,8 +1801,23 @@ function adaptRelatedCaseStudyDoc(doc: CaseStudy): CaseStudyRelatedItem | null {
   };
 }
 
+export type PayloadCaseStudyArchiveDoc = Pick<
+  CaseStudy,
+  | "id"
+  | "slug"
+  | "title"
+  | "clientName"
+  | "projectTitle"
+  | "technology"
+  | "industry"
+  | "summary"
+  | "heroImage"
+  | "archive"
+  | "updatedAt"
+>;
+
 export function adaptPayloadCaseStudiesToItems(
-  caseStudies: CaseStudy[],
+  caseStudies: PayloadCaseStudyArchiveDoc[],
 ): CaseStudyItem[] {
   const canonicalOrder = new Map(
     caseStudiesItemsJson.map((item, index) => [item.slug, index]),
@@ -2278,8 +2388,8 @@ export function adaptPayloadTestimonial(
   };
 }
 
-export async function getPayloadCategories(limit = 100) {
-  try {
+const getCachedPayloadCategories = unstable_cache(
+  async (limit: number) => {
     const payload = await getPayload({ config });
     const res = await payload.find({
       collection: "categories",
@@ -2287,14 +2397,22 @@ export async function getPayloadCategories(limit = 100) {
       sort: "name",
     });
     return res.docs;
+  },
+  ["payload-categories"],
+  { tags: ["categories"], revalidate: 3600 },
+);
+
+export const getPayloadCategories = cache(async function getPayloadCategories(limit = 100) {
+  try {
+    return await getCachedPayloadCategories(limit);
   } catch (err) {
     console.warn("Payload getPayloadCategories warning:", err);
     return [];
   }
-}
+});
 
-export async function getPayloadCategoryBySlug(slug: string) {
-  try {
+const getCachedPayloadCategoryBySlug = unstable_cache(
+  async (slug: string) => {
     const payload = await getPayload({ config });
     const res = await payload.find({
       collection: "categories",
@@ -2302,14 +2420,22 @@ export async function getPayloadCategoryBySlug(slug: string) {
       limit: 1,
     });
     return res.docs[0] || null;
+  },
+  ["payload-category-by-slug"],
+  { tags: ["categories"], revalidate: 3600 },
+);
+
+export const getPayloadCategoryBySlug = cache(async function getPayloadCategoryBySlug(slug: string) {
+  try {
+    return await getCachedPayloadCategoryBySlug(slug);
   } catch (err) {
     console.warn(`Payload getPayloadCategoryBySlug(${slug}) warning:`, err);
     return null;
   }
-}
+});
 
-export async function getPayloadAuthors(limit = 50) {
-  try {
+const getCachedPayloadAuthors = unstable_cache(
+  async (limit: number) => {
     const payload = await getPayload({ config });
     const res = await payload.find({
       collection: "authors",
@@ -2317,14 +2443,22 @@ export async function getPayloadAuthors(limit = 50) {
       sort: "name",
     });
     return res.docs;
+  },
+  ["payload-authors"],
+  { tags: ["authors"], revalidate: 3600 },
+);
+
+export const getPayloadAuthors = cache(async function getPayloadAuthors(limit = 50) {
+  try {
+    return await getCachedPayloadAuthors(limit);
   } catch (err) {
     console.warn("Payload getPayloadAuthors warning:", err);
     return [];
   }
-}
+});
 
-export async function getPayloadAuthorBySlug(slug: string) {
-  try {
+const getCachedPayloadAuthorBySlug = unstable_cache(
+  async (slug: string) => {
     const payload = await getPayload({ config });
     const res = await payload.find({
       collection: "authors",
@@ -2332,28 +2466,45 @@ export async function getPayloadAuthorBySlug(slug: string) {
       limit: 1,
     });
     return res.docs[0] || null;
+  },
+  ["payload-author-by-slug"],
+  { tags: ["authors"], revalidate: 3600 },
+);
+
+export const getPayloadAuthorBySlug = cache(async function getPayloadAuthorBySlug(slug: string) {
+  try {
+    return await getCachedPayloadAuthorBySlug(slug);
   } catch (err) {
     console.warn(`Payload getPayloadAuthorBySlug(${slug}) warning:`, err);
     return null;
   }
-}
+});
 
-export async function getPayloadFormById(id: number | string) {
-  try {
+const getCachedPayloadFormById = unstable_cache(
+  async (normalizedId: number | string) => {
     const payload = await getPayload({ config });
     return await payload.findByID({
       collection: "forms",
-      id: typeof id === "string" && !isNaN(Number(id)) ? Number(id) : id,
+      id: normalizedId,
       depth: 2,
     });
+  },
+  ["payload-form-by-id"],
+  { tags: ["forms"], revalidate: 3600 },
+);
+
+export const getPayloadFormById = cache(async function getPayloadFormById(id: number | string) {
+  try {
+    const normalizedId = typeof id === "string" && !isNaN(Number(id)) ? Number(id) : id;
+    return await getCachedPayloadFormById(normalizedId);
   } catch (err) {
     console.warn(`Payload getPayloadFormById(${id}) warning:`, err);
     return null;
   }
-}
+});
 
-export async function getPayloadFormByTitle(title: string) {
-  try {
+const getCachedPayloadFormByTitle = unstable_cache(
+  async (title: string) => {
     const payload = await getPayload({ config });
     const res = await payload.find({
       collection: "forms",
@@ -2364,14 +2515,22 @@ export async function getPayloadFormByTitle(title: string) {
       limit: 1,
     });
     return res.docs[0] || null;
+  },
+  ["payload-form-by-title"],
+  { tags: ["forms"], revalidate: 3600 },
+);
+
+export const getPayloadFormByTitle = cache(async function getPayloadFormByTitle(title: string) {
+  try {
+    return await getCachedPayloadFormByTitle(title);
   } catch (err) {
     console.warn(`Payload getPayloadFormByTitle(${title}) warning:`, err);
     return null;
   }
-}
+});
 
-export async function getPayloadForms(limit = 100) {
-  try {
+const getCachedPayloadForms = unstable_cache(
+  async (limit: number) => {
     const payload = await getPayload({ config });
     const res = await payload.find({
       collection: "forms",
@@ -2379,9 +2538,17 @@ export async function getPayloadForms(limit = 100) {
       sort: "title",
     });
     return res.docs;
+  },
+  ["payload-forms-list"],
+  { tags: ["forms"], revalidate: 3600 },
+);
+
+export const getPayloadForms = cache(async function getPayloadForms(limit = 100) {
+  try {
+    return await getCachedPayloadForms(limit);
   } catch (err) {
     console.warn("Payload getPayloadForms warning:", err);
     return [];
   }
-}
+});
 

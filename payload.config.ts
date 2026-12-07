@@ -26,6 +26,14 @@ import { mediaServerStorage } from "./adapter/src/index";
 import { ATTRIBUTION_FIELDS, resolveServerAttribution } from "./src/lib/attribution";
 import { attachFormUploadsToEmail } from "./src/payload/hooks/attachFormUploadsToEmail";
 import { formValidationCopy } from "./src/content/forms";
+import { safeRevalidatePath, safeRevalidateTag } from "./src/lib/revalidate";
+
+const revalidateForms = () => {
+  safeRevalidateTag("forms");
+  safeRevalidatePath("/contact-us/");
+  safeRevalidatePath("/request-quote/");
+  safeRevalidatePath("/career-apply-now/");
+};
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -249,6 +257,18 @@ export default buildConfig({
 
           return [...mappedFields, messagesField];
         },
+        hooks: {
+          afterChange: [
+            () => {
+              revalidateForms();
+            },
+          ],
+          afterDelete: [
+            () => {
+              revalidateForms();
+            },
+          ],
+        },
       },
       formSubmissionOverrides: {
         admin: {
@@ -417,6 +437,9 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URI || "",
+      max: Number(process.env.DATABASE_POOL_MAX) || 10,
+      idleTimeoutMillis: 20_000,
+      connectionTimeoutMillis: 10_000,
     },
     push: process.env.PAYLOAD_DB_PUSH === "true" ? true : false, // true for development
   }),

@@ -4,6 +4,20 @@ import type { Block, Field, Tab } from "payload";
 import { blogsPageContent } from "@/content/blogs";
 import { caseStudiesContent } from "@/content/case-studies";
 import { caseStudiesUiCopy } from "@/content/case-studies-ui";
+import { BrandPartnersBlock } from "@/payload/blocks/BrandPartnersBlock";
+import { CtaBannerBlock } from "@/payload/blocks/CtaBannerBlock";
+import { FaqAccordionBlock } from "@/payload/blocks/FaqAccordionBlock";
+import { ServiceHeroBlock } from "@/payload/blocks/ServiceHeroBlock";
+import { TestimonialsCarouselBlock } from "@/payload/blocks/TestimonialsCarouselBlock";
+
+/** Curated modular blocks allowed on archive globals (`/blogs/` and `/case-studies/`). */
+export const ARCHIVE_SHARED_BLOCKS: readonly Block[] = [
+  ServiceHeroBlock,
+  BrandPartnersBlock,
+  TestimonialsCarouselBlock,
+  FaqAccordionBlock,
+  CtaBannerBlock,
+];
 
 function shortDbIdentifier(raw: string, maxLength: number): string {
   const snake = raw
