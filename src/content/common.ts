@@ -108,5 +108,17 @@ export const mobileAppSharedCopy = {
   iosApp: "IOS App",
 } as const;
 
+export const frontendErrorCopy = {
+  eyebrow: "Something went wrong",
+  heading: "We ran into an unexpected issue loading this page.",
+  description:
+    "Please try loading the page again. If the problem persists, return to the homepage or reach out to our team.",
+  retryCta: "Try Again",
+  homeCta: {
+    label: "Back To Home",
+    href: "/",
+  },
+} as const;
+
 
 

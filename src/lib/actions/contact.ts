@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { contactFormCopy } from "@/content/forms";
 import { ATTRIBUTION_FIELDS, resolveServerAttribution } from "@/lib/attribution";
+import { buildWebhookAttribution, deliverFormWebhook } from "@/lib/actions/webhook";
 import { getPayloadFormByKeyOrTitle } from "@/lib/payload";
 
 export type ContactFormState = {
@@ -13,7 +14,6 @@ export type ContactFormState = {
 
 const MAX_FIELD_LENGTH = 400;
 const MAX_PROJECT_LENGTH = 2000;
-const WEBHOOK_TIMEOUT_MS = 10_000;
 
 function fieldValue(formData: FormData, name: string, maxLength = MAX_FIELD_LENGTH) {
   const value = formData.get(name);
@@ -153,18 +153,9 @@ export async function submitContactForm(
     console.warn("Payload CMS contact submission notice:", cmsErr);
   }
 
-  const webhookUrl = process.env.CONTACT_FORM_WEBHOOK_URL;
-
-  if (!webhookUrl && !cmsSubmitted) {
-    return {
-      status: "error",
-      message: contactFormCopy.status.unavailable,
-    };
-  }
-
-  if (webhookUrl) {
-    const webhookToken = process.env.CONTACT_FORM_WEBHOOK_TOKEN;
-    const payload = {
+  const delivered = await deliverFormWebhook({
+    cmsSubmitted,
+    payload: {
       source: "contact-us",
       submittedAt: new Date().toISOString(),
       name,
@@ -172,43 +163,15 @@ export async function submitContactForm(
       phone,
       company,
       project,
-      attribution: {
-        utmSource: attribution.utm_source,
-        utmMedium: attribution.utm_medium,
-        firstSource: attribution.first_source,
-        firstMedium: attribution.first_medium,
-        referrer: attribution.referrer,
-        landingPage: attribution.landing_page,
-        submissionPage: attribution.submission_page,
-        utmCampaign: fieldValue(formData, "utm_campaign"),
-        utmTerm: fieldValue(formData, "utm_term"),
-        utmContent: fieldValue(formData, "utm_content"),
-      },
+      attribution: buildWebhookAttribution(attribution, formData),
+    },
+  });
+
+  if (!delivered) {
+    return {
+      status: "error",
+      message: contactFormCopy.status.unavailable,
     };
-
-    try {
-      const response = await fetch(webhookUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(webhookToken ? { Authorization: `Bearer ${webhookToken}` } : {}),
-        },
-        body: JSON.stringify(payload),
-        cache: "no-store",
-        signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Webhook responded with ${response.status}`);
-      }
-    } catch {
-      if (!cmsSubmitted) {
-        return {
-          status: "error",
-          message: contactFormCopy.status.unavailable,
-        };
-      }
-    }
   }
 
   return {

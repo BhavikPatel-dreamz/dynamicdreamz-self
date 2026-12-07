@@ -3,15 +3,39 @@ import { draftMode } from "next/headers";
 import { permanentRedirect } from "next/navigation";
 
 import { CmsPageRouteView, generateCmsPageMetadata } from "@/lib/cms-page-route";
-import { formatPageRoutePath } from "@/lib/page-slug";
-import { getPayloadPageBySlug } from "@/lib/payload";
+import { formatPageRoutePath, normalizePageSlug } from "@/lib/page-slug";
+import {
+  getPayloadPageBySlug,
+  getPayloadPublishedPages,
+  getPayloadUnpublishedPagePaths,
+} from "@/lib/payload";
 import { getAllServicePageSlugs, getServicePageEntry } from "@/lib/service-pages-registry";
 
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  return getAllServicePageSlugs()
-    .filter((slug) => slug !== "home")
+  const [cmsPages, unpublishedPaths] = await Promise.all([
+    getPayloadPublishedPages(),
+    getPayloadUnpublishedPagePaths(),
+  ]);
+
+  const unpublishedSet = new Set(unpublishedPaths);
+  const slugs = new Set<string>(getAllServicePageSlugs());
+
+  for (const doc of cmsPages) {
+    const normalized = normalizePageSlug(doc.slug);
+    if (normalized) slugs.add(normalized);
+  }
+
+  return Array.from(slugs)
+    .filter(
+      (slug) =>
+        slug !== "" &&
+        slug !== "home" &&
+        slug !== "blogs" &&
+        slug !== "case-studies" &&
+        !unpublishedSet.has(formatPageRoutePath(slug)),
+    )
     .map((slug) => ({
       slug: slug.split("/"),
     }));

@@ -14,6 +14,7 @@ import {
   getPayloadBlogArchiveArticles,
   getPayloadBlogsPage,
   getPayloadPostBySlug,
+  getPayloadPosts,
   getPayloadUnpublishedPostSlugs,
 } from "@/lib/payload";
 import { createBlogPostDetailPageSchema, serializeJsonLd } from "@/lib/schema";
@@ -25,8 +26,26 @@ type BlogRouteProps = {
 
 export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return blogPostIndex.map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  const [cmsPosts, unpublishedSlugs] = await Promise.all([
+    getPayloadPosts(1000),
+    getPayloadUnpublishedPostSlugs(),
+  ]);
+
+  const unpublishedSet = new Set(unpublishedSlugs);
+  const slugs = new Set<string>(blogPostIndex.map((post) => post.slug));
+
+  for (const doc of cmsPosts) {
+    const slug =
+      typeof doc.slug === "string"
+        ? doc.slug.trim().replace(/^\/+|\/+$/g, "")
+        : "";
+    if (slug) slugs.add(slug);
+  }
+
+  return Array.from(slugs)
+    .filter((slug) => !unpublishedSet.has(slug))
+    .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: BlogRouteProps): Promise<Metadata> {

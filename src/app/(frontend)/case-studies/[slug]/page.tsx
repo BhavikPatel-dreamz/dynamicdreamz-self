@@ -6,10 +6,11 @@ import { CaseStudyDetailPage } from "@/components/case-studies/CaseStudyDetailHe
 import { RefreshRouteOnSave } from "@/components/preview";
 import { caseStudyDetails, getCaseStudyBySlug } from "@/content/case-study-details";
 import { createPageMetadata, type PageSeoConfig } from "@/data/seo";
-import { formatCaseStudyRoutePath } from "@/lib/case-study-slug";
+import { formatCaseStudyRoutePath, normalizeCaseStudySlug } from "@/lib/case-study-slug";
 import {
   adaptPayloadCaseStudyDetailUi,
   adaptPayloadCaseStudyToDetail,
+  getPayloadCaseStudies,
   getPayloadCaseStudiesPage,
   getPayloadCaseStudyBySlug,
   getPayloadUnpublishedCaseStudySlugs,
@@ -23,8 +24,25 @@ type CaseStudyRouteProps = {
 
 export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return caseStudyDetails.map((caseStudy) => ({ slug: caseStudy.slug }));
+export async function generateStaticParams() {
+  const [cmsStudies, unpublishedSlugs] = await Promise.all([
+    getPayloadCaseStudies(1000),
+    getPayloadUnpublishedCaseStudySlugs(),
+  ]);
+
+  const unpublishedSet = new Set(unpublishedSlugs);
+  const slugs = new Set<string>(
+    caseStudyDetails.map((caseStudy) => caseStudy.slug),
+  );
+
+  for (const doc of cmsStudies) {
+    const slug = normalizeCaseStudySlug(doc.slug);
+    if (slug) slugs.add(slug);
+  }
+
+  return Array.from(slugs)
+    .filter((slug) => !unpublishedSet.has(slug))
+    .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: CaseStudyRouteProps): Promise<Metadata> {
