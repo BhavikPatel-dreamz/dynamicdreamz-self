@@ -1176,6 +1176,7 @@ export interface Page {
                 )
               | null;
             cardVariant?: ('green' | 'yellow' | 'transparent' | 'services-box') | null;
+            boxLayout?: ('cards' | 'bordered-flat') | null;
             columns?: ('2' | '3' | '4') | null;
             headerLayout?: ('centered' | 'split' | 'stacked') | null;
             sectionId?: string | null;
@@ -2236,6 +2237,7 @@ export interface Page {
             heading: string;
             description?: string | null;
             sectionId?: string | null;
+            variant?: ('cards' | 'bordered-prose') | null;
             approaches?:
               | {
                   badge?: string | null;
@@ -2258,6 +2260,12 @@ export interface Page {
                   id?: string | null;
                 }[]
               | null;
+            quoteBanner?: {
+              heading?: string | null;
+              description?: string | null;
+              ctaLabel?: string | null;
+              ctaHref?: string | null;
+            };
             id?: string | null;
             blockName?: string | null;
             blockType: 'theme-customization-approach';
@@ -3096,6 +3104,10 @@ export interface Page {
     | null;
   seo?: {
     metaTitle?: string | null;
+    /**
+     * Overrides metaTitle for Open Graph and Twitter share cards when different from the SERP title.
+     */
+    socialTitle?: string | null;
     metaDescription?: string | null;
     /**
      * Stores only the relative page path (e.g. /beauty-cosmetics/). Domains like https://www.dynamicdreamz.com or localhost are automatically stripped.
@@ -4483,6 +4495,7 @@ export interface PagesSelect<T extends boolean = true> {
               description?: T;
               variant?: T;
               cardVariant?: T;
+              boxLayout?: T;
               columns?: T;
               headerLayout?: T;
               sectionId?: T;
@@ -5603,6 +5616,7 @@ export interface PagesSelect<T extends boolean = true> {
               heading?: T;
               description?: T;
               sectionId?: T;
+              variant?: T;
               approaches?:
                 | T
                 | {
@@ -5624,6 +5638,14 @@ export interface PagesSelect<T extends boolean = true> {
                           id?: T;
                         };
                     id?: T;
+                  };
+              quoteBanner?:
+                | T
+                | {
+                    heading?: T;
+                    description?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
                   };
               id?: T;
               blockName?: T;
@@ -6545,6 +6567,7 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         metaTitle?: T;
+        socialTitle?: T;
         metaDescription?: T;
         canonicalUrl?: T;
         metaImage?: T;

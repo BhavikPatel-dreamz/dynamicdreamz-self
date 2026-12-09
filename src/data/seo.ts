@@ -10,6 +10,7 @@ type SitemapChangeFrequency = "always" | "hourly" | "daily" | "weekly" | "monthl
 export type PageSeoConfig = {
   path: string;
   title: string;
+  socialTitle?: string;
   description: string;
   socialDescription?: string;
   keywords: string[];
@@ -2786,11 +2787,15 @@ export const pageSeo = {
   magentoDevelopment: {
     path: "/magento-development/",
     title: "Magento Development Services | Magento Development Company",
+    socialTitle: "Magento Development Services & Adobe Commerce | Dynamic Dreamz",
     description:
-      "Custom Magento development for stores, themes, modules, migrations, performance, integrations and ongoing support across Magento Open Source and Adobe Commerce.",
+      "Magento development services for Magento Open Source & Adobe Commerce (Magento Enterprise). Get help with Hyvä themes, Mage-OS migrations, modules and support.",
     keywords: [
       "Magento development services",
       "Magento development company",
+      "Adobe Commerce development",
+      "Hyvä theme development",
+      "Mage-OS migration",
       "custom Magento development",
       "Magento store development",
       "Magento migration",
@@ -2800,12 +2805,12 @@ export const pageSeo = {
     ],
     openGraphType: "website",
     publishedTime: "2024-05-02T09:33:00+00:00",
-    modifiedTime: "2026-09-29T06:08:09+00:00",
+    modifiedTime: "2026-12-08T13:10:44+00:00",
     image: {
-      path: "/assets/og/homepage.png",
+      path: "/assets/og/magento-development.png",
       width: 1200,
       height: 630,
-      alt: "Magento Development Services | Magento Development Company",
+      alt: "Magento Development Services & Adobe Commerce | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -4231,6 +4236,7 @@ function assertPageSeoWithinLengthBudget(pages: Record<string, PageSeoConfig>) {
 assertPageSeoWithinLengthBudget(pageSeo);
 
 export function createPageMetadata(page: PageSeoConfig): Metadata {
+  const socialTitle = page.socialTitle ?? page.title;
   const socialDescription = page.socialDescription ?? page.description;
   // Canonical and og:url resolve through `absoluteUrl`, the same helper the
   // sitemap and JSON-LD use, so every non-root public URL shares the enforced
@@ -4245,7 +4251,7 @@ export function createPageMetadata(page: PageSeoConfig): Metadata {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: page.title,
+      title: socialTitle,
       description: socialDescription,
       url: canonicalUrl,
       siteName: siteConfig.name,
@@ -4268,7 +4274,7 @@ export function createPageMetadata(page: PageSeoConfig): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: page.title,
+      title: socialTitle,
       description: socialDescription,
       images: [page.image.path],
     },

@@ -50,6 +50,19 @@ export const ServicesGridBlock: Block = {
       ],
     },
     {
+      name: "boxLayout",
+      type: "select",
+      defaultValue: "cards",
+      label: "Theme Box Layout Style",
+      options: [
+        { label: "Rounded Cards (With Icon / Number)", value: "cards" },
+        { label: "Flush Bordered Grid (No Icons / Numbers)", value: "bordered-flat" },
+      ],
+      admin: {
+        condition: (_, siblingData) => siblingData?.variant === "theme-boxes",
+      },
+    },
+    {
       name: "columns",
       type: "select",
       defaultValue: "3",

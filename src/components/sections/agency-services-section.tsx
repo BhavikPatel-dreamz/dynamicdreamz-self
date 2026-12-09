@@ -134,7 +134,11 @@ export function AgencyServicesSection({
                           {formatBrText(service.title)}
                         </h3>
                         <p className="mt-2.5 mb-0 font-sans text-[14px] font-normal leading-6 tracking-[0.32px] text-[#535353]">
-                          {formatBrText(service.description)}
+                          {formatBrText(
+                            service.description,
+                            undefined,
+                            "text-[#ad5151] underline transition-colors duration-300 hover:text-ink",
+                          )}
                         </p>
                         {service.bullets && service.bullets.length > 0 && (
                           <ul className="mt-[15px] border-t border-[#d9d9d9] pt-1.5 list-none p-0 font-sans text-[14px] font-normal leading-6 text-[#535353]">

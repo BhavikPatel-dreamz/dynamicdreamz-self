@@ -1,5 +1,6 @@
 import { AgencyServicesSection } from "@/components/sections/agency-services-section";
 import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { MagentoServiceIcon } from "@/components/sections/magento/magento-service-icons";
 import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
@@ -7,12 +8,17 @@ import { EvaluationFrameworkSection } from "@/components/sections/shopify-plus-a
 import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { PricingTableSection } from "@/components/sections/shopify-plus-agency/pricing-table-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
+import { ThemeCustomizationApproachSection } from "@/components/sections/theme-customization-approach-section";
+import { ThemeCustomizationServicesSection } from "@/components/sections/theme-customization-services-section";
 import {
+  magentoDevelopmentApproach,
   magentoDevelopmentBrands,
   magentoDevelopmentCapabilities,
+  magentoDevelopmentCtaBanner,
   magentoDevelopmentEngagements,
   magentoDevelopmentFaqs,
   magentoDevelopmentHero,
+  magentoDevelopmentHyva,
   magentoDevelopmentPortfolio,
   magentoDevelopmentServices,
   magentoDevelopmentTestimonials,
@@ -49,7 +55,18 @@ export function MagentoDevelopmentPage() {
       />
       <EvaluationFrameworkSection
         content={magentoDevelopmentCapabilities}
-        id="capabilities"
+        id="magento-capabilities"
+      />
+      <ThemeCustomizationServicesSection
+        boxLayout="bordered-flat"
+        content={magentoDevelopmentHyva}
+        id="hyva-development"
+        variant="yellow"
+      />
+      <ThemeCustomizationApproachSection
+        content={magentoDevelopmentApproach}
+        id="choose_approach"
+        variant="bordered-prose"
       />
       <PricingTableSection content={magentoDevelopmentEngagements} />
       <PortfolioShowcaseSection
@@ -68,6 +85,11 @@ export function MagentoDevelopmentPage() {
       <SplitFaqSection
         idPrefix="magento-dev-faq"
         items={magentoDevelopmentFaqs}
+      />
+      <CtaBannerSection
+        ctaHref={magentoDevelopmentCtaBanner.ctaHref}
+        ctaLabel={magentoDevelopmentCtaBanner.ctaLabel}
+        heading={magentoDevelopmentCtaBanner.heading}
       />
     </div>
   );

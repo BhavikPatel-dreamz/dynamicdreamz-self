@@ -673,6 +673,7 @@ export function renderCoreMarketingBlock(
                   className={customClass}
                   id={sgBlock.sectionId || undefined}
                   variant={sgBlock.cardVariant === "yellow" || sgBlock.cardVariant === "transparent" ? sgBlock.cardVariant : "green"}
+                  boxLayout={sgBlock.boxLayout === "bordered-flat" ? "bordered-flat" : "cards"}
                   isRoundedNumber={sgBlock.isRoundedNumber}
                   content={{
                     eyebrow: sgBlock.eyebrow,

@@ -292,15 +292,26 @@ export function renderShopifyVerticalBlock(
               };
             });
 
+            const quoteBanner = tcaBlock.quoteBanner?.heading
+              ? {
+                  heading: tcaBlock.quoteBanner.heading,
+                  description: tcaBlock.quoteBanner.description || undefined,
+                  ctaLabel: tcaBlock.quoteBanner.ctaLabel || undefined,
+                  ctaHref: tcaBlock.quoteBanner.ctaHref || undefined,
+                }
+              : undefined;
+
             return (
               <ThemeCustomizationApproachSection
                 key={blockKey}
                 id={tcaBlock.sectionId || undefined}
+                variant={tcaBlock.variant === "bordered-prose" ? "bordered-prose" : "cards"}
                 content={{
                   eyebrow: tcaBlock.eyebrow || undefined,
                   heading: tcaBlock.heading,
                   description: tcaBlock.description || "",
                   approaches,
+                  quoteBanner,
                 }}
               />
             );

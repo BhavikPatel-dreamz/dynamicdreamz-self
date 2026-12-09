@@ -1,6 +1,8 @@
 import type { FaqAccordionItem } from "@/components/ui/faq-accordion";
 import type { EvaluationFrameworkItem } from "@/components/sections/shopify-plus-agency/evaluation-framework-section";
 import type { PricingEngagementItem } from "@/components/sections/shopify-plus-agency/pricing-table-section";
+import type { ThemeCustomizationServicesContent } from "@/components/sections/theme-customization-services-section";
+import type { ThemeCustomizationApproachContent } from "@/components/sections/theme-customization-approach-section";
 import type { MagentoServiceIconName } from "@/components/sections/magento/magento-service-icons";
 import { shopifyPlusAgencyTestimonials } from "@/content/shopify-plus-agency";
 
@@ -8,7 +10,7 @@ export const magentoDevelopmentHero = {
   eyebrows: ["Magento Development Agency"],
   title: "Magento Development Services",
   description:
-    "Dynamic Dreamz provides Magento development services for businesses and digital agencies that need flexible, scalable ecommerce solutions. Our team supports custom Magento stores, themes, modules, migrations, performance improvements and ongoing technical work across Magento Open Source and Adobe Commerce.",
+    "Dynamic Dreamz provides Magento development services for businesses and digital agencies. We build custom Magento 2 stores, develop themes and modules, connect business systems, and support migrations, upgrades and ongoing maintenance. Our team works with Magento Open Source and Adobe Commerce, including stores on earlier Magento Enterprise releases.",
   ctaLabel: "REQUEST A QUOTE",
   ctaHref: "/request-quote/",
   badges: [
@@ -51,26 +53,26 @@ export const magentoDevelopmentHero = {
     },
     slides: [
       {
-        src: "/assets/services/magento-development/hero/slide-united-cheer-apparel.webp",
-        alt: "United Cheer Apparel Magento Store",
-        width: 800,
-        height: 1190,
-      },
-      {
         src: "/assets/services/magento-development/hero/slide-city-circuit.webp",
         alt: "Circuit City Magento Store",
         width: 800,
         height: 1190,
       },
       {
-        src: "/assets/services/wordpress-development-in-ahmedabad/hero/slide-green-future-energy.webp",
-        alt: "Green Future Energy Storefront",
+        src: "/assets/services/magento-development/hero/slide-caves-santa-cruz.webp",
+        alt: "Caves Santa Cruz Magento Store",
         width: 800,
         height: 1190,
       },
       {
         src: "/assets/services/magento-development/hero/slide-maxi-cosi.webp",
         alt: "Maxi Cosi Magento Store",
+        width: 800,
+        height: 1190,
+      },
+      {
+        src: "/assets/services/magento-development/hero/slide-united-cheer-apparel.webp",
+        alt: "United Cheer Apparel Magento Store",
         width: 800,
         height: 1190,
       },
@@ -106,7 +108,7 @@ export const magentoDevelopmentServices = {
       iconKey: "easy-migration",
       title: "Easy Migration",
       description:
-        "Plan and execute migrations to Magento with structured handling of products, customers, content, URLs and other store data based on the source platform and project scope.",
+        "Plan and execute migrations to Magento with structured handling of products, customers, content, URLs and other store data based on the source platform and project scope. See how we plan a [Mage-OS migration](#choose_approach).",
     },
     {
       iconKey: "speed-optimization",
@@ -118,7 +120,7 @@ export const magentoDevelopmentServices = {
       iconKey: "custom-themes-development",
       title: "Custom Themes Development",
       description:
-        "Develop or customize Magento themes to match your brand, approved design and storefront requirements across desktop, tablet and mobile.",
+        "Develop or customize a Magento theme for desktop, tablet and mobile. For [Hyvä theme development](#hyva-development), we review your menus, product options, search and extension widgets.",
     },
     {
       iconKey: "custom-modules",
@@ -158,10 +160,64 @@ export const magentoDevelopmentCapabilities = {
     {
       title: "Complex Commerce Workflows",
       description:
-        "Support custom catalog, customer, checkout or operational workflows based on the Magento edition, existing setup and agreed project scope.",
+        "For [Adobe Commerce development](#choose_approach), we can connect buyer roles, company-specific pricing and quote approvals to your sales process when B2B is enabled. For Magento Open Source or Mage-OS, we assess the extensions or custom work each workflow needs.",
     },
   ] satisfies readonly EvaluationFrameworkItem[],
 } as const;
+
+export const magentoDevelopmentHyva: ThemeCustomizationServicesContent = {
+  heading: "Hyvä theme development for Magento 2",
+  description:
+    "Hyvä is a storefront theme for Magento 2. If your catalog and order systems work well but shoppers struggle with the mobile store, we can rebuild the shopping experience on Hyvä while keeping your existing Magento back end.",
+  boxes: [
+    {
+      title: "Moving from Luma to Hyvä",
+      description:
+        "We review the pages that earn traffic and the features shoppers use, including search, filters, swatches and product options. That gives you a list of templates to rebuild and extensions that need Hyvä-compatible components.",
+    },
+    {
+      title: "Choosing a checkout",
+      description:
+        "You can keep a compatible Luma checkout during the storefront rollout. If you want Hyvä Checkout, we quote that work separately and test your payment gateways, shipping rates, discount codes and guest checkout.",
+    },
+    {
+      title: "Checking the result",
+      description:
+        "Before release, we compare the old and new category and product pages on mobile, test a complete order, and check URLs, canonical tags and product markup. You can see what changed before customers see it.",
+    },
+  ],
+};
+
+export const magentoDevelopmentApproach: ThemeCustomizationApproachContent = {
+  heading: "Adobe Commerce development and Mage-OS migration",
+  description:
+    "Some projects reach further than the storefront. A wholesaler may need account-specific pricing across several stores. A retailer on Magento Open Source may want to move to a community-maintained distribution. We scope these projects around the edition you run and the processes your team relies on.",
+  approaches: [
+    {
+      title: "Adobe Commerce and Magento Enterprise",
+      description: [
+        "Adobe Commerce is the current name for the commercial product previously known as Magento Commerce and, earlier, Magento Enterprise Edition. We help teams extend an existing installation or plan an upgrade from a legacy version.",
+        "**Wholesale ordering.** With Adobe Commerce B2B enabled, a dealer can sign in, see a shared catalog with contract prices and request a negotiated quote. We configure that buying flow and test it against your pricing rules.",
+        "**Upgrades and integrations.** We trace a representative order from checkout to your ERP, then test price updates, stock changes and order status on staging before rollout.",
+      ].join("\n\n"),
+    },
+    {
+      title: "Mage-OS migration and support",
+      description: [
+        "Mage-OS is a community-led distribution based on Magento Open Source. We assess whether it fits your store by checking the installed version, extensions, custom modules and hosting requirements.",
+        "**Moving from Magento Open Source.** We rehearse the move on a copy of the store, compare catalog and order records, test checkout and integrations, and agree on cutover and rollback steps.",
+        "**Moving from Adobe Commerce.** We inventory licensed features first. If buyers depend on shared catalogs or negotiated quotes, the estimate identifies how those workflows and their data would be handled on Mage-OS.",
+      ].join("\n\n"),
+    },
+  ],
+  quoteBanner: {
+    heading: "What does your Magento store need next?",
+    description:
+      "Share your store URL and the change you have in mind. Whether it’s one fix, a custom integration or a full rebuild, we’ll review the scope with you.",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+};
 
 export const magentoDevelopmentEngagements = {
   eyebrow: "Flexible Magento Engagements",
@@ -296,4 +352,31 @@ export const magentoDevelopmentFaqs: readonly FaqAccordionItem[] = [
     answer:
       "Yes. We can provide ongoing support for troubleshooting, updates, compatibility checks, performance work, new features, integrations and continuous Magento development based on the agreed engagement model.",
   },
+  {
+    question: "Is Magento Enterprise Edition the same as Adobe Commerce?",
+    answer:
+      "Magento Enterprise Edition was the earlier name for the paid edition. It later became Magento Commerce and is now called Adobe Commerce. If your store still runs an older release, we identify its version and extensions before proposing an upgrade or migration. [Adobe’s Magento overview](https://business.adobe.com/blog/the-latest/magento-is-now-part-of-adobe)",
+  },
+  {
+    question: "Can we move from Luma to Hyvä and keep our current checkout?",
+    answer:
+      "Yes. We can rebuild product and category pages in Hyvä and keep a compatible Luma checkout through theme fallback. If you choose Hyvä Checkout later, we check payment gateways, shipping methods and any custom checkout fields before launch. [Hyvä checkout compatibility](https://docs.hyva.io/hyva-checkout/faq/luma-checkout-faq.html)",
+  },
+  {
+    question: "Can you use Hyvä with Adobe Commerce B2B?",
+    answer:
+      "Yes, for compatible Adobe Commerce deployments. We check the Commerce version, your B2B setup and the Hyvä Enterprise modules needed for features such as company accounts and shared catalogs. We test the wholesale buyer journey alongside the retail storefront. [Hyvä Enterprise documentation](https://docs.hyva.io/hyva-enterprise/index.html)",
+  },
+  {
+    question:
+      "Can we move from Magento Open Source or Magento Enterprise to Mage-OS?",
+    answer:
+      "Magento Open Source is the starting point for a Mage-OS migration. We verify that installed modules work on the target release and test a copy of the store. For Magento Enterprise or Adobe Commerce, we also identify licensed features and the data or business processes that need a replacement. [Mage-OS compatibility FAQ](https://mage-os.org/faq/)",
+  },
 ];
+
+export const magentoDevelopmentCtaBanner = {
+  heading: "What would you like to improve in your Magento store?",
+  ctaLabel: "request a quote",
+  ctaHref: "/request-quote/",
+} as const;

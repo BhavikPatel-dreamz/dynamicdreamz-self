@@ -436,6 +436,7 @@ export interface BlockServicesGrid {
     | "industries-grid"
     | "theme-catalog";
   cardVariant?: "green" | "yellow" | "transparent" | "services-box";
+  boxLayout?: "cards" | "bordered-flat";
   columns?: string;
   headerLayout?: "centered" | "split";
   className?: string;
@@ -1158,6 +1159,7 @@ export interface BlockThemeCustomizationApproach {
   heading: string;
   description?: string;
   sectionId?: string;
+  variant?: "cards" | "bordered-prose";
   approaches?: readonly {
     badge?: string;
     title?: string;
@@ -1177,6 +1179,12 @@ export interface BlockThemeCustomizationApproach {
         }
     )[];
   }[];
+  quoteBanner?: {
+    heading?: string | null;
+    description?: string | null;
+    ctaLabel?: string | null;
+    ctaHref?: string | null;
+  };
 }
 
 export interface BlockMigrationProcess {

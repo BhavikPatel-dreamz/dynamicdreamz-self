@@ -86,7 +86,11 @@ export function EvaluationFrameworkSection({
                 </div>
                 <div className="spa-text">
                   <p className="m-0 font-sans text-sm font-normal leading-[22px] text-[#535353]">
-                    {formatBrText(item.description)}
+                    {formatBrText(
+                      item.description,
+                      undefined,
+                      "text-[#ad5151] underline transition-colors duration-300 hover:text-ink",
+                    )}
                   </p>
                 </div>
               </article>

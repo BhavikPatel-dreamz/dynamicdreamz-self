@@ -30,6 +30,7 @@ export type ThemeCustomizationServicesSectionProps = {
   content: ThemeCustomizationServicesContent;
   id?: string;
   isRoundedNumber?: boolean;
+  boxLayout?: "cards" | "bordered-flat";
   variant?: "green" | "yellow" | "transparent";
 };
 
@@ -39,7 +40,9 @@ export function ThemeCustomizationServicesSection({
   id,
   variant = "green",
   isRoundedNumber,
+  boxLayout = "cards",
 }: ThemeCustomizationServicesSectionProps) {
+  const isBorderedFlat = boxLayout === "bordered-flat";
   const isPt0 = className?.includes("pt-0");
   const isPb0 = className?.includes("pb-0");
   const paddingClass = isPt0 && isPb0
@@ -54,6 +57,7 @@ export function ThemeCustomizationServicesSection({
     <section
       className={cn(
         "theme-customization-services",
+        isBorderedFlat && "three-col-not-icon-sec",
         variant === "transparent" ? "transparent bg-transparent" : undefined,
         paddingClass,
         variant === "green"
@@ -73,34 +77,47 @@ export function ThemeCustomizationServicesSection({
           variant="left"
         />
 
-        <div className="wrapper grid grid-cols-3 gap-4 max-[1200px]:grid-cols-2 max-[768px]:flex max-[768px]:flex-col max-[768px]:gap-4">
+        <div
+          className={cn(
+            "wrapper grid grid-cols-3",
+            isBorderedFlat
+              ? "gap-0 max-[992px]:grid-cols-1"
+              : "gap-4 max-[1200px]:grid-cols-2 max-[768px]:flex max-[768px]:flex-col max-[768px]:gap-4",
+          )}
+        >
           {content.boxes.map((box, idx) => {
-            const resolvedIcon =
-              typeof box.icon === "string" &&
-              (box.icon.startsWith("/") || box.icon.startsWith("http")) ? (
-                <Image
-                  src={box.icon}
-                  alt={box.iconAlt ?? ""}
-                  width={24}
-                  height={24}
-                  className="object-contain"
-                />
-              ) : typeof box.icon === "string" ? (
-                resolveThemeIcon(box.icon) || resolveMobileAppIcon(box.icon) || box.icon
-              ) : box.icon ??
-                (!box.number
-                  ? resolveMobileAppIcon(
-                      typeof box.title === "string"
-                        ? box.title
-                        : Array.isArray(box.title)
-                        ? box.title.join(" ")
-                        : null,
-                    )
-                  : null);
+            const resolvedIcon = isBorderedFlat
+              ? null
+              : typeof box.icon === "string" &&
+                  (box.icon.startsWith("/") || box.icon.startsWith("http")) ? (
+                  <Image
+                    src={box.icon}
+                    alt={box.iconAlt ?? ""}
+                    width={24}
+                    height={24}
+                    className="object-contain"
+                  />
+                ) : typeof box.icon === "string" ? (
+                  resolveThemeIcon(box.icon) || resolveMobileAppIcon(box.icon) || box.icon
+                ) : box.icon ??
+                  (!box.number
+                    ? resolveMobileAppIcon(
+                        typeof box.title === "string"
+                          ? box.title
+                          : Array.isArray(box.title)
+                          ? box.title.join(" ")
+                          : null,
+                      )
+                    : null);
 
             return (
               <div
-                className="box rounded-[20px] border border-[rgba(40,40,40,0.11)] bg-white p-[25px] max-[992px]:p-5"
+                className={cn(
+                  "box border border-[rgba(40,40,40,0.11)] bg-white p-[25px] max-[992px]:p-5",
+                  isBorderedFlat
+                    ? "rounded-none [&:not(:last-child)]:border-r-0 max-[992px]:[&:not(:last-child)]:border-r max-[992px]:[&:not(:last-child)]:border-b-0"
+                    : "rounded-[20px]",
+                )}
                 data-aos="fade-up"
                 key={`tc-box-${idx}-${box.number || (typeof box.title === "string" ? box.title : Array.isArray(box.title) ? box.title.join(" ") : idx)}`}
               >
@@ -113,13 +130,13 @@ export function ThemeCustomizationServicesSection({
                   >
                     {resolvedIcon}
                   </div>
-                ) : box.number && !isRoundedNumber ? (
+                ) : !isBorderedFlat && box.number && !isRoundedNumber ? (
                   <div className="number">
                     <span className="mb-5 flex size-[34px] items-center justify-center rounded-full bg-[#fbefd7] font-montserrat text-[10px] font-bold text-brand-red max-[992px]:mb-3">
                       {box.number}
                     </span>
                   </div>
-                ) : box.number && isRoundedNumber ? (
+                ) : !isBorderedFlat && box.number && isRoundedNumber ? (
                   <div className="icon mb-[15px] flex font-montserrat text-sm font-medium text-brand-red pb-2.5">
                     {box.number}
                   </div>
@@ -134,7 +151,11 @@ export function ThemeCustomizationServicesSection({
               </h3>
               {box.description ? (
                 <p className="font-sans text-sm font-normal leading-[24px] text-[#535353]">
-                  {formatBrText(box.description)}
+                  {formatBrText(
+                    box.description,
+                    undefined,
+                    "text-[#ad5151] underline transition-colors duration-300 hover:text-ink",
+                  )}
                 </p>
               ) : null}
             </div>

@@ -140,6 +140,14 @@ export const Pages: CollectionConfig = {
       type: "group",
       fields: [
         { name: "metaTitle", type: "text" },
+        {
+          name: "socialTitle",
+          type: "text",
+          label: "Social Share Title (OG / Twitter, Optional)",
+          admin: {
+            description: "Overrides metaTitle for Open Graph and Twitter share cards when different from the SERP title.",
+          },
+        },
         { name: "metaDescription", type: "textarea" },
         {
           name: "canonicalUrl",

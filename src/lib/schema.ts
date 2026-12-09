@@ -103,7 +103,9 @@ import {
 } from "@/content/risks-of-shopify-outsourcing";
 import { shopifyExpertsContent } from "@/content/shopify-experts";
 import {
+  magentoDevelopmentApproach,
   magentoDevelopmentFaqs,
+  magentoDevelopmentHyva,
   magentoDevelopmentServices,
 } from "@/content/magento-development";
 import {
@@ -4652,7 +4654,7 @@ export function createMagentoDevelopmentPageSchema() {
     breadcrumbId: magentoDevelopmentBreadcrumbId,
     serviceName: "Magento Development Services",
     serviceType:
-      "Custom Magento store development, theme development, module development, migration, performance, integrations, and ongoing support for Magento Open Source and Adobe Commerce",
+      "Magento development services, Adobe Commerce development, Magento Enterprise upgrade planning, Hyvä theme and checkout development, and Mage-OS migration and support",
     breadcrumbName: "Magento Development",
     audienceType:
       "Enterprise merchants, B2B companies, DTC brands, and digital agencies seeking custom Magento development services",
@@ -4665,7 +4667,19 @@ export function createMagentoDevelopmentPageSchema() {
         ) ?? []),
       ].join(" "),
     })),
-    offers: magentoDevelopmentServices.items,
+    offers: [
+      ...magentoDevelopmentServices.items,
+      {
+        title: magentoDevelopmentHyva.heading,
+        description: magentoDevelopmentHyva.description ?? "",
+      },
+      ...magentoDevelopmentApproach.approaches.map((item) => ({
+        title: item.title ?? "",
+        description: Array.isArray(item.description)
+          ? item.description.join(" ")
+          : item.description ?? "",
+      })),
+    ],
   });
 }
 

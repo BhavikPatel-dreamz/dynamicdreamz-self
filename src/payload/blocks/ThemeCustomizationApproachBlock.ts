@@ -29,6 +29,16 @@ export const ThemeCustomizationApproachBlock: Block = {
       label: "Section ID (HTML Anchor)",
     },
     {
+      name: "variant",
+      type: "select",
+      defaultValue: "cards",
+      label: "Layout Variant",
+      options: [
+        { label: "Two-Column Comparison Cards (With Checkmarks)", value: "cards" },
+        { label: "Two-Column Bordered Prose (No Checkmarks)", value: "bordered-prose" },
+      ],
+    },
+    {
       name: "approaches",
       type: "array",
       dbName: "tca_cards",
@@ -104,6 +114,33 @@ export const ThemeCustomizationApproachBlock: Block = {
               label: "Star Rating Image Static Path",
             },
           ],
+        },
+      ],
+    },
+    {
+      name: "quoteBanner",
+      type: "group",
+      label: "Bottom Quote Callout Banner (Optional)",
+      fields: [
+        {
+          name: "heading",
+          type: "text",
+          label: "Callout Heading",
+        },
+        {
+          name: "description",
+          type: "textarea",
+          label: "Callout Description",
+        },
+        {
+          name: "ctaLabel",
+          type: "text",
+          label: "CTA Label",
+        },
+        {
+          name: "ctaHref",
+          type: "text",
+          label: "CTA Link",
         },
       ],
     },

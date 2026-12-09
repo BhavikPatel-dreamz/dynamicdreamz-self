@@ -70,6 +70,7 @@ interface PageData {
   sections?: readonly CmsSectionBlock[];
   seo?: {
     metaTitle?: string;
+    socialTitle?: string;
     metaDescription?: string;
     canonicalUrl?: string;
     metaImage?: string | { url?: string };
@@ -219,6 +220,7 @@ export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadat
   if (rawPage) {
     const page = rawPage as unknown as PageData;
     const title = page.seo?.metaTitle || `${page.title || "Page"} | Dynamic Dreamz`;
+    const socialTitle = page.seo?.socialTitle || title;
     const description =
       page.seo?.metaDescription ||
       `${page.title || "Page"} - Professional web and ecommerce solutions by Dynamic Dreamz.`;
@@ -236,7 +238,7 @@ export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadat
         page.seo?.preventIndexing ? { index: false, follow: false } : undefined,
       ),
       openGraph: {
-        title,
+        title: socialTitle,
         description,
         url: canonical,
         siteName: siteConfig.name,
@@ -244,13 +246,13 @@ export async function generateCmsPageMetadata(pageSlug: string): Promise<Metadat
         images: [
           {
             url: metaImageUrl,
-            alt: title,
+            alt: socialTitle,
           },
         ],
       },
       twitter: {
         card: "summary_large_image",
-        title,
+        title: socialTitle,
         description,
         images: [metaImageUrl],
       },
