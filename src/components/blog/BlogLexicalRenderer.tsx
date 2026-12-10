@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { cn } from "@/lib/class-names";
 import type { BlogContentBlock, BlogListItem } from "@/types/blog-post";
+import { BlogHighlightBox } from "./BlogHighlightBox";
 import { BlogImageWithContent } from "./BlogImageWithContent";
 import { BLOG_PARAGRAPH_CLASS, BlogHeading, BlogInlineNodes } from "./BlogRichText";
 
@@ -62,6 +63,17 @@ export function BlogContentRenderer({ blocks, className }: BlogContentRendererPr
                 key={index}
                 level={block.level}
                 text={block.text}
+                variant={block.variant}
+              />
+            );
+
+          case "highlight-box":
+            return (
+              <BlogHighlightBox
+                key={index}
+                link={block.link}
+                paragraphs={block.paragraphs}
+                title={block.title}
               />
             );
 

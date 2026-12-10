@@ -149,7 +149,8 @@ export function BlogArticleHero({
               height={post.featuredImage.height}
               sizes="(max-width: 767px) 100vw, 750px"
               className="h-auto w-full"
-              priority
+              loading="eager"
+              fetchPriority="high"
             />
           </div>
         </div>

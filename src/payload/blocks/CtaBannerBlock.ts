@@ -16,6 +16,7 @@ export const CtaBannerBlock: Block = {
         { label: "Image Background Card", value: "image" },
         { label: "White Label Closing CTA", value: "white-label" },
         { label: "Home White Label Partner Split Banner", value: "home-white-label" },
+        { label: "White Label / Callout Flex Wrap Banner", value: "wlp-flex-wrap" },
         { label: "Two Column Image with Text CTA", value: "two-col-cta" },
       ],
     },

@@ -2786,13 +2786,15 @@ export const pageSeo = {
   },
   magentoDevelopment: {
     path: "/magento-development/",
-    title: "Magento Development Services | Magento Development Company",
+    title: "Magento Development & Magento to Shopify Migration",
     socialTitle: "Magento Development Services & Adobe Commerce | Dynamic Dreamz",
     description:
       "Magento development services for Magento Open Source & Adobe Commerce (Magento Enterprise). Get help with Hyvä themes, Mage-OS migrations, modules and support.",
     keywords: [
       "Magento development services",
       "Magento development company",
+      "Magento to Shopify migration",
+      "Magento to Shopify Plus migration",
       "Adobe Commerce development",
       "Hyvä theme development",
       "Mage-OS migration",
@@ -2805,7 +2807,7 @@ export const pageSeo = {
     ],
     openGraphType: "website",
     publishedTime: "2024-05-02T09:33:00+00:00",
-    modifiedTime: "2026-12-08T13:10:44+00:00",
+    modifiedTime: "2026-12-10T05:32:49+00:00",
     image: {
       path: "/assets/og/magento-development.png",
       width: 1200,

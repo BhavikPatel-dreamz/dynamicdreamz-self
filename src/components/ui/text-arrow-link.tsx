@@ -8,6 +8,7 @@ export type TextArrowLinkProps = {
   href: string;
   className?: string;
   external?: boolean;
+  lineHeight?: "none" | "snug";
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">;
 
 export function TextArrowLink({
@@ -15,12 +16,14 @@ export function TextArrowLink({
   href,
   className,
   external,
+  lineHeight = "none",
   target,
   rel,
   ...props
 }: TextArrowLinkProps) {
   const commonClasses = cn(
-    "text-arrow-link group/arrow-link inline-flex items-center font-montserrat text-sm font-bold uppercase leading-none text-[#AD5151] transition-colors duration-300 hover:text-[#282828]",
+    "text-arrow-link group/arrow-link inline-flex items-center font-montserrat text-sm font-bold uppercase text-[#AD5151] transition-colors duration-300 hover:text-[#282828]",
+    lineHeight === "snug" ? "leading-[18px]" : "leading-none",
     className,
   );
 

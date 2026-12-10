@@ -1,6 +1,6 @@
 import { AgencyServicesSection } from "@/components/sections/agency-services-section";
 import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
-import { CtaBannerSection } from "@/components/sections/cta-banner-section";
+import { WhiteLabelPartnerSection } from "@/components/sections/home/white-label-partner-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { MagentoServiceIcon } from "@/components/sections/magento/magento-service-icons";
 import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
@@ -14,11 +14,11 @@ import {
   magentoDevelopmentApproach,
   magentoDevelopmentBrands,
   magentoDevelopmentCapabilities,
-  magentoDevelopmentCtaBanner,
   magentoDevelopmentEngagements,
   magentoDevelopmentFaqs,
   magentoDevelopmentHero,
   magentoDevelopmentHyva,
+  magentoDevelopmentMigrationBanner,
   magentoDevelopmentPortfolio,
   magentoDevelopmentServices,
   magentoDevelopmentTestimonials,
@@ -44,6 +44,16 @@ export function MagentoDevelopmentPage() {
         content={{ slug: "magento-development" }}
         heading={magentoDevelopmentBrands.title}
         items={magentoDevelopmentBrands.items}
+      />
+      <WhiteLabelPartnerSection
+        variant="flex-wrap"
+        headingId="moving-off-magento-title"
+        content={{
+          title: magentoDevelopmentMigrationBanner.heading,
+          description: magentoDevelopmentMigrationBanner.description,
+          ctaLabel: magentoDevelopmentMigrationBanner.ctaLabel,
+          ctaHref: magentoDevelopmentMigrationBanner.ctaHref,
+        }}
       />
       <AgencyServicesSection
         cardVariant="services-box"
@@ -85,11 +95,6 @@ export function MagentoDevelopmentPage() {
       <SplitFaqSection
         idPrefix="magento-dev-faq"
         items={magentoDevelopmentFaqs}
-      />
-      <CtaBannerSection
-        ctaHref={magentoDevelopmentCtaBanner.ctaHref}
-        ctaLabel={magentoDevelopmentCtaBanner.ctaLabel}
-        heading={magentoDevelopmentCtaBanner.heading}
       />
     </div>
   );

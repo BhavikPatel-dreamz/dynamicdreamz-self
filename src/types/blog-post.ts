@@ -72,16 +72,30 @@ export type BlogTableWrapMode =
   | "tablet-nowrap"
   | "always-nowrap";
 
+export type BlogHeadingVariant = "default" | "bullet";
+
 export type BlogContentBlock =
   | {
       type: "heading";
       level: 2 | 3 | 4 | 5;
       id?: string;
       text: string;
+      variant?: BlogHeadingVariant;
     }
   | {
       type: "paragraph";
       children: (string | BlogInlineNode)[];
+    }
+  | {
+      type: "highlight-box";
+      title?: string;
+      paragraphs: (string | BlogInlineNode)[][];
+      link?: {
+        text: string;
+        href: string;
+        target?: string;
+        rel?: string;
+      };
     }
   | {
       type: "list";

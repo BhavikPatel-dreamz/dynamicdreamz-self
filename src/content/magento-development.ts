@@ -375,8 +375,10 @@ export const magentoDevelopmentFaqs: readonly FaqAccordionItem[] = [
   },
 ];
 
-export const magentoDevelopmentCtaBanner = {
-  heading: "What would you like to improve in your Magento store?",
-  ctaLabel: "request a quote",
-  ctaHref: "/request-quote/",
+export const magentoDevelopmentMigrationBanner = {
+  heading: "Thinking about moving off Magento?",
+  description:
+    "Magento 2 licensing, hosting and extension maintenance cost most mid-market merchants more each year than a full Shopify Plus build. We are a Shopify Platinum Partner and migrate Magento stores to Shopify Plus with URL mapping, 301 redirects, SEO preservation and ERP reconnection.",
+  ctaLabel: "See how a Magento to Shopify Plus migration works",
+  ctaHref: "/magento-to-shopify-plus-migration/",
 } as const;

@@ -3168,7 +3168,12 @@ export function createBlogPostDetailPageSchema(post: BlogPostDetail) {
       jobTitle: post.author?.role,
       description: post.author?.bio,
       ...(post.author?.image
-        ? { image: { "@type": "ImageObject", url: absoluteUrl(post.author.image) } }
+        ? {
+            image: {
+              "@type": "ImageObject",
+              url: absoluteMediaUrl(post.author.image) ?? absoluteUrl(post.author.image),
+            },
+          }
         : {}),
       ...(post.author?.linkedin ? { sameAs: [post.author.linkedin] } : {}),
     },
@@ -4654,7 +4659,7 @@ export function createMagentoDevelopmentPageSchema() {
     breadcrumbId: magentoDevelopmentBreadcrumbId,
     serviceName: "Magento Development Services",
     serviceType:
-      "Magento development services, Adobe Commerce development, Magento Enterprise upgrade planning, Hyvä theme and checkout development, and Mage-OS migration and support",
+      "Magento development services, Adobe Commerce development, Magento Enterprise upgrade planning, Hyvä theme and checkout development, Mage-OS migration, Magento to Shopify Plus migration, and ongoing support",
     breadcrumbName: "Magento Development",
     audienceType:
       "Enterprise merchants, B2B companies, DTC brands, and digital agencies seeking custom Magento development services",

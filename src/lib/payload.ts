@@ -1302,16 +1302,57 @@ export function adaptPayloadBlocksToBlogBlocks(
       const levelNum = Number(block.level || 2);
       const level = (levelNum >= 2 && levelNum <= 5 ? levelNum : 2) as 2 | 3 | 4 | 5;
       const headingText = String(block.text || "");
+      const variant = block.variant === "bullet" ? "bullet" : undefined;
       results.push({
         type: "heading",
         level,
         text: headingText,
         id: resolveHeadingAnchorId(block.anchorId, headingText, usedAnchorIds, block.id),
+        ...(variant ? { variant } : {}),
       });
     } else if (blockType === "blog-paragraph" || blockType === "paragraph") {
       results.push({
         type: "paragraph",
         children: [String(block.text || "")],
+      });
+    } else if (blockType === "blog-highlight-box" || blockType === "highlight-box") {
+      const rawTitle = typeof block.title === "string" ? block.title.trim() : "";
+      const rawParagraphs = Array.isArray(block.paragraphs)
+        ? block.paragraphs.map((para) => (Array.isArray(para) ? para : [String(para)]))
+        : String(block.text || "")
+            .split(/\r?\n\s*\r?\n/)
+            .map((part) => part.trim())
+            .filter(Boolean)
+            .map((part) => [part]);
+      const linkObj =
+        block.link && typeof block.link === "object"
+          ? (block.link as Record<string, unknown>)
+          : null;
+      const linkText = linkObj
+        ? String(linkObj.text || "").trim()
+        : typeof block.linkText === "string"
+          ? block.linkText.trim()
+          : "";
+      const linkHref = linkObj
+        ? String(linkObj.href || "").trim()
+        : typeof block.linkHref === "string"
+          ? block.linkHref.trim()
+          : "";
+
+      results.push({
+        type: "highlight-box",
+        ...(rawTitle ? { title: rawTitle } : {}),
+        paragraphs: rawParagraphs,
+        ...(linkText && linkHref
+          ? {
+              link: {
+                text: linkText,
+                href: normalizeInternalHref(linkHref),
+                ...(linkObj && typeof linkObj.target === "string" ? { target: linkObj.target } : {}),
+                ...(linkObj && typeof linkObj.rel === "string" ? { rel: linkObj.rel } : {}),
+              },
+            }
+          : {}),
       });
     } else if (blockType === "blog-list" || blockType === "list") {
       const rawItems = Array.isArray(block.items) ? block.items : [];
@@ -1597,6 +1638,16 @@ export function adaptPayloadPostToBlogPostDetail(
           if (trimmed) words += trimmed.split(/\s+/).length;
         }
       }
+    } else if (b.type === "highlight-box") {
+      if (b.title?.trim()) words += b.title.trim().split(/\s+/).length;
+      for (const para of b.paragraphs) {
+        for (const c of para) {
+          const plain = typeof c === "string" ? stripMarkdownFormatting(c) : c.type === "text" || c.type === "link" ? c.text : "";
+          const trimmed = plain.trim();
+          if (trimmed) words += trimmed.split(/\s+/).length;
+        }
+      }
+      if (b.link?.text?.trim()) words += b.link.text.trim().split(/\s+/).length;
     }
   }
 

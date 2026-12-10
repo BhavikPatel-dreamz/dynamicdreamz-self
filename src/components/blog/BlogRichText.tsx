@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import { cn } from "@/lib/class-names";
 import { resolveLinkProps } from "@/lib/link-utils";
 import { normalizeInternalMarkdownHref, renderInlineMarkdown } from "@/lib/text-formatting";
-import type { BlogInlineNode } from "@/types/blog-post";
+import type { BlogHeadingVariant, BlogInlineNode } from "@/types/blog-post";
 
 export const BLOG_INLINE_LINK_CLASS =
   "text-brand-red underline decoration-1 underline-offset-2 font-semibold transition-colors duration-200 hover:no-underline";
@@ -96,17 +96,31 @@ export function BlogInlineNodes({
   return <>{nodes.map((node, i) => renderInlineNode(node, i, insideTable))}</>;
 }
 
+const BULLET_HEADING_CLASS =
+  "relative mb-[15px] pl-[30px] text-[16px] leading-[1.7] tracking-[0.32px] font-normal text-[#282828] before:absolute before:top-[2px] before:left-0 before:block before:size-[22px] before:bg-[url('/assets/icons/gradient-check.svg')] before:bg-[length:22px_auto] before:bg-no-repeat before:content-['']";
+
 export function BlogHeading({
   level = 2,
   text,
   id,
+  variant = "default",
   className,
 }: {
   level?: 2 | 3 | 4 | 5;
   text: string;
   id?: string;
+  variant?: BlogHeadingVariant;
   className?: string;
 }) {
+  if (variant === "bullet") {
+    const HeadingTag = (`h${level}`) as "h2" | "h3" | "h4" | "h5";
+    return (
+      <HeadingTag className={cn(BULLET_HEADING_CLASS, className)} id={id}>
+        {text}
+      </HeadingTag>
+    );
+  }
+
   if (level === 2) {
     return (
       <h2

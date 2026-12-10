@@ -33,6 +33,9 @@ const blogTableStylesBySlug: Record<string, readonly BlogTableStyleConfig[]> = {
   "free-vs-paid-shopify-themes": [
     { textAlign: "left", wrapMode: "always-nowrap" },
   ],
+  "magento-web-development": [
+    { textAlign: "center", wrapMode: "mobile-nowrap" },
+  ],
   "migrate-bigcommerce-to-shopify": [
     { textAlign: "left", wrapMode: "tablet-nowrap" },
   ],

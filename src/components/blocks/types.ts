@@ -372,7 +372,13 @@ export interface BlockCtaBanner {
   __component?: string;
   blockType?: string;
   id?: string | number;
-  variant?: "gradient" | "image" | "white-label" | "home-white-label" | "two-col-cta";
+  variant?:
+    | "gradient"
+    | "image"
+    | "white-label"
+    | "home-white-label"
+    | "wlp-flex-wrap"
+    | "two-col-cta";
   eyebrow?: string;
   heading: string;
   description?: string;

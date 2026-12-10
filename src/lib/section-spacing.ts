@@ -485,6 +485,14 @@ export function getBlockBackgroundCategory(
       return "colored";
     }
 
+    if (normType === "cta-banner") {
+      const cbVariant = variantOrTheme || obj.variant || "gradient";
+      if (cbVariant === "home-white-label" || cbVariant === "wlp-flex-wrap") {
+        return "white";
+      }
+      return "colored";
+    }
+
     // Variant or theme
     const variantProp = variantOrTheme || obj.variant || obj.cardVariant || obj.theme;
     if (variantProp) {

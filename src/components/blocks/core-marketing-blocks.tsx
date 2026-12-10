@@ -572,20 +572,30 @@ export function renderCoreMarketingBlock(
               );
             }
 
-            if (cbBlock.variant === "home-white-label") {
+            if (
+              cbBlock.variant === "home-white-label" ||
+              cbBlock.variant === "wlp-flex-wrap"
+            ) {
+              const isFlexWrap = cbBlock.variant === "wlp-flex-wrap";
               const bullets = (cbBlock.bullets ?? [])
                 .map((b) => (typeof b === "string" ? b : b?.text || ""))
                 .filter(Boolean);
               return (
                 <WhiteLabelPartnerSection
                   key={blockKey}
+                  variant={isFlexWrap ? "flex-wrap" : "default"}
+                  headingId={
+                    cbBlock.id !== undefined && cbBlock.id !== null
+                      ? `wlp-banner-title-${cbBlock.id}`
+                      : undefined
+                  }
                   content={{
-                    eyebrow: cbBlock.eyebrow,
+                    eyebrow: isFlexWrap ? cbBlock.eyebrow || undefined : cbBlock.eyebrow,
                     title: cbBlock.heading,
                     description: cbBlock.description,
                     bullets: bullets.length > 0 ? bullets : undefined,
-                    ctaLabel: ctaLabel,
-                    ctaHref: ctaHref,
+                    ctaLabel: isFlexWrap ? cbBlock.ctaLabel?.trim() || "" : ctaLabel,
+                    ctaHref: isFlexWrap ? cbBlock.ctaHref?.trim() || "" : ctaHref,
                   }}
                 />
               );

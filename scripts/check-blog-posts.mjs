@@ -82,6 +82,13 @@ for (const slug of slugs) {
       if (block.id) ids.add(block.id);
     } else if (block.type === "paragraph") {
       checkInlineNodes(block.children);
+    } else if (block.type === "highlight-box") {
+      if (Array.isArray(block.paragraphs)) {
+        for (const paragraph of block.paragraphs) checkInlineNodes(paragraph);
+      }
+      if (block.link?.href) {
+        checkInlineNodes([{ type: "link", href: block.link.href, text: block.link.text || "" }]);
+      }
     } else if (block.type === "list") {
       for (const item of block.items) {
         checkInlineNodes(item.content);

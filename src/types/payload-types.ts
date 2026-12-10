@@ -308,6 +308,7 @@ export interface Post {
     | (
         | {
             level: '2' | '3' | '4' | '5';
+            variant?: ('default' | 'bullet') | null;
             text: string;
             /**
              * Optional heading anchor ID (without #) matching Table of Contents links. Auto-generated from heading text if left blank.
@@ -325,6 +326,18 @@ export interface Post {
             id?: string | null;
             blockName?: string | null;
             blockType: 'blog-paragraph';
+          }
+        | {
+            title?: string | null;
+            /**
+             * Supports inline Markdown (**bold**, *italic*, [link text](https://...), `code`). Separate multiple paragraphs with a blank line.
+             */
+            text: string;
+            linkText?: string | null;
+            linkHref?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blog-highlight-box';
           }
         | {
             ordered?: boolean | null;
@@ -413,6 +426,7 @@ export interface Post {
     | (
         | {
             level: '2' | '3' | '4' | '5';
+            variant?: ('default' | 'bullet') | null;
             text: string;
             /**
              * Optional heading anchor ID (without #) matching Table of Contents links. Auto-generated from heading text if left blank.
@@ -430,6 +444,18 @@ export interface Post {
             id?: string | null;
             blockName?: string | null;
             blockType: 'blog-paragraph';
+          }
+        | {
+            title?: string | null;
+            /**
+             * Supports inline Markdown (**bold**, *italic*, [link text](https://...), `code`). Separate multiple paragraphs with a blank line.
+             */
+            text: string;
+            linkText?: string | null;
+            linkHref?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blog-highlight-box';
           }
         | {
             ordered?: boolean | null;
@@ -1101,7 +1127,8 @@ export interface Page {
             blockType: 'faq-accordion';
           }
         | {
-            variant?: ('gradient' | 'image' | 'white-label' | 'home-white-label' | 'two-col-cta') | null;
+            variant?:
+              ('gradient' | 'image' | 'white-label' | 'home-white-label' | 'wlp-flex-wrap' | 'two-col-cta') | null;
             eyebrow?: string | null;
             heading: string;
             description?: string | null;
@@ -3652,6 +3679,7 @@ export interface PostsSelect<T extends boolean = true> {
           | T
           | {
               level?: T;
+              variant?: T;
               text?: T;
               anchorId?: T;
               id?: T;
@@ -3661,6 +3689,16 @@ export interface PostsSelect<T extends boolean = true> {
           | T
           | {
               text?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'blog-highlight-box'?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              linkText?: T;
+              linkHref?: T;
               id?: T;
               blockName?: T;
             };
@@ -3749,6 +3787,7 @@ export interface PostsSelect<T extends boolean = true> {
           | T
           | {
               level?: T;
+              variant?: T;
               text?: T;
               anchorId?: T;
               id?: T;
@@ -3758,6 +3797,16 @@ export interface PostsSelect<T extends boolean = true> {
           | T
           | {
               text?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'blog-highlight-box'?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              linkText?: T;
+              linkHref?: T;
               id?: T;
               blockName?: T;
             };
@@ -7380,7 +7429,8 @@ export interface CaseStudiesPage {
             blockType: 'faq-accordion';
           }
         | {
-            variant?: ('gradient' | 'image' | 'white-label' | 'home-white-label' | 'two-col-cta') | null;
+            variant?:
+              ('gradient' | 'image' | 'white-label' | 'home-white-label' | 'wlp-flex-wrap' | 'two-col-cta') | null;
             eyebrow?: string | null;
             heading: string;
             description?: string | null;
@@ -7816,7 +7866,8 @@ export interface BlogsPage {
             blockType: 'faq-accordion';
           }
         | {
-            variant?: ('gradient' | 'image' | 'white-label' | 'home-white-label' | 'two-col-cta') | null;
+            variant?:
+              ('gradient' | 'image' | 'white-label' | 'home-white-label' | 'wlp-flex-wrap' | 'two-col-cta') | null;
             eyebrow?: string | null;
             heading: string;
             description?: string | null;

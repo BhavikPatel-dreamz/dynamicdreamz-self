@@ -19,6 +19,15 @@ export const BlogHeadingBlock: Block = {
       defaultValue: "2",
       required: true,
     },
+    {
+      name: "variant",
+      type: "select",
+      options: [
+        { label: "Default Heading", value: "default" },
+        { label: "Bullet Icon Heading", value: "bullet" },
+      ],
+      defaultValue: "default",
+    },
     { name: "text", type: "text", required: true },
     {
       name: "anchorId",
