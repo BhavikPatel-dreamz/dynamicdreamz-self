@@ -744,7 +744,7 @@ export const pageSeo = {
     path: "/shopify-experts/",
     title: "Hire Shopify Experts | Shopify Platinum Partner",
     description:
-      "Hire Shopify experts from a Shopify Platinum Partner for storesetup, themes, custom apps, migrations, CRO, integrations andongoing Shopify support.",
+      "Hire Shopify experts from a Shopify Platinum Partner. Store setup, themes, custom apps, migrations and CRO from $25/hour. 150+ specialists, no minimum hours.",
     keywords: [
       "hire Shopify experts",
       "Shopify experts",
@@ -1373,7 +1373,7 @@ export const pageSeo = {
     path: "/white-label-wordpress-development-services/",
     title: "White Label WordPress Development Company | Dynamic Dreamz",
     description:
-      "NDA-backed white label WordPress development for agencies, covering custom sites, WooCommerce, themes, plugins, performance and support under your brand.",
+      "White label WordPress development for agencies. Delivered under your brand from $20/hour, with custom themes, WooCommerce, maintenance and ongoing support.",
     keywords: [
       "white label WordPress development",
       "white label WordPress partner",
@@ -2758,9 +2758,9 @@ export const pageSeo = {
   },
   woocommerceDevelopment: {
     path: "/woocommerce-development/",
-    title: "Woocommerce Development Company | Dynamic Dreamz",
+    title: "WooCommerce Development Company in India | Dynamic Dreamz",
     description:
-      "Grow your online store with professional WooCommerce development services from Dynamic Dreamz, integrations, and seamless shopping experiences.",
+      "WooCommerce development from a 150+ team in Surat and Ahmedabad. Custom stores, plugins, payment integrations and migrations from $20/hour. 4.9 on Clutch.",
     keywords: [
       "WooCommerce development company",
       "WooCommerce development services",
@@ -2777,7 +2777,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Woocommerce Development Company | Dynamic Dreamz",
+      alt: "WooCommerce Development Company in India | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -2786,7 +2786,7 @@ export const pageSeo = {
   },
   magentoDevelopment: {
     path: "/magento-development/",
-    title: "Magento Development & Magento to Shopify Migration",
+    title: "Magento Development & Shopify Migration | Dynamic Dreamz",
     socialTitle: "Magento Development Services & Adobe Commerce | Dynamic Dreamz",
     description:
       "Magento development services for Magento Open Source & Adobe Commerce (Magento Enterprise). Get help with Hyvä themes, Mage-OS migrations, modules and support.",
