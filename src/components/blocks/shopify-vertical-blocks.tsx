@@ -556,6 +556,7 @@ export function renderShopifyVerticalBlock(
                 paragraphs={paragraphs.length > 0 ? paragraphs : undefined}
                 listItems={listItems.length > 0 ? listItems : undefined}
                 variant={tb.variant || "green"}
+                hasBottomPadding={Boolean(context.shouldAddBottomPadding)}
               />
             );
           }

@@ -3234,11 +3234,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentBarcelona: {
     path: "/shopify-development-in-barcelona-spain/",
-    title: "Shopify Development in Barcelona, Spain | Dynamic Dreamz",
+    title: "Shopify Development Company in Barcelona | Platinum Partner",
     description:
-      "Shopify development company in Barcelona, Spain offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for Barcelona brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Shopify development services in Barcelona, Spain for custom stores, themes, migrations, app integrations, Shopify Plus and ongoing support.",
+      "Shopify and Shopify Plus development for Barcelona brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development Barcelona",
       "Shopify agency Spain",
@@ -3255,7 +3255,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development Company in Barcelona, Spain | Dynamic Dreamz",
+      alt: "Shopify Development Company in Barcelona | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3264,9 +3264,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentCompanyInChennai: {
     path: "/shopify-development-company-in-chennai/",
-    title: "Shopify Development Company in Chennai | Dynamic Dreamz",
+    title: "Shopify Development Company in Chennai | Platinum Partner",
     description:
-      "Shopify development company in Chennai offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for Chennai brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
+    socialDescription:
+      "Shopify and Shopify Plus development for Chennai brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     keywords: [
       "Shopify development company in Chennai",
       "Shopify developers Chennai",
@@ -3282,7 +3284,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development Company in Chennai | Dynamic Dreamz",
+      alt: "Shopify Development Company in Chennai | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3348,11 +3350,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInDelhi: {
     path: "/shopify-development-in-delhi/",
-    title: "Shopify Development Company in Delhi | Dynamic Dreamz",
+    title: "Shopify Development Company in Delhi | Platinum Partner",
     description:
-      "Shopify development company in Delhi offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for Delhi brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     socialDescription:
-      "Expert Shopify development company in Delhi: custom theme design, app development, Shopify migration, 2.0 upgrades, and store maintenance.",
+      "Shopify and Shopify Plus development for Delhi brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     keywords: [
       "Shopify development in Delhi",
       "Shopify development company in Delhi",
@@ -3367,7 +3369,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in Delhi | Dynamic Dreamz",
+      alt: "Shopify Development Company in Delhi | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3376,11 +3378,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInHyderabad: {
     path: "/shopify-development-in-hyderabad/",
-    title: "Shopify Development Company in Hyderabad | Dynamic Dreamz",
+    title: "Shopify Development Company in Hyderabad | Platinum Partner",
     description:
-      "Shopify development company in Hyderabad offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for Hyderabad brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     socialDescription:
-      "Expert Shopify development company in Hyderabad: custom theme design, app integration, Shopify migration, 2.0 upgrades, and store maintenance.",
+      "Shopify and Shopify Plus development for Hyderabad brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     keywords: [
       "Shopify development in Hyderabad",
       "Shopify development company in Hyderabad",
@@ -3395,7 +3397,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in Hyderabad | Dynamic Dreamz",
+      alt: "Shopify Development Company in Hyderabad | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3404,11 +3406,11 @@ export const pageSeo = {
   },
   wordpressDevelopmentInDelhi: {
     path: "/wordpress-development-in-delhi/",
-    title: "Wordpress Development Company in Delhi | Dynamic Dreamz",
+    title: "WordPress Development Company in Delhi | Dynamic Dreamz",
     description:
-      "Wordpress development company in Delhi offering Custom Wordpress Development, WooCommerce Development, Custom Plugin & Theme Development and ongoing support.",
+      "WordPress and WooCommerce development for Delhi businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     socialDescription:
-      "Wordpress development services in Delhi for custom websites, themes, plugins and ongoing support.",
+      "WordPress and WooCommerce development for Delhi businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     keywords: [
       "WordPress development in Delhi",
       "WordPress development company in Delhi",
@@ -3423,7 +3425,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Wordpress Development Company in Delhi | Dynamic Dreamz",
+      alt: "WordPress Development Company in Delhi | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3432,11 +3434,11 @@ export const pageSeo = {
   },
   wordpressDevelopmentInNoida: {
     path: "/wordpress-development-in-noida/",
-    title: "Wordpress Development Company in Noida | Dynamic Dreamz",
+    title: "WordPress Development Company in Noida | Dynamic Dreamz",
     description:
-      "Wordpress development company in Noida offering Custom Wordpress Development, WooCommerce Development, Custom Plugin & Theme Development and ongoing support.",
+      "WordPress and WooCommerce development for Noida businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     socialDescription:
-      "Wordpress development services in Noida for custom websites, themes, plugins and ongoing support.",
+      "WordPress and WooCommerce development for Noida businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     keywords: [
       "WordPress development in Noida",
       "WordPress development company in Noida",
@@ -3451,7 +3453,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Wordpress Development Company in Noida | Dynamic Dreamz",
+      alt: "WordPress Development Company in Noida | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3460,11 +3462,11 @@ export const pageSeo = {
   },
   wordpressDevelopmentInPune: {
     path: "/wordpress-development-in-pune/",
-    title: "Wordpress Development Company in Pune | Dynamic Dreamz",
+    title: "WordPress Development Company in Pune | Dynamic Dreamz",
     description:
-      "Wordpress development company in Pune offering Custom Wordpress Development, WooCommerce Development, Custom Plugin & Theme Development and ongoing support.",
+      "WordPress and WooCommerce development for Pune businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     socialDescription:
-      "Wordpress development services in Pune for custom websites, themes, plugins and ongoing support.",
+      "WordPress and WooCommerce development for Pune businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     keywords: [
       "WordPress development in Pune",
       "WordPress development company in Pune",
@@ -3479,7 +3481,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Wordpress Development Company in Pune | Dynamic Dreamz",
+      alt: "WordPress Development Company in Pune | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3488,11 +3490,11 @@ export const pageSeo = {
   },
   wordpressDevelopmentInAhmedabad: {
     path: "/wordpress-development-in-ahmedabad/",
-    title: "Wordpress Development Company in Ahmedabad | Dynamic Dreamz",
+    title: "WordPress Development Company in Ahmedabad | Dynamic Dreamz",
     description:
-      "Wordpress development company in Ahmedabad offering Custom Wordpress Development, WooCommerce Development, Plugin & Theme Development and ongoing support.",
+      "WordPress and WooCommerce development for Ahmedabad businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     socialDescription:
-      "Wordpress development services in Ahmedabad for custom websites, themes, plugins and ongoing support.",
+      "WordPress and WooCommerce development for Ahmedabad businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     keywords: [
       "WordPress development in Ahmedabad",
       "WordPress development company in Ahmedabad",
@@ -3507,7 +3509,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "WordPress Development in Ahmedabad | Dynamic Dreamz",
+      alt: "WordPress Development Company in Ahmedabad | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3516,12 +3518,11 @@ export const pageSeo = {
   },
   wordpressDevelopmentInBangalore: {
     path: "/wordpress-development-in-bangalore/",
-    title:
-      "Wordpress Development Company in Bangalore | Dynamic Dreamz",
+    title: "WordPress Development Company in Bangalore | Dynamic Dreamz",
     description:
-      "Wordpress development company in Bangalore offering Custom Wordpress Development, WooCommerce Development, Plugin & Theme Development and ongoing support.",
+      "WordPress and WooCommerce development for Bangalore businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     socialDescription:
-      "Wordpress development services in Bangalore and Bengaluru for custom websites, themes, plugins and ongoing support.",
+      "WordPress and WooCommerce development for Bangalore businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     keywords: [
       "WordPress development in Bangalore",
       "WordPress development company in Bangalore",
@@ -3537,7 +3538,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Wordpress Development Company in Bangalore | Dynamic Dreamz",
+      alt: "WordPress Development Company in Bangalore | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3546,11 +3547,11 @@ export const pageSeo = {
   },
   wordpressDevelopmentInMumbai: {
     path: "/wordpress-development-in-mumbai/",
-    title: "Wordpress Development Company in Mumbai | Dynamic Dreamz",
+    title: "WordPress Development Company in Mumbai | Dynamic Dreamz",
     description:
-      "Wordpress development company in Mumbai offering Custom Wordpress Development, WooCommerce Development, Custom Plugin & Theme Development and ongoing support.",
+      "WordPress and WooCommerce development for Mumbai businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     socialDescription:
-      "Wordpress development services in Mumbai for custom websites, themes, plugins and ongoing support.",
+      "WordPress and WooCommerce development for Mumbai businesses. 150+ experts, delivering since 2006. Offices in Surat and Ahmedabad. 4.9 on Clutch.",
     keywords: [
       "WordPress development in Mumbai",
       "WordPress development company in Mumbai",
@@ -3565,7 +3566,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Wordpress Development Company in Mumbai | Dynamic Dreamz",
+      alt: "WordPress Development Company in Mumbai | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3574,11 +3575,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInPune: {
     path: "/shopify-development-in-pune/",
-    title: "Shopify Development Company in Pune | Dynamic Dreamz",
+    title: "Shopify Development Company in Pune | Platinum Partner",
     description:
-      "Shopify development company in Pune offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for Pune brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     socialDescription:
-      "Shopify development services in Pune for custom stores, themes, migrations, app integrations, Shopify Plus and ongoing support.",
+      "Shopify and Shopify Plus development for Pune brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     keywords: [
       "Shopify development in Pune",
       "Shopify development company in Pune",
@@ -3593,7 +3594,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in Pune | Dynamic Dreamz",
+      alt: "Shopify Development Company in Pune | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3602,11 +3603,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInBangalore: {
     path: "/shopify-development-in-bangalore/",
-    title: "Shopify Development Company in Bangalore | Dynamic Dreamz",
+    title: "Shopify Development Company in Bangalore | Platinum Partner",
     description:
-      "Shopify development company in Bangalore (Bengaluru) offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for Bangalore brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     socialDescription:
-      "Top-rated Shopify development company in Bangalore. Certified Shopify developers for custom stores, Plus upgrades, theme engineering, and migrations.",
+      "Shopify and Shopify Plus development for Bangalore brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     keywords: [
       "Shopify development in Bangalore",
       "Shopify development company in Bangalore",
@@ -3621,7 +3622,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in Bangalore | Dynamic Dreamz",
+      alt: "Shopify Development Company in Bangalore | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3630,11 +3631,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInMelbourne: {
     path: "/shopify-development-in-melbourne/",
-    title: "Shopify Development Company in Melbourne | Dynamic Dreamz",
+    title: "Shopify Development Company in Melbourne | Platinum Partner",
     description:
-      "Shopify development for Melbourne brands and agencies. Custom themes, Shopify Plus builds, migrations, integrations and ongoing support from Dynamic Dreamz.",
+      "Shopify and Shopify Plus development for Melbourne brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Shopify development for Melbourne brands and agencies. Custom themes, Shopify Plus builds, migrations, integrations and ongoing support from Dynamic Dreamz.",
+      "Shopify and Shopify Plus development for Melbourne brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development in Melbourne",
       "Shopify development company Melbourne",
@@ -3648,7 +3649,7 @@ export const pageSeo = {
       path: "/assets/og/shopify-development-in-melbourne.webp",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in Melbourne | Dynamic Dreamz",
+      alt: "Shopify Development Company in Melbourne | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3657,11 +3658,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInBrisbane: {
     path: "/shopify-development-in-brisbane/",
-    title: "Shopify Development Company in Brisbane | Dynamic Dreamz",
+    title: "Shopify Development Company in Brisbane | Platinum Partner",
     description:
-      "Shopify development for Brisbane businesses and agencies. Get custom stores, Shopify Plus builds, migrations, theme updates and white-label development support.",
+      "Shopify and Shopify Plus development for Brisbane brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Shopify development for Brisbane businesses and agencies. Get custom stores, Shopify Plus builds, migrations, theme updates and white-label development support.",
+      "Shopify and Shopify Plus development for Brisbane brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development in Brisbane",
       "Shopify development company Brisbane",
@@ -3675,7 +3676,7 @@ export const pageSeo = {
       path: "/assets/og/shopify-development-in-brisbane.webp",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in Brisbane | Dynamic Dreamz",
+      alt: "Shopify Development Company in Brisbane | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3684,11 +3685,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInLondon: {
     path: "/shopify-development-in-london/",
-    title: "Shopify Development Company in London | Dynamic Dreamz",
+    title: "Shopify Development Company in London | Platinum Partner",
     description:
-      "Shopify development for London brands and agencies. Get custom stores, Shopify Plus builds, migrations, integrations and ongoing support from Dynamic Dreamz.",
+      "Shopify and Shopify Plus development for London brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Shopify development for London brands and agencies. Get custom stores, Shopify Plus builds, migrations, integrations and ongoing support from Dynamic Dreamz.",
+      "Shopify and Shopify Plus development for London brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development in London",
       "Shopify development company London",
@@ -3702,7 +3703,7 @@ export const pageSeo = {
       path: "/assets/og/shopify-development-in-london.webp",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in London | Dynamic Dreamz",
+      alt: "Shopify Development Company in London | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3711,11 +3712,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInPerth: {
     path: "/shopify-development-in-perth/",
-    title: "Shopify Development Company in Perth | Dynamic Dreamz",
+    title: "Shopify Development Company in Perth | Platinum Partner",
     description:
-      "Shopify development for Perth businesses. Dynamic Dreamz builds custom Shopify and Shopify Plus stores, connects inventory tools, and supports online stores.",
+      "Shopify and Shopify Plus development for Perth brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Shopify development for Perth businesses. Dynamic Dreamz builds custom Shopify and Shopify Plus stores, connects inventory tools, and supports online stores.",
+      "Shopify and Shopify Plus development for Perth brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development in Perth",
       "Shopify development company Perth",
@@ -3729,7 +3730,7 @@ export const pageSeo = {
       path: "/assets/og/shopify-development-in-perth.webp",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in Perth | Dynamic Dreamz",
+      alt: "Shopify Development Company in Perth | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3738,11 +3739,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInSydney: {
     path: "/shopify-development-in-sydney/",
-    title: "Shopify Development Company in Sydney | Dynamic Dreamz",
+    title: "Shopify Development Company in Sydney | Platinum Partner",
     description:
-      "Shopify development for Sydney businesses. Dynamic Dreamz builds custom stores, Shopify Plus storefronts, integrations, migrations and ongoing support.",
+      "Shopify and Shopify Plus development for Sydney brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Shopify development for Sydney businesses. Dynamic Dreamz builds custom stores, Shopify Plus storefronts, integrations, migrations and ongoing support.",
+      "Shopify and Shopify Plus development for Sydney brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development in Sydney",
       "Shopify development company Sydney",
@@ -3756,7 +3757,7 @@ export const pageSeo = {
       path: "/assets/og/shopify-development-in-sydney.webp",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in Sydney | Dynamic Dreamz",
+      alt: "Shopify Development Company in Sydney | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3765,11 +3766,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInAhmedabad: {
     path: "/shopify-development-in-ahmedabad/",
-    title: "Shopify Development Company in Ahmedabad | DynamicDreamz",
+    title: "Shopify Development Company in Ahmedabad | Platinum Partner",
     description:
-      "Shopify development company in Ahmedabad for custom stores, Shopify Plus, theme customization, migration, integrations, CRO, and ongoing support.",
+      "Shopify and Shopify Plus development for Ahmedabad brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     socialDescription:
-      "Shopify development company in Ahmedabad for custom stores, Shopify Plus, theme customization, migration, integrations, CRO, and ongoing support.",
+      "Shopify and Shopify Plus development for Ahmedabad brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     keywords: [
       "Shopify development in Ahmedabad",
       "Shopify development company in Ahmedabad",
@@ -3784,7 +3785,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development Company in Ahmedabad | Dynamic Dreamz",
+      alt: "Shopify Development Company in Ahmedabad | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3793,11 +3794,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInSurat: {
     path: "/shopify-development-in-surat/",
-    title: "Shopify Development Company in Surat | DynamicDreamz",
+    title: "Ecommerce Web Development Company in Surat | Dynamic Dreamz",
     description:
-      "Shopify development company in Surat for custom stores, Shopify Plus, theme customization, migration, integrations, CRO and ongoing support.",
+      "Ecommerce and web development from our Surat head office since 2006. Shopify, WooCommerce, WordPress and mobile apps. 150+ experts, 4.9 on Clutch.",
     socialDescription:
-      "Shopify development company in Surat for custom stores, Shopify Plus, theme customization, migration, integrations, CRO and ongoing support.",
+      "Ecommerce and web development from our Surat head office since 2006. Shopify, WooCommerce, WordPress and mobile apps. 150+ experts, 4.9 on Clutch.",
     keywords: [
       "Shopify development in Surat",
       "Shopify development company in Surat",
@@ -3812,7 +3813,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development Company in Surat | Dynamic Dreamz",
+      alt: "Ecommerce Web Development Company in Surat | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3821,11 +3822,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInTexas: {
     path: "/shopify-development-in-texas/",
-    title: "Shopify Development Company in Texas | Dynamic Dreamz",
+    title: "Shopify Development Company in Texas | Platinum Partner",
     description:
-      "Shopify development company in Texas offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for Texas brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Shopify development services in Texas for custom stores, themes, migrations, app integrations, Shopify Plus and ongoing support.",
+      "Shopify and Shopify Plus development for Texas brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development in Texas",
       "Shopify development company in Texas",
@@ -3840,7 +3841,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development Company in Texas | Dynamic Dreamz",
+      alt: "Shopify Development Company in Texas | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3849,11 +3850,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInNewYork: {
     path: "/shopify-development-in-new-york/",
-    title: "Shopify Development Company in New York | Dynamic Dreamz",
+    title: "Shopify Development Company in New York | Platinum Partner",
     description:
-      "Shopify development company in New York offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for New York brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Top-rated Shopify development company in New York. Certified Shopify developers for custom stores, Plus builds, theme customization, and migrations.",
+      "Shopify and Shopify Plus development for New York brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development in New York",
       "Shopify development company in New York",
@@ -3868,7 +3869,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in New York | Dynamic Dreamz",
+      alt: "Shopify Development Company in New York | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3877,11 +3878,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInChicago: {
     path: "/shopify-development-in-chicago/",
-    title: "Chicago Shopify Development Agency | Dynamic Dreamz",
+    title: "Shopify Development Company in Chicago | Platinum Partner",
     description:
-      "Shopify development for Chicago retailers and wholesalers. Plan B2B ordering, store pickup, system integrations or a Shopify migration with Dynamic Dreamz.",
+      "Shopify and Shopify Plus development for Chicago brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Shopify development for Chicago retailers and wholesalers. Plan B2B ordering, store pickup, system integrations or a Shopify migration with Dynamic Dreamz.",
+      "Shopify and Shopify Plus development for Chicago brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development in Chicago",
       "Chicago Shopify development agency",
@@ -3896,7 +3897,7 @@ export const pageSeo = {
       path: "/assets/og/shopify-development-company-chicago-og.webp",
       width: 1200,
       height: 630,
-      alt: "Shopify Development Company in Chicago | Dynamic Dreamz",
+      alt: "Shopify Development Company in Chicago | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3905,11 +3906,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInSanFrancisco: {
     path: "/shopify-development-in-san-francisco/",
-    title: "San Francisco Shopify Development Agency | Dynamic Dreamz",
+    title: "Shopify Development in San Francisco | Platinum Partner",
     description:
-      "Shopify development for San Francisco Bay Area brands. Help with custom themes, product discovery, subscriptions and migrations from a Shopify Platinum Partner.",
+      "Shopify and Shopify Plus development for San Francisco brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your hours.",
     socialDescription:
-      "Shopify development for San Francisco Bay Area brands. Get help with custom themes, product discovery, subscriptions and migrations from a Shopify Platinum Partner.",
+      "Shopify and Shopify Plus development for San Francisco brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your hours.",
     keywords: [
       "Shopify development in San Francisco",
       "San Francisco Shopify development agency",
@@ -3924,7 +3925,7 @@ export const pageSeo = {
       path: "/assets/og/shopify-development-in-san-francisco.webp",
       width: 1200,
       height: 630,
-      alt: "Shopify Development Company in San Francisco | Dynamic Dreamz",
+      alt: "Shopify Development in San Francisco | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3933,11 +3934,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentUsa: {
     path: "/shopify-development-usa/",
-    title: "Shopify Development Services for US Brands | Dynamic Dreamz",
+    title: "Shopify Development Company in USA | Platinum Partner",
     description:
-      "Hire a Shopify Platinum Partner for US ecommerce projects. Explore custom storefronts, Shopify Plus, migrations and B2B development, and get a project quote.",
+      "Shopify and Shopify Plus development for USA brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Hire a Shopify Platinum Partner for US ecommerce projects. Explore custom storefronts, Shopify Plus, migrations and B2B development, and request a project quote.",
+      "Shopify and Shopify Plus development for USA brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development USA",
       "Shopify development agency US",
@@ -3952,7 +3953,7 @@ export const pageSeo = {
       path: "/assets/og/shopify-development-usa.webp",
       width: 1200,
       height: 630,
-      alt: "Shopify Development Company in USA | Dynamic Dreamz",
+      alt: "Shopify Development Company in USA | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -3961,11 +3962,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInMumbai: {
     path: "/shopify-development-in-mumbai/",
-    title: "Shopify Development Company in Mumbai | Dynamic Dreamz",
+    title: "Shopify Development Company in Mumbai | Platinum Partner",
     description:
-      "Shopify development company in Mumbai offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for Mumbai brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     socialDescription:
-      "Shopify development services in Mumbai for custom stores, themes, migrations, app integrations, Shopify Plus and ongoing support.",
+      "Shopify and Shopify Plus development for Mumbai brands from a Shopify Platinum Partner. 150+ experts, 4.9 on Clutch. Offices in Surat and Ahmedabad.",
     keywords: [
       "Shopify development in Mumbai",
       "Shopify development company in Mumbai",
@@ -3980,7 +3981,7 @@ export const pageSeo = {
       path: "/assets/og/homepage.png",
       width: 1200,
       height: 630,
-      alt: "Shopify Development in Mumbai | Dynamic Dreamz",
+      alt: "Shopify Development Company in Mumbai | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -4041,11 +4042,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInLosAngeles: {
     path: "/shopify-development-in-los-angeles/",
-    title: "Shopify Development Company in Los Angeles | Dynamic Dreamz",
+    title: "Shopify Development in Los Angeles | Platinum Partner",
     description:
-      "Shopify development company in Los Angeles offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for Los Angeles brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your hours.",
     socialDescription:
-      "Top-rated Shopify development company in Los Angeles. Certified Shopify developers for custom stores, Plus builds, theme customization, and migrations.",
+      "Shopify and Shopify Plus development for Los Angeles brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your hours.",
     keywords: [
       "Shopify development in Los Angeles",
       "Shopify development company in Los Angeles",
@@ -4061,7 +4062,7 @@ export const pageSeo = {
       path: "/assets/shopify-development-company-in-chennai/hero/shopify-development-company-chennai-img.webp",
       width: 520,
       height: 480,
-      alt: "Shopify Development Company in Los Angeles | Dynamic Dreamz",
+      alt: "Shopify Development in Los Angeles | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",
@@ -4070,11 +4071,11 @@ export const pageSeo = {
   },
   shopifyDevelopmentInMiami: {
     path: "/shopify-development-in-miami/",
-    title: "Shopify Development Company in Miami | Dynamic Dreamz",
+    title: "Shopify Development Company in Miami | Platinum Partner",
     description:
-      "Shopify development company in Miami offering custom Shopify stores, theme development, migrations, app integrations and ongoing support.",
+      "Shopify and Shopify Plus development for Miami brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     socialDescription:
-      "Top-rated Shopify development company in Miami. Certified Shopify developers for custom stores, Plus builds, theme customization, and migrations.",
+      "Shopify and Shopify Plus development for Miami brands. Shopify Platinum Partner, 150+ experts, 4.9 on Clutch. Project managers overlap your business hours.",
     keywords: [
       "Shopify development in Miami",
       "Shopify development company in Miami",
@@ -4090,7 +4091,7 @@ export const pageSeo = {
       path: "/assets/shopify-development-company-in-chennai/hero/shopify-development-company-chennai-img.webp",
       width: 520,
       height: 480,
-      alt: "Shopify Development Company in Miami | Dynamic Dreamz",
+      alt: "Shopify Development Company in Miami | Platinum Partner",
     },
     sitemap: {
       changeFrequency: "weekly",

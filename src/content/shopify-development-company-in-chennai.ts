@@ -1,7 +1,11 @@
 import { globalBrandLogos } from "@/content/brands";
+import { createIndiaCityContactCta } from "@/content/common";
+import { indiaCityShopifyLocalCopy } from "@/content/india-city-local-copy";
 import { shopifyPlusAgencyTestimonials } from "@/content/shopify-plus-agency";
 
 export const shopifyDevelopmentChennaiContent = {
+  contactCta: createIndiaCityContactCta("Chennai"),
+  localContext: indiaCityShopifyLocalCopy.chennai,
   sectionCopy: {
     faqHeading: "Frequently Asked Questions",
     portfolioCta: "View our work",

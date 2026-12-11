@@ -15,6 +15,9 @@ import { IndustryBrandsSection } from "@/components/sections/industry/industry-b
 import { OurDevelopmentProcessSection } from "@/components/sections/our-development-process-section";
 import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
+import { TextBoxSection } from "@/components/sections/shopify-plus-agency/text-box-section";
+import type { CityTextBoxCopy } from "@/content/common";
+import type { IndiaCityLocalSectionCopy } from "@/content/india-city-local-copy";
 import type { ClientLogoSliderItem } from "@/components/ui/client-logo-slider";
 import type { CityPageCounterContent } from "@/components/sections/city-page-counter-section";
 import type { CityWhyChooseBoxesContent } from "@/components/sections/city-why-choose-boxes-section";
@@ -34,6 +37,8 @@ export type WordPressCityLandingContent = {
   counter: CityPageCounterContent;
   process: OurDevelopmentProcessContent;
   whyDynamicDreamz: CityWhyChooseBoxesContent;
+  contactCta?: CityTextBoxCopy;
+  localContext?: IndiaCityLocalSectionCopy;
   portfolio: {
     eyebrow?: string;
     heading: string | readonly string[];
@@ -98,6 +103,13 @@ export function WordPressCityLandingTemplate({
         content={content.process}
         eyebrowVariant="dash"
       />
+      {content.localContext ? (
+        <TextBoxSection
+          heading={content.localContext.heading}
+          paragraphs={[content.localContext.paragraph]}
+          variant="green"
+        />
+      ) : null}
       <CityWhyChooseBoxesSection
         columns={3}
         content={content.whyDynamicDreamz}
@@ -124,6 +136,14 @@ export function WordPressCityLandingTemplate({
         idPrefix={faqIdPrefix}
         items={content.faqs}
       />
+      {content.contactCta ? (
+        <TextBoxSection
+          hasBottomPadding
+          heading={content.contactCta.heading}
+          paragraphs={content.contactCta.paragraphs}
+          variant={content.contactCta.variant}
+        />
+      ) : null}
       <CtaBannerSection
         ctaHref={content.ctaBanner.ctaHref}
         ctaLabel={content.ctaBanner.ctaLabel}

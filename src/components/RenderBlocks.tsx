@@ -58,14 +58,23 @@ export function BlockRenderer({
         const blockKey = `${rawType || "block"}-${(block as { id?: string | number }).id || index}`;
 
         const prevBlock = index > 0 ? sections[index - 1] : undefined;
+        const nextBlock = index < sections.length - 1 ? sections[index + 1] : undefined;
+        const nextType = nextBlock
+          ? ((nextBlock as { blockType?: string }).blockType ||
+              (nextBlock as { __component?: string }).__component ||
+              "").replace(/^sections\./, "")
+          : "";
         const currentBg = getBlockBackgroundCategory(block);
 
         // Intelligently drop redundant top padding only when appropriate (never after heroes or for standalone sections)
         const shouldRemoveTopPadding = shouldCollapseTopPadding(block, prevBlock, index);
+        const shouldAddBottomPadding =
+          normalizedType === "text-box" && (!nextBlock || nextType === "cta-banner");
 
         const renderedBlock = dispatchBlock(normalizedType, block, {
           blockKey,
           shouldRemoveTopPadding,
+          shouldAddBottomPadding,
           testimonials,
           caseStudiesItems,
           blogsArchiveProps,

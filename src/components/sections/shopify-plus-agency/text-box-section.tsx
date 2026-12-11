@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/container";
+import { cn } from "@/lib/class-names";
 import { formatBrText } from "@/lib/text-formatting";
 
 export type TextBoxSectionProps = {
@@ -8,6 +9,8 @@ export type TextBoxSectionProps = {
   subheading?: string;
   listItems?: readonly string[];
   variant?: "green" | "cream";
+  hasBottomPadding?: boolean;
+  sectionId?: string;
 };
 
 export function TextBoxSection({
@@ -16,18 +19,31 @@ export function TextBoxSection({
   paragraphs,
   subheading,
   listItems,
+  variant = "green",
+  hasBottomPadding = false,
+  sectionId,
 }: TextBoxSectionProps) {
   const contentParagraphs = paragraphs ?? (text ? [text] : []);
+  const boxBackground = variant === "cream" ? "bg-[#f7f4e9]" : "bg-[#eff4ef]";
 
   return (
     <section
-      className="single-text-box-sec pb-0 max-[992px]:pb-0 max-[768px]:pb-0 pt-20 max-[992px]:pt-15 max-[768px]:pt-10"
+      id={sectionId}
+      className={cn(
+        "single-text-box-sec pt-20 max-[992px]:pt-15 max-[768px]:pt-10",
+        hasBottomPadding
+          ? "pb-20 max-[992px]:pb-15 max-[768px]:pb-10"
+          : "pb-0 max-[992px]:pb-0 max-[768px]:pb-0",
+      )}
       data-section="single-text-box"
     >
       <Container>
         <div
           data-aos="fade-up"
-          className="text-box-wrap text-center rounded-[30px] border-[1.5px] border-[rgba(23,30,22,0.1)] bg-[#eff4ef] p-10 max-[768px]:p-5"
+          className={cn(
+            "text-box-wrap text-center rounded-[30px] border-[1.5px] border-[rgba(23,30,22,0.1)] p-10 max-[768px]:p-5",
+            boxBackground,
+          )}
         >
           <div className="title mb-3">
             <h2 className="text-center font-montreal-medium text-[30px] font-normal leading-[42px] tracking-normal text-ink min-[1200px]:text-[35px] min-[1200px]:leading-[49px] max-[768px]:text-2xl max-[768px]:leading-8">
@@ -37,7 +53,7 @@ export function TextBoxSection({
           <div className="text m-0">
             {contentParagraphs.map((paragraph, index) => (
               <p
-                className="single-text-box-desc mb-[15px] text-center font-montserrat text-sm font-normal leading-6 text-[#535353] last:mb-0 max-[992px]:text-sm max-[992px]:leading-[27px]"
+                className="single-text-box-desc mb-[15px] text-center font-montserrat text-sm font-normal leading-6 text-[#535353] last:mb-0 max-[992px]:text-sm max-[992px]:leading-[27px] [&_a]:font-medium [&_a]:text-ink [&_a]:underline [&_a]:decoration-ink/35 [&_a]:underline-offset-2 [&_a:hover]:text-brand-red"
                 key={index}
               >
                 {formatBrText(paragraph)}

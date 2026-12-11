@@ -1,3 +1,5 @@
+import { siteConfig } from "@/data/site";
+
 export const sharedUiCopy = {
   applyNow: "Apply now",
   goBack: "Go back",
@@ -120,5 +122,20 @@ export const frontendErrorCopy = {
   },
 } as const;
 
+export type CityTextBoxCopy = {
+  heading: string;
+  paragraphs: readonly string[];
+  variant?: "green" | "cream";
+};
+
+export function createIndiaCityContactCta(city: string): CityTextBoxCopy {
+  return {
+    heading: `Talk to the team about your ${city} project`,
+    paragraphs: [
+      `Call [+91 93276 42007](${siteConfig.phoneHref}), [message us on WhatsApp](${siteConfig.whatsappHref}), or email [${siteConfig.email}](mailto:${siteConfig.email}). We reply within one working day. Offices in Surat and Ahmedabad, working with clients across India.`,
+    ],
+    variant: "cream",
+  };
+}
 
 

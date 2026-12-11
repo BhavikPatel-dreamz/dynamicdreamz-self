@@ -2017,4 +2017,5 @@ export interface BlockRendererProps {
 export interface BlockRenderContext extends Omit<BlockRendererProps, "sections"> {
   blockKey: string;
   shouldRemoveTopPadding: boolean;
+  shouldAddBottomPadding?: boolean;
 }
