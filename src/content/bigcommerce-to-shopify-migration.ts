@@ -209,7 +209,7 @@ export const bigcommerceProcessContent: MigrationProcessContent = {
     {
       stepNumber: "01",
       title: "Keep Your Business Running",
-      description: "The process of BigCommerce to Shopify Migration can take time, and it's necessary to keep your Bigcommerce store operating smoothly during the migration process. Our teams of migration experts assure you that your existing BigCommerce store is running fully functional when we set up your new Shopify store. So your business never misses any sales beat.",
+      description: "The process of BigCommerce to Shopify Migration can take time, and it's necessary to keep your BigCommerce store operating smoothly during the migration process. Our teams of migration experts assure you that your existing BigCommerce store is running fully functional when we set up your new Shopify store. So your business never misses any sales beat.",
     },
     {
       stepNumber: "02",

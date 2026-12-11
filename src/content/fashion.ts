@@ -330,7 +330,7 @@ export const fashionPortfolio = {
           "icon": "/assets/our-work/platforms/android-icon.svg"
         },
         {
-          "label": "IOS App",
+          "label": "iOS App",
           "href": "https://apps.apple.com/in/app/kalki-fashion-online-shopping/id950206786",
           "icon": "/assets/our-work/platforms/app-store-ios.svg"
         }
@@ -377,7 +377,7 @@ export const fashionPortfolio = {
           "icon": "/assets/our-work/platforms/android-icon.svg"
         },
         {
-          "label": "IOS App",
+          "label": "iOS App",
           "href": "https://apps.apple.com/in/app/fashor/id1458834104",
           "icon": "/assets/our-work/platforms/app-store-ios.svg"
         }

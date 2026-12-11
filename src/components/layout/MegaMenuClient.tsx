@@ -78,7 +78,8 @@ function MenuCopy({ item, active = false }: { item: MegaMenuItem; active?: boole
           active && "text-[#ad5151]",
         )}
       >
-        {item.label}
+        <span>{item.label}</span>
+        {item.badge ? " " : null}
         {item.badge ? (
           <span className="ml-1.5 rounded-sm bg-[#f5ebeb] px-1.5 py-px text-[11px] leading-[146.2%] font-bold tracking-[0.24px] text-[#ad5151]">
             {item.badge}
@@ -526,6 +527,7 @@ export function MobileNavigation({
                               >
                                 <MobileItemIcon item={item} />
                                 <span>{item.label}</span>
+                                {item.badge ? " " : null}
                                 {item.badge ? (
                                   <span className="rounded-sm bg-[#f5ebeb] px-1.5 py-px text-[11px] leading-[146.2%] font-bold tracking-[0.24px] text-[#ad5151]">
                                     {item.badge}

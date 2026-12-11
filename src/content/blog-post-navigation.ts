@@ -235,7 +235,7 @@ export const blogPostChronologicalNavItems: readonly BlogPostNavigationItem[] = 
   },
   {
     "slug": "migrate-bigcommerce-to-shopify",
-    "title": "Bigcommerce To Shopify Migration: Everything You Need To Know Before You Switch"
+    "title": "BigCommerce To Shopify Migration: Everything You Need To Know Before You Switch"
   },
   {
     "slug": "digital-retail-ai-agents",

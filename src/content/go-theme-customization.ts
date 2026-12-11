@@ -38,7 +38,7 @@ export type GoFaqItem = {
 
 export const goThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "Go Theme Customization Service",
     description:
       "Choose Go Theme Customization Service to enhance your website.The Go theme is a simple, lightweight, modern WordPress theme designed to work smoothly with the block editor. Go theme is an excellent option for a website that loads fast and looks clean. At Dynamic Dreamz, we customize the Go theme to match your brand, enhance performance, and make your website stand out with a professional touch.",
@@ -251,11 +251,11 @@ export const goThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events WordPress Theme Customization",
+        imageAlt: "Quiet Events WordPress Theme Customization",
       },
       {
         name: "Les Etoiles",

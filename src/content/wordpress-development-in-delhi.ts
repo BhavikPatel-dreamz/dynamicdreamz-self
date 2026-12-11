@@ -161,7 +161,7 @@ export const wordpressDevelopmentDelhiContent = {
   },
 
   counter: {
-    eyebrow: "Wordpress Development Company in Delhi",
+    eyebrow: "WordPress Development Company in Delhi",
     heading:
       "Why Businesses in Delhi Work with Dynamic Dreamz for WordPress Development",
     description:
@@ -251,7 +251,7 @@ export const wordpressDevelopmentDelhiContent = {
     ],
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
         imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",

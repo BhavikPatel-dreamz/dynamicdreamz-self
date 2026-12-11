@@ -25,7 +25,7 @@ export type KubioBenefitItem = {
 
 export const kubioThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "Kubio Theme Customization Service",
     description:
       "The Kubio theme is a powerful, block-based WordPress theme designed for trendy websites. It offers in-depth theme customization options, a user-friendly drag-and-drop page builder, and smooth compatibility with various WordPress plugins. Whether you're running a business, blog, or eCommerce store, our Kubio Theme Customization Services help you personalize your WordPress website to match your brand and business goals.",
@@ -222,11 +222,11 @@ export const kubioThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events",
+        imageAlt: "Quiet Events",
       },
       {
         name: "Les Etoiles",

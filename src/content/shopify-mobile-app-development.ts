@@ -4,7 +4,7 @@ import type { WhiteLabelProcessStep } from "@/types/white-label-service";
 
 export const mobileAppPlatformLabels = {
   android: "Android App",
-  ios: "IOS App",
+  ios: "iOS App",
   androidIcon: "/assets/our-work/platforms/android-icon.svg",
   iosIcon: "/assets/our-work/platforms/app-store-ios.svg",
 } as const;
@@ -201,7 +201,7 @@ export const shopifyMobileAppExploreWork = {
           icon: "/assets/our-work/platforms/android-icon.svg",
         },
         {
-          label: "IOS App",
+          label: "iOS App",
           href: "https://apps.apple.com/in/app/house-of-rare/id1563278819",
           icon: "/assets/our-work/platforms/app-store-ios.svg",
         },
@@ -220,7 +220,7 @@ export const shopifyMobileAppExploreWork = {
           icon: "/assets/our-work/platforms/android-icon.svg",
         },
         {
-          label: "IOS App",
+          label: "iOS App",
           href: "https://apps.apple.com/in/app/kalki-fashion-online-shopping/id950206786",
           icon: "/assets/our-work/platforms/app-store-ios.svg",
         },
@@ -239,7 +239,7 @@ export const shopifyMobileAppExploreWork = {
           icon: "/assets/our-work/platforms/android-icon.svg",
         },
         {
-          label: "IOS App",
+          label: "iOS App",
           href: "https://apps.apple.com/in/app/ren%C3%A9e-cosmetics/id6449245534",
           icon: "/assets/our-work/platforms/app-store-ios.svg",
         },
@@ -258,7 +258,7 @@ export const shopifyMobileAppExploreWork = {
           icon: "/assets/our-work/platforms/android-icon.svg",
         },
         {
-          label: "IOS App",
+          label: "iOS App",
           href: "https://apps.apple.com/in/app/bellavita-online-shopping-app/id1588406681",
           icon: "/assets/our-work/platforms/app-store-ios.svg",
         },
@@ -277,7 +277,7 @@ export const shopifyMobileAppExploreWork = {
           icon: "/assets/our-work/platforms/android-icon.svg",
         },
         {
-          label: "IOS App",
+          label: "iOS App",
           href: "https://apps.apple.com/in/app/bombay-shirt-company/id6444273632",
           icon: "/assets/our-work/platforms/app-store-ios.svg",
         },
@@ -296,7 +296,7 @@ export const shopifyMobileAppExploreWork = {
           icon: "/assets/our-work/platforms/android-icon.svg",
         },
         {
-          label: "IOS App",
+          label: "iOS App",
           href: "https://apps.apple.com/in/app/supertails-online-pet-shop/id1670908360",
           icon: "/assets/our-work/platforms/app-store-ios.svg",
         },
@@ -315,7 +315,7 @@ export const shopifyMobileAppExploreWork = {
           icon: "/assets/our-work/platforms/android-icon.svg",
         },
         {
-          label: "IOS App",
+          label: "iOS App",
           href: "https://apps.apple.com/in/app/gnc-india/id6473276654",
           icon: "/assets/our-work/platforms/app-store-ios.svg",
         },
@@ -334,7 +334,7 @@ export const shopifyMobileAppExploreWork = {
           icon: "/assets/our-work/platforms/android-icon.svg",
         },
         {
-          label: "IOS App",
+          label: "iOS App",
           href: "https://apps.apple.com/app/house-of-good-vibes/id6794209635",
           icon: "/assets/our-work/platforms/app-store-ios.svg",
         },

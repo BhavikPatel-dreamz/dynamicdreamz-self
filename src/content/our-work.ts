@@ -69,7 +69,7 @@ export const ourWorkPage = {
     { id: "wordpress", label: "WordPress" },
     { id: "apps", label: "Mobile Apps" },
     { id: "magento", label: "Magento" },
-    { id: "bigCommerce", label: "Bigcommerce" },
+    { id: "bigCommerce", label: "BigCommerce" },
   ] satisfies readonly WorkFilter[],
 } as const;
 
@@ -167,7 +167,7 @@ export const ourWorkProjects = [
     "id": "project-005",
     "platform": "wordpress",
     "name": "The Pole Room",
-    "category": "Woocommerce",
+    "category": "WooCommerce",
     "href": "https://www.thepoleroom.com.au/",
     "image": "/assets/woocommerce-development/portfolio/the-pole-room.webp",
     "imageAlt": "The Pole Room project preview",
@@ -181,7 +181,7 @@ export const ourWorkProjects = [
     "id": "project-006",
     "platform": "woocommerce",
     "name": "Square Foot Homes",
-    "category": "Woocommerce",
+    "category": "WooCommerce",
     "href": "https://www.squarefoothomes.com/",
     "image": "/assets/woocommerce-development/portfolio/square-foot-homes.webp",
     "imageAlt": "Square Foot Homes project preview",
@@ -209,7 +209,7 @@ export const ourWorkProjects = [
     "id": "project-008",
     "platform": "woocommerce",
     "name": "Ziniosa",
-    "category": "Woocommerce",
+    "category": "WooCommerce",
     "href": "https://www.ziniosa.com/",
     "image": "/assets/woocommerce-development/portfolio/ziniosa.webp",
     "imageAlt": "Ziniosa project preview",
@@ -223,7 +223,7 @@ export const ourWorkProjects = [
     "id": "project-009",
     "platform": "woocommerce",
     "name": "Temple Day Spa",
-    "category": "Woocommerce",
+    "category": "WooCommerce",
     "href": "https://templedayspa.com.au/",
     "image": "/assets/woocommerce-development/portfolio/temple-day-spa.webp",
     "imageAlt": "Temple Day Spa project preview",
@@ -514,7 +514,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/house-of-rare/id1563278819",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -535,7 +535,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/kalki-fashion-online-shopping/id950206786",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -556,7 +556,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/bellavita-online-shopping-app/id1588406681",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -829,7 +829,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/bombay-shirt-company/id6444273632",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -850,7 +850,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/renee-cosmetics/id6449245534",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -871,7 +871,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/supertails-online-pet-shop/id1670908360",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -1147,7 +1147,7 @@ export const ourWorkProjects = [
     "id": "project-072",
     "platform": "wordpress",
     "name": "Kvaser",
-    "category": "Wordpress + Woocommerce",
+    "category": "WordPress + WooCommerce",
     "href": "https://www.kvaser.com/",
     "image": "/assets/our-work/projects/kvaser.webp",
     "imageAlt": "Kvaser project preview",
@@ -1228,7 +1228,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/utsah/id6478540483",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -1249,7 +1249,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/llama-an-app-by-cwrb/id1635297358",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -1270,7 +1270,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/tap-your-talents/id6499201102",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -1585,7 +1585,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/gnc-india/id6473276654",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -1606,7 +1606,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/sri-sri-tattva/id1497876885",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -1627,7 +1627,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/fashor/id1458834104",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -1760,7 +1760,7 @@ export const ourWorkProjects = [
         "icon": "/assets/our-work/platforms/android-icon.svg"
       },
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/in/app/thriveco/id6479603171",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -1776,7 +1776,7 @@ export const ourWorkProjects = [
     "imageAlt": "Vilvah project preview",
     "appLinks": [
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/us/app/vilvah-store-skin-hair-care/id1635766051",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }
@@ -1792,7 +1792,7 @@ export const ourWorkProjects = [
     "imageAlt": "Rentastic project preview",
     "appLinks": [
       {
-        "label": "IOS App",
+        "label": "iOS App",
         "href": "https://apps.apple.com/us/app/rentastic-accounting-tax/id1510019160",
         "icon": "/assets/our-work/platforms/app-store-ios.svg"
       }

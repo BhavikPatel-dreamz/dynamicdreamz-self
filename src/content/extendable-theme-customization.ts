@@ -25,7 +25,7 @@ export type ExtendableBenefitItem = {
 
 export const extendableThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "Extendable Theme Customization Service",
     description:
       "The Extendable theme is a highly flexible and trendy WordPress theme, perfect for business websites, blogging websites, and eCommerce stores. With its light design and advanced customization options, you can build a unique WordPress website that aligns with your brand identity. Our Extendable theme customization services help you customize the theme to meet your specific business requirements, ensuring a professional and smooth user experience.",
@@ -240,11 +240,11 @@ export const extendableThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events",
+        imageAlt: "Quiet Events",
       },
       {
         name: "Les Etoiles",

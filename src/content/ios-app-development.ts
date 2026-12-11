@@ -312,28 +312,28 @@ export const iosAppDevelopmentPortfolio: MobileAppWorkContent = {
   items: [
     {
       name: "BellaVita Organic",
-      category: "IOS APP DEVELOPMENT",
+      category: "iOS APP DEVELOPMENT",
       image: "/assets/our-work/projects/bella-vita.webp",
       imageAlt: "Bella Vita Organic Beauty Storefront by Dynamic Dreamz",
       href: "https://apps.apple.com/in/app/bellavita-online-shopping-app/id1588406681",
     },
     {
       name: "Renee Cosmetics",
-      category: "IOS APP DEVELOPMENT",
+      category: "iOS APP DEVELOPMENT",
       image: "/assets/our-work/projects/renee-cosmetics-app.webp",
       imageAlt: "RENÉE Cosmetics Beauty Shopify Storefront by Dynamic Dreamz",
       href: "https://apps.apple.com/in/app/renee-cosmetics/id6449245534",
     },
     {
       name: "Rentastic",
-      category: "IOS APP DEVELOPMENT",
+      category: "iOS APP DEVELOPMENT",
       image: "/assets/our-work/projects/rentastic.webp",
       imageAlt: "Rentastic Party Rental Mobile App by Dynamic Dreamz",
       href: "https://apps.apple.com/us/app/rentastic/id1510019160",
     },
     {
       name: "Journal X",
-      category: "IOS APP DEVELOPMENT",
+      category: "iOS APP DEVELOPMENT",
       image: "/assets/our-work/projects/journal-x-app.webp",
       imageAlt: "Journal X Personal Diary Mobile App by Dynamic Dreamz",
       href: "https://apps.apple.com/us/app/journal-x-my-diary-with-lock/id1360257373",

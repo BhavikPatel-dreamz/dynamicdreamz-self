@@ -25,7 +25,7 @@ export type GeneratepressBenefitItem = {
 
 export const generatepressThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "GeneratePress Theme Customization Service",
     description:
       "Do you want a highly optimized and fully customized website using the GeneratePress theme? Our GeneratePress Theme Customization Service helps you customize your WordPress website to your brand’s requirements with a lightweight, responsive, and SEO-friendly design. Whether you want layout changes, feature enhancements, or performance optimizations, we ensure a fully functional and fast-loading WordPress website that improves user engagement and conversions.",
@@ -222,11 +222,11 @@ export const generatepressThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events",
+        imageAlt: "Quiet Events",
       },
       {
         name: "Les Etoiles",

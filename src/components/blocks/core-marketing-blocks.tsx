@@ -823,7 +823,7 @@ export function renderCoreMarketingBlock(
                 description: s.description || "",
                 image: resolveMediaUrl(s.icon) || s.iconSrc || "",
                 imageAlt: s.iconAlt || resolveMediaAlt(s.icon, s.title || ""),
-                href: s.ctaHref || "#",
+                href: s.ctaHref && s.ctaHref !== "#" ? s.ctaHref : undefined,
                 ctaLabel: s.ctaLabel || undefined,
               }));
 
@@ -1011,7 +1011,7 @@ export function renderCoreMarketingBlock(
                     };
                     return {
                       title: item.name,
-                      href: item.href || "#",
+                      href: item.href && item.href !== "#" ? item.href : undefined,
                       image: resolveMediaUrl(item.image) || item.imageSrc || "",
                       imageAlt: item.imageAlt || item.name,
                       technology: item.metrics || "Shopify",
@@ -1054,7 +1054,7 @@ export function renderCoreMarketingBlock(
                         name: item.name,
                         image: resolveMediaUrl(item.image) || item.imageSrc || "",
                         imageAlt: item.imageAlt || item.name,
-                        href: item.href || "#",
+                        href: item.href && item.href !== "#" ? item.href : undefined,
                         platform: item.metrics || "Shopify Plus",
                         industry: item.category || "Ecommerce",
                         ctaLabel: itemAny.ctaLabel || undefined,
@@ -1368,7 +1368,7 @@ export function renderCoreMarketingBlock(
                         b.iconSrc ||
                         "/assets/proof/shopify-badge.webp",
                       imageAlt: b.iconAlt || b.title,
-                      href: b.href || "#",
+                      href: b.href && b.href !== "#" ? b.href : undefined,
                     })),
                   }}
                 />
@@ -1675,7 +1675,7 @@ export function renderCoreMarketingBlock(
             const customBadges =
               rqBlock.badges && rqBlock.badges.length > 0
                 ? rqBlock.badges.map((b) => ({
-                    href: b.href || "#",
+                    href: b.href && b.href !== "#" ? b.href : undefined,
                     ariaLabel: b.ariaLabel,
                     image: resolveMediaUrl(b.logo) || b.src || "",
                     alt: b.alt || "",

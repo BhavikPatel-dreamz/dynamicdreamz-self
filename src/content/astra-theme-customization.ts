@@ -25,7 +25,7 @@ export type AstraBenefitItem = {
 
 export const astraThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "Astra Theme Customization Service",
     description:
       "Are you looking for a customized Astra theme for your WordPress website that perfectly represents your brand? Our Astra Theme Customization Service helps you transform your website with a custom and unique design, enhanced functionality, and a smooth user experience. Whether you need advanced integrations, layout modifications, or speed optimization, our team of WordPress experts ensures your website stands out while maintaining top performance and SEO-friendly features.",
@@ -225,11 +225,11 @@ export const astraThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events",
+        imageAlt: "Quiet Events",
       },
       {
         name: "Les Etoiles",

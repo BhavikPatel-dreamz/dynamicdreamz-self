@@ -59,16 +59,9 @@ export function ShopifyMigrationServicesSection({
           className="migration-wrapper -mx-2 mt-[50px] flex flex-wrap justify-center"
           data-aos="fade-up"
         >
-          {items.map((item) => (
-            <div
-              className="migration-col mb-5 w-1/3 px-2 transition-all duration-300 ease-in-out max-[992px]:mb-4 max-[992px]:w-1/2 max-[768px]:w-full"
-              data-aos="fade-up"
-              key={item.title}
-            >
-              <SmartLink
-                className="migration-box relative flex h-full w-full flex-col justify-between rounded-[15px] border border-[#d9d9d9] bg-white p-5 transition-transform duration-300 ease-in-out hover:-translate-y-[3px]"
-                href={item.href}
-              >
+          {items.map((item) => {
+            const cardBody = (
+              <>
                 <div>
                   <div className="migration-img mb-2.5 text-center">
                     <Image
@@ -90,19 +83,41 @@ export function ShopifyMigrationServicesSection({
                   )}
                 </div>
 
-                <div className="btn-link-arrow mt-5 inline-flex items-center font-montserrat text-sm font-bold uppercase leading-none text-[#ad5151] transition-colors hover:text-ink">
-                  <span>{item.ctaLabel ?? "Explore migration"}</span>
-                  <svg
-                    aria-hidden="true"
-                    className="ml-2.5 size-2.5 shrink-0 fill-current"
-                    viewBox="0 0 12 12"
+                {item.href ? (
+                  <div className="btn-link-arrow mt-5 inline-flex items-center font-montserrat text-sm font-bold uppercase leading-none text-[#ad5151] transition-colors hover:text-ink">
+                    <span>{item.ctaLabel ?? "Explore migration"}</span>
+                    <svg
+                      aria-hidden="true"
+                      className="ml-2.5 size-2.5 shrink-0 fill-current"
+                      viewBox="0 0 12 12"
+                    >
+                      <path d="M0.331035 10.2567C-0.0794748 10.6262 -0.112753 11.2585 0.256706 11.669C0.626165 12.0795 1.25845 12.1128 1.66896 11.7433L0.331035 10.2567ZM11.9986 2.05256C12.0276 1.50104 11.6041 1.03041 11.0526 1.00138L2.065 0.528352C1.51348 0.499324 1.04285 0.922889 1.01382 1.47441C0.984795 2.02593 1.40836 2.49656 1.95988 2.52559L9.94882 2.94606L9.52835 10.935C9.49933 11.4865 9.92289 11.9572 10.4744 11.9862C11.0259 12.0152 11.4966 11.5916 11.5256 11.0401L11.9986 2.05256ZM1.66896 11.7433L11.669 2.74329L10.331 1.25671L0.331035 10.2567L1.66896 11.7433Z" />
+                    </svg>
+                  </div>
+                ) : null}
+              </>
+            );
+            return (
+              <div
+                className="migration-col mb-5 w-1/3 px-2 transition-all duration-300 ease-in-out max-[992px]:mb-4 max-[992px]:w-1/2 max-[768px]:w-full"
+                data-aos="fade-up"
+                key={item.title}
+              >
+                {item.href ? (
+                  <SmartLink
+                    className="migration-box relative flex h-full w-full flex-col justify-between rounded-[15px] border border-[#d9d9d9] bg-white p-5 transition-transform duration-300 ease-in-out hover:-translate-y-[3px]"
+                    href={item.href}
                   >
-                    <path d="M0.331035 10.2567C-0.0794748 10.6262 -0.112753 11.2585 0.256706 11.669C0.626165 12.0795 1.25845 12.1128 1.66896 11.7433L0.331035 10.2567ZM11.9986 2.05256C12.0276 1.50104 11.6041 1.03041 11.0526 1.00138L2.065 0.528352C1.51348 0.499324 1.04285 0.922889 1.01382 1.47441C0.984795 2.02593 1.40836 2.49656 1.95988 2.52559L9.94882 2.94606L9.52835 10.935C9.49933 11.4865 9.92289 11.9572 10.4744 11.9862C11.0259 12.0152 11.4966 11.5916 11.5256 11.0401L11.9986 2.05256ZM1.66896 11.7433L11.669 2.74329L10.331 1.25671L0.331035 10.2567L1.66896 11.7433Z" />
-                  </svg>
-                </div>
-              </SmartLink>
-            </div>
-          ))}
+                    {cardBody}
+                  </SmartLink>
+                ) : (
+                  <div className="migration-box relative flex h-full w-full flex-col justify-between rounded-[15px] border border-[#d9d9d9] bg-white p-5">
+                    {cardBody}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {banner && (

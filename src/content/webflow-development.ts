@@ -351,7 +351,7 @@ export const webflowDevelopmentFaqs: readonly FaqAccordionItem[] = [
   {
     question: "Do you offer ongoing Webflow support and maintenance?",
     answer:
-      "Yes, at [DynamicDreamz](/) We provide ongoing Webflow support, updates, performance optimization, and feature enhancements after launch.",
+      "Yes, at [Dynamic Dreamz](/) We provide ongoing Webflow support, updates, performance optimization, and feature enhancements after launch.",
   },
   {
     question: "Who owns the Webflow website after completion?",

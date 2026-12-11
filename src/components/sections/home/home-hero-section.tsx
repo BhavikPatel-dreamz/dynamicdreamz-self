@@ -9,7 +9,7 @@ export type ProofLogoItem = {
   alt: string;
   width?: number;
   height?: number;
-  href: string;
+  href?: string;
 };
 
 export type HomeHeroSectionProps = {
@@ -66,8 +66,8 @@ export function HomeHeroSection({
           ) : null}
         </div>
         <div className="relative flex justify-center pt-[60px] max-[1200px]:pb-[60px] max-[768px]:p-0 max-[768px]:mt-[40px] max-[768px]:-mb-[40px] max-[768px]:flex-wrap before:hidden max-[768px]:before:absolute max-[768px]:before:top-1/2 max-[768px]:before:left-5 max-[768px]:before:block max-[768px]:before:h-px max-[768px]:before:w-[calc(100%-40px)] max-[768px]:before:bg-[#d9d9d9] max-[768px]:before:content-[''] after:hidden max-[768px]:after:absolute max-[768px]:after:top-0 max-[768px]:after:left-1/2 max-[768px]:after:block max-[768px]:after:h-full max-[768px]:after:w-px max-[768px]:after:-translate-x-1/2 max-[768px]:after:bg-[#d9d9d9] max-[768px]:after:content-['']" aria-label="Partnerships and independent review profiles">
-          {logos.map((logo) => (
-            <a className="relative flex w-max items-center justify-center border-r border-[#d9d9d9] lg:px-[35px] px-[20px] last:border-r-0 max-[768px]:w-1/2 max-[768px]:max-w-1/2 max-[768px]:border-r-0 max-[768px]:px-[15px] max-[768px]:py-5" key={logo.src} href={logo.href} target="_blank" rel="nofollow noopener noreferrer">
+          {logos.map((logo) => {
+            const logoImage = (
               <Image
                 className="h-auto w-auto max-h-[54px] min-[768px]:max-[992px]:max-h-11 max-[768px]:max-h-11 max-[768px]:max-w-[126px]"
                 src={logo.src}
@@ -77,8 +77,19 @@ export function HomeHeroSection({
                 sizes="(max-width: 767px) 126px, 160px"
                 decoding="async"
               />
-            </a>
-          ))}
+            );
+            const itemClass =
+              "relative flex w-max items-center justify-center border-r border-[#d9d9d9] lg:px-[35px] px-[20px] last:border-r-0 max-[768px]:w-1/2 max-[768px]:max-w-1/2 max-[768px]:border-r-0 max-[768px]:px-[15px] max-[768px]:py-5";
+            return logo.href ? (
+              <a className={itemClass} key={logo.src} href={logo.href} target="_blank" rel="nofollow noopener noreferrer">
+                {logoImage}
+              </a>
+            ) : (
+              <div className={itemClass} key={logo.src}>
+                {logoImage}
+              </div>
+            );
+          })}
         </div>
       </Container>
     </section>

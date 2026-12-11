@@ -63,7 +63,7 @@ export type MigrationServiceCard = {
   description?: string;
   image: string;
   imageAlt: string;
-  href: string;
+  href?: string;
   ctaLabel?: string;
 };
 

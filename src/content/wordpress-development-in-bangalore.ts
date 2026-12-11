@@ -57,7 +57,7 @@ export const wordpressDevelopmentBangaloreContent = {
   },
 
   hero: {
-    eyebrows: ["Wordpress Development", "Bangalore / Bengaluru"],
+    eyebrows: ["WordPress Development", "Bangalore / Bengaluru"],
     title: "WordPress Development Company in Bangalore",
     description:
       "Dynamic Dreamz is a reputable WordPress Development company in Bangalore. Our expertise is in developing unique WordPress websites that accomplish your business goals. Our team’s mastery in creating custom themes, plugins, and simple websites ensures that your online presence has an ongoing impact on your intended audience.",
@@ -163,7 +163,7 @@ export const wordpressDevelopmentBangaloreContent = {
   },
 
   counter: {
-    eyebrow: "Wordpress Development Company in Bengaluru",
+    eyebrow: "WordPress Development Company in Bengaluru",
     heading:
       "Why Businesses in Bangalore Work with Dynamic Dreamz for WordPress Development",
     description:
@@ -242,7 +242,7 @@ export const wordpressDevelopmentBangaloreContent = {
     ],
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
         imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",

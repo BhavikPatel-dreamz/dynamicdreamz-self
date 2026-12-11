@@ -13,7 +13,7 @@ export type CareerHeroBadgeItem = {
   alt: string;
   width?: number;
   height?: number;
-  href: string;
+  href?: string;
 };
 
 export type CareerHeroImageItem = {
@@ -69,30 +69,39 @@ export function CareerHeroSection({
               className="global_brands_grid_wrap relative -mx-[15px] mt-[30px] flex items-center max-[1200px]:justify-center max-[768px]:-mx-[15px] max-[768px]:w-[calc(100%+30px)] max-[768px]:flex-wrap max-[768px]:overflow-hidden"
               aria-label="Partnerships and independent review profiles"
             >
-              {badges.map((badge, idx) => (
-                <div
-                  className={cn(
-                    "global_brands_item relative border-r border-[#d9d9d9] px-[15px] max-[1200px]:px-3 last:border-r-0",
-                    "max-[768px]:w-1/3 max-[768px]:border-r max-[768px]:border-[#d9d9d9] max-[768px]:last:border-r-0 max-[768px]:p-2.5 max-[768px]:text-center",
-                  )}
-                  key={`${badge.href}-${idx}`}
-                >
-                  <a
-                    className="flex items-center justify-center"
-                    href={badge.href}
-                    rel="nofollow noopener noreferrer"
-                    target="_blank"
+              {badges.map((badge, idx) => {
+                const badgeImage = (
+                  <Image
+                    alt={badge.alt}
+                    className="h-auto w-auto max-w-[100px] object-contain"
+                    height={badge.height}
+                    src={badge.src}
+                    width={badge.width}
+                  />
+                );
+                return (
+                  <div
+                    className={cn(
+                      "global_brands_item relative border-r border-[#d9d9d9] px-[15px] max-[1200px]:px-3 last:border-r-0",
+                      "max-[768px]:w-1/3 max-[768px]:border-r max-[768px]:border-[#d9d9d9] max-[768px]:last:border-r-0 max-[768px]:p-2.5 max-[768px]:text-center",
+                    )}
+                    key={`${badge.href ?? badge.src}-${idx}`}
                   >
-                    <Image
-                      alt={badge.alt}
-                      className="h-auto w-auto max-w-[100px] object-contain"
-                      height={badge.height}
-                      src={badge.src}
-                      width={badge.width}
-                    />
-                  </a>
-                </div>
-              ))}
+                    {badge.href ? (
+                      <a
+                        className="flex items-center justify-center"
+                        href={badge.href}
+                        rel="nofollow noopener noreferrer"
+                        target="_blank"
+                      >
+                        {badgeImage}
+                      </a>
+                    ) : (
+                      <div className="flex items-center justify-center">{badgeImage}</div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 

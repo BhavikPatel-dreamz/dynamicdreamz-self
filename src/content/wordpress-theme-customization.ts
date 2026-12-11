@@ -10,7 +10,7 @@ export const wordPressThemeCustomizationContent = {
     description:
       "WordPress Theme Customization Services ensure a smooth user experience, improve brand identity, and offer functionality customized to meet your business requirements. Customizing a theme in WordPress\u200B helps you convert a basic template into a fully functional and visually attractive website. From design modifications to feature enhancements, we deliver a customized WordPress theme that matches perfectly with your brand.",
     primaryCta: {
-      label: "Customize Wordpress Theme",
+      label: "Customize WordPress Theme",
       href: "/request-quote/",
     },
     badges: [
@@ -105,7 +105,7 @@ export const wordPressThemeCustomizationContent = {
   },
 
   services: {
-    eyebrow: "Wordpress Theme Customization",
+    eyebrow: "WordPress Theme Customization",
     heading: "Our WordPress Theme Customization Services",
     description:
       "We offer comprehensive WordPress customization services to ensure your website stands out and performs at its best. Our solutions maintain excellent performance, security, and usability while being customized to meet your needs.",
@@ -150,7 +150,7 @@ export const wordPressThemeCustomizationContent = {
   },
 
   whyNeed: {
-    eyebrow: "Wordpress Theme Customization",
+    eyebrow: "WordPress Theme Customization",
     heading: "Why do you need to customize WordPress Theme?",
     description:
       "Customizing your WordPress theme helps you to build a unique online presence that matches your business goals. A standard theme may not have all the features and functionalities you need. With our customization services, you can enhance user experience, improve performance, and ensure perfect branding.",
@@ -456,8 +456,8 @@ export const wordPressThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
-        title: "Quite Events",
+        name: "Quiet Events",
+        title: "Quiet Events",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
         imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",

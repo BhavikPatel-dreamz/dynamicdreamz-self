@@ -74,7 +74,7 @@ export const requestQuoteContent = {
         "In six months, Dynamic Dreamz revamped our website, turning it from error-ridden to seamlessly functional and visually appealing, significantly enhancing our digital presence.",
     },
     {
-      name: "Kerri Imarie",
+      name: "Kerri Imrie",
       avatar: "/assets/testimonials/kerri-imrie.webp",
       quote:
         "Dynamic Dreamz and Gaurav's invaluable expertise and support were instrumental in our success, making them a reliable choice for any digital agency needs.",
@@ -98,7 +98,7 @@ export const requestQuoteContent = {
       company: "Myla Jane",
       avatar: "/assets/testimonials/rebekah-wymer.webp",
       quote:
-        "Hi, I’m Rebecca, owner of Myla Jane. I’ve worked with Dynamic Dreams on several web development projects, and they always do an excellent job.",
+        "Hi, I’m Rebekah, owner of Myla Jane. I’ve worked with Dynamic Dreams on several web development projects, and they always do an excellent job.",
     },
   ],
   form: {

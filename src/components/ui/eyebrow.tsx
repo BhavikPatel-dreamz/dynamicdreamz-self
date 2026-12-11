@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
+import { Fragment, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from "react";
 
 import { cn } from "@/lib/class-names";
 
@@ -63,16 +63,18 @@ export function Eyebrow<T extends ElementType = "p">({
     >
       {items
         ? items.map((item, index) => (
-            <span
-              className={cn(
-                "relative inline-flex items-center",
-                index > 0 &&
-                  "ml-2.5 pl-2.5 after:absolute after:left-[-2px] after:top-1/2 after:size-[3px] after:-translate-y-1/2 after:rounded-full after:bg-current after:content-['']",
-              )}
-              key={item}
-            >
-              {item}
-            </span>
+            <Fragment key={`${item}-${index}`}>
+              {index > 0 ? " " : null}
+              <span
+                className={cn(
+                  "relative inline-flex items-center",
+                  index > 0 &&
+                    "ml-2.5 pl-2.5 after:absolute after:left-[-2px] after:top-1/2 after:size-[3px] after:-translate-y-1/2 after:rounded-full after:bg-current after:content-['']",
+                )}
+              >
+                {item}
+              </span>
+            </Fragment>
           ))
         : children}
     </Component>

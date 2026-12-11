@@ -55,7 +55,7 @@ export const wordpressDevelopmentNoidaContent = {
   },
 
   hero: {
-    eyebrows: ["Wordpress Development", "Noida"],
+    eyebrows: ["WordPress Development", "Noida"],
     title: "WordPress Development Company in Noida",
     description:
       "Dynamic Dreamz is a leading WordPress development company in Noida dedicated to building custom WordPress websites that match your business goals. Our team of talented developers is an expert in delivering customized solutions, including WordPress theme and plugin development, to ensure your website stands out.",
@@ -161,7 +161,7 @@ export const wordpressDevelopmentNoidaContent = {
   },
 
   counter: {
-    eyebrow: "Wordpress Development Company in Noida",
+    eyebrow: "WordPress Development Company in Noida",
     heading:
       "Why Businesses in Noida Work with Dynamic Dreamz for WordPress Development",
     description:
@@ -251,7 +251,7 @@ export const wordpressDevelopmentNoidaContent = {
     ],
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
         imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",

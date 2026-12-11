@@ -670,7 +670,7 @@ export function renderHomeCompanyBlock(
                 content={{
                   heading: pdpBlock.heading,
                   description: pdpBlock.description || "",
-                  href: pdpBlock.href || "#",
+                  href: pdpBlock.href && pdpBlock.href !== "#" ? pdpBlock.href : undefined,
                   items,
                 }}
               />

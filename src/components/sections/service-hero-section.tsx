@@ -51,7 +51,7 @@ export type ServiceHeroContent = {
   badges?: readonly {
     name?: string;
     src: string;
-    href: string;
+    href?: string;
     alt: string;
     width: number;
     height: number;
@@ -437,32 +437,41 @@ export function ServiceHeroSection({
                   )}
                   aria-label="Partnerships and independent review profiles"
                 >
-                  {content.badges.map((badge, idx) => (
-                    <div
-                      className={cn(
-                        "global_brands_item relative px-[15px] max-[1200px]:px-3 border-r border-[#d9d9d9] last:border-r-0",
-                        content.badges && content.badges.length === 4
-                          ? "max-[768px]:w-1/2 max-[768px]:p-[15px] max-[768px]:text-center max-[768px]:border-0"
-                          : "max-[768px]:w-1/3 max-[768px]:p-[15px] max-[768px]:text-center max-[768px]:border-r max-[768px]:border-[#d9d9d9] max-[768px]:last:border-r-0",
-                      )}
-                      key={`${badge.href}-${idx}`}
-                    >
-                      <a
-                        className="flex items-center justify-center"
-                        href={badge.href}
-                        target="_blank"
-                        rel="nofollow noopener noreferrer"
+                  {content.badges.map((badge, idx) => {
+                    const badgeImage = (
+                      <Image
+                        className="h-auto max-h-[44px] max-w-[100px] w-auto object-contain mx-auto"
+                        src={badge.src}
+                        alt={badge.alt}
+                        width={badge.width}
+                        height={badge.height}
+                      />
+                    );
+                    return (
+                      <div
+                        className={cn(
+                          "global_brands_item relative px-[15px] max-[1200px]:px-3 border-r border-[#d9d9d9] last:border-r-0",
+                          content.badges && content.badges.length === 4
+                            ? "max-[768px]:w-1/2 max-[768px]:p-[15px] max-[768px]:text-center max-[768px]:border-0"
+                            : "max-[768px]:w-1/3 max-[768px]:p-[15px] max-[768px]:text-center max-[768px]:border-r max-[768px]:border-[#d9d9d9] max-[768px]:last:border-r-0",
+                        )}
+                        key={`${badge.href ?? badge.src}-${idx}`}
                       >
-                        <Image
-                          className="h-auto max-h-[44px] max-w-[100px] w-auto object-contain mx-auto"
-                          src={badge.src}
-                          alt={badge.alt}
-                          width={badge.width}
-                          height={badge.height}
-                        />
-                      </a>
-                    </div>
-                  ))}
+                        {badge.href ? (
+                          <a
+                            className="flex items-center justify-center"
+                            href={badge.href}
+                            target="_blank"
+                            rel="nofollow noopener noreferrer"
+                          >
+                            {badgeImage}
+                          </a>
+                        ) : (
+                          <div className="flex items-center justify-center">{badgeImage}</div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>

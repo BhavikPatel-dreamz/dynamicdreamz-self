@@ -60,7 +60,7 @@ export function CommerceSolutionsAccordion({
                     onClick={() => setActiveIndex(isOpen ? -1 : index)}
                   >
                     <span className="block w-full">
-                      <span className="block w-full">{item.title}</span>
+                      <span className="block w-full">{item.title}</span>{" "}
                       <span className="mt-2.5 block font-display text-sm leading-normal font-medium text-ink max-[768px]:mt-[5px] max-[768px]:text-[13px]">
                         {item.summary}
                       </span>

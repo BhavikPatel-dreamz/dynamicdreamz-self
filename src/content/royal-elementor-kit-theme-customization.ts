@@ -38,7 +38,7 @@ export type RoyalElementorKitFaqItem = {
 
 export const royalElementorKitThemeCustomizationContent = {
   "hero": {
-    "eyebrow": ["Wordpress Agency", "Theme Customization"] as const,
+    "eyebrow": ["WordPress Agency", "Theme Customization"] as const,
     "title": "Royal Elementor Kit Theme Customization Service",
     "description": "The Royal Elementor Kit theme is a feature-rich, Elementor-compatible WordPress theme made for businesses, agencies, and creatives. It provides attractive pre-built design templates, advanced customization options, and smooth WooCommerce integration. Our Royal Elementor Kit Theme Customization Services help you customize your website to meet your brand’s unique style, ensuring a professional and engaging user experience.",
     "ctaText": "Request a Quote",
@@ -214,11 +214,11 @@ export const royalElementorKitThemeCustomizationContent = {
     "ctaHref": "/our-work/",
     "items": [
       {
-        "name": "Quite Events",
+        "name": "Quiet Events",
         "category": "WORDPRESS",
         "href": "https://www.quietevents.com/",
         "image": "/assets/our-work/projects/quite-events.webp",
-        "imageAlt": "Quite Events WordPress Theme Customization"
+        "imageAlt": "Quiet Events WordPress Theme Customization"
       },
       {
         "name": "Les Etoiles",

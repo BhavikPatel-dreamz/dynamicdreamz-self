@@ -105,7 +105,7 @@ export const indexNowApiCopy = {
 export const mobileAppSharedCopy = {
   discussApp: "Discuss Your App",
   androidApp: "Android App",
-  iosApp: "IOS App",
+  iosApp: "iOS App",
 } as const;
 
 export const frontendErrorCopy = {

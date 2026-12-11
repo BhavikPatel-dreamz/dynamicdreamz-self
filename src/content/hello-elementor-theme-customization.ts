@@ -25,7 +25,7 @@ export type HelloElementorBenefitItem = {
 
 export const helloElementorThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "Hello Elementor Theme Customization Service",
     description:
       "Are you looking to customize your Hello Elementor theme for a unique and engaging website? Our professional Hello Elementor Theme Customization Service helps you customize your WordPress theme to match your brand identity while ensuring a smooth user experience. Whether you need design modifications, performance enhancements, or advanced integrations, we deliver a fully optimized website that stands out.",
@@ -231,11 +231,11 @@ export const helloElementorThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events",
+        imageAlt: "Quiet Events",
       },
       {
         name: "Les Etoiles",

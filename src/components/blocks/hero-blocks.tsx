@@ -98,7 +98,7 @@ export function renderHeroBlock(
                 name: b.name || "",
                 src: resolveMediaUrl(b.logo) || b.src || "",
                 alt: b.alt || b.name || "",
-                href: b.href || "#",
+                href: b.href && b.href !== "#" ? b.href : undefined,
                 width: b.width || 120,
                 height: b.height || 44,
               }));

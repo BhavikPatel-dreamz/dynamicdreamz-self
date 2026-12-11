@@ -723,15 +723,15 @@
     {
       "type": "image-with-content",
       "src": "/assets/blog/inline/brand-mention-img7.webp",
-      "alt": "Quite Events Img",
+      "alt": "Quiet Events Img",
       "width": 1504,
       "height": 756,
-      "heading": "Quite Events",
+      "heading": "Quiet Events",
       "headingLevel": 3,
       "id": "Quite_Events",
       "paragraphs": [
         [
-          "A platform for event management, Quite Events redesigned its website to load faster on mobile and offer simple navigation—this enhanced lead generation from mobile users."
+          "A platform for event management, Quiet Events redesigned its website to load faster on mobile and offer simple navigation—this enhanced lead generation from mobile users."
         ],
         [
           {
@@ -1116,7 +1116,7 @@
       "level": 3
     },
     {
-      "label": "Quite Events",
+      "label": "Quiet Events",
       "href": "#Quite_Events",
       "level": 3
     },
