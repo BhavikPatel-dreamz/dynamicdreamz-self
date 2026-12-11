@@ -20,7 +20,7 @@ export type ProofLogoItem = {
   alt: string;
   width?: number;
   height?: number;
-  href: string;
+  href?: string;
 };
 
 function ShowcaseSet({
@@ -166,27 +166,36 @@ export function OurWorkHeroSection({
               className="partnerships-review-profiles global_brands_grid_wrap relative mt-[30px] flex items-center min-[992px]:-mx-[15px] max-[767.98px]:-mx-[15px] max-[767.98px]:w-[calc(100%+30px)] max-[767.98px]:flex-wrap max-[767.98px]:overflow-hidden before:hidden max-[767.98px]:before:absolute max-[767.98px]:before:top-0 max-[767.98px]:before:left-1/2 max-[767.98px]:before:block max-[767.98px]:before:h-full max-[767.98px]:before:w-px max-[767.98px]:before:-translate-x-1/2 max-[767.98px]:before:bg-[#d9d9d9] max-[767.98px]:before:content-[''] after:hidden max-[767.98px]:after:absolute max-[767.98px]:after:top-1/2 max-[767.98px]:after:left-5 max-[767.98px]:after:block max-[767.98px]:after:h-px max-[767.98px]:after:w-[calc(100%-40px)] max-[767.98px]:after:bg-[#d9d9d9] max-[767.98px]:after:content-['']"
               aria-label="Partnerships and independent review profiles"
             >
-              {logos.map((logo) => (
-                <div
-                  className="global_brands_item relative border-r border-[#d9d9d9] px-[15px] max-[1200px]:px-3 last:border-r-0 max-[767.98px]:w-1/2 max-[767.98px]:border-0 max-[767.98px]:p-[15px] max-[767.98px]:text-center"
-                  key={logo.src}
-                >
-                  <a
-                    className="flex items-center justify-center"
-                    href={logo.href}
-                    target="_blank"
-                    rel="nofollow noopener noreferrer"
+              {logos.map((logo) => {
+                const logoImage = (
+                  <Image
+                    className="h-auto w-auto max-w-[100px] max-[767.98px]:max-h-11 max-[767.98px]:object-contain"
+                    src={logo.src}
+                    alt={logo.alt}
+                    width={logo.width ?? 100}
+                    height={logo.height ?? 44}
+                  />
+                );
+                return (
+                  <div
+                    className="global_brands_item relative border-r border-[#d9d9d9] px-[15px] max-[1200px]:px-3 last:border-r-0 max-[767.98px]:w-1/2 max-[767.98px]:border-0 max-[767.98px]:p-[15px] max-[767.98px]:text-center"
+                    key={logo.src}
                   >
-                    <Image
-                      className="h-auto w-auto max-w-[100px] max-[767.98px]:max-h-11 max-[767.98px]:object-contain"
-                      src={logo.src}
-                      alt={logo.alt}
-                      width={logo.width ?? 100}
-                      height={logo.height ?? 44}
-                    />
-                  </a>
-                </div>
-              ))}
+                    {logo.href ? (
+                      <a
+                        className="flex items-center justify-center"
+                        href={logo.href}
+                        target="_blank"
+                        rel="nofollow noopener noreferrer"
+                      >
+                        {logoImage}
+                      </a>
+                    ) : (
+                      <div className="flex items-center justify-center">{logoImage}</div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 

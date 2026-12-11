@@ -25,7 +25,7 @@ export type KadenceBenefitItem = {
 
 export const kadenceThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "Kadence Theme Customization Service",
     description:
       "Want to customize your Kadence theme for a unique and high-performing WordPress website? Our Kadence Theme Customization Service helps you create a professional, fast, and user-friendly WordPress website that fulfills your brand's requirements. From layout changes to advanced feature integrations, we guarantee a fully optimized, SEO-friendly WordPress website that enhances your online presence.",
@@ -230,11 +230,11 @@ export const kadenceThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events",
+        imageAlt: "Quiet Events",
       },
       {
         name: "Les Etoiles",

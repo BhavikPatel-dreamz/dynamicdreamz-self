@@ -38,7 +38,7 @@ export type YithWonderFaqItem = {
 
 export const yithWonderThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "YITH Wonder Theme Customization Service",
     description:
       "The YITH Wonder theme is a stylish and modern WordPress theme created for online stores, blogging websites, and business websites. It offers smooth WooCommerce integration, a user-friendly design, and extensive customization options. Our YITH Wonder Theme Customization Services help you improve the look, functionality, and performance of your WordPress website, ensuring a unique and professional online presence that drives engagement and sales.",
@@ -249,11 +249,11 @@ export const yithWonderThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events WordPress Theme Customization",
+        imageAlt: "Quiet Events WordPress Theme Customization",
       },
       {
         name: "Les Etoiles",

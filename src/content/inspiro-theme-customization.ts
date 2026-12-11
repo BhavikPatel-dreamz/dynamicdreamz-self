@@ -38,7 +38,7 @@ export type InspiroFaqItem = {
 
 export const inspiroThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "Inspiro Theme Customization Service",
     description:
       "The Inspiro theme is a professional, lightweight, stylish WordPress theme created for photographers, videographers, and creative professionals. Its full-screen video backgrounds, gallery options, and stunning designs help users showcase their work effectively. Our Inspiro Theme Customization Services ensure that your WordPress website stands out with a unique design, smooth performance, and optimized user experience tailored to your business or personal brand.",
@@ -241,7 +241,7 @@ export const inspiroThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",

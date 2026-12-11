@@ -515,7 +515,7 @@ export function renderShopifyVerticalBlock(
                 category: item.category,
                 image: resolveMediaUrl(item.image) || item.imageSrc || "",
                 imageAlt: item.imageAlt || item.name,
-                href: item.href || (appLinks.length > 0 ? null : "#"),
+                href: item.href && item.href !== "#" ? item.href : null,
                 appLinks: appLinks.length > 0 ? appLinks : undefined,
               };
             });
@@ -531,13 +531,16 @@ export function renderShopifyVerticalBlock(
                   ctaLabel: mawBlock.ctaLabel || "View our work",
                   ctaHref: mawBlock.ctaHref || "/our-work/",
                   ctaAriaLabel: mawBlock.ctaAriaLabel,
-                  secondaryCta: mawBlock.secondaryCta?.label
-                    ? {
-                        label: mawBlock.secondaryCta.label,
-                        href: mawBlock.secondaryCta.href || "#",
-                        ariaLabel: mawBlock.secondaryCta.ariaLabel,
-                      }
-                    : undefined,
+                  secondaryCta:
+                    mawBlock.secondaryCta?.label &&
+                    mawBlock.secondaryCta?.href &&
+                    mawBlock.secondaryCta.href !== "#"
+                      ? {
+                          label: mawBlock.secondaryCta.label,
+                          href: mawBlock.secondaryCta.href,
+                          ariaLabel: mawBlock.secondaryCta.ariaLabel,
+                        }
+                      : undefined,
                   items,
                 }}
               />

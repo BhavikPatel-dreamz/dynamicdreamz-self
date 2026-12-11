@@ -1,7 +1,7 @@
 import type { FaqAccordionItem } from "@/components/ui/faq-accordion";
 
 export const wordpressDevelopmentHero = {
-  eyebrows: ["Established in 2006", "Wordpress Development Agency"],
+  eyebrows: ["Established in 2006", "WordPress Development Agency"],
   title: "WordPress Web Development Services",
   description:
     "Transform your online presence with experienced WordPress development services from Dynamic Dreamz. We build custom WordPress websites, customize themes, develop plugins, create WooCommerce solutions and improve existing WordPress websites to match your business requirements, brand and long-term goals.",
@@ -219,7 +219,7 @@ export const wordpressDevelopmentEngagement = {
       price: "$20/hour",
       description:
         "For ongoing WordPress maintenance, enhancements, troubleshooting, performance improvements, security updates and evolving website development requirements.",
-      ctaLabel: "Buy Wordpress Development Hours",
+      ctaLabel: "Buy WordPress Development Hours",
       ctaHref: "/request-quote/",
     },
     {
@@ -254,7 +254,7 @@ export const wordpressDevelopmentPortfolio = {
   },
   items: [
     {
-      name: "Quite Events",
+      name: "Quiet Events",
       image: "/assets/our-work/projects/quite-events.webp",
       imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",
       href: "https://www.quietevents.com/",

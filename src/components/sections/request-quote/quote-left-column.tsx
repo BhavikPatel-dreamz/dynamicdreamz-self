@@ -4,7 +4,7 @@ import { QuoteTestimonialItem, QuoteTestimonials } from "@/components/sections/r
 import { requestQuoteContent } from "@/content/request-quote";
 
 export type QuoteBadgeItem = {
-  href: string;
+  href?: string;
   ariaLabel?: string;
   image: string;
   alt: string;
@@ -68,30 +68,44 @@ export function QuoteLeftColumn({
       </div>
 
       <div className="review-wraper my-[50px] flex flex-wrap items-center justify-between gap-y-2.5 max-[1200px]:my-[30px] max-[768px]:flex-col max-[768px]:gap-y-0 max-[768px]:[&>div:not(:last-child)]:mb-2.5">
-        {badges.map((badge) => (
-          <div
-            key={badge.alt}
-            className="review-col w-[calc(25%-5px)] max-[1200px]:w-[calc(50%-5px)] max-[768px]:w-full"
-          >
-            <div className="review-link relative rounded-[9px] bg-[linear-gradient(to_right,#15c064,#00d1ff)] p-[1px] after:absolute after:inset-0 after:-z-10 after:rounded-[9px] after:bg-black/10 after:blur-[9px] after:content-['']">
-              <a
-                className="flex lg:h-21 h-19 w-full items-center justify-center rounded-[9px] bg-white px-2.5 py-[19.5px] transition-opacity hover:opacity-90  max-[1200px]:py-[15px]"
-                href={badge.href}
-                target="_blank"
-                rel="nofollow noopener noreferrer"
-                aria-label={badge.ariaLabel}
-              >
-                <Image
-                  className="w-auto object-contain max-h-full"
-                  src={badge.image}
-                  alt={badge.alt}
-                  width={badge.width}
-                  height={badge.height}
-                />
-              </a>
+        {badges.map((badge) => {
+          const badgeImage = (
+            <Image
+              className="w-auto object-contain max-h-full"
+              src={badge.image}
+              alt={badge.alt}
+              width={badge.width}
+              height={badge.height}
+            />
+          );
+          return (
+            <div
+              key={badge.alt}
+              className="review-col w-[calc(25%-5px)] max-[1200px]:w-[calc(50%-5px)] max-[768px]:w-full"
+            >
+              <div className="review-link relative rounded-[9px] bg-[linear-gradient(to_right,#15c064,#00d1ff)] p-[1px] after:absolute after:inset-0 after:-z-10 after:rounded-[9px] after:bg-black/10 after:blur-[9px] after:content-['']">
+                {badge.href ? (
+                  <a
+                    className="flex lg:h-21 h-19 w-full items-center justify-center rounded-[9px] bg-white px-2.5 py-[19.5px] transition-opacity hover:opacity-90  max-[1200px]:py-[15px]"
+                    href={badge.href}
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                    aria-label={badge.ariaLabel}
+                  >
+                    {badgeImage}
+                  </a>
+                ) : (
+                  <div
+                    className="flex lg:h-21 h-19 w-full items-center justify-center rounded-[9px] bg-white px-2.5 py-[19.5px] max-[1200px]:py-[15px]"
+                    aria-label={badge.ariaLabel}
+                  >
+                    {badgeImage}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <QuoteTestimonials testimonials={testimonials} />

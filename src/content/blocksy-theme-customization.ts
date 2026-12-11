@@ -25,7 +25,7 @@ export type BlocksyBenefitItem = {
 
 export const blocksyThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "Blocksy Theme Customization Service",
     description:
       "The Blocksy theme is a stylish, lightweight, and highly customizable WordPress theme developed for speed and flexibility. Whether you want a blogging website, an eCommerce store, or a business website, you can customize a Blocksy theme that helps you achieve a unique and professional look. At Dynamic Dreamz, we offer Blocksy theme customization services to tailor your website to your exact business requirements, ensuring an optimized, responsive, and feature-rich online presence.",
@@ -217,11 +217,11 @@ export const blocksyThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events",
+        imageAlt: "Quiet Events",
       },
       {
         name: "Les Etoiles",

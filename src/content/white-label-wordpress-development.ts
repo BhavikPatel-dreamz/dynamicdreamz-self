@@ -18,7 +18,7 @@ export const whiteLabelWordPressSectionCopy = {
     ],
   servicesTitle: "White Label WordPress Development Services",
   servicesCta: "Let me give you a hand to help you",
-  pricingTitle: "Choose the Right Wordpress Development Engagement.",
+  pricingTitle: "Choose the Right WordPress Development Engagement.",
   pricingDescription:
     "Choose project-based development, flexible WordPress support starting from $20/hour, or a dedicated developer/team for ongoing requirements.",
   toolsTitle: "WordPress Technologies We Work With",
@@ -241,7 +241,7 @@ export const whiteLabelWordPressPlans: readonly WhiteLabelPlan[] = [
 
 export const whiteLabelWordPressPricing: PricingEngagementContent = {
   eyebrow: "Flexible WordPress Engagements",
-  heading: "Choose the Right Wordpress Development Engagement.",
+  heading: "Choose the Right WordPress Development Engagement.",
   description:
     "Choose project-based development, flexible WordPress support starting from $20/hour, or a dedicated developer/team for ongoing requirements.",
   items: [
@@ -256,11 +256,11 @@ export const whiteLabelWordPressPricing: PricingEngagementContent = {
     },
     {
       label: "Flexible Hourly Support",
-      badge: "Need Extra Wordpress Capacity?",
+      badge: "Need Extra WordPress Capacity?",
       price: "$20/hour",
       description:
         "For ongoing WordPress maintenance, enhancements, troubleshooting, performance improvements, security updates and evolving website development requirements.",
-      ctaLabel: "Buy Wordpress Development Hours",
+      ctaLabel: "Buy WordPress Development Hours",
       ctaHref: "/request-quote/",
     },
     {

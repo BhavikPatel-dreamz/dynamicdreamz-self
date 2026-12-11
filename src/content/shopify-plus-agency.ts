@@ -300,7 +300,7 @@ export const shopifyPlusAgencyHowToChoose = {
   eyebrow: "Evaluation Framework",
   heading: "How to Choose the Right Shopify Plus Agency",
   description:
-    "When comparing Shopify Plus partners, evaluate relevant project experience, technical breadth,delivery process, case studies and long-term support. Dynamic Dreamz is structured to support brands from initial planning through implementation and ongoing Shopify Plus development.",
+    "When comparing Shopify Plus partners, evaluate relevant project experience, technical breadth, delivery process, case studies and long-term support. Dynamic Dreamz is structured to support brands from initial planning through implementation and ongoing Shopify Plus development.",
   items: [
     { title: "Relevant Shopify Plus Experience", description: "Look for evidence across complex storefronts, B2B, migrations, custom functionality and enterprise integrations." },
     { title: "Strong Portfolio & Case Studies", description: "Review projects in comparable industries and understand what the agency actually delivered, not only the final visual design." },
@@ -343,7 +343,7 @@ export const shopifyPlusAgencyPricing = {
 } as const;
 
 export const shopifyPlusAgencyIndustries = {
-  eyebrow: "Industries that we have served",
+  eyebrow: "Industries We Have Served",
   heading: "Shopify Plus Experience Across Leading Industries",
   description:
     "Dynamic Dreamz supports Shopify Plus and high-growth ecommerce brands across eight core industries where merchandising, customer experience, subscriptions, B2B, integrations and operational complexity can directly affect growth.",
@@ -500,7 +500,7 @@ export const shopifyPlusAgencyTestimonials = {
       name: "Rebekah Wymer",
       company: "Myla Jane",
       quote:
-        "Hi, I’m Rebecca, owner of Myla Jane. I’ve worked with Dynamic Dreams on several web development projects, and they always do an excellent job.",
+        "Hi, I’m Rebekah, owner of Myla Jane. I’ve worked with Dynamic Dreams on several web development projects, and they always do an excellent job.",
       videoId: "_ay_egf5GKw",
       image: "/assets/testimonials/rebekah-wymer.webp",
       imageAlt: "rebekah-wymer",
@@ -568,7 +568,7 @@ export const shopifyPlusAgencyTestimonials = {
         "Gaurav at Dynamic Dreamz excels in web design and development, demonstrating flawless communication, reliability, and confident autonomy, streamlining project execution.",
       videoId: "o4JnTGEH-Yk",
       image: "/assets/testimonials/alec-torelli.webp",
-      imageAlt: "Allec torelli image",
+      imageAlt: "Alec Torelli image",
       logo: "/assets/testimonials/conscious-poker-logo.webp",
       logoAlt: "Conscious Poker",
       logoWidth: 200,
@@ -576,14 +576,14 @@ export const shopifyPlusAgencyTestimonials = {
     },
     {
       name: "William Petz",
-      company: "Quite Events",
+      company: "Quiet Events",
       quote:
         "Just 7 days post-launch, our sales surged by 12% owing to its advanced features; their expertise and swift updates impressed us, genuinely recommending their Services!",
       videoId: "B3KnREB4Bro",
       image: "/assets/testimonials/william-petz.webp",
       imageAlt: "William petz image",
       logo: "/assets/testimonials/quiet-events-logo.webp",
-      logoAlt: "Quite Events",
+      logoAlt: "Quiet Events",
       logoWidth: 160,
       logoHeight: 42,
     },

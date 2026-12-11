@@ -61,7 +61,7 @@ export const wordpressDevelopmentPuneContent = {
   },
 
   hero: {
-    eyebrows: ["Wordpress Development", "Pune"],
+    eyebrows: ["WordPress Development", "Pune"],
     title: "WordPress Development Company in Pune",
     description:
       "Dynamic Dreamz is an exclusive WordPress development company in Pune that provides diverse WordPress solutions tailored to your business requirements. We are experts in creating custom WordPress websites that satisfy your business objectives and provide a strong online presence. Our experienced team ensures your WordPress website stays unique and operational, offering custom themes and specialized plugins.",
@@ -167,7 +167,7 @@ export const wordpressDevelopmentPuneContent = {
   },
 
   counter: {
-    eyebrow: "Wordpress Development Company in Pune",
+    eyebrow: "WordPress Development Company in Pune",
     heading:
       "Why Businesses in Pune Work with Dynamic Dreamz for WordPress Development",
     description:
@@ -246,7 +246,7 @@ export const wordpressDevelopmentPuneContent = {
     ],
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
         imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",

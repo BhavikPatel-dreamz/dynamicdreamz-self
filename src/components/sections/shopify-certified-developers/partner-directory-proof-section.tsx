@@ -21,7 +21,7 @@ export type PartnerDirectoryProofItem =
 export type PartnerDirectoryProofContent = {
   heading: string | readonly string[];
   description: string | readonly string[];
-  href: string;
+  href?: string;
   items: readonly PartnerDirectoryProofItem[];
 };
 
@@ -60,21 +60,30 @@ export function PartnerDirectoryProofSection({
                 <div className="sop-col text-center" key={item.label}>
                   <div className="sop-item">
                     {item.kind === "image" ? (
-                      <a
-                        aria-label="View Dynamic Dreamz in Shopify’s official Partner Directory"
-                        className="mx-auto block w-fit focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red"
-                        href={content.href}
-                        rel="nofollow noopener noreferrer"
-                        target="_blank"
-                      >
-                        <Image
-                          alt={item.imageAlt ?? item.label}
-                          className="mx-auto block h-11 w-[136px] object-contain"
-                          height={item.imageHeight ?? 44}
-                          src={item.image}
-                          width={item.imageWidth ?? 136}
-                        />
-                      </a>
+                      (() => {
+                        const partnerImage = (
+                          <Image
+                            alt={item.imageAlt ?? item.label}
+                            className="mx-auto block h-11 w-[136px] object-contain"
+                            height={item.imageHeight ?? 44}
+                            src={item.image}
+                            width={item.imageWidth ?? 136}
+                          />
+                        );
+                        return content.href ? (
+                          <a
+                            aria-label="View Dynamic Dreamz in Shopify’s official Partner Directory"
+                            className="mx-auto block w-fit focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red"
+                            href={content.href}
+                            rel="nofollow noopener noreferrer"
+                            target="_blank"
+                          >
+                            {partnerImage}
+                          </a>
+                        ) : (
+                          <div className="mx-auto block w-fit">{partnerImage}</div>
+                        );
+                      })()
                     ) : (
                       <h3 className="flex min-h-11 items-center justify-center font-display text-[60px] leading-[49px] font-normal text-ink max-[1200px]:text-[50px] max-[1200px]:leading-11 max-[576px]:text-[40px] max-[576px]:leading-10">
                         {item.value}

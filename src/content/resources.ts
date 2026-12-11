@@ -46,7 +46,7 @@ export const resourcesHub = {
   points: [
     "This resource hub brings together practical guides, platform updates and implementation insights from the Dynamic Dreamz team. Use it to research Shopify and Shopify Plus, migrations, ecommerce performance, CRO, AI and related development topics.",
     "Dynamic Dreamz is a Shopify Platinum Partner with 20+ years of ecommerce and technology experience, 150+ experts and 5,000+ projects delivered across ecommerce, web, mobile and custom development.",
-    "So, click and join the detailed list for exclusive insights on Shopify Mobile App Development and more, expert tips, and actionable resources of DynamicDreamz, because it's basically designed to help your Shopify store grow smarter, faster & stronger.",
+    "So, click and join the detailed list for exclusive insights on Shopify Mobile App Development and more, expert tips, and actionable resources of Dynamic Dreamz, because it's basically designed to help your Shopify store grow smarter, faster & stronger.",
   ],
   categories: [
   {
@@ -358,7 +358,7 @@ export const resourceArticles = [
     "category": "Shopify",
     "displayDate": "April 14, 2026",
     "date": "2026-04-14",
-    "title": "Bigcommerce To Shopify Migration: Everything You Need To Know Before You Switch"
+    "title": "BigCommerce To Shopify Migration: Everything You Need To Know Before You Switch"
   },
   {
     "href": "/blogs/shopify-plus-for-global-brands/",

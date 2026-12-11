@@ -25,7 +25,7 @@ export type OceanwpBenefitItem = {
 
 export const oceanwpThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "OceanWP Theme Customization Service",
     description:
       "Do you want to create a high-performing website with the OceanWP theme? Our OceanWP Theme Customization Service ensures that your website is tailored to your brand, fully responsive, and optimized for speed and SEO ranking. Whether you need design changes, feature improvements, or performance optimizations, we help you unlock the full potential of OceanWP, providing a unique and engaging WordPress website that sweetens user experience and increases conversions.",
@@ -205,11 +205,11 @@ export const oceanwpThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events",
+        imageAlt: "Quiet Events",
       },
       {
         name: "Les Etoiles",

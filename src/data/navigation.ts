@@ -121,7 +121,7 @@ export const primaryNavigation: PrimaryNavigationGroup[] = [
       {
         label: "White Label Shopify Development",
         href: "/white-label-shopify-development-services/",
-        description: "Shopify/Shopify plus support under your agency.",
+        description: "Shopify / Shopify Plus support under your agency.",
         icon: headerIcon("white-label-shopify-development"),
       },
       {
@@ -157,7 +157,7 @@ export const primaryNavigation: PrimaryNavigationGroup[] = [
         icon: headerIcon("full-stack-development"),
       },
       {
-        label: "IOS App Development",
+        label: "iOS App Development",
         href: "/ios-app-development/",
         description: "Custom mobile applications for Apple devices.",
         icon: headerIcon("ios-app-development"),
@@ -171,7 +171,7 @@ export const primaryNavigation: PrimaryNavigationGroup[] = [
       {
         label: "Cross-Platform Apps",
         href: "/cross-platform-app-development/",
-        description: "Shared-code experiences across IOS and Android.",
+        description: "Shared-code experiences across iOS and Android.",
         icon: headerIcon("cross-platform-apps"),
       },
       {
@@ -188,14 +188,14 @@ export const primaryNavigation: PrimaryNavigationGroup[] = [
       },
       {
         label: "WordPress Development",
-        href: "/wordpress-development/",
+        href: "/wordpress-development-company/",
         description: "WordPress websites development and support.",
         icon: headerIcon("wordpress-development"),
       },
       {
         label: "BigCommerce Development",
         href: "/bigcommerce-development/",
-        description: "Bigcommerce development & customization.",
+        description: "BigCommerce development & customization.",
         icon: headerIcon("bigcommerce-development"),
       },
       {
@@ -217,7 +217,7 @@ export const primaryNavigation: PrimaryNavigationGroup[] = [
       { label: "Home & Living", href: "/industries/home-living/", description: "Furniture, decor and lifestyle brands.", icon: headerIcon("home-and-living") },
       { label: "Beauty & Cosmetics", href: "/industries/beauty-cosmetics/", description: "Beauty, skincare and cosmetics brands.", icon: headerIcon("beauty-and-cosmetics") },
       { label: "Jewellery & Accessories", href: "/industries/jewellery-accessories/", description: "Jewellery, watches, bags and accessories.", icon: headerIcon("jewellery-and-accessories") },
-      { label: "Food Beverages", href: "/industries/food-beverages/", description: "Food, beverage and FMCG ecommerce.", icon: headerIcon("food-beverages") },
+      { label: "Food & Beverages", href: "/industries/food-beverages/", description: "Food, beverage and FMCG ecommerce.", icon: headerIcon("food-beverages") },
       { label: "Pet Industry", href: "/industries/pet-industry/", description: "Pet products, wellness and lifestyle.", icon: headerIcon("pet-industry") },
     ],
   },
@@ -279,7 +279,7 @@ export const footerNavigation = [
       { label: "Android App Development", href: "/android-app-development/" },
       { label: "Cross Platform App Development", href: "/cross-platform-app-development/" },
       { label: "WordPress Development", href: "/wordpress-development-company/" },
-      { label: "Woocommerce Development", href: "/woocommerce-development/" },
+      { label: "WooCommerce Development", href: "/woocommerce-development/" },
       { label: "Magento Development", href: "/magento-development/" },
     ],
   },

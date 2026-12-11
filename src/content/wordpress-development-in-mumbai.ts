@@ -59,7 +59,7 @@ export const wordpressDevelopmentMumbaiContent = {
   },
 
   hero: {
-    eyebrows: ["Wordpress Development", "Mumbai"],
+    eyebrows: ["WordPress Development", "Mumbai"],
     title: "WordPress Development Company in Mumbai",
     description:
       "Dynamic Dreamz is a reliable WordPress development company in Mumbai and other cities in India, known for building fast, secure, and scalable websites tailored to business growth. You can expect custom solutions designed for performance and flexibility from a professional WordPress web development company.",
@@ -165,7 +165,7 @@ export const wordpressDevelopmentMumbaiContent = {
   },
 
   counter: {
-    eyebrow: "Wordpress Development Company in Mumbai",
+    eyebrow: "WordPress Development Company in Mumbai",
     heading:
       "Why Businesses in Mumbai Work with Dynamic Dreamz for WordPress Development",
     description:
@@ -264,7 +264,7 @@ export const wordpressDevelopmentMumbaiContent = {
       "Explore selected WordPress projects delivered for businesses and agencies across different industries.",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
         imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",

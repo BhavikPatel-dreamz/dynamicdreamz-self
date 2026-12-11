@@ -96,9 +96,9 @@ export const pageSeo = {
   },
   about: {
     path: "/about-us/",
-    title: "About Dynamic Dreamz | Web,Ecommerce & App Development",
+    title: "About Dynamic Dreamz | Web, Ecommerce & App Development",
     description:
-      "Learn about Dynamic Dreamz, a web,ecommerce and app developmentcompany established in 2006 with 150+experts and 5,000+ projects deliveredworldwide.",
+      "Learn about Dynamic Dreamz, a web, ecommerce and app development company established in 2006 with 150+ experts and 5,000+ projects delivered worldwide.",
     keywords: [
       "about Dynamic Dreamz",
       "web development company",
@@ -762,7 +762,7 @@ export const pageSeo = {
       path: "/assets/og/dynamic-dreamz-company.png",
       width: 1200,
       height: 630,
-      alt: "Hire Shopify Experts | Shopify Platinum Partner | DynamicDreamz",
+      alt: "Hire Shopify Experts | Shopify Platinum Partner | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "monthly",
@@ -2734,7 +2734,7 @@ export const pageSeo = {
     path: "/risks-of-shopify-outsourcing/",
     title: "Risks of Shopify Outsourcing: Expert Breakdown",
     description:
-      "Learn the real Risks of Shopify Outsourcing and protect your store from security threats, hidden costs, and miscommunication challenges- DynamicDreamz",
+      "Learn the real Risks of Shopify Outsourcing and protect your store from security threats, hidden costs, and miscommunication challenges- Dynamic Dreamz",
     keywords: [
       "risks of Shopify outsourcing",
       "Shopify outsourcing risks",
@@ -2823,7 +2823,7 @@ export const pageSeo = {
     path: "/wordpress-theme-customization-services/",
     title: "WordPress Theme Customization Services | Dynamic Dreamz",
     description:
-      "Choose WordPress Theme Customization Services . Expert WordPress Developers with 18+ Years of Experience. Hire DynamicDreamz today!",
+      "Choose WordPress Theme Customization Services . Expert WordPress Developers with 18+ Years of Experience. Hire Dynamic Dreamz today!",
     socialDescription:
       "Get custom WordPress theme customization services from Dynamic Dreamz. 18+ years experience customizing Elementor, Astra, Divi, Kadence and WooCommerce themes.",
     keywords: [
@@ -2901,7 +2901,7 @@ export const pageSeo = {
     path: "/mobile-application-development/",
     title: "Mobile App Development Company | Dynamic Dreamz",
     description:
-      "Custom mobile app development for iOS, Android and cross-platform apps, including utility apps, business apps,ecommerce, APIs and ongoing support.",
+      "Custom mobile app development for iOS, Android and cross-platform apps, including utility apps, business apps, ecommerce, APIs and ongoing support.",
     keywords: [
       "mobile application development",
       "mobile application development services",
@@ -3150,9 +3150,9 @@ export const pageSeo = {
   },
   webDesign: {
     path: "/web-design/",
-    title: "UI/UX & Web Design Services | DynamicDreamz",
+    title: "UI/UX & Web Design Services | Dynamic Dreamz",
     description:
-      "UI/UX and web design services forwebsites, ecommerce and mobile apps,including wireframes, prototypes,interface design, UX strategy and designhandoff.",
+      "UI/UX and web design services for websites, ecommerce and mobile apps, including wireframes, prototypes, interface design, UX strategy and design handoff.",
     keywords: [
       "UI/UX design services",
       "web design services",
@@ -3171,7 +3171,7 @@ export const pageSeo = {
       path: "/assets/og/web-design-services.webp",
       width: 1730,
       height: 909,
-      alt: "UI/UX & Web Design Services | DynamicDreamz",
+      alt: "UI/UX & Web Design Services | Dynamic Dreamz",
     },
     sitemap: {
       changeFrequency: "weekly",

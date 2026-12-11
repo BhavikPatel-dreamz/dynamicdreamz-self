@@ -38,7 +38,7 @@ export type NewsbloggerFaqItem = {
 
 export const newsbloggerThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "NewsBlogger Theme Customization Service",
     description:
       "The NewsBlogger theme is ideal for online magazines, bloggers, and news websites. It offers an easy navigation menu, a clean layout, and support for multiple post formats. At Dynamic Dreamz, we provide NewsBlogger theme customization services to help you design a WordPress website that matches your brand, keeps readers engaged, and works perfectly across all devices.",
@@ -240,11 +240,11 @@ export const newsbloggerThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events WordPress Theme Customization",
+        imageAlt: "Quiet Events WordPress Theme Customization",
       },
       {
         name: "Les Etoiles",

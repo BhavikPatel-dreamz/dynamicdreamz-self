@@ -10,7 +10,7 @@ export type MobileAppHeroBadge = {
   alt: string;
   width: number;
   height: number;
-  href: string;
+  href?: string;
 };
 
 export type MobileAppHeroSlide = {
@@ -130,33 +130,42 @@ export function ShopifyMobileAppHeroSection({
                   )}
                   aria-label="Shopify partnership credentials and client rating badges"
                 >
-                  {content.badges.map((badge, idx) => (
-                    <div
-                      className={cn(
-                        "global_brands_item relative px-[15px] max-[1200px]:px-3 border-r border-[#d9d9d9] last:border-r-0",
-                        badgeRowLayout
-                          ? "max-[768px]:w-1/3 max-[768px]:p-[15px] max-[768px]:text-center"
-                          : "max-[768px]:w-1/2 max-[768px]:border-0 max-[768px]:p-[15px] max-[768px]:text-center",
-                      )}
-                      key={`${badge.href}-${idx}`}
-                    >
-                      <a
-                        className="flex items-center justify-center"
-                        href={badge.href}
-                        target="_blank"
-                        rel="nofollow noopener noreferrer"
+                  {content.badges.map((badge, idx) => {
+                    const badgeImage = (
+                      <Image
+                        className="h-auto max-w-[100px] w-auto object-contain max-[768px]:max-h-11"
+                        src={badge.src}
+                        alt={badge.alt}
+                        width={badge.width}
+                        height={badge.height}
+                        style={{ width: "auto", height: "auto" }}
+                      />
+                    );
+                    return (
+                      <div
+                        className={cn(
+                          "global_brands_item relative px-[15px] max-[1200px]:px-3 border-r border-[#d9d9d9] last:border-r-0",
+                          badgeRowLayout
+                            ? "max-[768px]:w-1/3 max-[768px]:p-[15px] max-[768px]:text-center"
+                            : "max-[768px]:w-1/2 max-[768px]:border-0 max-[768px]:p-[15px] max-[768px]:text-center",
+                        )}
+                        key={`${badge.href ?? badge.src}-${idx}`}
                       >
-                        <Image
-                          className="h-auto max-w-[100px] w-auto object-contain max-[768px]:max-h-11"
-                          src={badge.src}
-                          alt={badge.alt}
-                          width={badge.width}
-                          height={badge.height}
-                          style={{ width: "auto", height: "auto" }}
-                        />
-                      </a>
-                    </div>
-                  ))}
+                        {badge.href ? (
+                          <a
+                            className="flex items-center justify-center"
+                            href={badge.href}
+                            target="_blank"
+                            rel="nofollow noopener noreferrer"
+                          >
+                            {badgeImage}
+                          </a>
+                        ) : (
+                          <div className="flex items-center justify-center">{badgeImage}</div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>

@@ -274,7 +274,7 @@ export const petIndustryPortfolio = {
           icon: "/assets/our-work/platforms/android-icon.svg",
         },
         {
-          label: "IOS App",
+          label: "iOS App",
           href: "https://apps.apple.com/in/app/supertails-online-pet-shop/id1670908360",
           icon: "/assets/our-work/platforms/app-store-ios.svg",
         },

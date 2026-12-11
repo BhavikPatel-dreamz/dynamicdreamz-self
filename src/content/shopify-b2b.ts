@@ -308,7 +308,7 @@ export const shopifyB2bSmartB2b = {
 } as const;
 
 export const shopifyB2bIndustries: IndustriesServedContent = {
-  eyebrow: "Industries that we have served",
+  eyebrow: "Industries We Have Served",
   heading: "Shopify Plus Experience Across Leading Industries",
   description:
     "Dynamic Dreamz supports Shopify Plus and high-growth ecommerce brands across eight core industries where merchandising, customer experience, subscriptions, B2B, integrations and operational complexity can directly affect growth.",

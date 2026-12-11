@@ -59,7 +59,7 @@ export const wordpressDevelopmentAhmedabadContent = {
   },
 
   hero: {
-    eyebrows: ["Wordpress Development", "Ahmedabad"],
+    eyebrows: ["WordPress Development", "Ahmedabad"],
     title: "WordPress Development Company in Ahmedabad",
     description:
       "Dynamic Dreamz stands out as an upmarket WordPress development company in Ahmedabad, acknowledged for developing custom WordPress websites that perfectly match your business purposes. Our professional team of WordPress developers focuses on creating personalized WordPress solutions, such as customized themes and plugins, to confirm that your business stands out in the market.",
@@ -165,7 +165,7 @@ export const wordpressDevelopmentAhmedabadContent = {
   },
 
   counter: {
-    eyebrow: "Wordpress Development Company in Ahmedabad",
+    eyebrow: "WordPress Development Company in Ahmedabad",
     heading:
       "Why Businesses in Ahmedabad Work with Dynamic Dreamz for WordPress Development",
     description:
@@ -252,7 +252,7 @@ export const wordpressDevelopmentAhmedabadContent = {
     ],
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
         imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",

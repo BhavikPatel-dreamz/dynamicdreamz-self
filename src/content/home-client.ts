@@ -109,7 +109,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     title: "Fast. Reliable. Exactly What You Asked For.",
-    quote: "Hi, I’m Rebecca, owner of Myla Jane. I’ve worked with Dynamic Dreams on several web development projects, and they always do an excellent job.",
+    quote: "Hi, I’m Rebekah, owner of Myla Jane. I’ve worked with Dynamic Dreams on several web development projects, and they always do an excellent job.",
     name: "Rebekah Wymer",
     company: "Myla Jane",
     companyHref: "https://www.mylajane.com/",
@@ -297,7 +297,7 @@ export const commerceSolutions: readonly CommerceSolution[] = [
     title: "WordPress & WooCommerce",
     summary: "Custom websites, ecommerce, and ongoing development support",
     body: "Alongside Shopify, our WordPress and WooCommerce teams provide custom websites, ecommerce development, theme customization, integrations, maintenance, and white-label delivery for businesses and digital agencies.",
-    href: "/wordpress-development/",
+    href: "/wordpress-development-company/",
     cta: "Explore WordPress & WooCommerce",
   },
 ];

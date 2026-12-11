@@ -9,7 +9,7 @@ export type CredentialEvidenceItem = {
   count: string;
   image: string;
   imageAlt?: string;
-  href: string;
+  href?: string;
 };
 
 export type CredentialEvidenceContent = {
@@ -41,33 +41,44 @@ export function CredentialEvidenceSection({
           headingId="shopify-credential-evidence-title"
         />
         <div className="grid grid-cols-4 gap-x-10 max-[1200px]:gap-x-5 max-[992px]:grid-cols-2 max-[992px]:gap-y-[30px] max-[389px]:grid-cols-1">
-          {content.items.map((item) => (
-            <article data-aos="fade-up" className="flex h-full flex-col text-center" key={item.title}>
-              <a
-                aria-label={`View the ${item.title} credential on Credly`}
-                className="mx-auto pb-[30px] flex h-auto w-full max-w-full items-start justify-center bg-[url('/assets/shopify-certified-developers/credential-wings.svg')] bg-top bg-contain bg-no-repeat focus-visible:rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red"
-                href={item.href}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Image
-                  alt={item.imageAlt ?? item.title}
-                  className="h-[213px] w-[174px] translate-y-[18px] object-contain transition-transform duration-300 hover:translate-y-2.5 motion-reduce:transition-none max-[1200px]:h-auto max-[1200px]:w-[165px] max-[576px]:w-[150px]"
-                  height={213}
-                  src={item.image}
-                  width={174}
-                />
-              </a>
-              <div className="flex flex-1 flex-col justify-between">
-                <h3 className="mb-4 text-center text-[15px] leading-[22.5px] font-normal text-ink">
-                  {item.title}
-                </h3>
-                <span className="mx-auto inline-block w-full max-[992px]:w-fit rounded-[5px] bg-brand-red/10 px-2.5 py-[5px] text-center text-xs leading-[18px] font-semibold text-brand-red">
-                  {item.count}
-                </span>
-              </div>
-            </article>
-          ))}
+          {content.items.map((item) => {
+            const badgeImage = (
+              <Image
+                alt={item.imageAlt ?? item.title}
+                className="h-[213px] w-[174px] translate-y-[18px] object-contain transition-transform duration-300 hover:translate-y-2.5 motion-reduce:transition-none max-[1200px]:h-auto max-[1200px]:w-[165px] max-[576px]:w-[150px]"
+                height={213}
+                src={item.image}
+                width={174}
+              />
+            );
+            return (
+              <article data-aos="fade-up" className="flex h-full flex-col text-center" key={item.title}>
+                {item.href ? (
+                  <a
+                    aria-label={`View the ${item.title} credential on Credly`}
+                    className="mx-auto pb-[30px] flex h-auto w-full max-w-full items-start justify-center bg-[url('/assets/shopify-certified-developers/credential-wings.svg')] bg-top bg-contain bg-no-repeat focus-visible:rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red"
+                    href={item.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {badgeImage}
+                  </a>
+                ) : (
+                  <div className="mx-auto pb-[30px] flex h-auto w-full max-w-full items-start justify-center bg-[url('/assets/shopify-certified-developers/credential-wings.svg')] bg-top bg-contain bg-no-repeat">
+                    {badgeImage}
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col justify-between">
+                  <h3 className="mb-4 text-center text-[15px] leading-[22.5px] font-normal text-ink">
+                    {item.title}
+                  </h3>
+                  <span className="mx-auto inline-block w-full max-[992px]:w-fit rounded-[5px] bg-brand-red/10 px-2.5 py-[5px] text-center text-xs leading-[18px] font-semibold text-brand-red">
+                    {item.count}
+                  </span>
+                </div>
+              </article>
+            );
+          })}
         </div>
         <p className="mt-[50px] text-center text-sm leading-[26.6px] font-semibold italic text-[#535353] max-[576px]:mt-[30px]">
           {content.note}

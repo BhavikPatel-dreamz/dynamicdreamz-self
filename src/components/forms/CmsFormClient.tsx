@@ -63,17 +63,22 @@ function renderLexicalNode(node: any, key: number | string): React.ReactNode {
         </Tag>
       );
     }
-    case "link":
+    case "link": {
+      const linkHref = node.fields?.url || node.url;
+      if (!linkHref || linkHref === "#") {
+        return <span key={key}>{children}</span>;
+      }
       return (
         <SmartLink
           key={key}
-          href={node.fields?.url || node.url || "#"}
+          href={linkHref}
           target={node.fields?.newTab ? "_blank" : undefined}
           className="text-[#d92128] underline underline-offset-2 hover:no-underline"
         >
           {children}
         </SmartLink>
       );
+    }
     case "list": {
       const ListTag = node.listType === "number" ? "ol" : "ul";
       const listStyle = node.listType === "number" ? "list-decimal pl-5 mb-3" : "list-disc pl-5 mb-3";

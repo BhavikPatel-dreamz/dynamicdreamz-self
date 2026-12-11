@@ -154,7 +154,7 @@ const processContent: OurDevelopmentProcessContent = {
 
 const portfolioItems: readonly PortfolioShowcaseItem[] = [
   {
-    name: "Quite Events",
+    name: "Quiet Events",
     href: "https://www.quietevents.com/",
     image: "/assets/our-work/projects/quite-events.webp",
     imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",

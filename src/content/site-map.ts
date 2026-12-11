@@ -38,7 +38,7 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
     "href": "/be-yours-theme-customization/"
   },
   {
-    "label": "Bigcommerce Development | BigCommerce Stores Development",
+    "label": "BigCommerce Development | BigCommerce Stores Development",
     "href": "/bigcommerce-development/"
   },
   {
@@ -556,7 +556,7 @@ export const siteMapLinks: readonly SiteMapLinkItem[] = [
     "href": "/wix-to-shopify-migration/"
   },
   {
-    "label": "Woocommerce Development",
+    "label": "WooCommerce Development",
     "href": "/woocommerce-development/"
   },
   {

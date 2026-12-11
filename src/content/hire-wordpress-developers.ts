@@ -2,7 +2,7 @@ import type { FaqAccordionItem } from "@/components/ui/faq-accordion";
 import { shopifyPlusAgencyTestimonials } from "@/content/shopify-plus-agency";
 
 export const hireWordPressHero = {
-  eyebrows: ["Established in 2006", "Wordpress Development Agency"],
+  eyebrows: ["Established in 2006", "WordPress Development Agency"],
   title: "Hire WordPress Developers",
   description:
     "Hire experienced WordPress developers from Dynamic Dreamz for custom WordPress development, WooCommerce, theme and plugin customization, API integrations, performance optimization and ongoing support. Work with a dedicated developer or a complete WordPress team including design, development, QA and project coordination, based on your project requirements.",
@@ -213,7 +213,7 @@ export const hireWordPressProcess = {
 
 export const hireWordPressPricing = {
   eyebrow: "Flexible WordPress Engagements",
-  heading: "Choose the Right Wordpress Development Engagement.",
+  heading: "Choose the Right WordPress Development Engagement.",
   description:
     "Choose project-based development, flexible WordPress support starting from $20/hour, or a dedicated developer/team for ongoing requirements.",
   items: [
@@ -228,11 +228,11 @@ export const hireWordPressPricing = {
     },
     {
       label: "Flexible Hourly Support",
-      badge: "Need Extra Wordpress Capacity?",
+      badge: "Need Extra WordPress Capacity?",
       price: "$20/hour",
       description:
         "For ongoing WordPress maintenance, enhancements, troubleshooting, performance improvements, security updates and evolving website development requirements.",
-      ctaLabel: "Buy Wordpress Development Hours",
+      ctaLabel: "Buy WordPress Development Hours",
       ctaHref: "/request-quote/",
     },
     {
@@ -255,7 +255,7 @@ export const hireWordPressPortfolio = {
   category: "WORDPRESS",
   items: [
     {
-      name: "Quite Events",
+      name: "Quiet Events",
       category: "WORDPRESS",
       image: "/assets/our-work/projects/quite-events.webp",
       imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",

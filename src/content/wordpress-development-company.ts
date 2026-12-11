@@ -3,7 +3,7 @@ import { shopifyPlusAgencyTestimonials } from "@/content/shopify-plus-agency";
 import { globalBrandLogos } from "@/content/brands";
 
 export const wordpressDevelopmentCompanyHero = {
-  eyebrows: ["Established in 2006", "Wordpress Development Agency"],
+  eyebrows: ["Established in 2006", "WordPress Development Agency"],
   title: "WordPress Development Company in India",
   description:
     "Dynamic Dreamz is an India-based WordPress development company established in 2006. We build and improve custom WordPress websites, themes, plugins, WooCommerce stores, multilingual websites and integrations for businesses and digital agencies in India and worldwide.",
@@ -331,7 +331,7 @@ export const wordpressDevelopmentCompanyProcess = {
 
 export const wordpressDevelopmentCompanyPricing = {
   eyebrow: "Flexible WordPress Engagements",
-  heading: "Choose the Right Wordpress Development Engagement.",
+  heading: "Choose the Right WordPress Development Engagement.",
   description:
     "Choose project-based development, flexible WordPress support starting from $20/hour, or a dedicated developer/team for ongoing requirements.",
   items: [
@@ -346,11 +346,11 @@ export const wordpressDevelopmentCompanyPricing = {
     },
     {
       label: "Flexible Hourly Support",
-      badge: "Need Extra Wordpress Capacity?",
+      badge: "Need Extra WordPress Capacity?",
       price: "$20/hour",
       description:
         "For ongoing WordPress maintenance, enhancements, troubleshooting, performance improvements, security updates and evolving website development requirements.",
-      ctaLabel: "Buy Wordpress Development Hours",
+      ctaLabel: "Buy WordPress Development Hours",
       ctaHref: "/request-quote/",
     },
     {
@@ -382,7 +382,7 @@ export const wordpressDevelopmentCompanyPortfolio = {
   },
   items: [
     {
-      name: "Quite Events",
+      name: "Quiet Events",
       image: "/assets/our-work/projects/quite-events.webp",
       imageAlt: "Quiet Events Silent Disco WordPress Website by Dynamic Dreamz",
       href: "https://www.quietevents.com/",

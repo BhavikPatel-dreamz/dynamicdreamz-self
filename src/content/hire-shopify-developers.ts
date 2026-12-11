@@ -401,7 +401,7 @@ export const hireShopifyCapabilities = {
   eyebrow: "Complete Shopify Capability",
   heading: "Complete Shopify Expertise Under One Roof",
   description:
-    "From front-end storefront work to custom apps, integrations and migrations, our Shopify experts can bring in the right technical depth as your requirement grows.",
+    "From front-end storefront work to custom apps, integrations and migrations, our Shopify experts can bring in the right technical depth as your requirements grow.",
   items: [
     {
       tag: "Front-End Development",

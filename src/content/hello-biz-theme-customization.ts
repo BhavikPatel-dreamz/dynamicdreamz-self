@@ -25,7 +25,7 @@ export type HelloBizBenefitItem = {
 
 export const helloBizThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "Hello Biz Theme Customization Service",
     description:
       "Get Started with Hello Biz Theme Customization Service to enhance your website. Are you looking for a clean, business-focused website design? The Hello Biz WordPress theme provides a perfect base for professional websites. At Dynamic Dreamz, we help you fully customize the Hello Biz theme to match your brand. Whether you’re a startup, small business, or agency, our customization service will give your website a modern look, faster speed, and better user experience.",
@@ -223,11 +223,11 @@ export const helloBizThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events",
+        imageAlt: "Quiet Events",
       },
       {
         name: "Les Etoiles",

@@ -38,7 +38,7 @@ export type BloghashFaqItem = {
 
 export const bloghashThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "BlogHash Theme Customization Service",
     description:
       "The BlogHash theme is a modern and minimal WordPress theme specially created for bloggers, writers, and content creators. With its clean design and customizable layout, it allows users to showcase their content engagingly. Our BlogHash Theme Customization Services ensure that your blog is fully optimized for performance, matches your brand identity, and provides an excellent user experience.",
@@ -239,11 +239,11 @@ export const bloghashThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events WordPress Theme Customization",
+        imageAlt: "Quiet Events WordPress Theme Customization",
       },
       {
         name: "Les Etoiles",

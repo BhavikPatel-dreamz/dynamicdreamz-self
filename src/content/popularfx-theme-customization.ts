@@ -38,7 +38,7 @@ export type PopularfxFaqItem = {
 
 export const popularfxThemeCustomizationContent = {
   "hero": {
-    "eyebrow": ["Wordpress Agency", "Theme Customization"] as const,
+    "eyebrow": ["WordPress Agency", "Theme Customization"] as const,
     "title": "PopularFX Theme Customization Service",
     "description": "The PopularFX theme is a lightweight and highly customizable WordPress theme designed for businesses, blogs, and eCommerce stores. With its simple and easy drag-and-drop page builder and pre-built templates, it allows users to create attractive websites without coding knowledge. Our PopularFX theme customization services help you customize the design, optimize performance, and improve functionality to create a WordPress website that truly defines your brand and boosts user engagement.",
     "ctaText": "Request a Quote",
@@ -219,11 +219,11 @@ export const popularfxThemeCustomizationContent = {
     "ctaHref": "/our-work/",
     "items": [
       {
-        "name": "Quite Events",
+        "name": "Quiet Events",
         "category": "WORDPRESS",
         "href": "https://www.quietevents.com/",
         "image": "/assets/our-work/projects/quite-events.webp",
-        "imageAlt": "Quite Events WordPress Theme Customization"
+        "imageAlt": "Quiet Events WordPress Theme Customization"
       },
       {
         "name": "Les Etoiles",

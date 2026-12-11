@@ -25,7 +25,7 @@ export type NeveBenefitItem = {
 
 export const neveThemeCustomizationContent = {
   hero: {
-    eyebrow: ["Wordpress Agency", "Theme Customization"] as const,
+    eyebrow: ["WordPress Agency", "Theme Customization"] as const,
     title: "Neve Theme Customization Service",
     description:
       "Are you looking for a theme customization services provider that can fully customize a Neve theme that can match your brand’s identity? Our Neve theme customization service ensures you get a visually attractive, high-performance, and fully responsive WordPress website customized for your business requirements. With our WordPress expert developers, you get a lightweight, fast, and SEO-friendly WordPress theme that sweetens user experience and drives conversions.",
@@ -203,11 +203,11 @@ export const neveThemeCustomizationContent = {
     ctaHref: "/our-work/",
     items: [
       {
-        name: "Quite Events",
+        name: "Quiet Events",
         category: "WORDPRESS",
         href: "https://www.quietevents.com/",
         image: "/assets/our-work/projects/quite-events.webp",
-        imageAlt: "Quite Events",
+        imageAlt: "Quiet Events",
       },
       {
         name: "Les Etoiles",

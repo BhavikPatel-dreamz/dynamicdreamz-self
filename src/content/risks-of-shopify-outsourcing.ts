@@ -57,7 +57,7 @@ export const risksShopifyOutsourcingTopics: readonly RisksShopifyTopic[] = [
       },
     ],
     closingParagraphs: [
-      "All these risks can easily be avoided if you can find experienced Shopify outsourcing services for yourself! And when you face a hard time finding those, then you should connect with team DynamicDreamz, as they are the only Shopify Platinum Partner in India providing valuable outsourcing services!",
+      "All these risks can easily be avoided if you can find experienced Shopify outsourcing services for yourself! And when you face a hard time finding those, then you should connect with team Dynamic Dreamz, as they are the only Shopify Platinum Partner in India providing valuable outsourcing services!",
       "They can help you reduce the risks mentioned above through clear communication, transparent pricing & strong data protection measures; however, for a detailed explanation, let's move on to the next section…",
     ],
   },
@@ -68,7 +68,7 @@ export const risksShopifyOutsourcingTopics: readonly RisksShopifyTopic[] = [
     paragraphs: [
       "Leading Shopify outsourcing experts like Dynamic Dreamz always follow a structured process, with which they can easily minimise risk at every stage. So, would start with clear project scopes, regular communication & transparent pricing, with which they can easily prevent misunderstandings or cost overruns.",
       "For Shopify development outsourcing, top agencies always ensure data security through NDAs, encrypted file sharing & access control. And they also know the importance of continuous testing and quality reviews that keep store performance consistent from start to finish.",
-      "Here, reliable teams like DynamicDreamz focus on collaboration and accountability that help brands get all the benefits of affordable Shopify outsourcing, without compromising on quality or trust.",
+      "Here, reliable teams like Dynamic Dreamz focus on collaboration and accountability that help brands get all the benefits of affordable Shopify outsourcing, without compromising on quality or trust.",
     ],
   },
   {
@@ -77,7 +77,7 @@ export const risksShopifyOutsourcingTopics: readonly RisksShopifyTopic[] = [
     heading: "Which Companies Provide Reliable Shopify Outsourcing Services With Minimal Risks?",
     paragraphs: [
       "You may find several companies offering Shopify outsourcing services, but reliability truly depends on transparency, experience, and post-launch support. And for that, businesses throughout the world should look for partners who specialise in Shopify development outsourcing, maintain clear communication, and have a proven record of successful store launches.",
-      "And for that reason, DynamicDreamz stands out among Shopify outsourcing experts for its end-to-end approach — from store setup to app development and maintenance — all under one roof. With strict quality standards and a focus on secure, affordable Shopify outsourcing, DynamicDreamz helps brands scale confidently while minimising risk.",
+      "And for that reason, Dynamic Dreamz stands out among Shopify outsourcing experts for its end-to-end approach — from store setup to app development and maintenance — all under one roof. With strict quality standards and a focus on secure, affordable Shopify outsourcing, Dynamic Dreamz helps brands scale confidently while minimising risk.",
     ],
   },
 ] as const;
@@ -101,7 +101,7 @@ export const risksShopifyOutsourcingFaqs: readonly FaqAccordionItem[] = [
   {
     question: "4. Which Shopify outsourcing providers have strong reputations for data security?",
     answer:
-      "Top providers always use encrypted communication, access control, and NDAs, just like DynamicDreamz, which follows all major data protection standards to ensure client confidentiality.",
+      "Top providers always use encrypted communication, access control, and NDAs, just like Dynamic Dreamz, which follows all major data protection standards to ensure client confidentiality.",
   },
   {
     question: "5. What are the financial risks of outsourcing Shopify operations to freelancers?",
@@ -119,7 +119,7 @@ export const risksShopifyOutsourcingCtas = {
   migration: {
     heading: "Ready to bring your Shopify project to life?",
     description:
-      "At DynamicDreamz, we make outsourcing simple, transparent & results-driven.",
+      "At Dynamic Dreamz, we make outsourcing simple, transparent & results-driven.",
     ctaLabel: "Let's build together",
     ctaHref: "/request-quote/",
   },

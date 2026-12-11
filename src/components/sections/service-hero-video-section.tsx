@@ -13,7 +13,7 @@ export type HeroBadge = {
   icon?: string;
   src?: string;
   alt: string;
-  href: string;
+  href?: string;
   width: number;
   height: number;
 };
@@ -215,6 +215,18 @@ export function ServiceHeroVideoSection({
                   {content.badges.map((badge, idx) => {
                     const badgeSrc = badge.icon || badge.src;
                     if (!badgeSrc) return null;
+                    const badgeImage = (
+                      <Image
+                        alt={badge.alt}
+                        className={cn(
+                          "h-auto w-auto max-w-[100px] object-contain max-[768px]:max-h-[44px]",
+                          isThreeBadges && "max-[768px]:max-w-[90px]",
+                        )}
+                        height={badge.height}
+                        src={badgeSrc}
+                        width={badge.width}
+                      />
+                    );
                     return (
                       <div
                         className={cn(
@@ -225,23 +237,18 @@ export function ServiceHeroVideoSection({
                         )}
                         key={badge.label || badge.name || idx}
                       >
-                        <a
-                          className="flex items-center justify-center"
-                          href={badge.href}
-                          rel="nofollow noopener noreferrer"
-                          target="_blank"
-                        >
-                          <Image
-                            alt={badge.alt}
-                            className={cn(
-                              "h-auto w-auto max-w-[100px] object-contain max-[768px]:max-h-[44px]",
-                              isThreeBadges && "max-[768px]:max-w-[90px]",
-                            )}
-                            height={badge.height}
-                            src={badgeSrc}
-                            width={badge.width}
-                          />
-                        </a>
+                        {badge.href ? (
+                          <a
+                            className="flex items-center justify-center"
+                            href={badge.href}
+                            rel="nofollow noopener noreferrer"
+                            target="_blank"
+                          >
+                            {badgeImage}
+                          </a>
+                        ) : (
+                          <div className="flex items-center justify-center">{badgeImage}</div>
+                        )}
                       </div>
                     );
                   })}

@@ -164,13 +164,13 @@ export const woocommerceDevelopmentServices = {
 } as const;
 
 export const woocommerceDevelopmentPortfolio = {
-  heading: "Glimpses of Our Woocommerce Development Services",
+  heading: "Glimpses of Our WooCommerce Development Services",
   description:
     [
     "Dynamic Dreamz isn't just about talk; we're about results. Explore a carefully curated selection of our successful WooCommerce projects."
   ],
   eyebrow: "Portfolio",
-  category: "Woocommerce",
+  category: "WooCommerce",
   platformMark: {
     src: "/assets/our-work/platforms/woocommerce-img.svg",
     width: 89,
@@ -181,28 +181,28 @@ export const woocommerceDevelopmentPortfolio = {
   items: [
     {
       name: "Temple Day Spa",
-      category: "Woocommerce",
+      category: "WooCommerce",
       image: "/assets/woocommerce-development/portfolio/temple-day-spa.webp",
       imageAlt: "Temple Day Spa Relaxation & Wellness WooCommerce Website by Dynamic Dreamz",
       href: "https://templedayspa.com.au/",
     },
     {
       name: "Ziniosa",
-      category: "Woocommerce",
+      category: "WooCommerce",
       image: "/assets/woocommerce-development/portfolio/ziniosa.webp",
       imageAlt: "Ziniosa Luxury Handbag Rental WooCommerce Website by Dynamic Dreamz",
       href: "https://www.ziniosa.com/",
     },
     {
       name: "Square Foot Homes",
-      category: "Woocommerce",
+      category: "WooCommerce",
       image: "/assets/woocommerce-development/portfolio/square-foot-homes.webp",
       imageAlt: "Square Foot Homes Residential Construction WooCommerce Website by Dynamic Dreamz",
       href: "https://www.squarefoothomes.com/",
     },
     {
       name: "The Pole Room",
-      category: "Woocommerce",
+      category: "WooCommerce",
       image: "/assets/woocommerce-development/portfolio/the-pole-room.webp",
       imageAlt: "The Pole Room Dance Studio WooCommerce Website by Dynamic Dreamz",
       href: "https://www.thepoleroom.com.au/",
