@@ -284,8 +284,8 @@ export const homeFaqs = [
     answer: "Yes. Dynamic Dreamz is a Shopify Platinum Partner. The company was established in 2006 and has 20+ years of experience, 150+ experts and 5,000+ projects delivered across ecommerce, mobile and full-stack development.",
   },
   {
-    question: "What ecommerce services does Dynamic Dreamz provide?",
-    answer: "Dynamic Dreamz provides Shopify and Shopify Plus development, migration, B2B and wholesale solutions, CRO, performance optimization, WordPress, WooCommerce, custom apps, integrations, mobile apps, maintenance and dedicated development support.",
+    question: "What does Shopify development cost at Dynamic Dreamz?",
+    answer: "Shopify development starts at $25 per hour, or $2,500 per month for a dedicated developer. WordPress and WooCommerce start at $20 per hour, or $2,000 per month. Builds, redesigns and migrations are quoted against scope. No retainers, no minimum hours.",
   },
   {
     question: "Do you work with Shopify Plus and B2B businesses?",
@@ -296,8 +296,8 @@ export const homeFaqs = [
     answer: "Yes. Our WordPress and WooCommerce teams provide custom websites, ecommerce development, maintenance and white-label delivery for brands and agencies.",
   },
   {
-    question: "Can you build a mobile app for an ecommerce business?",
-    answer: "Yes. We build Shopify-connected and custom iOS and Android applications with features such as real-time product and order synchronization, customer accounts, loyalty, subscriptions and push notifications.",
+    question: "Where is Dynamic Dreamz based and which countries do you work in?",
+    answer: "Headquartered in Surat, Gujarat, with a second office in Ahmedabad. We work with brands and agencies in the United States, United Kingdom, Europe, Canada, Australia and the UAE, and with clients across India including Mumbai, Delhi, Bangalore and Pune.",
   },
   {
     question: "Do you provide white-label development for agencies?",

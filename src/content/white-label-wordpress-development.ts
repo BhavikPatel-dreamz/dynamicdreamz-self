@@ -1,4 +1,6 @@
+import type { EngagementComparisonContent } from "@/components/sections/engagement-comparison-section";
 import type { PricingEngagementContent } from "@/components/sections/shopify-plus-agency/pricing-table-section";
+import { engagementComparisonHeaders } from "@/content/common";
 import type {
   WhiteLabelCard,
   WhiteLabelFaq,
@@ -456,3 +458,34 @@ export const whiteLabelWordPressFinalCta = {
     "Are you looking for a trusted white label WordPress partner? Together, let's improve your agency!",
   label: "CONTACT US TODAY",
 } as const satisfies WhiteLabelFinalCta;
+
+export const whiteLabelWordPressEngagementComparison: EngagementComparisonContent = {
+  heading: "White Label WordPress: Which Engagement Model Fits Your Agency",
+  headers: engagementComparisonHeaders,
+  rows: [
+    {
+      model: "Hourly",
+      rate: "$20/hour",
+      scope: "Ad-hoc fixes, plugin conflicts, small changes",
+      bestFor: "Best when work is unpredictable.",
+    },
+    {
+      model: "Dedicated developer",
+      rate: "$2,000/month",
+      scope: "A steady pipeline of WordPress work",
+      bestFor: "Best with recurring client retainers.",
+    },
+    {
+      model: "Project-based",
+      rate: "Quoted",
+      scope: "Defined builds and redesigns with fixed scope",
+      bestFor: "Best for one-off client sites.",
+    },
+    {
+      model: "Delivery pod",
+      rate: "Quoted",
+      scope: "Designer, developer and QA as one unit",
+      bestFor: "Best when replacing in-house capacity.",
+    },
+  ],
+};

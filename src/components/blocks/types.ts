@@ -1326,6 +1326,26 @@ export interface BlockTextBox {
   paragraphs?: readonly { text: string }[];
   listItems?: readonly { item: string }[];
   variant?: "green" | "cream";
+  className?: string;
+}
+
+export interface BlockEngagementComparison {
+  __component?: string;
+  blockType?: "engagement-comparison";
+  id?: string | number;
+  eyebrow?: string;
+  heading: string;
+  description?: string;
+  sectionId?: string;
+  background?: "white" | "warm" | "cream" | "pista";
+  headers?: readonly { label: string }[];
+  rows?: readonly {
+    model: string;
+    rate: string;
+    scope: string;
+    bestFor: string;
+  }[];
+  note?: string;
 }
 
 export interface BlockArchitecturePatterns {
@@ -1918,6 +1938,7 @@ export type CmsSectionBlock =
   | BlockShopifyMobileAppExperience
   | BlockMobileAppWork
   | BlockTextBox
+  | BlockEngagementComparison
   | BlockArchitecturePatterns
   | BlockTechKeywords
   | BlockShopifyAppsDirectory

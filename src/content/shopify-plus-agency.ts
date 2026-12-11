@@ -238,6 +238,13 @@ export const shopifyPlusAgencyServices = {
   ],
 } as const;
 
+export const shopifyPlusAgencyNekterPickupFaq = {
+  heading: "Can you build Shopify pickup for a brand with multiple locations?",
+  paragraphs: [
+    "Yes. For Nékter Juice Bar we built a Shopify pickup flow that lets a customer choose their location, with each branch managing its own orders. Multi-location pickup needs location-aware inventory, per-branch order routing and a store locator that reflects live availability — work that goes beyond standard Shopify pickup settings.",
+  ],
+} as const;
+
 export const shopifyPlusAgencyWhyChoose = {
   eyebrow: "Dynamic Dreamz · Shopify Platinum Partner",
   heading: "Why Shopify Plus Brands Choose Dynamic Dreamz",

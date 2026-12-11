@@ -11,6 +11,7 @@ export type TextBoxSectionProps = {
   variant?: "green" | "cream";
   hasBottomPadding?: boolean;
   sectionId?: string;
+  className?: string;
 };
 
 export function TextBoxSection({
@@ -22,19 +23,24 @@ export function TextBoxSection({
   variant = "green",
   hasBottomPadding = false,
   sectionId,
+  className,
 }: TextBoxSectionProps) {
   const contentParagraphs = paragraphs ?? (text ? [text] : []);
+  const hasCustomPadding = Boolean(className && /\b(pt-|pb-|py-)/.test(className));
+  const paddingClass = hasCustomPadding
+    ? undefined
+    : cn(
+        "pt-20 max-[992px]:pt-15 max-[768px]:pt-10",
+        hasBottomPadding
+          ? "pb-20 max-[992px]:pb-15 max-[768px]:pb-10"
+          : "pb-0 max-[992px]:pb-0 max-[768px]:pb-0",
+      );
   const boxBackground = variant === "cream" ? "bg-[#f7f4e9]" : "bg-[#eff4ef]";
 
   return (
     <section
       id={sectionId}
-      className={cn(
-        "single-text-box-sec pt-20 max-[992px]:pt-15 max-[768px]:pt-10",
-        hasBottomPadding
-          ? "pb-20 max-[992px]:pb-15 max-[768px]:pb-10"
-          : "pb-0 max-[992px]:pb-0 max-[768px]:pb-0",
-      )}
+      className={cn("single-text-box-sec", paddingClass, className)}
       data-section="single-text-box"
     >
       <Container>

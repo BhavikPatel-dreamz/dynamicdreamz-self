@@ -137,5 +137,18 @@ export function createIndiaCityContactCta(city: string): CityTextBoxCopy {
     variant: "cream",
   };
 }
+export const shopifyThemeHubReturnCta = {
+  label: "Explore All Shopify Theme Customization Services",
+  href: "/shopify-theme-customization/",
+  ariaLabel: "Explore all Shopify theme customization services at Dynamic Dreamz",
+} as const;
+
+export const engagementComparisonHeaders = [
+  "Engagement Model",
+  "Pricing",
+  "Scope",
+  "Best For",
+] as const;
+
 
 

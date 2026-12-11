@@ -1476,6 +1476,7 @@ export interface Page {
                 }[]
               | null;
             variant?: ('green' | 'cream') | null;
+            className?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'text-box';
@@ -1802,6 +1803,32 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'evaluation-framework';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            description?: string | null;
+            sectionId?: string | null;
+            background?: ('cream' | 'white' | 'warm' | 'pista') | null;
+            headers?:
+              | {
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  model: string;
+                  rate: string;
+                  scope: string;
+                  bestFor: string;
+                  id?: string | null;
+                }[]
+              | null;
+            note?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'engagement-comparison';
           }
         | {
             eyebrow?: string | null;
@@ -4813,6 +4840,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
               variant?: T;
+              className?: T;
               id?: T;
               blockName?: T;
             };
@@ -5149,6 +5177,33 @@ export interface PagesSelect<T extends boolean = true> {
                     description?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        'engagement-comparison'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              sectionId?: T;
+              background?: T;
+              headers?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    model?: T;
+                    rate?: T;
+                    scope?: T;
+                    bestFor?: T;
+                    id?: T;
+                  };
+              note?: T;
               id?: T;
               blockName?: T;
             };

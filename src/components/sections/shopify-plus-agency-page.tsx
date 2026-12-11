@@ -9,6 +9,7 @@ import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { IndustriesServedSection } from "@/components/sections/shopify-plus-agency/industries-served-section";
 import { PricingTableSection } from "@/components/sections/shopify-plus-agency/pricing-table-section";
 import { ShopifyPlusProofSection } from "@/components/sections/shopify-plus-agency/shopify-plus-proof-section";
+import { TextBoxSection } from "@/components/sections/shopify-plus-agency/text-box-section";
 import {
   shopifyPlusAgencyBrandLogos,
   shopifyPlusAgencyBrandTrustHeading,
@@ -19,6 +20,7 @@ import {
   shopifyPlusAgencyHero,
   shopifyPlusAgencyHowToChoose,
   shopifyPlusAgencyIndustries,
+  shopifyPlusAgencyNekterPickupFaq,
   shopifyPlusAgencyPageTestimonials,
   shopifyPlusAgencyPortfolio,
   shopifyPlusAgencyPricing,
@@ -61,6 +63,11 @@ export function ShopifyPlusAgencyPage() {
       <ShopifyStageServicesSection
         content={shopifyPlusAgencyServices}
         id="shopify-services"
+      />
+      <TextBoxSection
+        className="bg-[#fafaf7] pt-0 pb-20 max-[992px]:pt-0 max-[992px]:pb-15 max-[768px]:pt-0 max-[768px]:pb-10"
+        heading={shopifyPlusAgencyNekterPickupFaq.heading}
+        paragraphs={shopifyPlusAgencyNekterPickupFaq.paragraphs}
       />
       <CaseStudyCardsSection content={shopifyPlusAgencyCaseStudies} />
       <IndustriesServedSection

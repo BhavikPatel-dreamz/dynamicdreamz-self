@@ -21,6 +21,7 @@ import { CredentialTabsBlock } from "./CredentialTabsBlock";
 import { CroBarriersBlock } from "./CroBarriersBlock";
 import { CtaBannerBlock } from "./CtaBannerBlock";
 import { DesignReasonsBlock } from "./DesignReasonsBlock";
+import { EngagementComparisonBlock } from "./EngagementComparisonBlock";
 import { EvaluationFrameworkBlock } from "./EvaluationFrameworkBlock";
 import { FaqAccordionBlock } from "./FaqAccordionBlock";
 import { FormBlock } from "./FormBlock";
@@ -108,6 +109,7 @@ export const PAGE_BLOCKS = [
   HoursComparisonBlock,
   CroBarriersBlock,
   EvaluationFrameworkBlock,
+  EngagementComparisonBlock,
   WhiteLabelDeliveryBlock,
   B2bArchitectureBlock,
   ResourcesHubBlock,

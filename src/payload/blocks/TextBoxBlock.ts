@@ -53,5 +53,10 @@ export const TextBoxBlock: Block = {
         { label: "Cream Tint", value: "cream" },
       ],
     },
+    {
+      name: "className",
+      type: "text",
+      label: "Custom CSS Class (Optional)",
+    },
   ],
 };

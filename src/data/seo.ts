@@ -946,9 +946,9 @@ export const pageSeo = {
   },
   shopifyPlusMigrationAgency: {
     path: "/shopify-plus-migration-agency/",
-    title: "Shopify Plus Migration Agency | Dynamic Dreamz",
+    title: "Shopify Plus Migration Agency | Magento & Salesforce",
     description:
-      "Migrate to Shopify Plus with a Shopify Platinum Partner. We handle data, design, apps, integrations, SEO redirects, QA, launch and ongoing support.",
+      "Shopify Platinum Partner for Shopify Plus migrations from Magento, Salesforce Commerce Cloud, BigCommerce and WooCommerce. Redirects and SEO preserved.",
     keywords: [
       "Shopify Plus migration agency",
       "Shopify Plus migration",

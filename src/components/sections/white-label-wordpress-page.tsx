@@ -1,4 +1,5 @@
 import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
+import { EngagementComparisonSection } from "@/components/sections/engagement-comparison-section";
 import { PricingTableSection } from "@/components/sections/shopify-plus-agency/pricing-table-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
 import { WhiteLabelFinalCtaSection } from "@/components/sections/white-label/white-label-closing-sections";
@@ -9,6 +10,7 @@ import {
 import { WhiteLabelServicesSection } from "@/components/sections/white-label/white-label-services-section";
 import { WhiteLabelToolsSection } from "@/components/sections/white-label/white-label-tools-section";
 import {
+  whiteLabelWordPressEngagementComparison,
   whiteLabelWordPressFaqs,
   whiteLabelWordPressFinalCta,
   whiteLabelWordPressHero,
@@ -50,6 +52,11 @@ export function WhiteLabelWordPressPage() {
         note={whiteLabelWordPressSectionCopy.processNote}
         steps={whiteLabelWordPressProcess}
         title={whiteLabelWordPressSectionCopy.processTitle}
+      />
+      <EngagementComparisonSection
+        background="cream"
+        content={whiteLabelWordPressEngagementComparison}
+        id="engagement-model-comparison"
       />
       <SplitFaqSection
         heading={whiteLabelWordPressSectionCopy.faqHeading}

@@ -19,6 +19,7 @@ import type {
   BlockShopifyMobileAppExperience,
   BlockMobileAppWork,
   BlockTextBox,
+  BlockEngagementComparison,
   BlockArchitecturePatterns,
   BlockTechKeywords,
   BlockShopifyAppsDirectory,
@@ -40,7 +41,7 @@ import type {
   BlockHowAgenciesUse,
 } from "@/components/blocks/types";
 
-import { mobileAppSharedCopy } from "@/content/common";
+import { engagementComparisonHeaders, mobileAppSharedCopy } from "@/content/common";
 const WhiteLabelCounterSection = dynamic(() =>
   import("@/components/sections/white-label-shopify/white-label-counter-section").then(
     (m) => m.WhiteLabelCounterSection,
@@ -92,6 +93,11 @@ const ShopifyMobileAppWorkSection = dynamic(() =>
 const TextBoxSection = dynamic(() =>
   import("@/components/sections/shopify-plus-agency/text-box-section").then(
     (m) => m.TextBoxSection,
+  ),
+);
+const EngagementComparisonSection = dynamic(() =>
+  import("@/components/sections/engagement-comparison-section").then(
+    (m) => m.EngagementComparisonSection,
   ),
 );
 const RecentArchitecturePatternsSection = dynamic(() =>
@@ -560,6 +566,32 @@ export function renderShopifyVerticalBlock(
                 listItems={listItems.length > 0 ? listItems : undefined}
                 variant={tb.variant || "green"}
                 hasBottomPadding={Boolean(context.shouldAddBottomPadding)}
+                className={tb.className || undefined}
+              />
+            );
+          }
+
+          case "engagement-comparison": {
+            const ec = block as BlockEngagementComparison;
+            const headers = (ec.headers ?? []).map((h) => h.label).filter(Boolean);
+            return (
+              <EngagementComparisonSection
+                key={blockKey}
+                id={ec.sectionId || undefined}
+                background={ec.background || "cream"}
+                content={{
+                  eyebrow: ec.eyebrow || undefined,
+                  heading: parseTextOrArray(ec.heading) ?? ec.heading,
+                  description: parseTextOrArray(ec.description) || undefined,
+                  headers: headers.length > 0 ? headers : engagementComparisonHeaders,
+                  rows: (ec.rows ?? []).map((r) => ({
+                    model: r.model,
+                    rate: r.rate,
+                    scope: r.scope,
+                    bestFor: r.bestFor,
+                  })),
+                  note: ec.note || undefined,
+                }}
               />
             );
           }

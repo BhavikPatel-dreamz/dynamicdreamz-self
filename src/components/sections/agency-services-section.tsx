@@ -196,6 +196,7 @@ export function AgencyServicesSection({
             <div className="mt-8 text-center" data-aos="fade-up">
               <ButtonLink
                 aria-label={content.cta.ariaLabel}
+                className="h-auto min-h-[49px] max-[992px]:h-auto max-[992px]:min-h-[44px] max-[768px]:h-auto max-[768px]:min-h-[44px]"
                 href={content.cta.href}
                 variant="primary"
               >

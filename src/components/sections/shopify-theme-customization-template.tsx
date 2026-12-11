@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 
-import {
-  AgencyServicesSection,
-  type AgencyServicesContent,
-} from "@/components/sections/agency-services-section";
+import { AgencyServicesSection, type AgencyServicesContent } from "@/components/sections/agency-services-section";
+import { shopifyThemeHubReturnCta } from "@/content/common";
 import {
   CityWhyChooseBoxesSection,
   type CityWhyChooseBoxesContent,
@@ -42,6 +40,7 @@ export type ShopifyThemeCustomizationContent = {
     heading: string | readonly string[];
     description: string | readonly string[];
     items: AgencyServicesContent["items"];
+    cta?: AgencyServicesContent["cta"];
   };
   whyChoose: EvaluationFrameworkContent;
   portfolio?: {
@@ -80,6 +79,7 @@ export function ShopifyThemeCustomizationTemplate({
     heading: content.services.heading,
     description: content.services.description,
     items: content.services.items,
+    cta: content.services.cta ?? shopifyThemeHubReturnCta,
   };
 
   const whyChooseContent = {
@@ -122,6 +122,7 @@ export function ShopifyThemeCustomizationTemplate({
         columns={2}
         content={servicesContent}
         eyebrow={content.services.eyebrow}
+        hideCta={false}
         id="services"
       />
       <EvaluationFrameworkSection
