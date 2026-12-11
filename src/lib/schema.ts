@@ -1006,7 +1006,7 @@ const shopifyDevelopmentSanFranciscoServiceId = `${shopifyDevelopmentSanFrancisc
 const shopifyDevelopmentSanFranciscoFaqId = `${shopifyDevelopmentSanFranciscoPageUrl}#faq`;
 const shopifyDevelopmentSanFranciscoBreadcrumbId = `${shopifyDevelopmentSanFranciscoPageUrl}#breadcrumb`;
 
-const careerOfficeAddresses = {
+const officeAddresses = {
   surat: {
     "@type": "PostalAddress",
     streetAddress:
@@ -1019,7 +1019,7 @@ const careerOfficeAddresses = {
   ahmedabad: {
     "@type": "PostalAddress",
     streetAddress:
-      "202 - Iscon Emporio, Pandurang Shashtri Marg, beside Star Bazaar, Satellite",
+      "202 Iscon Emporio, Pandurang Shashtri Marg, beside Star Bazaar, Satellite",
     addressLocality: "Ahmedabad",
     addressRegion: "Gujarat",
     postalCode: "380015",
@@ -1027,16 +1027,22 @@ const careerOfficeAddresses = {
   },
 } as const;
 
-function organizationSchema() {
+type OfficeKey = keyof typeof officeAddresses;
+
+function organizationSchema({
+  includeOfficeAddresses = false,
+}: {
+  includeOfficeAddresses?: boolean;
+} = {}) {
   return {
-    "@type": ["Organization", "ProfessionalService"],
+    "@type": "Organization",
     "@id": organizationId,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: homeUrl,
     logo: {
       "@type": "ImageObject",
-      "@id": `${siteConfig.url}#logo`,
+      "@id": `${homeUrl}#logo`,
       url: absoluteUrl(siteConfig.logo),
       width: 257,
       height: 39,
@@ -1048,17 +1054,20 @@ function organizationSchema() {
       minValue: companyFacts.experts.value,
     },
     email: siteConfig.email,
-    telephone: siteConfig.phoneDisplay,
-    address: Object.values(careerOfficeAddresses),
+    telephone: "+91-9327642007",
+    ...(includeOfficeAddresses ? { address: Object.values(officeAddresses) } : {}),
     sameAs: [
       siteConfig.social.shopify,
+      "https://clutch.co/profile/dynamic-dreamz-shopify-platinum-partner-agency",
+      "https://www.trustpilot.com/review/dynamicdreamz.com",
+      "https://partners.bigcommerce.com/directory/partner/1117527/dynamic-dreamz",
+      "https://www.crunchbase.com/organization/dynamic-dreamz-2",
+      "https://techbehemoths.com/company/dynamic-dreamz",
+      "https://www.sortlist.com/agency/dynamic-dreamz",
+      "https://www.upwork.com/agencies/dynamicdreamz/",
       siteConfig.social.linkedin,
       siteConfig.social.instagram,
-      "https://clutch.co/profile/dynamic-dreamz",
-      "https://www.trustpilot.com/review/dynamicdreamz.com",
       "https://www.goodfirms.co/company/dynamic-dreamz",
-      "https://www.upwork.com/ag/dynamicdreamz/",
-      "https://partners.bigcommerce.com/directory/partner/1117527/dynamicdreamz",
       "https://github.com/dynamicdreamz",
     ],
     aggregateRating: {
@@ -1098,6 +1107,34 @@ function organizationSchema() {
       "WordPress",
       "WooCommerce",
     ],
+  };
+}
+
+function officeProfessionalServiceSchema({
+  pageUrl,
+  office,
+}: {
+  pageUrl: string;
+  office: OfficeKey;
+}) {
+  return {
+    "@type": "ProfessionalService",
+    "@id": `${pageUrl}#localbusiness`,
+    name: siteConfig.legalName,
+    url: pageUrl,
+    parentOrganization: { "@id": organizationId },
+    telephone: "+91-9327642007",
+    email: siteConfig.email,
+    address: officeAddresses[office],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "19:00",
+      },
+    ],
+    priceRange: "$$",
   };
 }
 
@@ -1143,7 +1180,7 @@ function videoObjectSchema(video: VideoObjectInput) {
     contentUrl: video.contentUrl,
     embedUrl: video.embedUrl,
     publisher: { "@id": organizationId },
-    inLanguage: "en-US",
+    inLanguage: "en",
   };
 }
 
@@ -1154,7 +1191,7 @@ function testimonialVideoDescription(testimonial: (typeof testimonials)[number])
 function testimonialVideoSchema() {
   return testimonials.map((testimonial) =>
     videoObjectSchema({
-      id: `${siteConfig.url}#testimonial-video-${testimonial.videoId}`,
+      id: `${homeUrl}#testimonial-video-${testimonial.videoId}`,
       name: testimonial.title,
       description: testimonialVideoDescription(testimonial),
       thumbnailUrl: `https://i.ytimg.com/vi/${testimonial.videoId}/hqdefault.jpg`,
@@ -1169,7 +1206,7 @@ export function createHomePageSchema() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        ...organizationSchema(),
+        ...organizationSchema({ includeOfficeAddresses: true }),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Dynamic Dreamz Services",
@@ -1194,7 +1231,7 @@ export function createHomePageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -1214,7 +1251,7 @@ export function createHomePageSchema() {
           height: pageSeo.home.image.height,
         },
         mainEntity: { "@id": homeFaqId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1266,7 +1303,7 @@ export function createAboutPageSchema() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        ...organizationSchema(),
+        ...organizationSchema({ includeOfficeAddresses: true }),
         founder: founderNodes.map((founder) => ({ "@id": founder["@id"] })),
       },
       {
@@ -1275,7 +1312,7 @@ export function createAboutPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "AboutPage",
@@ -1294,7 +1331,7 @@ export function createAboutPageSchema() {
           width: 1200,
           height: 630,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1345,9 +1382,9 @@ export function createCareerPageSchema() {
         jobLocation: {
           "@type": "Place",
           address:
-            careerOfficeAddresses[
-              location.slug as keyof typeof careerOfficeAddresses
-            ] ?? careerOfficeAddresses.surat,
+            officeAddresses[
+              location.slug as OfficeKey
+            ] ?? officeAddresses.surat,
         },
         url: absoluteUrl(careerApplicationPath(job, location)),
       };
@@ -1357,14 +1394,14 @@ export function createCareerPageSchema() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      organizationSchema(),
+      organizationSchema({ includeOfficeAddresses: true }),
       {
         "@type": "WebSite",
         "@id": websiteId,
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -1384,7 +1421,7 @@ export function createCareerPageSchema() {
           height: 630,
         },
         mainEntity: jobPostings.map((job) => ({ "@id": job["@id"] })),
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1420,7 +1457,7 @@ export function createCareerApplyNowPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -1439,7 +1476,7 @@ export function createCareerApplyNowPageSchema() {
           width: pageSeo.careerApplyNow.image.width,
           height: pageSeo.careerApplyNow.image.height,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1474,7 +1511,7 @@ export function createLifePageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -1494,7 +1531,7 @@ export function createLifePageSchema() {
           height: 630,
         },
         mainEntity: { "@id": lifeFaqId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1543,7 +1580,7 @@ export function createResourcesPageSchema() {
       datePublished: article.date,
       image: absoluteUrl(article.image),
       publisher: { "@id": organizationId },
-      inLanguage: "en-US",
+      inLanguage: "en",
     },
   }));
 
@@ -1557,7 +1594,7 @@ export function createResourcesPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "CollectionPage",
@@ -1577,7 +1614,7 @@ export function createResourcesPageSchema() {
           width: 1200,
           height: 630,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1638,7 +1675,7 @@ export function createBlogsPageSchema(
         : {}),
       articleSection: article.category,
       publisher: { "@id": organizationId },
-      inLanguage: "en-US",
+      inLanguage: "en",
     },
   }));
 
@@ -1652,7 +1689,7 @@ export function createBlogsPageSchema(
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "CollectionPage",
@@ -1673,7 +1710,7 @@ export function createBlogsPageSchema(
           height: seo.image.height,
           caption: seo.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1702,7 +1739,7 @@ export function createContactPageSchema() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        ...organizationSchema(),
+        ...organizationSchema({ includeOfficeAddresses: true }),
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -1726,7 +1763,7 @@ export function createContactPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "ContactPage",
@@ -1747,7 +1784,7 @@ export function createContactPageSchema() {
           height: pageSeo.contact.image.height,
           caption: pageSeo.contact.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1777,7 +1814,7 @@ export function createPrivacyPolicyPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -1797,7 +1834,7 @@ export function createPrivacyPolicyPageSchema() {
           height: pageSeo.privacyPolicy.image.height,
           caption: pageSeo.privacyPolicy.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1827,7 +1864,7 @@ export function createTermsOfServicePageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -1847,7 +1884,7 @@ export function createTermsOfServicePageSchema() {
           height: pageSeo.termsOfService.image.height,
           caption: pageSeo.termsOfService.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1877,7 +1914,7 @@ export function createRequestQuotePageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "ContactPage",
@@ -1898,7 +1935,7 @@ export function createRequestQuotePageSchema() {
           height: pageSeo.requestQuote.image.height,
           caption: pageSeo.requestQuote.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -1928,7 +1965,7 @@ export function createBookDiscoveryCallPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "ContactPage",
@@ -1949,7 +1986,7 @@ export function createBookDiscoveryCallPageSchema() {
           height: pageSeo.bookDiscoveryCall.image.height,
           caption: pageSeo.bookDiscoveryCall.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -2011,7 +2048,7 @@ export function createOurWorkPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "CollectionPage",
@@ -2032,7 +2069,7 @@ export function createOurWorkPageSchema() {
           height: pageSeo.ourWork.image.height,
           caption: pageSeo.ourWork.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -2090,7 +2127,7 @@ export function createIndustryPageSchema(config: IndustryPageSchemaConfig) {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -2111,7 +2148,7 @@ export function createIndustryPageSchema(config: IndustryPageSchemaConfig) {
           height: config.seo.image.height,
           caption: config.seo.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -2192,6 +2229,7 @@ type ServicePageSchemaInput = {
   }[];
   videos?: ReturnType<typeof videoObjectSchema>[];
   areaServed?: string | readonly string[];
+  localBusiness?: OfficeKey;
 };
 
 function cleanFaqSchemaText(text: string | readonly string[] | undefined | null): string {
@@ -2221,18 +2259,22 @@ function createServicePageSchema({
   offers,
   videos,
   areaServed,
+  localBusiness,
 }: ServicePageSchemaInput) {
   return {
     "@context": "https://schema.org",
     "@graph": [
       organizationSchema(),
+      ...(localBusiness
+        ? [officeProfessionalServiceSchema({ pageUrl, office: localBusiness })]
+        : []),
       {
         "@type": "WebSite",
         "@id": websiteId,
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -2256,7 +2298,7 @@ function createServicePageSchema({
           width: page.image.width,
           height: page.image.height,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "Service",
@@ -2958,7 +3000,7 @@ export function createCaseStudiesPageSchema(
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "CollectionPage",
@@ -2986,7 +3028,7 @@ export function createCaseStudiesPageSchema(
           height: seo.image.height,
           caption: seo.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -3029,7 +3071,7 @@ export function createCaseStudyDetailPageSchema(caseStudy: CaseStudyDetail) {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -3049,7 +3091,7 @@ export function createCaseStudyDetailPageSchema(caseStudy: CaseStudyDetail) {
           height: caseStudy.hero.image.height,
           caption: caseStudy.hero.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "CreativeWork",
@@ -3064,7 +3106,7 @@ export function createCaseStudyDetailPageSchema(caseStudy: CaseStudyDetail) {
         spatialCoverage: caseStudy.location,
         creator: { "@id": organizationId },
         isPartOf: { "@id": caseStudiesPageId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -3112,7 +3154,7 @@ export function createBlogPostDetailPageSchema(post: BlogPostDetail) {
       url: homeUrl,
       name: siteConfig.name,
       publisher: { "@id": organizationId },
-      inLanguage: "en-US",
+      inLanguage: "en",
     },
     {
       "@type": "WebPage",
@@ -3127,7 +3169,7 @@ export function createBlogPostDetailPageSchema(post: BlogPostDetail) {
       mainEntity: { "@id": articleId },
       breadcrumb: { "@id": breadcrumbId },
       ...(hasImage ? { primaryImageOfPage: { "@id": imageId } } : {}),
-      inLanguage: "en-US",
+      inLanguage: "en",
     },
     {
       "@type": "BlogPosting",
@@ -3145,7 +3187,7 @@ export function createBlogPostDetailPageSchema(post: BlogPostDetail) {
       wordCount: post.wordCount,
       mainEntityOfPage: { "@id": pageId },
       isPartOf: { "@id": websiteId },
-      inLanguage: "en-US",
+      inLanguage: "en",
     },
     ...(hasImage && post.featuredImage && imageUrl
       ? [
@@ -3157,7 +3199,7 @@ export function createBlogPostDetailPageSchema(post: BlogPostDetail) {
             width: post.featuredImage.width,
             height: post.featuredImage.height,
             caption: post.featuredImage.alt,
-            inLanguage: "en-US",
+            inLanguage: "en",
           },
         ]
       : []),
@@ -3236,7 +3278,7 @@ export function createShopifyAppsPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "CollectionPage",
@@ -3264,7 +3306,7 @@ export function createShopifyAppsPageSchema() {
           height: pageSeo.shopifyApps.image.height,
           caption: pageSeo.shopifyApps.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -4572,7 +4614,7 @@ export function createRisksOfShopifyOutsourcingPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -4591,7 +4633,7 @@ export function createRisksOfShopifyOutsourcingPageSchema() {
           width: page.image.width,
           height: page.image.height,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -4976,7 +5018,7 @@ export function createSiteMapPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -4996,7 +5038,7 @@ export function createSiteMapPageSchema() {
           height: pageSeo.siteMap.image.height,
           caption: pageSeo.siteMap.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -5021,7 +5063,7 @@ export function createThankYouForApplyingPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -5041,7 +5083,7 @@ export function createThankYouForApplyingPageSchema() {
           height: pageSeo.thankYouForApplying.image.height,
           caption: pageSeo.thankYouForApplying.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -5066,7 +5108,7 @@ export function createThankYouForEnquiryPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -5086,7 +5128,7 @@ export function createThankYouForEnquiryPageSchema() {
           height: pageSeo.thankYouForEnquiry.image.height,
           caption: pageSeo.thankYouForEnquiry.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -5111,7 +5153,7 @@ export function createThankYouForShopifyPlusEnquiryPageSchema() {
         url: homeUrl,
         name: siteConfig.name,
         publisher: { "@id": organizationId },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "WebPage",
@@ -5131,7 +5173,7 @@ export function createThankYouForShopifyPlusEnquiryPageSchema() {
           height: pageSeo.thankYouForShopifyPlusEnquiry.image.height,
           caption: pageSeo.thankYouForShopifyPlusEnquiry.image.alt,
         },
-        inLanguage: "en-US",
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
@@ -5417,6 +5459,7 @@ export function createWordPressDevelopmentInAhmedabadPageSchema() {
       description: item.description,
     })),
     areaServed: ["Ahmedabad","Gujarat","India"],
+    localBusiness: "ahmedabad",
   });
 }
 
@@ -5719,6 +5762,7 @@ export function createShopifyDevelopmentInAhmedabadPageSchema() {
       })),
     ],
     areaServed: ["Ahmedabad", "Gujarat", "India"],
+    localBusiness: "ahmedabad",
   });
 }
 
@@ -5751,6 +5795,7 @@ export function createShopifyDevelopmentInSuratPageSchema() {
       })),
     ],
     areaServed: ["Surat", "Gujarat", "India"],
+    localBusiness: "surat",
   });
 }
 
@@ -6854,7 +6899,7 @@ export function createModularPageSchema({
       url: homeUrl,
       name: siteConfig.name,
       publisher: { "@id": organizationId },
-      inLanguage: "en-US",
+      inLanguage: "en",
     },
     {
       "@type": webPageType,
@@ -6879,7 +6924,7 @@ export function createModularPageSchema({
             },
           }
         : {}),
-      inLanguage: "en-US",
+      inLanguage: "en",
     },
     ...(includeService
       ? [
