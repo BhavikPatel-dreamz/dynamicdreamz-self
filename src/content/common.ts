@@ -150,5 +150,98 @@ export const engagementComparisonHeaders = [
   "Best For",
 ] as const;
 
+export const longServiceCtaBanners = {
+  shopifyPlusAgency: {
+    heading: "Ready to scale your store on Shopify Plus?",
+    ctaLabel: "Book a Discovery Call",
+    ctaHref: "/book-a-discovery-call/",
+  },
+  shopifyCroAgency: {
+    heading: "Ready to turn more store traffic into revenue?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  shopifyThemeCustomization: {
+    heading: "Need custom Shopify theme updates without breaking your store?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  whiteLabelShopify: {
+    heading: "Looking for a confidential white-label Shopify partner?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  upgradeToShopifyPlus: {
+    heading: "Planning an upgrade from Shopify to Shopify Plus?",
+    ctaLabel: "Book a Discovery Call",
+    ctaHref: "/book-a-discovery-call/",
+  },
+  hireShopifyDevelopers: {
+    heading: "Need dedicated Shopify developers on your team?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  shopifyB2b: {
+    heading: "Building a Shopify Plus B2B or wholesale storefront?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  shopifyPlusMigrationAgency: {
+    heading: "Planning a zero-downtime Shopify Plus migration?",
+    ctaLabel: "Book a Discovery Call",
+    ctaHref: "/book-a-discovery-call/",
+  },
+  shopifyExperts: {
+    heading: "Ready to work with certified Shopify experts?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  shopifyMigration: {
+    heading: "Planning a seamless migration to Shopify?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  shopifyMobileAppDevelopment: {
+    heading: "Want to launch a native iOS & Android app for your Shopify store?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  wordPressDevelopmentCompany: {
+    heading: "Need a custom WordPress website or WooCommerce store?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  wordPressThemeCustomization: {
+    heading: "Want a faster, custom-tailored WordPress theme?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  whiteLabelWebsiteDesign: {
+    heading: "Need a white-label design & development partner for your agency?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  bigCommerceDevelopment: {
+    heading: "Looking for experienced BigCommerce developers?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  fullStackDevelopment: {
+    heading: "Need full-stack engineering for custom apps and integrations?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  aiServices: {
+    heading: "Exploring AI workflows or custom integrations for your business?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+  mobileAppDefault: {
+    heading: "Have a mobile app project in mind?",
+    ctaLabel: "Request a Quote",
+    ctaHref: "/request-quote/",
+  },
+} as const;
+
 
 

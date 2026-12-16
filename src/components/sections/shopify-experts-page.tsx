@@ -1,3 +1,4 @@
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { ServiceHeroVideoSection } from "@/components/sections/service-hero-video-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { OurDevelopmentProcessSection } from "@/components/sections/our-development-process-section";
@@ -9,6 +10,7 @@ import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showca
 import { PricingTableSection } from "@/components/sections/shopify-plus-agency/pricing-table-section";
 import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
+import { longServiceCtaBanners } from "@/content/common";
 import { shopifyExpertsContent } from "@/content/shopify-experts";
 
 export function ShopifyExpertsPage() {
@@ -30,6 +32,7 @@ export function ShopifyExpertsPage() {
         isRoundedNumber={true}
         content={shopifyExpertsContent.whyBrandsChoose}
       />
+      <CtaBannerSection {...longServiceCtaBanners.shopifyExperts} />
       <AiEmpoweredDeliverySection content={shopifyExpertsContent.aiTools} />
       <PortfolioShowcaseSection
         className="pt-0 max-[992px]:pt-0 max-[768px]:pt-0"

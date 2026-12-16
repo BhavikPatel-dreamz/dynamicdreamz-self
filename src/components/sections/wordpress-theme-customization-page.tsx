@@ -1,4 +1,5 @@
 import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { EvaluationFrameworkSection } from "@/components/sections/shopify-plus-agency/evaluation-framework-section";
 import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
@@ -12,6 +13,7 @@ import {
   WordPressThemeCustomizationBenefitIcon,
   WordPressThemeCustomizationServiceIcon,
 } from "@/components/sections/wordpress-theme-customization/wordpress-theme-customization-icons";
+import { longServiceCtaBanners } from "@/content/common";
 import {
   wordPressThemeCustomizationContent,
   wordPressThemeCustomizationFaqs,
@@ -137,6 +139,8 @@ export function WordPressThemeCustomizationPage() {
         id="themes"
         variant="pista"
       />
+
+      <CtaBannerSection {...longServiceCtaBanners.wordPressThemeCustomization} />
 
       {/* 8. Why Choose Dynamic Dreamz */}
       <EvaluationFrameworkSection

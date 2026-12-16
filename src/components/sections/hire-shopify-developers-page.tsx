@@ -1,3 +1,4 @@
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { ServiceHeroVideoSection } from "@/components/sections/service-hero-video-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { ThemeCustomizationServicesSection } from "@/components/sections/theme-customization-services-section";
@@ -13,6 +14,7 @@ import {
   HireShopifyIcon,
   type HireShopifyIconName,
 } from "@/components/sections/hire-shopify-developers/hire-shopify-icons";
+import { longServiceCtaBanners } from "@/content/common";
 import { hireShopifyContent } from "@/content/hire-shopify-developers";
 
 export function HireShopifyDevelopersPage() {
@@ -61,6 +63,7 @@ export function HireShopifyDevelopersPage() {
         content={hireShopifyContent.capabilities}
         lastColFull
       />
+      <CtaBannerSection {...longServiceCtaBanners.hireShopifyDevelopers} />
       <ThemeCustomizationServicesSection
         content={advantagesContent}
         variant="green"

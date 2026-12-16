@@ -103,6 +103,9 @@ export const requestQuoteContent = {
   ],
   form: {
     title: "Tell us about your project :)",
+    proofLine: "Shopify Platinum Partner · 4.9 on Clutch from 134 reviews · 5,000+ projects delivered",
+    reassuranceNote:
+      "We reply within one working day. Your brief stays confidential and we can sign an NDA before any detail is shared.",
     budgetOptions: [
       "$1K - $2.5K",
       "$2.5K - $5K",

@@ -196,7 +196,7 @@ export const shopifyDevelopmentChennaiContent = {
       {
         title: "Shopify Plus Store Development",
         description:
-          "As the best Shopify website development company in Bangalore, we specialize in integrating advanced Shopify Plus features to deliver a smooth and high performance Shopify store that enhances user experience, drives conversions, and scales effortlessly as your business grows.",
+          "As the best Shopify website development company in Chennai, we specialize in integrating advanced Shopify Plus features to deliver a smooth and high performance Shopify store that enhances user experience, drives conversions, and scales effortlessly as your business grows.",
         icon: "/assets/services/shopify-development-in-delhi/services/shopify-plus-store-development.svg",
         iconAlt: "Shopify Plus Store Development Icon",
       },

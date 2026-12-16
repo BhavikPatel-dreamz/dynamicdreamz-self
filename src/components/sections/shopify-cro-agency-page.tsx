@@ -1,3 +1,4 @@
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { ServiceHeroVideoSection } from "@/components/sections/service-hero-video-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
@@ -8,6 +9,7 @@ import { ShopifyCroProcessSection } from "@/components/sections/shopify-cro/shop
 import { ShopifyCroRevenueImpactSection } from "@/components/sections/shopify-cro/shopify-cro-revenue-impact-section";
 import { ShopifyCroServicesSection } from "@/components/sections/shopify-cro/shopify-cro-services-section";
 import { ShopifyCroWhySection } from "@/components/sections/shopify-cro/shopify-cro-why-section";
+import { longServiceCtaBanners } from "@/content/common";
 import {
   shopifyCroAssessment,
   shopifyCroBarriers,
@@ -64,6 +66,7 @@ export function ShopifyCroAgencyPage() {
         idPrefix="shopify-cro-faq"
         items={shopifyCroFaqs}
       />
+      <CtaBannerSection {...longServiceCtaBanners.shopifyCroAgency} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { AiEmpoweredDeliverySection } from "@/components/sections/ai-empowered-delivery-section";
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { OurDevelopmentProcessSection } from "@/components/sections/our-development-process-section";
 import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
@@ -9,6 +10,7 @@ import { SplitFaqSection } from "@/components/sections/split-faq-section";
 import { ThemeCustomizationServicesSection } from "@/components/sections/theme-customization-services-section";
 import { ShopifyPlusServiceIcon } from "@/components/sections/upgrade-to-shopify-plus/shopify-plus-services-icons";
 import { WhyChooseShopifyMigrationSection } from "@/components/sections/why-choose-shopify-migration-section";
+import { longServiceCtaBanners } from "@/content/common";
 import {
   upgradeShopifyPlusAdvantage,
   upgradeShopifyPlusBrands,
@@ -86,6 +88,8 @@ export function UpgradeToShopifyPlusPage() {
         id="plus-services"
         variant="green"
       />
+
+      <CtaBannerSection {...longServiceCtaBanners.upgradeToShopifyPlus} />
 
       {/* 7. Turn Plus capabilities into practical workflows */}
       <AiEmpoweredDeliverySection

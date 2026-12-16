@@ -1,4 +1,5 @@
 import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { OurDevelopmentProcessSection } from "@/components/sections/our-development-process-section";
 import { ShopifyStageServicesSection } from "@/components/sections/shopify-stage-services-section";
@@ -12,6 +13,7 @@ import {
   WhiteLabelWebsiteDesignAdvantageIcon,
   WhiteLabelWebsiteDesignBenefitIcon,
 } from "@/components/sections/white-label-website-design/white-label-website-design-icons";
+import { longServiceCtaBanners } from "@/content/common";
 import {
   whiteLabelWebsiteDesignAdvantagesContent,
   whiteLabelWebsiteDesignAiDiscoveryContent,
@@ -73,6 +75,8 @@ export function WhiteLabelWebsiteDesignPage() {
       <OurDevelopmentProcessSection
         content={whiteLabelWebsiteDesignProcessContent}
       />
+
+      <CtaBannerSection {...longServiceCtaBanners.whiteLabelWebsiteDesign} />
 
       {/* 8. The Agency Advantage */}
       <ThemeCustomizationServicesSection

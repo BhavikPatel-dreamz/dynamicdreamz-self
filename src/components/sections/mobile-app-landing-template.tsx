@@ -4,6 +4,7 @@ import {
   AiEmpoweredDeliverySection,
   type AiEmpoweredDeliveryContent,
 } from "@/components/sections/ai-empowered-delivery-section";
+import { CtaBannerSection, type CtaBannerSectionProps } from "@/components/sections/cta-banner-section";
 import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import {
@@ -33,6 +34,7 @@ import {
 } from "@/components/sections/why-choose-shopify-migration-section";
 import type { ClientLogoSliderItem } from "@/components/ui/client-logo-slider";
 import type { FaqAccordionItem } from "@/components/ui/faq-accordion";
+import { longServiceCtaBanners } from "@/content/common";
 
 export type MobileAppLandingTemplateProps = {
   hero: MobileAppHeroContent;
@@ -54,6 +56,7 @@ export type MobileAppLandingTemplateProps = {
     variant?: "white" | "pista";
   };
   portfolio: MobileAppWorkContent;
+  ctaBanner?: CtaBannerSectionProps;
   pricing: PricingEngagementContent;
   whyChoose: WhyChooseMigrationContent;
   testimonials: {
@@ -81,6 +84,7 @@ export function MobileAppLandingTemplate({
   techStack,
   process,
   portfolio,
+  ctaBanner = longServiceCtaBanners.mobileAppDefault,
   pricing,
   whyChoose,
   testimonials,
@@ -139,6 +143,8 @@ export function MobileAppLandingTemplate({
 
       {/* 8. Portfolio */}
       <ShopifyMobileAppWorkSection content={portfolio} className="pt-0" />
+
+      <CtaBannerSection {...ctaBanner} />
 
       {/* 9. Engagement & Pricing */}
       <PricingTableSection content={pricing} />

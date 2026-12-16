@@ -1,3 +1,4 @@
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { ServicesCaseStudiesSection } from "@/components/sections/services-case-studies-section";
 import { ServiceHeroVideoSection } from "@/components/sections/service-hero-video-section";
@@ -9,6 +10,7 @@ import { EvaluationFrameworkSection } from "@/components/sections/shopify-plus-a
 import { IndustriesServedSection } from "@/components/sections/shopify-plus-agency/industries-served-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
 import { globalBrandLogos } from "@/content/brands";
+import { longServiceCtaBanners } from "@/content/common";
 import {
   shopifyB2bApproach,
   shopifyB2bBehind,
@@ -60,6 +62,7 @@ export function ShopifyB2BPage() {
         content={shopifyB2bProcess}
         id="shopify-development-process"
       />
+      <CtaBannerSection {...longServiceCtaBanners.shopifyB2b} />
       <ServicesCaseStudiesSection
         description={shopifyB2bCaseStudies.description}
         eyebrow={shopifyB2bCaseStudies.eyebrow}

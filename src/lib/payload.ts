@@ -2388,10 +2388,19 @@ export const getPayloadAdaptedTestimonials = cache(
     if (!docs || docs.length === 0) return [];
 
     return docs.map((t) => {
+      const portraitMedia =
+        typeof t.portrait === "object" && t.portrait !== null
+          ? (t.portrait as Media)
+          : typeof t.avatar === "object" && t.avatar !== null
+            ? (t.avatar as Media)
+            : null;
       const portraitUrl =
         resolveMediaUrl(t.portrait) ||
         resolveMediaUrl(t.avatar) ||
         "/assets/testimonials/shari-leidich.webp";
+      const imageAlt =
+        portraitMedia?.alt?.trim() ||
+        (t.company ? `${t.clientName}, ${t.company}` : t.clientName);
       const logoUrl = resolveMediaUrl(t.companyLogo) || undefined;
       const logoMedia =
         typeof t.companyLogo === "object" && t.companyLogo !== null
@@ -2404,7 +2413,7 @@ export const getPayloadAdaptedTestimonials = cache(
         quote: t.quote,
         videoId: t.videoId || "",
         image: portraitUrl,
-        imageAlt: t.clientName,
+        imageAlt,
         logo: logoUrl,
         logoAlt: t.companyLogoAlt || `${t.company} logo`,
         logoWidth: logoMedia?.width || 120,

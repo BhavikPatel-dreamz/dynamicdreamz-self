@@ -1,3 +1,4 @@
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
 import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
@@ -10,6 +11,7 @@ import { ShopifySupportScenariosSection } from "@/components/sections/white-labe
 import { ShopifyTeamBehindItSection } from "@/components/sections/white-label-shopify/shopify-team-behind-it-section";
 import { WhiteLabelCounterSection } from "@/components/sections/white-label-shopify/white-label-counter-section";
 import { ServiceHeroVideoSection } from "@/components/sections/service-hero-video-section";
+import { longServiceCtaBanners } from "@/content/common";
 import {
   whiteLabelShopifyBrandProtection,
   whiteLabelShopifyCounters,
@@ -52,6 +54,8 @@ export function WhiteLabelShopifyPage() {
 
       {/* 7. Delivery Model Comparison Table */}
       <DeliveryModelComparisonSection content={whiteLabelShopifyDeliveryComparison} />
+
+      <CtaBannerSection {...longServiceCtaBanners.whiteLabelShopify} />
 
       {/* 8. Shopify Technologies & Tools Marquee */}
       <WhiteLabelToolsSection />

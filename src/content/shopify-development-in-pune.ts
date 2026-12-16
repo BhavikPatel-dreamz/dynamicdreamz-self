@@ -197,7 +197,7 @@ export const shopifyDevelopmentPuneContent = {
   },
 
   services: {
-    eyebrow: "Shopify Services in Bangalore / Bengaluru",
+    eyebrow: "Shopify Services in Pune",
     heading: "Our Shopify Development Services",
     description:
       "From Shopify Plus and custom theme development to migration, integrations and ongoing support, our Shopify developers help businesses build and improve stores around their specific requirements.",
@@ -209,7 +209,7 @@ export const shopifyDevelopmentPuneContent = {
       {
         title: "Shopify Plus Store Development",
         description:
-          "As the best Shopify website development company in Bangalore, we specialize in integrating advanced Shopify Plus features to deliver a smooth and high performance Shopify store that enhances user experience, drives conversions, and scales effortlessly as your business grows.",
+          "As the best Shopify website development company in Pune, we specialize in integrating advanced Shopify Plus features to deliver a smooth and high performance Shopify store that enhances user experience, drives conversions, and scales effortlessly as your business grows.",
         icon: "/assets/services/shopify-development-in-delhi/services/shopify-plus-store-development.svg",
         iconAlt: "Shopify Plus Store Development Icon",
       },
@@ -238,7 +238,7 @@ export const shopifyDevelopmentPuneContent = {
       {
         title: "Seamless Shopify Migration",
         description:
-          "Ready to move your store to Shopify? As one of the best Shopify experts in Bangalore, our Shopify migration services provide a smooth transition, transferring all your important data, such as products, customer information, and order history, to Shopify.",
+          "Ready to move your store to Shopify? As one of the best Shopify experts in Pune, our Shopify migration services provide a smooth transition, transferring all your important data, such as products, customer information, and order history, to Shopify.",
         icon: "/assets/services/shopify-development-in-delhi/services/shopify-migration-services.svg",
         iconAlt: "Seamless Shopify Migration Icon",
         href: "/shopify-migration/",

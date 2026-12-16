@@ -1,3 +1,4 @@
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { ServiceHeroVideoSection } from "@/components/sections/service-hero-video-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { ThemeCustomizationServicesSection } from "@/components/sections/theme-customization-services-section";
@@ -8,6 +9,7 @@ import { CityWhyChooseBoxesSection } from "@/components/sections/city-why-choose
 import { TechKeywordSection } from "@/components/sections/tech-keyword-section";
 import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
+import { longServiceCtaBanners } from "@/content/common";
 import {
   aiServicesHero,
   aiServicesBrands,
@@ -41,6 +43,7 @@ export function AiServicesPage() {
       <AiServicesGridSection content={aiServicesDetailedGrid} />
       <ShopifyTeamBoxesSection content={aiServicesShopifyEcommerce} />
       <EvaluationFrameworkSection content={aiServicesHowWeWork} />
+      <CtaBannerSection {...longServiceCtaBanners.aiServices} />
       <CityWhyChooseBoxesSection
         columns={4}
         content={aiServicesReliableAi}

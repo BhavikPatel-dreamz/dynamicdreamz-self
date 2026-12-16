@@ -1,4 +1,5 @@
 import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { ThemeCustomizationServicesSection } from "@/components/sections/theme-customization-services-section";
 import { ShopifyStageServicesSection } from "@/components/sections/shopify-stage-services-section";
@@ -9,6 +10,7 @@ import { EvaluationFrameworkSection } from "@/components/sections/shopify-plus-a
 import { CityWhyChooseBoxesSection } from "@/components/sections/city-why-choose-boxes-section";
 import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
+import { longServiceCtaBanners } from "@/content/common";
 import {
   fullStackDevelopmentHeroContent,
   fullStackDevelopmentBrandsContent,
@@ -50,6 +52,7 @@ export function FullStackDevelopmentPage() {
       <RecentArchitecturePatternsSection
         content={fullStackDevelopmentArchitectureContent}
       />
+      <CtaBannerSection {...longServiceCtaBanners.fullStackDevelopment} />
       <ServicesCaseStudiesSection
         description={fullStackDevelopmentCaseStudiesContent.description}
         eyebrow={fullStackDevelopmentCaseStudiesContent.eyebrow}

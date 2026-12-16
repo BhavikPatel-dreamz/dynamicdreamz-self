@@ -1,3 +1,4 @@
+import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { PricingTableSection } from "@/components/sections/shopify-plus-agency/pricing-table-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
 import { ServicesCaseStudiesSection } from "@/components/sections/services-case-studies-section";
@@ -8,6 +9,7 @@ import { ShopifyMobileAppDtcSection } from "@/components/sections/shopify-mobile
 import { ShopifyMobileAppWorkSection } from "@/components/sections/shopify-mobile-app/shopify-mobile-app-work-section";
 import { ShopifyMobileAppComparisonSection } from "@/components/sections/shopify-mobile-app/shopify-mobile-app-comparison-section";
 import { ShopifyMobileAppExperienceSection } from "@/components/sections/shopify-mobile-app/shopify-mobile-app-experience-section";
+import { longServiceCtaBanners } from "@/content/common";
 import {
   shopifyMobileAppCaseStudies,
   shopifyMobileAppComparison,
@@ -42,6 +44,8 @@ export function ShopifyMobileAppDevelopmentPage() {
 
       {/* 6. App Builder vs Custom Development Table */}
       <ShopifyMobileAppComparisonSection content={shopifyMobileAppComparison} />
+
+      <CtaBannerSection {...longServiceCtaBanners.shopifyMobileAppDevelopment} />
 
       {/* 7. Shopping Moments / Experience */}
       <ShopifyMobileAppExperienceSection content={shopifyMobileAppExperience} />
