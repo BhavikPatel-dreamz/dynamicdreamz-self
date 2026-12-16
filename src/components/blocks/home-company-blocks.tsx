@@ -515,7 +515,7 @@ export function renderHomeCompanyBlock(
             const poster =
               resolveMediaUrl(hspaBlock.poster) ||
               hspaBlock.posterSrc ||
-              undefined;
+              "";
 
             return (
               <ShopifyPlusAgencySection

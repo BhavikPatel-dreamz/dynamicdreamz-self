@@ -51,6 +51,7 @@ export async function HomePage() {
       <BrandPartnersSection />
       <ShopifyPlusAgencySection
         content={{
+          ...shopifyPlusAgencyContent,
           videoSrc: resolveMediaServerVideo(
             shopifyPlusAgencyContent.videoSrc,
             videoUrlMap,

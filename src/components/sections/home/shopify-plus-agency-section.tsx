@@ -32,22 +32,13 @@ export type ShopifyPlusAgencySectionProps = {
 };
 
 export function ShopifyPlusAgencySection({ content }: ShopifyPlusAgencySectionProps = {}) {
-  const isCustomContent = content !== undefined;
-  const eyebrow = isCustomContent ? (content.eyebrow ?? "") : shopifyPlusAgencyContent.eyebrow;
-  const title = isCustomContent ? (content.title ?? "") : shopifyPlusAgencyContent.title;
-  const intro = isCustomContent ? (content.intro ?? "") : shopifyPlusAgencyContent.intro;
-  const paragraphs = isCustomContent
-    ? (content.paragraphs ?? [])
-    : shopifyPlusAgencyContent.paragraphs;
-  const counters = isCustomContent
-    ? (content.counters ?? [])
-    : shopifyPlusAgencyContent.counters;
-  const videoSrc = isCustomContent
-    ? (content.videoSrc ?? "")
-    : shopifyPlusAgencyContent.videoSrc;
-  const poster = isCustomContent
-    ? content.poster
-    : "/assets/about/hero-video-poster.webp";
+  const eyebrow = content?.eyebrow ?? shopifyPlusAgencyContent.eyebrow;
+  const title = content?.title ?? shopifyPlusAgencyContent.title;
+  const intro = content?.intro ?? shopifyPlusAgencyContent.intro;
+  const paragraphs = content?.paragraphs ?? shopifyPlusAgencyContent.paragraphs;
+  const counters = content?.counters ?? shopifyPlusAgencyContent.counters;
+  const videoSrc = content?.videoSrc ?? shopifyPlusAgencyContent.videoSrc;
+  const poster = content?.poster ?? "/assets/about/hero-video-poster.webp";
 
   return (
     <section className="bg-[#fbeed5] py-10 max-[768px]:py-[30px]" aria-labelledby="shopify-plus-agency-title">
