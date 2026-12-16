@@ -16,7 +16,7 @@ export const shopifyDevelopmentChennaiContent = {
     eyebrows: ["Shopify Development", "Chennai"],
     title: "Shopify Development Company in Chennai",
     description:
-      "Dynamic Dreamz provides Shopify development services for businesses in Chennai, including Shopify Plus, custom storefronts, theme customization, migrations, integrations, CRO and ongoing support. Our India-based team works with businesses and agencies in Chennai and internationally.",
+      "Dynamic Dreamz builds Shopify and Shopify Plus stores for Chennai textile, silk retail and auto parts brands, covering B2B portals, custom storefronts, migrations, integrations, CRO and ongoing support. Our Surat and Ahmedabad offices work on Chennai hours.",
     primaryCta: {
       label: "Get In Touch",
       href: "/request-quote/",

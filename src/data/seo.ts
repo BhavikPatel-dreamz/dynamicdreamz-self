@@ -1450,9 +1450,9 @@ export const pageSeo = {
   },
   shopifyApps: {
     path: "/shopify-apps/",
-    title: "Shopify App Archive | Dynamic Dreamz",
+    title: "Shopify App Development & Integration | Platinum Partner",
     description:
-      "Explore top Shopify apps for conversion growth, checkout upgrades, shipping, quotes, and more- all built to scale your store’s performance.",
+      "Shopify app development and integration from a Shopify Platinum Partner. Custom apps, third-party integrations and ERP connections. 150+ experts in India.",
     keywords: [
       "Shopify apps",
       "Shopify public apps",

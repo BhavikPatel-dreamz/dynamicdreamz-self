@@ -16,7 +16,7 @@ export const shopifyDevelopmentDelhiContent = {
     eyebrows: ["Shopify Development", "Delhi"],
     title: "Shopify Development Company in Delhi",
     description:
-      "Dynamic Dreamz provides Shopify development services for businesses in Delhi, including Shopify Plus, custom storefronts, theme customization, migrations, integrations, CRO and ongoing support. Our India-based team works with businesses and agencies in Delhi and internationally.",
+      "Dynamic Dreamz builds Shopify and Shopify Plus stores for Delhi NCR apparel, export and wholesale brands, covering B2B portals, custom storefronts, migrations, integrations, CRO and ongoing support. Our Surat and Ahmedabad offices work on Delhi business hours.",
     primaryCta: {
       label: "get in touch",
       href: "/request-quote/",

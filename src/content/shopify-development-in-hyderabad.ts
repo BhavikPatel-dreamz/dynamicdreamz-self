@@ -16,7 +16,7 @@ export const shopifyDevelopmentHyderabadContent = {
     eyebrows: ["Shopify Development", "Hyderabad"],
     title: "Shopify Development Company in Hyderabad",
     description:
-      "Dynamic Dreamz is your trusted Shopify development company in Hyderabad. We offer top notch Shopify solutions tailored to your business needs. From Shopify migration to theme customization, our Shopify developers deliver services that can help you boost your online store.",
+      "Dynamic Dreamz builds Shopify and Shopify Plus stores for Hyderabad nutrition, wellness and jewellery brands. From migration and theme customization to B2B portals and CRO, our developers handle the build and the ongoing support on Hyderabad business hours.",
     primaryCta: {
       label: "get in touch",
       href: "/request-quote/",

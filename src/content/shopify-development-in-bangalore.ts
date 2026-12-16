@@ -16,7 +16,7 @@ export const shopifyDevelopmentBangaloreContent = {
     eyebrows: ["Shopify Development", "Bangalore / Bengaluru"],
     title: "Shopify Development Company in Bangalore",
     description:
-      "Dynamic Dreamz provides Shopify development services for businesses in Bangalore, including Shopify Plus, custom storefronts, theme customization, migrations, integrations, CRO and ongoing support. Our India-based team works with businesses and agencies in Bangalore and internationally.",
+      "Dynamic Dreamz builds Shopify and Shopify Plus stores for Bangalore D2C and subscription brands, covering custom storefronts, headless builds, custom apps, migrations, integrations, CRO and ongoing support. Our offices work on Bangalore business hours.",
     primaryCta: {
       label: "Get In Touch",
       href: "/request-quote/",

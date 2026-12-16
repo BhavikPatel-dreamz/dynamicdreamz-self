@@ -16,7 +16,7 @@ export const shopifyDevelopmentMumbaiContent = {
     eyebrows: ["Shopify Development", "Mumbai"],
     title: "#1 Shopify Development Company in Mumbai",
     description:
-      "Dynamic Dreamz provides Shopify development services for businesses in Mumbai, including Shopify Plus, custom storefronts, theme customization, migrations, integrations, CRO and ongoing support. Our India-based team works with businesses and agencies in Mumbai and internationally.",
+      "Dynamic Dreamz builds Shopify and Shopify Plus stores for Mumbai fashion, beauty and jewellery brands, covering custom storefronts, theme customization, migrations, integrations, CRO and ongoing support. Our Surat and Ahmedabad offices work on Mumbai business hours.",
     primaryCta: {
       label: "Get In Touch",
       href: "/request-quote/",

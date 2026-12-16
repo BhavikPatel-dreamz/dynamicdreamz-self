@@ -16,7 +16,7 @@ export const shopifyDevelopmentPuneContent = {
     eyebrows: ["Shopify Development", "Pune"],
     title: "Shopify Development Company in Pune",
     description:
-      "Dynamic Dreamz provides Shopify development services for businesses in Pune, including Shopify Plus, custom storefronts, theme customization, migrations, integrations, CRO and ongoing support. Our India-based team works with businesses and agencies in Pune and internationally.",
+      "Dynamic Dreamz builds Shopify and Shopify Plus stores for Pune manufacturing, auto parts and D2C brands, covering B2B portals, custom storefronts, migrations, integrations, CRO and ongoing support. Our Surat and Ahmedabad offices work on Pune business hours.",
     primaryCta: {
       label: "Get In Touch",
       href: "/request-quote/",
