@@ -15,7 +15,7 @@ export const startupThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/startup-theme-customization/hero/startup-theme-customization-service-img.webp",
-      alt: "",
+      alt: "Startup Theme Customization Service",
       width: 1224,
       height: 948,
     },

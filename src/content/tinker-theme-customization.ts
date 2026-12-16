@@ -15,7 +15,7 @@ export const tinkerThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/tinker-theme-customization/hero/tinker-theme-customization-service-img.webp",
-      alt: "",
+      alt: "Tinker Theme Customization Service",
       width: 1224,
       height: 948,
     },

@@ -15,7 +15,7 @@ export const publisherThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/publisher-theme-customization/hero/publisher-theme-customization-service-img.webp",
-      alt: "",
+      alt: "Publisher Theme Customization Service",
       width: 1224,
       height: 948,
     },

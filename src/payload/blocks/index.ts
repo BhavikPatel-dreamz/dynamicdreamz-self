@@ -12,6 +12,7 @@ import { CareerApplyBlock } from "./CareerApplyBlock";
 import { CareerOpportunitiesBlock } from "./CareerOpportunitiesBlock";
 import { CertifiedAgencySupportBlock } from "./CertifiedAgencySupportBlock";
 import { CertifiedServicesBlock } from "./CertifiedServicesBlock";
+import { CityContactCtaBlock } from "./CityContactCtaBlock";
 import { CommerceSolutionsAccordionBlock } from "./CommerceSolutionsAccordionBlock";
 import { ContactDetailsBlock } from "./ContactDetailsBlock";
 import { ContactFormBlock } from "./ContactFormBlock";
@@ -21,7 +22,6 @@ import { CredentialTabsBlock } from "./CredentialTabsBlock";
 import { CroBarriersBlock } from "./CroBarriersBlock";
 import { CtaBannerBlock } from "./CtaBannerBlock";
 import { DesignReasonsBlock } from "./DesignReasonsBlock";
-import { EngagementComparisonBlock } from "./EngagementComparisonBlock";
 import { EvaluationFrameworkBlock } from "./EvaluationFrameworkBlock";
 import { FaqAccordionBlock } from "./FaqAccordionBlock";
 import { FormBlock } from "./FormBlock";
@@ -109,7 +109,6 @@ export const PAGE_BLOCKS = [
   HoursComparisonBlock,
   CroBarriersBlock,
   EvaluationFrameworkBlock,
-  EngagementComparisonBlock,
   WhiteLabelDeliveryBlock,
   B2bArchitectureBlock,
   ResourcesHubBlock,
@@ -166,5 +165,6 @@ export const PAGE_BLOCKS = [
   PrivacyPolicyBlock,
   TermsOfServiceBlock,
   ThankYouBlock,
+  CityContactCtaBlock,
   NationalLocationsBlock,
 ];

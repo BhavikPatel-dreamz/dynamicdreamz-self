@@ -19,7 +19,7 @@ import type {
   BlockShopifyMobileAppExperience,
   BlockMobileAppWork,
   BlockTextBox,
-  BlockEngagementComparison,
+  BlockCityContactCta,
   BlockArchitecturePatterns,
   BlockTechKeywords,
   BlockShopifyAppsDirectory,
@@ -41,7 +41,7 @@ import type {
   BlockHowAgenciesUse,
 } from "@/components/blocks/types";
 
-import { engagementComparisonHeaders, mobileAppSharedCopy } from "@/content/common";
+import { mobileAppSharedCopy } from "@/content/common";
 const WhiteLabelCounterSection = dynamic(() =>
   import("@/components/sections/white-label-shopify/white-label-counter-section").then(
     (m) => m.WhiteLabelCounterSection,
@@ -95,9 +95,9 @@ const TextBoxSection = dynamic(() =>
     (m) => m.TextBoxSection,
   ),
 );
-const EngagementComparisonSection = dynamic(() =>
-  import("@/components/sections/engagement-comparison-section").then(
-    (m) => m.EngagementComparisonSection,
+const CityContactCtaSection = dynamic(() =>
+  import("@/components/sections/city-contact-cta-section").then(
+    (m) => m.CityContactCtaSection,
   ),
 );
 const RecentArchitecturePatternsSection = dynamic(() =>
@@ -571,26 +571,23 @@ export function renderShopifyVerticalBlock(
             );
           }
 
-          case "engagement-comparison": {
-            const ec = block as BlockEngagementComparison;
-            const headers = (ec.headers ?? []).map((h) => h.label).filter(Boolean);
+          case "city-contact-cta": {
+            const ccta = block as BlockCityContactCta;
             return (
-              <EngagementComparisonSection
+              <CityContactCtaSection
                 key={blockKey}
-                id={ec.sectionId || undefined}
-                background={ec.background || "cream"}
+                sectionId={ccta.sectionId || undefined}
                 content={{
-                  eyebrow: ec.eyebrow || undefined,
-                  heading: parseTextOrArray(ec.heading) ?? ec.heading,
-                  description: parseTextOrArray(ec.description) || undefined,
-                  headers: headers.length > 0 ? headers : engagementComparisonHeaders,
-                  rows: (ec.rows ?? []).map((r) => ({
-                    model: r.model,
-                    rate: r.rate,
-                    scope: r.scope,
-                    bestFor: r.bestFor,
-                  })),
-                  note: ec.note || undefined,
+                  heading: parseTextOrArray(ccta.heading) ?? ccta.heading,
+                  paragraph: ccta.paragraph,
+                  primaryCta: {
+                    label: ccta.primaryCtaLabel,
+                    href: ccta.primaryCtaHref,
+                  },
+                  secondaryCta: {
+                    label: ccta.secondaryCtaLabel,
+                    href: ccta.secondaryCtaHref,
+                  },
                 }}
               />
             );

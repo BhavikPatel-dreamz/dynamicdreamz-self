@@ -15,7 +15,7 @@ export const woodstockThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/woodstock-theme-customization/hero/woodstock-theme-customization-service-img.webp",
-      alt: "",
+      alt: "Woodstock Theme Customization Service",
       width: 1224,
       height: 948,
     },

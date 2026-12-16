@@ -15,7 +15,7 @@ export const ritualThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/ritual-theme-customization/hero/ritual-theme-customization-services-img.webp",
-      alt: "",
+      alt: "Ritual Theme Customization Service",
       width: 1224,
       height: 948,
     },

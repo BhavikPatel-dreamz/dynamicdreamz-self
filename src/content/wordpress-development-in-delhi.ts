@@ -1,5 +1,4 @@
 import { createIndiaCityContactCta } from "@/content/common";
-import { indiaCityWordPressLocalCopy } from "@/content/india-city-local-copy";
 import { industryBrandLogos } from "@/content/industries";
 import { shopifyPlusAgencyTestimonials } from "@/content/shopify-plus-agency";
 
@@ -50,7 +49,6 @@ const whyChooseItems = [
 
 export const wordpressDevelopmentDelhiContent = {
   contactCta: createIndiaCityContactCta("Delhi"),
-  localContext: indiaCityWordPressLocalCopy.delhi,
   sectionCopy: {
     faqHeading: "Frequently Asked Questions",
     portfolioCta: "View our work",

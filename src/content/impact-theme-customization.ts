@@ -15,7 +15,7 @@ export const impactThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/impact-theme-customization/hero/impact-theme-customization-service-img.webp",
-      alt: "",
+      alt: "Impact Theme Customization Service",
       width: 1224,
       height: 948,
     },

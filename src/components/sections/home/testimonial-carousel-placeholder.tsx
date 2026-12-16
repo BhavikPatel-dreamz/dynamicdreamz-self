@@ -38,7 +38,7 @@ function TestimonialSsrSlide({ testimonial }: { testimonial: Testimonial }) {
         </div>
       </div>
       <div className="relative w-1/2 overflow-hidden rounded-[30px] max-[992px]:h-auto max-[992px]:min-h-0 max-[992px]:w-full max-[992px]:max-h-[346px] max-[992px]:shrink-0 max-[992px]:aspect-square max-[992px]:rounded-[20px_20px_0_0]">
-        <Image className="object-cover" src={testimonial.portrait} alt={testimonial.name} fill sizes="(max-width: 767px) calc(100vw - 32px), 50vw" />
+        <Image className="object-cover" src={testimonial.portrait} alt={`${testimonial.name}, ${testimonial.company}`} fill sizes="(max-width: 767px) calc(100vw - 32px), 50vw" />
       </div>
     </article>
   );

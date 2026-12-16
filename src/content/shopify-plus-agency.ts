@@ -497,7 +497,7 @@ export const shopifyPlusAgencyTestimonials = {
         "We have been using dynamic dreams for four, maybe five years now. I can't say anything but the most positive things. They are diligent, professional, competitively priced.",
       videoId: "Vc9FH6ZeoXY",
       image: "/assets/testimonials/shari-leidich.webp",
-      imageAlt: "Shari Leidich, Founder of Max Sweets",
+      imageAlt: "Shari Leidich, Max Sweets",
       logo: "/assets/testimonials/max-sweets-logo.webp",
       logoAlt: "Max Sweets",
       logoWidth: 72,

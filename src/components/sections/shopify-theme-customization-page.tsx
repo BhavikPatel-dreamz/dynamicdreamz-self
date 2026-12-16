@@ -1,5 +1,4 @@
 import { AiEmpoweredDeliverySection } from "@/components/sections/ai-empowered-delivery-section";
-import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { OurDevelopmentProcessSection } from "@/components/sections/our-development-process-section";
@@ -13,7 +12,6 @@ import { SplitFaqSection } from "@/components/sections/split-faq-section";
 import { ThemeCustomizationApproachSection } from "@/components/sections/theme-customization-approach-section";
 import { ThemeCustomizationServicesSection } from "@/components/sections/theme-customization-services-section";
 import { WhyChooseShopifyMigrationSection } from "@/components/sections/why-choose-shopify-migration-section";
-import { longServiceCtaBanners } from "@/content/common";
 import { shopifyThemeCustomizationContent } from "@/content/shopify-theme-customization";
 
 export function ShopifyThemeCustomizationPage() {
@@ -70,8 +68,6 @@ export function ShopifyThemeCustomizationPage() {
         id="customized-theme"
         variant="pista"
       />
-
-      <CtaBannerSection {...longServiceCtaBanners.shopifyThemeCustomization} />
 
       {/* 8. AI-Assisted Delivery */}
       <AiEmpoweredDeliverySection

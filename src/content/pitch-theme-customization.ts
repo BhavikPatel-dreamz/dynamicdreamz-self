@@ -15,7 +15,7 @@ export const pitchThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/pitch-theme-customization/hero/pitch-theme-customization-services-img.webp",
-      alt: "",
+      alt: "Pitch Theme Customization Service",
       width: 1224,
       height: 948,
     },

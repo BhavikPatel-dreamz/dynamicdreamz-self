@@ -15,7 +15,7 @@ export const dwellThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/dwell-theme-customization/hero/dwell-theme-customization-service-img.webp",
-      alt: "",
+      alt: "Dwell Theme Customization Service",
       width: 1224,
       height: 948,
     },

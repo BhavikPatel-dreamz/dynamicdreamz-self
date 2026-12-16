@@ -15,7 +15,7 @@ export const spotlightThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/spotlight-theme-customization/hero/spotlight-theme-customization-services-img.webp",
-      alt: "",
+      alt: "Spotlight Theme Customization Service",
       width: 1224,
       height: 948,
     },

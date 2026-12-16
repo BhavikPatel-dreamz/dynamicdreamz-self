@@ -2415,7 +2415,7 @@ export const getPayloadAdaptedTestimonials = cache(
         image: portraitUrl,
         imageAlt,
         logo: logoUrl,
-        logoAlt: t.companyLogoAlt || `${t.company} logo`,
+        logoAlt: t.companyLogoAlt || t.company,
         logoWidth: logoMedia?.width || 120,
         logoHeight: logoMedia?.height || 40,
       };
@@ -2447,7 +2447,7 @@ export function adaptPayloadTestimonial(
     avatar: resolveMediaUrl(t.avatar) || "/assets/testimonials/shari-leidich.webp",
     portrait: resolveMediaUrl(t.portrait) || resolveMediaUrl(t.avatar) || "/assets/testimonials/shari-leidich.webp",
     logo: resolveMediaUrl(t.companyLogo) || undefined,
-    logoAlt: t.companyLogoAlt || `${t.company} logo`,
+    logoAlt: t.companyLogoAlt || t.company,
     videoId: t.videoId || "",
     videoUploadDate: t.videoUploadDate || "2024-05-15",
   };

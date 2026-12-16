@@ -15,7 +15,7 @@ export const tradeThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/trade-theme-customization/hero/trade-theme-customization-service-img.webp",
-      alt: "",
+      alt: "Trade Theme Customization Service",
       width: 1224,
       height: 948,
     },

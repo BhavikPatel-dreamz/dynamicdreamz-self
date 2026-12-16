@@ -1,5 +1,4 @@
 import { AgencyServicesSection } from "@/components/sections/agency-services-section";
-import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { OurDevelopmentProcessSection } from "@/components/sections/our-development-process-section";
@@ -9,7 +8,6 @@ import { PricingTableSection } from "@/components/sections/shopify-plus-agency/p
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
 import { ThemeCustomizationServicesSection } from "@/components/sections/theme-customization-services-section";
 import { WordPressCustomizationIcon } from "@/components/sections/wordpress/wordpress-customization-icons";
-import { longServiceCtaBanners } from "@/content/common";
 import {
   wordpressDevelopmentCompanyBrands,
   wordpressDevelopmentCompanyFaqs,
@@ -80,7 +78,6 @@ export function WordPressDevelopmentCompanyPage() {
         content={whyWordPressContent}
         variant="green"
       />
-      <CtaBannerSection {...longServiceCtaBanners.wordPressDevelopmentCompany} />
       <OurDevelopmentProcessSection
         content={wordpressDevelopmentCompanyProcess}
       />

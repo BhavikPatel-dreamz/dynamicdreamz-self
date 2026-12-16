@@ -1,6 +1,5 @@
 import { globalBrandLogos } from "@/content/brands";
 import { createIndiaCityContactCta } from "@/content/common";
-import { indiaCityWordPressLocalCopy } from "@/content/india-city-local-copy";
 import { shopifyPlusAgencyTestimonials } from "@/content/shopify-plus-agency";
 
 export const bangaloreBrandLogos = globalBrandLogos;
@@ -52,7 +51,6 @@ export const whyChooseItems = [
 
 export const wordpressDevelopmentBangaloreContent = {
   contactCta: createIndiaCityContactCta("Bangalore"),
-  localContext: indiaCityWordPressLocalCopy.bangalore,
   sectionCopy: {
     faqHeading: "Frequently Asked Questions",
     portfolioCta: "View our work",

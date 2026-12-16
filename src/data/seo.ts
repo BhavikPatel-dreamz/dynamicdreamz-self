@@ -588,7 +588,7 @@ export const pageSeo = {
     path: "/wordpress-development/",
     title: "WordPress Development Company India | Dynamic Dreamz",
     description:
-      "Dynamic Dreamz is a Custom WordPress Development Company that helped 100+ client with WordPress Development Services. Get a Quote Now!",
+      "Custom WordPress development for themes, plugins, WooCommerce, integrations, performance and ongoing support from an experienced development team.",
     keywords: [
       "WordPress development company India",
       "WordPress development services",
@@ -2311,7 +2311,7 @@ export const pageSeo = {
   },
   horizonThemeCustomization: {
     path: "/horizon-theme-customization/",
-    title: "Horizon Theme Customization Service | Dynamic Dreamz",
+    title: "Shopify Horizon Theme Customization | Dynamic Dreamz",
     description:
       "Expert Shopify Horizon theme customization by Dynamic Dreamz. Optimize design, templates, blocks, speed, and conversions. Get a custom quote today!",
     keywords: [

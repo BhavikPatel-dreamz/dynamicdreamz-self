@@ -23,14 +23,15 @@ import {
 } from "@/components/sections/national-locations-section";
 import { OurDevelopmentProcessSection } from "@/components/sections/our-development-process-section";
 import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
+import {
+  CityContactCtaSection,
+  type CityContactCtaContent,
+} from "@/components/sections/city-contact-cta-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
-import { TextBoxSection } from "@/components/sections/shopify-plus-agency/text-box-section";
 import {
   WhyChooseShopifyMigrationSection,
   type WhyChooseMigrationContent,
 } from "@/components/sections/why-choose-shopify-migration-section";
-import type { CityTextBoxCopy } from "@/content/common";
-import type { IndiaCityLocalSectionCopy } from "@/content/india-city-local-copy";
 import type { ClientLogoSliderItem } from "@/components/ui/client-logo-slider";
 import type { CityPageCounterContent } from "@/components/sections/city-page-counter-section";
 import type { CityWhyChooseBoxesContent } from "@/components/sections/city-why-choose-boxes-section";
@@ -59,8 +60,7 @@ export type ShopifyCityLandingContent = {
   process: OurDevelopmentProcessContent;
   whyDynamicDreamz: CityWhyChooseBoxesContent;
   whyChooseMigration?: WhyChooseMigrationContent;
-  contactCta?: CityTextBoxCopy;
-  localContext?: IndiaCityLocalSectionCopy;
+  contactCta?: CityContactCtaContent;
   portfolio: {
     heading: string | readonly string[];
     description: string | readonly string[];
@@ -146,13 +146,6 @@ export function ShopifyCityLandingTemplate({
         content={content.process}
         eyebrowVariant="dash"
       />
-      {content.localContext ? (
-        <TextBoxSection
-          heading={content.localContext.heading}
-          paragraphs={[content.localContext.paragraph]}
-          variant="green"
-        />
-      ) : null}
       <CityWhyChooseBoxesSection
         columns={3}
         content={content.whyDynamicDreamz}
@@ -180,19 +173,14 @@ export function ShopifyCityLandingTemplate({
         heading={content.testimonials.heading}
         items={content.testimonials.items}
       />
+      {content.contactCta ? (
+        <CityContactCtaSection content={content.contactCta} />
+      ) : null}
       <SplitFaqSection
         heading={content.sectionCopy.faqHeading}
         idPrefix={faqIdPrefix}
         items={content.faqs}
       />
-      {content.contactCta ? (
-        <TextBoxSection
-          hasBottomPadding
-          heading={content.contactCta.heading}
-          paragraphs={content.contactCta.paragraphs}
-          variant={content.contactCta.variant}
-        />
-      ) : null}
       {content.ctaBanner ? (
         <CtaBannerSection
           ctaHref={content.ctaBanner.ctaHref}

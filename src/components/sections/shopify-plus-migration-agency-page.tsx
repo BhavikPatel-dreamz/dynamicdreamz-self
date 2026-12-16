@@ -1,4 +1,3 @@
-import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { ServiceHeroVideoSection } from "@/components/sections/service-hero-video-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { ShopifyMigrationServicesSection } from "@/components/sections/shopify-migration/shopify-migration-services-section";
@@ -11,7 +10,6 @@ import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { ServicesCaseStudiesSection } from "@/components/sections/services-case-studies-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
 
-import { longServiceCtaBanners } from "@/content/common";
 import {
   plusAgencyHeroContent,
   plusAgencyBrands,
@@ -75,8 +73,6 @@ export function ShopifyPlusMigrationAgencyPage() {
         id="our-migration-process"
         className="pt-0"
       />
-
-      <CtaBannerSection {...longServiceCtaBanners.shopifyPlusMigrationAgency} />
 
       {/* 7. Why Choose Dynamic Dreamz */}
       <WhyChooseShopifyMigrationSection content={plusAgencyWhyChooseContent} />

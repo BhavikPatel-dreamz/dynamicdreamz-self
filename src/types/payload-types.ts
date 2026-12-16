@@ -1808,32 +1808,6 @@ export interface Page {
             eyebrow?: string | null;
             heading: string;
             description?: string | null;
-            sectionId?: string | null;
-            background?: ('cream' | 'white' | 'warm' | 'pista') | null;
-            headers?:
-              | {
-                  label: string;
-                  id?: string | null;
-                }[]
-              | null;
-            rows?:
-              | {
-                  model: string;
-                  rate: string;
-                  scope: string;
-                  bestFor: string;
-                  id?: string | null;
-                }[]
-              | null;
-            note?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'engagement-comparison';
-          }
-        | {
-            eyebrow?: string | null;
-            heading: string;
-            description?: string | null;
             columns?:
               | {
                   label: string;
@@ -3136,6 +3110,18 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'thank-you';
+          }
+        | {
+            sectionId?: string | null;
+            heading: string;
+            paragraph: string;
+            primaryCtaLabel: string;
+            primaryCtaHref: string;
+            secondaryCtaLabel: string;
+            secondaryCtaHref: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'city-contact-cta';
           }
         | {
             eyebrow?: string | null;
@@ -5180,33 +5166,6 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        'engagement-comparison'?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              description?: T;
-              sectionId?: T;
-              background?: T;
-              headers?:
-                | T
-                | {
-                    label?: T;
-                    id?: T;
-                  };
-              rows?:
-                | T
-                | {
-                    model?: T;
-                    rate?: T;
-                    scope?: T;
-                    bestFor?: T;
-                    id?: T;
-                  };
-              note?: T;
-              id?: T;
-              blockName?: T;
-            };
         'white-label-delivery'?:
           | T
           | {
@@ -6645,6 +6604,19 @@ export interface PagesSelect<T extends boolean = true> {
                     iconSrc?: T;
                     iconAlt?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        'city-contact-cta'?:
+          | T
+          | {
+              sectionId?: T;
+              heading?: T;
+              paragraph?: T;
+              primaryCtaLabel?: T;
+              primaryCtaHref?: T;
+              secondaryCtaLabel?: T;
+              secondaryCtaHref?: T;
               id?: T;
               blockName?: T;
             };

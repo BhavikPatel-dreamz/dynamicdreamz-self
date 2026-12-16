@@ -36,8 +36,6 @@ function FieldLabel({
 export type QuoteFormProps = {
   title?: string;
   showTitle?: boolean;
-  proofLine?: string;
-  footerNote?: string;
   className?: string;
   phonePlaceholder?: string | null;
   submitLabel?: string;
@@ -48,9 +46,7 @@ export type QuoteFormProps = {
 export function QuoteForm({
   title = requestQuoteContent.form.title,
   showTitle = true,
-  proofLine = requestQuoteContent.form.proofLine,
-  footerNote = requestQuoteContent.form.reassuranceNote,
-  className = "right-col w-1/2 pt-[126px] pb-[110px] pl-[46px] max-[1200px]:pl-[30px] max-[992px]:w-full max-[992px]:pt-[126px] max-[992px]:pl-0 max-[992px]:pb-[50px] max-[768px]:pt-[122px] max-[768px]:pb-[50px]",
+  className = "right-col w-1/2 py-[150px] pl-[46px] pb-[110px] max-[1200px]:pl-[30px] max-[992px]:w-full max-[992px]:pt-[150px] max-[992px]:pl-0 max-[992px]:pb-[50px] max-[768px]:pt-[145px] max-[768px]:pb-[50px]",
   phonePlaceholder,
   submitLabel = quoteFormCopy.submit,
   submitButtonClassName,
@@ -88,7 +84,6 @@ export function QuoteForm({
     const formData = new FormData(form);
     const name = ((formData.get("name") as string) || "").trim();
     const email = ((formData.get("email") as string) || "").trim();
-    const project = ((formData.get("project") as string) || "").trim();
 
     const errors: Record<string, string> = {};
     if (!name) {
@@ -98,9 +93,6 @@ export function QuoteForm({
       errors.email = quoteFormCopy.validation.required;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       errors.email = quoteFormCopy.validation.invalidEmail;
-    }
-    if (!project) {
-      errors.project = quoteFormCopy.validation.required;
     }
 
     if (Object.keys(errors).length > 0) {
@@ -138,11 +130,6 @@ export function QuoteForm({
 
   return (
     <div className={className}>
-      {proofLine ? (
-        <p className="mb-1.5 text-[13px] leading-[1.4] font-medium text-[#535353]">
-          {proofLine}
-        </p>
-      ) : null}
       {showTitle && (
         <h2 className="mb-3 font-display text-[35px] leading-[48.475px] font-medium text-ink max-[1200px]:text-[29px] max-[768px]:leading-[33.24px] max-[768px]:tracking-[-.48px] max-[992px]:mb-10 max-[359px]:text-2xl">
           {title}
@@ -266,44 +253,22 @@ export function QuoteForm({
           </div>
 
           <div className="mb-7 w-full px-[7px] max-[1200px]:mb-5 max-[992px]:mb-[15px] max-[768px]:mb-5 max-[768px]:px-0">
-            <FieldLabel htmlFor="quote-project" required>{quoteFormCopy.labels.project}</FieldLabel>
+            <FieldLabel htmlFor="quote-project">{quoteFormCopy.labels.project}</FieldLabel>
             <textarea
               className="h-[136px] w-full resize-none rounded-[5px] border-[1.5px] border-[#dfdfdf] px-4 py-3 text-base font-medium text-[#090909] placeholder:text-[#9a9a9a] focus:border-[#090909] focus:outline-none max-[1200px]:text-sm"
               id="quote-project"
               name="project"
               placeholder={quoteFormCopy.placeholders.project}
               maxLength={2000}
-              required
-              aria-required="true"
-              aria-invalid={Boolean(activeErrors.project)}
-              onChange={() => clearFieldError("project")}
             />
-            {activeErrors.project && (
-              <span className="wpcf7-not-valid-tip mt-[7px] block font-montserrat text-[14px] leading-[14px] font-medium text-[#dc3232]" aria-hidden="true">
-                {activeErrors.project}
-              </span>
-            )}
           </div>
         </div>
 
-        <div
-          className={
-            footerNote
-              ? "flex items-center justify-between gap-5 pt-2 max-[768px]:flex-col-reverse max-[768px]:items-center [&_button]:max-[768px]:w-full"
-              : undefined
-          }
-        >
-          {footerNote ? (
-            <div>
-              <p className="text-xs font-normal text-[#090909]">
-                {footerNote}
-              </p>
-            </div>
-          ) : null}
+        <div>
           <button
             className={
               submitButtonClassName ??
-              "group/quote-submit relative inline-flex min-h-[49px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[30px] border-2 border-brand-red lg:px-8 px-6 py-[15px] text-center text-base leading-none font-bold text-white uppercase transition-colors duration-600 hover:border-[#4f4f4f] hover:text-[#4f4f4f] disabled:cursor-wait disabled:opacity-70"
+              "group/quote-submit relative inline-flex min-h-[49px] cursor-pointer items-center justify-center overflow-hidden rounded-[30px] border-2 border-brand-red lg:px-8 px-6 py-[15px] text-center text-base leading-none font-bold text-white uppercase transition-colors duration-600 hover:border-[#4f4f4f] hover:text-[#4f4f4f] disabled:cursor-wait disabled:opacity-70"
             }
             type="submit"
             disabled={isPending}

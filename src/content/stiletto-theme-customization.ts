@@ -15,7 +15,7 @@ export const stilettoThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/stiletto-theme-customization/hero/stiletto-theme-customization-service-img.webp",
-      alt: "",
+      alt: "Stiletto Theme Customization Service",
       width: 1224,
       height: 948,
     },

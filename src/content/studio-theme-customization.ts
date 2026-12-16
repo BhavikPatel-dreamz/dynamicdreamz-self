@@ -15,7 +15,7 @@ export const studioThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/studio-theme-customization/hero/studio-theme-customization-service-img.webp",
-      alt: "",
+      alt: "Studio Theme Customization Service",
       width: 1224,
       height: 948,
     },

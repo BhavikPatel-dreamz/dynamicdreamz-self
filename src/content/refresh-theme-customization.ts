@@ -15,7 +15,7 @@ export const refreshThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/refresh-theme-customization/hero/refresh-theme-customization-services-img.webp",
-      alt: "",
+      alt: "Refresh Theme Customization Service",
       width: 1224,
       height: 948,
     },

@@ -1,4 +1,3 @@
-import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
@@ -9,7 +8,6 @@ import { ShopifyMigrationNumberedGridSection } from "@/components/sections/shopi
 import { ShopifyMigrationServicesSection } from "@/components/sections/shopify-migration/shopify-migration-services-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
 import { WhyChooseShopifyMigrationSection } from "@/components/sections/why-choose-shopify-migration-section";
-import { longServiceCtaBanners } from "@/content/common";
 import {
   shopifyMigrationBrands,
   shopifyMigrationCaseStudies,
@@ -71,8 +69,6 @@ export function ShopifyMigrationPage() {
 
       {/* 6. SEO-Safe Shopify Migration */}
       <SeoSafeMigrationSection content={shopifyMigrationSeoSafe} />
-
-      <CtaBannerSection {...longServiceCtaBanners.shopifyMigration} />
 
       {/* 7. Why Choose Dynamic Dreamz for Shopify Migration */}
       <WhyChooseShopifyMigrationSection content={shopifyMigrationWhyChoose} />

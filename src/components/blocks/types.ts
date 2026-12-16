@@ -1329,23 +1329,17 @@ export interface BlockTextBox {
   className?: string;
 }
 
-export interface BlockEngagementComparison {
+export interface BlockCityContactCta {
   __component?: string;
-  blockType?: "engagement-comparison";
+  blockType?: "city-contact-cta";
   id?: string | number;
-  eyebrow?: string;
-  heading: string;
-  description?: string;
   sectionId?: string;
-  background?: "white" | "warm" | "cream" | "pista";
-  headers?: readonly { label: string }[];
-  rows?: readonly {
-    model: string;
-    rate: string;
-    scope: string;
-    bestFor: string;
-  }[];
-  note?: string;
+  heading: string;
+  paragraph: string;
+  primaryCtaLabel: string;
+  primaryCtaHref: string;
+  secondaryCtaLabel: string;
+  secondaryCtaHref: string;
 }
 
 export interface BlockArchitecturePatterns {
@@ -1938,7 +1932,7 @@ export type CmsSectionBlock =
   | BlockShopifyMobileAppExperience
   | BlockMobileAppWork
   | BlockTextBox
-  | BlockEngagementComparison
+  | BlockCityContactCta
   | BlockArchitecturePatterns
   | BlockTechKeywords
   | BlockShopifyAppsDirectory

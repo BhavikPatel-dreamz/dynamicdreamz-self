@@ -1,4 +1,3 @@
-import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
 import { ServiceHeroSection } from "@/components/sections/service-hero-section";
@@ -11,7 +10,6 @@ import { IndustriesServedSection } from "@/components/sections/shopify-plus-agen
 import { PricingTableSection } from "@/components/sections/shopify-plus-agency/pricing-table-section";
 import { ShopifyPlusProofSection } from "@/components/sections/shopify-plus-agency/shopify-plus-proof-section";
 import { TextBoxSection } from "@/components/sections/shopify-plus-agency/text-box-section";
-import { longServiceCtaBanners } from "@/content/common";
 import {
   shopifyPlusAgencyBrandLogos,
   shopifyPlusAgencyBrandTrustHeading,
@@ -71,7 +69,6 @@ export function ShopifyPlusAgencyPage() {
         heading={shopifyPlusAgencyNekterPickupFaq.heading}
         paragraphs={shopifyPlusAgencyNekterPickupFaq.paragraphs}
       />
-      <CtaBannerSection {...longServiceCtaBanners.shopifyPlusAgency} />
       <CaseStudyCardsSection content={shopifyPlusAgencyCaseStudies} />
       <IndustriesServedSection
         content={shopifyPlusAgencyIndustries}

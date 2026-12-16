@@ -66,10 +66,6 @@ export async function submitQuoteForm(
     fieldErrors.Email = quoteFormCopy.validation.invalidEmail;
   }
 
-  if (!project) {
-    fieldErrors.project = quoteFormCopy.validation.required;
-  }
-
   if (Object.keys(fieldErrors).length > 0) {
     return {
       status: "error",

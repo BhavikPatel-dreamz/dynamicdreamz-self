@@ -1,7 +1,6 @@
 import { AgencyServicesSection } from "@/components/sections/agency-services-section";
 import { BigCommerceIcon } from "@/components/sections/bigcommerce/bigcommerce-icons";
 import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
-import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { IndustryBrandsSection } from "@/components/sections/industry/industry-brands-section";
 import { OurDevelopmentProcessSection } from "@/components/sections/our-development-process-section";
 import { PortfolioShowcaseSection } from "@/components/sections/portfolio-showcase-section";
@@ -9,7 +8,6 @@ import { HappyClientSection } from "@/components/sections/happy-client-section";
 import { TextBoxSection } from "@/components/sections/shopify-plus-agency/text-box-section";
 import { SplitFaqSection } from "@/components/sections/split-faq-section";
 import { ThemeCustomizationServicesSection } from "@/components/sections/theme-customization-services-section";
-import { longServiceCtaBanners } from "@/content/common";
 import {
   bigCommerceDevelopmentBrands,
   bigCommerceDevelopmentBrandsHeading,
@@ -78,7 +76,6 @@ export function BigCommerceDevelopmentPage() {
         id="why-choose-bigcommerce"
         variant="yellow"
       />
-      <CtaBannerSection {...longServiceCtaBanners.bigCommerceDevelopment} />
       <OurDevelopmentProcessSection
         isBgTransparent={true}
         content={bigCommerceDevelopmentProcess}

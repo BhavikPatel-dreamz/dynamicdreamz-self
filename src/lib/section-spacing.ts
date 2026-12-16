@@ -147,6 +147,7 @@ const INHERENT_SECTION_BACKGROUND_CLASSES: Record<string, string> = {
   "tech-keywords": "bg-[#fafaf7]",
   "design-reasons": "bg-[#fafaf7]",
   "text-box": "bg-[#eff4ef]",
+  "city-contact-cta": "bg-white",
   "selected-work-marquee": "bg-dark-green",
   "white-label-services": "bg-[#192019]",
   "industry-custom-dev": "bg-[#192019]",

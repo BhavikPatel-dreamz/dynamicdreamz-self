@@ -15,7 +15,7 @@ export const atelierThemeCustomizationContent = {
     secondaryCtaTarget: "_blank",
     image: {
       src: "/assets/atelier-theme-customization/hero/atelier-theme-customization-service-img.webp",
-      alt: "",
+      alt: "Atelier Theme Customization Service",
       width: 1224,
       height: 948,
     },

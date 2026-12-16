@@ -188,7 +188,7 @@ export const primaryNavigation: PrimaryNavigationGroup[] = [
       },
       {
         label: "WordPress Development",
-        href: "/wordpress-development-company/",
+        href: "/wordpress-development/",
         description: "WordPress websites development and support.",
         icon: headerIcon("wordpress-development"),
       },
@@ -278,7 +278,7 @@ export const footerNavigation = [
       { label: "iOS App Development", href: "/ios-app-development/" },
       { label: "Android App Development", href: "/android-app-development/" },
       { label: "Cross Platform App Development", href: "/cross-platform-app-development/" },
-      { label: "WordPress Development", href: "/wordpress-development-company/" },
+      { label: "WordPress Development", href: "/wordpress-development/" },
       { label: "WooCommerce Development", href: "/woocommerce-development/" },
       { label: "Magento Development", href: "/magento-development/" },
     ],
