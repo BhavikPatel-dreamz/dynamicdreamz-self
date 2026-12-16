@@ -71,10 +71,10 @@ export function AgencyServicesSection({
   const paddingClass = isPt0 && isPb0
     ? "pt-0 pb-0 max-[992px]:pt-0 max-[992px]:pb-0 max-[768px]:pt-0 max-[768px]:pb-0"
     : isPt0
-    ? "pt-0 pb-20 max-[992px]:pt-0 max-[992px]:pb-15 max-[768px]:pt-0 max-[768px]:pb-10"
-    : isPb0
-    ? "pt-20 pb-0 max-[992px]:pt-15 max-[992px]:pb-0 max-[768px]:pt-10 max-[768px]:pb-0"
-    : "py-20 max-[992px]:py-15 max-[768px]:py-10";
+      ? "pt-0 pb-20 max-[992px]:pt-0 max-[992px]:pb-15 max-[768px]:pt-0 max-[768px]:pb-10"
+      : isPb0
+        ? "pt-20 pb-0 max-[992px]:pt-15 max-[992px]:pb-0 max-[768px]:pt-10 max-[768px]:pb-0"
+        : "py-20 max-[992px]:py-15 max-[768px]:py-10";
 
   const sectionClass = cn(
     "what-we-provide-sec",
@@ -172,7 +172,7 @@ export function AgencyServicesSection({
                           <span>{sharedUiCopy.readMore}</span>
                           <svg
                             aria-hidden="true"
-                            className="ml-2.5 h-auto w-2.5 shrink-0 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 [&>path]:fill-[#ad5151] group-hover/link:[&>path]:fill-ink"
+                            className="ml-2.5 h-auto w-2.5 shrink-0"
                             fill="none"
                             height="12"
                             viewBox="0 0 12 12"
@@ -180,7 +180,8 @@ export function AgencyServicesSection({
                             xmlns="http://www.w3.org/2000/svg"
                           >
                             <path
-                              d="M0.331035 10.2567C-0.0794748 10.6262 -0.112753 11.2585 0.256706 11.669C0.626165 12.0795 1.25845 12.1128 1.66896 11.7433L0.331035 10.2567ZM11.9986 2.05256C12.0276 1.50104 11.6041 1.03041 11.0526 1.00138L2.065 0.528352C1.51348 0.499324 1.04285 0.922889 1.01382 1.47441C0.984795 2.02593 1.40836 2.49656 1.95988 2.52559L9.94882 2.94606L9.52835 10.935C9.49933 11.4865 9.92289 11.9572 10.4744 11.9862C11.0259 12.0152 11.4966 11.5916 11.5256 11.0401L11.9986 2.05256ZM1.66896 11.7433L11.669 2.74329L10.331 1.25671L0.331035 10.2567L1.66896 11.7433Z"
+                              className="transition-colors duration-300 group-hover/link:fill-ink"
+                              d="M0.331035 10.2567C-0.0794748 10.6262-0.112753 11.2585 0.256706 11.669C0.626165 12.0795 1.25845 12.1128 1.66896 11.7433L0.331035 10.2567ZM11.9986 2.05256C12.0276 1.50104 11.6041 1.03041 11.0526 1.00138L2.065 0.528352C1.51348 0.499324 1.04285 0.922889 1.01382 1.47441C0.984795 2.02593 1.40836 2.49656 1.95988 2.52559L9.94882 2.94606L9.52835 10.935C9.49933 11.4865 9.92289 11.9572 10.4744 11.9862C11.0259 12.0152 11.4966 11.5916 11.5256 11.0401L11.9986 2.05256ZM1.66896 11.7433L11.669 2.74329L10.331 1.25671L0.331035 10.2567L1.66896 11.7433Z"
                               fill="#ad5151"
                             />
                           </svg>
