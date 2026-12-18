@@ -24,7 +24,7 @@ const initialSampleTaskState: SampleTaskFormState = {
 };
 
 const inputBaseClassName =
-  "w-full rounded-[5px] border border-[#dfdfdf] bg-white px-4 py-3 text-[16px] leading-[23px] font-medium text-[#090909] placeholder:text-[#9a9a9a] outline-none transition-colors focus:border-[#090909]";
+  "w-full rounded-[5px] border border-[#dfdfdf] bg-white px-4 py-3 text-[16px] max-[992px]:text-sm leading-[23px] max-[992px]:leading-5 font-medium text-[#090909] placeholder:text-[#9a9a9a] outline-none transition-colors focus:border-[#090909]";
 
 export function SampleTaskForm({
   thankYouHeading,

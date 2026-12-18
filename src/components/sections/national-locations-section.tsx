@@ -37,7 +37,7 @@ export function NationalLocationsSection({
   return (
     <section
       className={cn(
-        "national-locations bg-[#f7f4e9] py-16 scroll-mt-[90px] max-[767px]:py-[44px]",
+        "national-locations bg-[#f7f4e9] py-16 scroll-mt-[90px] max-[768px]:py-[44px]",
         className,
       )}
       data-section="national-locations"
@@ -52,12 +52,12 @@ export function NationalLocationsSection({
         />
 
         <div
-          className="place-links mt-7 grid grid-cols-3 gap-[14px] max-[991px]:grid-cols-2 max-[767px]:grid-cols-1 max-[767px]:gap-2"
+          className="place-links mt-7 grid grid-cols-3 gap-[14px] max-[992px]:grid-cols-2 max-[768px]:grid-cols-1 max-[768px]:gap-2"
           data-aos="fade-up"
         >
           {content.items.map((item) => (
             <SmartLink
-              className="group flex items-center justify-between rounded-[12px] border border-[#d8d4c9] bg-white px-[22px] py-[18px] text-[#242424] no-underline transition-colors duration-200 hover:border-[#a55755] hover:bg-[#fcfaf6] focus-visible:border-[#a55755] focus-visible:bg-[#fcfaf6] max-[767px]:gap-1 max-[767px]:p-3"
+              className="group flex items-center justify-between rounded-[12px] border border-[#d8d4c9] bg-white px-[22px] py-[18px] text-[#242424] no-underline transition-colors duration-200 hover:border-[#a55755] hover:bg-[#fcfaf6] focus-visible:border-[#a55755] focus-visible:bg-[#fcfaf6] max-[768px]:gap-1 max-[768px]:p-3"
               href={item.href}
               key={`${item.region}-${item.label}-${item.href}`}
             >
@@ -67,7 +67,7 @@ export function NationalLocationsSection({
                     {item.region}
                   </small>
                 ) : null}
-                <strong className="block text-[20px] font-semibold max-[1199px]:text-[18px] max-[767px]:text-[17px]">
+                <strong className="block text-[20px] font-semibold max-[1200px]:text-[18px] max-[768px]:text-[17px]">
                   {item.label}
                 </strong>
               </span>

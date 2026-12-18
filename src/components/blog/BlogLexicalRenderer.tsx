@@ -140,7 +140,7 @@ export function BlogContentRenderer({ blocks, className }: BlogContentRendererPr
                 className={cn(
                   "mt-0 mb-[21px] w-full overflow-x-auto",
                   wrapMode === "always-nowrap" && "whitespace-nowrap",
-                  wrapMode === "tablet-nowrap" && "max-[1199px]:whitespace-nowrap",
+                  wrapMode === "tablet-nowrap" && "max-[1200px]:whitespace-nowrap",
                 )}
                 key={index}
               >
@@ -179,7 +179,7 @@ export function BlogContentRenderer({ blocks, className }: BlogContentRendererPr
                                 "border border-[#000] px-5 py-3 text-sm leading-6 text-[#535353]",
                                 isBoldCell ? "font-bold" : "font-normal",
                                 alignClass,
-                                wrapMode === "mobile-nowrap" && "max-[767px]:whitespace-nowrap",
+                                wrapMode === "mobile-nowrap" && "max-[768px]:whitespace-nowrap",
                               )}
                               key={cIdx}
                             >

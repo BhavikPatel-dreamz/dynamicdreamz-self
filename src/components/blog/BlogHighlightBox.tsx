@@ -48,12 +48,12 @@ export function BlogHighlightBox({
   return (
     <div
       className={cn(
-        "highlight-box my-[28px] rounded-[6px] border-l-4 border-brand-red bg-[#f8f3f3] px-[24px] py-[20px] max-[767px]:p-4",
+        "highlight-box my-[28px] rounded-[6px] border-l-4 border-brand-red bg-[#f8f3f3] px-[24px] py-[20px] max-[768px]:p-4",
         className,
       )}
     >
       {trimmedTitle ? (
-        <p className="highlight-box__title m-0 mb-2 font-sans text-[20px] font-bold leading-6 text-[#535353] max-[767px]:text-[18px]">
+        <p className="highlight-box__title m-0 mb-2 font-sans text-[20px] font-bold leading-6 text-[#535353] max-[768px]:text-[18px]">
           {trimmedTitle}
         </p>
       ) : null}

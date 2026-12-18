@@ -132,7 +132,7 @@ export function PortfolioMarqueeSection({
   return (
     <section
       className={cn(
-        "our_portfolio_wrap overflow-hidden bg-[#171e16] pt-[60px] pb-[52px] text-white max-[768px]:py-[30px]",
+        "our_portfolio_wrap overflow-hidden bg-[#171e16] pt-[60px] pb-[52px] text-white max-[768px]:py-[40px]",
         className,
       )}
       id={sectionId}
@@ -180,7 +180,7 @@ export function PortfolioMarqueeSection({
 
       <Container>
         <div className="btn_wrap text-center" data-aos="fade-up">
-          <ButtonLink href={content.ctaHref} variant="light">
+          <ButtonLink href={content.ctaHref} variant="light" className="!w-fit">
             {content.ctaLabel}
           </ButtonLink>
         </div>

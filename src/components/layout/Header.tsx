@@ -131,7 +131,7 @@ export function SiteHeader({
             aria-label="Dynamic Dreamz home"
           >
             <Image
-              className="h-auto w-[225px] max-[767px]:w-[170px] max-[379px]:w-[150px]"
+              className="h-auto w-[225px] max-[768px]:w-[170px] max-[379px]:w-[150px]"
               src={effectiveLogo}
               alt={effectiveLogoAlt}
               width={257}

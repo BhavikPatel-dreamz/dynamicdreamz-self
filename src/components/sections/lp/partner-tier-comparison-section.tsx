@@ -21,9 +21,9 @@ export function PartnerTierComparisonSection({
       id={content.sectionId}
     >
       <Container>
-        <div className="wrap why flex flex-wrap items-center gap-[56px] max-[1200px]:gap-0">
+        <div className="wrap why flex flex-wrap max-[1200px]:flex-col min-[1200px]:items-center gap-[56px] max-[1200px]:gap-0">
           <div
-            className="section_title_with_eyebrow flex-[1_1_440px] min-w-0 max-w-[44%] max-[1200px]:mb-[30px]"
+            className="section_title_with_eyebrow min-w-0 max-w-[44%] max-[1200px]:max-w-full max-[1200px]:mb-[30px]"
             data-aos="fade-up"
           >
             <div className="title w-full">

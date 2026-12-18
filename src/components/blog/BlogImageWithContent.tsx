@@ -38,11 +38,11 @@ export function BlogImageWithContent({
   return (
     <div
       className={cn(
-        "image-with-content mb-[30px] flex justify-between max-[767px]:mb-[9px] max-[767px]:flex-col",
+        "image-with-content mb-[30px] flex justify-between max-[768px]:mb-[9px] max-[768px]:flex-col",
         className,
       )}
     >
-      <div className="image-container w-[48%] max-[767px]:mb-[7px] max-[767px]:w-full">
+      <div className="image-container w-[48%] max-[768px]:mb-[7px] max-[768px]:w-full">
         {src ? (
           <Image
             alt={alt}
@@ -55,7 +55,7 @@ export function BlogImageWithContent({
           />
         ) : null}
       </div>
-      <div className="content-container w-[48%] max-[767px]:w-full">
+      <div className="content-container w-[48%] max-[768px]:w-full">
         {heading ? (
           <BlogHeading
             className={headingLevel === 2 ? "mt-0" : undefined}

@@ -160,7 +160,7 @@ export function ThankYouPage({
 
           {ctaCard ? (
             <div className="cta-banner mx-auto mt-5 max-w-[704px] text-left">
-              <div className="cta-card flex items-center gap-3 rounded-[14px] border border-[#cfeadb] bg-white p-4 max-[575px]:flex-wrap">
+              <div className="cta-card flex items-center gap-3 rounded-[14px] border border-[#cfeadb] bg-white p-4 max-[576px]:flex-wrap">
                 <span
                   aria-hidden="true"
                   className="cta-icon flex h-12 w-12 flex-none items-center justify-center rounded-[12px] bg-[#f9e9e8] text-[#ad5252]"
@@ -176,7 +176,7 @@ export function ThankYouPage({
                   </p>
                 </div>
                 <ButtonLink
-                  className="cta-button max-[575px]:w-full max-[575px]:text-center"
+                  className="cta-button max-[576px]:w-full max-[576px]:text-center"
                   href={ctaCard.ctaHref}
                   variant="primary"
                 >

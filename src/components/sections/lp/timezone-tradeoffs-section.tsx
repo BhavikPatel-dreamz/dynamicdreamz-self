@@ -70,7 +70,7 @@ export function TimezoneTradeoffsSection({
             className="tbl block w-full overflow-hidden rounded-[28px] bg-white shadow-[0_30px_70px_rgba(25,32,25,0.10),0_2px_6px_rgba(25,32,25,0.05)] max-[992px]:rounded-[16px]"
             data-aos="fade-up"
           >
-            <thead className="block max-[767px]:hidden">
+            <thead className="block max-[768px]:hidden">
               <tr className="th grid grid-cols-[1fr_1.35fr] gap-4 border-b border-dashed border-[rgba(40,40,40,0.11)] px-[30px] py-5 text-left">
                 <th
                   className="font-montserrat text-[13px] font-bold tracking-[0.12em] text-[#535353] uppercase"
@@ -90,7 +90,7 @@ export function TimezoneTradeoffsSection({
               {content.rows.map((row) => (
                 <tr
                   key={row.giveUp}
-                  className="tr grid grid-cols-[1fr_1.35fr] items-center gap-4 border-b border-dashed border-[rgba(40,40,40,0.11)] px-[30px] py-5 last:border-b-0 max-[767px]:grid-cols-1 max-[767px]:gap-3 max-[767px]:p-5"
+                  className="tr grid grid-cols-[1fr_1.35fr] items-center gap-4 border-b border-dashed border-[rgba(40,40,40,0.11)] px-[30px] py-5 last:border-b-0 max-[768px]:grid-cols-1 max-[768px]:gap-3 max-[768px]:p-5"
                 >
                   <td className="give flex items-center gap-4 text-[18px] font-semibold text-[#8a8a7e] max-[992px]:gap-2.5 max-[992px]:text-[16px]">
                     <span
@@ -105,7 +105,7 @@ export function TimezoneTradeoffsSection({
                   <td className="inst flex items-start gap-4 max-[992px]:gap-2.5">
                     <GreenCheckBox />
                     <div>
-                      <div className="tt mb-[5px] text-[18px] leading-[22px] font-semibold text-[#282828] max-[992px]:text-[16px]">
+                      <div className="tt mb-[5px] text-[18px] leading-[22px] font-semibold text-[#535353] max-[992px]:text-[16px]">
                         {row.insteadTitle}
                       </div>
                       <div className="ss text-[14px] leading-[24px] text-[#535353]">

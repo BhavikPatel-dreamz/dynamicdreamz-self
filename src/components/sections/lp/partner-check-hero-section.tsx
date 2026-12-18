@@ -21,10 +21,10 @@ export function PartnerCheckHeroSection({
         className,
       )}
     >
-      <Container className="max-[992px]:max-w-full max-[992px]:px-0">
+      <Container variant="fullBleedTablet">
         <div className="wrapper flex flex-wrap items-center justify-between">
           <div className="left-col flex w-[51%] flex-col items-start justify-center py-[60px] max-[1400px]:w-1/2 max-[1200px]:w-full max-[1200px]:pb-[30px] max-[1200px]:text-center max-[992px]:px-[calc((100%-680px)/2)] max-[992px]:py-10 max-[768px]:px-[calc((100%-500px)/2)] max-[576px]:px-5">
-            <div className="hero-content max-w-[600px] max-[1200px]:mx-auto max-[1200px]:max-w-[620px] max-[768px]:text-left">
+            <div className="hero-content max-w-[600px] max-[1200px]:mx-auto max-[992px]:mx-10 max-[1200px]:max-w-[620px] max-[768px]:mx-0 max-[768px]:text-left">
               <div
                 className={cn(
                   "eyebrow inline-flex w-fit flex-nowrap items-center gap-2.5 overflow-visible rounded-[30px] border border-[rgba(40,40,40,0.1)] bg-white px-4 py-[9px] mb-[15px] text-[12px] font-bold tracking-[0.1em] text-[#282828] uppercase max-[768px]:mb-0 max-[768px]:text-[10px]",
@@ -45,7 +45,7 @@ export function PartnerCheckHeroSection({
                 {content.subtitle}
               </h2>
 
-              <span className="h4 mb-5 block font-montserrat text-[20px] leading-[28px] font-semibold text-[#282828] max-[768px]:text-[18px] max-[768px]:leading-normal">
+              <span className="h4 mb-5 block font-montserrat text-[20px] leading-[28px] max-[1200px]:leading-[24px] font-semibold text-[#282828] max-[768px]:text-[18px]">
                 {content.lead}
               </span>
 
