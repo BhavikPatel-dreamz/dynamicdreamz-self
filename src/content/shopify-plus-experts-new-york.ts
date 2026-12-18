@@ -162,7 +162,7 @@ export const shopifyPlusExpertsNewYorkHero: PartnerCheckHeroContent = {
       href: "https://www.upwork.com/agencies/dynamicdreamz/",
     },
     {
-      eyebrow: "03 · Tested by you",
+      eyebrow: "03 · Tested by you ",
       badge: "Your move",
       titlePrefix: "One small, paid task first.",
       linkLabel: "Send us one task",
@@ -342,8 +342,8 @@ export const shopifyPlusExpertsNewYorkCatch: TimezoneTradeoffsContent = {
 export const shopifyPlusExpertsNewYorkServices: FixedPriceCapabilitiesContent = {
   sectionId: "services",
   eyebrow: "What can you do, and what does it cost?",
-  heading: "Anything on Shopify Plus.",
-  headingHighlight: "Priced before we start.",
+  heading: "Anything on Shopify Plus. Priced before we start.",
+  headingHighlight: "",
   chips: [
     "Custom Plus store",
     "Migration to Plus",

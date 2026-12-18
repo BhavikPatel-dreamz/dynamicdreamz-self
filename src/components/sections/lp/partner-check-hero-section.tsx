@@ -27,7 +27,7 @@ export function PartnerCheckHeroSection({
             <div className="hero-content max-w-[600px] max-[1200px]:mx-auto max-[1200px]:max-w-[620px] max-[768px]:text-left">
               <div
                 className={cn(
-                  "eyebrow inline-flex w-fit flex-nowrap items-center gap-2.5 overflow-visible rounded-[30px] border border-[rgba(40,40,40,0.1)] bg-white px-4 py-[9px] text-[12px] font-bold tracking-[0.1em] text-[#282828] uppercase max-[768px]:mb-0 max-[768px]:text-[10px]",
+                  "eyebrow inline-flex w-fit flex-nowrap items-center gap-2.5 overflow-visible rounded-[30px] border border-[rgba(40,40,40,0.1)] bg-white px-4 py-[9px] mb-[15px] text-[12px] font-bold tracking-[0.1em] text-[#282828] uppercase max-[768px]:mb-0 max-[768px]:text-[10px]",
                   styles.eyebrowPulse,
                 )}
               >

@@ -181,7 +181,7 @@ export function PartnerCheckCard({
               <div className="partner_check_content min-w-0">
                 <p
                   className={cn(
-                    "m-0 mb-1 text-[12px] leading-normal font-bold tracking-[0.08em] uppercase",
+                    "m-0 mb-1 text-[12px] font-bold tracking-[0.08em] uppercase",
                     isInteractive ? "text-[#ad5151]" : "text-[#6b6b62]",
                   )}
                 >
@@ -189,7 +189,7 @@ export function PartnerCheckCard({
                   {item.badge ? (
                     <span
                       className={cn(
-                        "ml-2 inline-block rounded-[20px] bg-[#ad5151] px-2.5 py-1 text-[11px] text-white transition-opacity duration-300 max-[768px]:my-[7px_3px] max-[768px]:ml-0 max-[768px]:px-2.5 max-[768px]:py-[3px]",
+                        "ml-2 inline-block rounded-[20px] bg-[#ad5151] leading-[14px] px-2.5 py-1 text-[11px] text-white transition-opacity duration-300 max-[768px]:my-[7px_3px] max-[768px]:ml-0 max-[768px]:px-2.5 max-[768px]:py-[3px]",
                         styles.nudgeBadge,
                         isDone && "opacity-0",
                       )}

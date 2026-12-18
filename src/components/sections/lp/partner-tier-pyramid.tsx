@@ -159,7 +159,7 @@ export function PartnerTierPyramid({ rows, note }: PartnerTierPyramidProps) {
             >
               {displayMetric}
             </div>
-            <div className="lab text-[20px] leading-normal font-semibold text-[#282828] max-[768px]:text-[16px]">
+            <div className="lab text-[20px] leading-normal font-semibold text-[#535353] max-[768px]:text-[16px]">
               {row.label}
               {row.sublabel ? (
                 <small className="mt-0.5 block text-[15px] font-medium text-[#535353] max-[768px]:mt-1.5 max-[768px]:text-[14px]">

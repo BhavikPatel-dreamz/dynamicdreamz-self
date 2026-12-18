@@ -105,7 +105,7 @@ export function TimezoneTradeoffsSection({
                   <td className="inst flex items-start gap-4 max-[992px]:gap-2.5">
                     <GreenCheckBox />
                     <div>
-                      <div className="tt mb-[5px] text-[18px] leading-normal font-semibold text-[#282828] max-[992px]:text-[16px]">
+                      <div className="tt mb-[5px] text-[18px] leading-[22px] font-semibold text-[#282828] max-[992px]:text-[16px]">
                         {row.insteadTitle}
                       </div>
                       <div className="ss text-[14px] leading-[24px] text-[#535353]">

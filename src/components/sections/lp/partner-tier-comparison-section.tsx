@@ -23,7 +23,7 @@ export function PartnerTierComparisonSection({
       <Container>
         <div className="wrap why flex flex-wrap items-center gap-[56px] max-[1200px]:gap-0">
           <div
-            className="section_title_with_eyebrow flex-[1_1_440px] min-w-0 max-[1200px]:mb-[30px]"
+            className="section_title_with_eyebrow flex-[1_1_440px] min-w-0 max-w-[44%] max-[1200px]:mb-[30px]"
             data-aos="fade-up"
           >
             <div className="title w-full">
@@ -47,11 +47,11 @@ export function PartnerTierComparisonSection({
 
               <p className="max-w-[580px] font-montserrat text-[20px] leading-[1.55] font-medium text-[#535353] max-[1200px]:max-w-full max-[1200px]:text-[14px] max-[1200px]:leading-[24px]">
                 {content.descriptionParts.beforeBold1}
-                <b className="font-bold text-[#282828]">
+                <b className="font-bold text-[#535353]">
                   {content.descriptionParts.bold1}
                 </b>
                 {content.descriptionParts.between}
-                <b className="font-bold text-[#282828]">
+                <b className="font-bold text-[#535353]">
                   {content.descriptionParts.bold2}
                 </b>
                 {content.descriptionParts.afterBold2}

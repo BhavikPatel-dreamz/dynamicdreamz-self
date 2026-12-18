@@ -223,7 +223,7 @@ export function SampleTaskForm({
               rows={5}
               maxLength={2000}
               placeholder={sampleTaskFormCopy.placeholders.task}
-              className={`${inputBaseClassName} min-h-[135px] resize-y`}
+              className={`${inputBaseClassName} min-h-[135px] resize-none`}
             />
           </div>
         </div>
