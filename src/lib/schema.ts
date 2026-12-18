@@ -1,4 +1,5 @@
 import { seoServicesFaqs, seoServicesWhatWeProvide } from "@/content/seo-services";
+import { shopifyPlusExpertsNewYorkServices } from "@/content/shopify-plus-experts-new-york";
 import { toIsoUtcTimestamp } from "@/lib/date";
 import { bigcommerceFaqs, bigcommerceProcessContent } from "@/content/bigcommerce-to-shopify-migration";
 import { ecwidFaqs, ecwidProcessContent } from "@/content/ecwid-to-shopify-migration";
@@ -817,6 +818,17 @@ const thankYouForEnquiryBreadcrumbId = `${thankYouForEnquiryPageUrl}#breadcrumb`
 const thankYouForShopifyPlusEnquiryPageUrl = absoluteUrl(pageSeo.thankYouForShopifyPlusEnquiry.path);
 const thankYouForShopifyPlusEnquiryPageId = `${thankYouForShopifyPlusEnquiryPageUrl}#webpage`;
 const thankYouForShopifyPlusEnquiryBreadcrumbId = `${thankYouForShopifyPlusEnquiryPageUrl}#breadcrumb`;
+const lpShopifyPlusExpertsNewYorkPageUrl = absoluteUrl(
+  pageSeo.lpShopifyPlusExpertsNewYork.path,
+);
+const lpShopifyPlusExpertsNewYorkPageId = `${lpShopifyPlusExpertsNewYorkPageUrl}#webpage`;
+const lpShopifyPlusExpertsNewYorkServiceId = `${lpShopifyPlusExpertsNewYorkPageUrl}#service`;
+const lpShopifyPlusExpertsNewYorkBreadcrumbId = `${lpShopifyPlusExpertsNewYorkPageUrl}#breadcrumb`;
+const lpShopifyPlusExpertsNewYorkThankYouPageUrl = absoluteUrl(
+  pageSeo.lpShopifyPlusExpertsNewYorkThankYou.path,
+);
+const lpShopifyPlusExpertsNewYorkThankYouPageId = `${lpShopifyPlusExpertsNewYorkThankYouPageUrl}#webpage`;
+const lpShopifyPlusExpertsNewYorkThankYouBreadcrumbId = `${lpShopifyPlusExpertsNewYorkThankYouPageUrl}#breadcrumb`;
 const webDesignPageUrl = absoluteUrl(pageSeo.webDesign.path);
 const webDesignPageId = `${webDesignPageUrl}#webpage`;
 const webDesignServiceId = `${webDesignPageUrl}#service`;
@@ -5192,6 +5204,144 @@ export function createThankYouForShopifyPlusEnquiryPageSchema() {
   };
 }
 
+export function createShopifyPlusExpertsNewYorkPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationSchema(),
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: homeUrl,
+        name: siteConfig.name,
+        publisher: { "@id": organizationId },
+        inLanguage: "en",
+      },
+      {
+        "@type": "WebPage",
+        "@id": lpShopifyPlusExpertsNewYorkPageId,
+        url: lpShopifyPlusExpertsNewYorkPageUrl,
+        name: pageSeo.lpShopifyPlusExpertsNewYork.title,
+        description: pageSeo.lpShopifyPlusExpertsNewYork.description,
+        datePublished: pageSeo.lpShopifyPlusExpertsNewYork.publishedTime,
+        dateModified: pageSeo.lpShopifyPlusExpertsNewYork.modifiedTime,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": lpShopifyPlusExpertsNewYorkServiceId },
+        breadcrumb: { "@id": lpShopifyPlusExpertsNewYorkBreadcrumbId },
+        mainEntity: { "@id": lpShopifyPlusExpertsNewYorkServiceId },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: absoluteUrl(pageSeo.lpShopifyPlusExpertsNewYork.image.path),
+          width: pageSeo.lpShopifyPlusExpertsNewYork.image.width,
+          height: pageSeo.lpShopifyPlusExpertsNewYork.image.height,
+        },
+        inLanguage: "en",
+      },
+      {
+        "@type": "Service",
+        "@id": lpShopifyPlusExpertsNewYorkServiceId,
+        name: "Shopify Plus Development for New York Brands",
+        serviceType: "Shopify Plus Experts & Custom Development",
+        url: lpShopifyPlusExpertsNewYorkPageUrl,
+        description: pageSeo.lpShopifyPlusExpertsNewYork.description,
+        provider: { "@id": organizationId },
+        audience: {
+          "@type": "BusinessAudience",
+          audienceType: "New York Ecommerce & Shopify Plus Brands",
+        },
+        areaServed: ["New York", "United States"],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Shopify Plus capabilities",
+          itemListElement: shopifyPlusExpertsNewYorkServices.chips.map(
+            (chip) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: chip,
+                description: chip,
+              },
+            }),
+          ),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": lpShopifyPlusExpertsNewYorkBreadcrumbId,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: homeUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Shopify Plus Experts for New York Brands",
+            item: lpShopifyPlusExpertsNewYorkPageUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function createShopifyPlusExpertsNewYorkThankYouPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationSchema(),
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: homeUrl,
+        name: siteConfig.name,
+        publisher: { "@id": organizationId },
+        inLanguage: "en",
+      },
+      {
+        "@type": "WebPage",
+        "@id": lpShopifyPlusExpertsNewYorkThankYouPageId,
+        url: lpShopifyPlusExpertsNewYorkThankYouPageUrl,
+        name: pageSeo.lpShopifyPlusExpertsNewYorkThankYou.title,
+        description: pageSeo.lpShopifyPlusExpertsNewYorkThankYou.description,
+        datePublished:
+          pageSeo.lpShopifyPlusExpertsNewYorkThankYou.publishedTime,
+        dateModified:
+          pageSeo.lpShopifyPlusExpertsNewYorkThankYou.modifiedTime,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": organizationId },
+        breadcrumb: { "@id": lpShopifyPlusExpertsNewYorkThankYouBreadcrumbId },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: absoluteUrl(
+            pageSeo.lpShopifyPlusExpertsNewYorkThankYou.image.path,
+          ),
+          width: pageSeo.lpShopifyPlusExpertsNewYorkThankYou.image.width,
+          height: pageSeo.lpShopifyPlusExpertsNewYorkThankYou.image.height,
+          caption: pageSeo.lpShopifyPlusExpertsNewYorkThankYou.image.alt,
+        },
+        inLanguage: "en",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": lpShopifyPlusExpertsNewYorkThankYouBreadcrumbId,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: homeUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Shopify Plus Experts for New York Brands",
+            item: lpShopifyPlusExpertsNewYorkPageUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Thank You",
+            item: lpShopifyPlusExpertsNewYorkThankYouPageUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
 export function createShopifyDevelopmentBarcelonaPageSchema() {
   return createServicePageSchema({
     page: pageSeo.shopifyDevelopmentBarcelona,
@@ -6561,6 +6711,7 @@ function extractCmsServiceOffers(sections: readonly unknown[]) {
     const block = section as {
       blockType?: string;
       services?: Array<{ title?: string; description?: string }>;
+      chips?: Array<string | { label?: string }>;
     };
 
     if (
@@ -6588,6 +6739,22 @@ function extractCmsServiceOffers(sections: readonly unknown[]) {
         const itemDesc = cleanFaqSchemaText(item?.description);
         if (itemTitle) {
           offers.push({ title: itemTitle, description: itemDesc || itemTitle });
+        }
+      }
+      break;
+    }
+
+    if (
+      block.blockType === "fixed-price-capabilities" &&
+      Array.isArray(block.chips) &&
+      block.chips.length > 0
+    ) {
+      for (const chip of block.chips) {
+        const label = cleanFaqSchemaText(
+          typeof chip === "string" ? chip : chip?.label,
+        );
+        if (label) {
+          offers.push({ title: label, description: label });
         }
       }
       break;
@@ -6725,7 +6892,8 @@ export function createModularPageSchema({
         s &&
           typeof s === "object" &&
           "blockType" in s &&
-          (s as { blockType?: string }).blockType === "service-hero",
+          ((s as { blockType?: string }).blockType === "service-hero" ||
+            (s as { blockType?: string }).blockType === "partner-check-hero"),
       ),
   );
   const offers = extractCmsServiceOffers(sections);

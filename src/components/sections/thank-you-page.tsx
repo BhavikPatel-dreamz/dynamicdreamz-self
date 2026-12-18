@@ -4,6 +4,13 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/class-names";
 
+export type ThankYouPageCtaCard = {
+  title: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref: string;
+};
+
 export type ThankYouPageContent = {
   heading: string;
   illustration?: {
@@ -18,6 +25,8 @@ export type ThankYouPageContent = {
     label: string;
     href: string;
   };
+  hideHomeCta?: boolean;
+  ctaCard?: ThankYouPageCtaCard;
   contactHeading?: string;
   contact: {
     phone: {
@@ -39,8 +48,27 @@ export type ThankYouPageProps = {
   content: ThankYouPageContent;
   buttonPlacement?: "above-contact" | "below-contact";
   className?: string;
-  variant?: "thank-you" | "not-found";
+  variant?: "thank-you" | "not-found" | "newyork";
 };
+
+function CalendarCtaIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="24"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+      viewBox="0 0 24 24"
+      width="24"
+    >
+      <rect height="16" rx="2" width="18" x="3" y="5" />
+      <path d="M16 3v4M8 3v4M3 10h18M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01" />
+    </svg>
+  );
+}
 
 export function ThankYouPage({
   content,
@@ -54,17 +82,21 @@ export function ThankYouPage({
     descriptionLine1,
     descriptionLine2,
     homeCta,
+    hideHomeCta = false,
+    ctaCard,
     contactHeading,
     contact,
   } = content;
   const isBelowContact = buttonPlacement === "below-contact";
   const isNotFound = variant === "not-found";
+  const isNewYork = variant === "newyork";
 
   return (
     <section
       className={cn(
         "thankyou-sec flex items-center justify-center bg-[linear-gradient(97.18deg,#e8f9ef_28.5%,#e6fafd_91.82%)] pt-[90px] max-[992px]:pt-[70px]",
         isNotFound ? "error-404 not-found h-dvh pb-0" : "min-h-dvh pb-10",
+        isNewYork && "newyork",
         className,
       )}
       aria-labelledby="thank-you-title"
@@ -98,7 +130,7 @@ export function ThankYouPage({
                 ? "mt-[15px] mb-0 font-sans text-base font-medium text-[#090909] max-[768px]:text-sm"
                 : cn(
                     "mt-4 text-sm font-small leading-[24px] text-[#535353] max-[768px]:mt-3",
-                    isBelowContact ? "mb-0" : "mb-6 max-[768px]:mb-5",
+                    isBelowContact || isNewYork ? "mb-0" : "mb-6 max-[768px]:mb-5",
                   ),
             )}
           >
@@ -112,7 +144,7 @@ export function ThankYouPage({
             ) : null}
           </p>
 
-          {!isBelowContact && (
+          {!isBelowContact && !hideHomeCta && (
             <ButtonLink
               variant="primary"
               href={homeCta.href}
@@ -126,12 +158,45 @@ export function ThankYouPage({
             </ButtonLink>
           )}
 
+          {ctaCard ? (
+            <div className="cta-banner mx-auto mt-5 max-w-[704px] text-left">
+              <div className="cta-card flex items-center gap-3 rounded-[14px] border border-[#cfeadb] bg-white p-4 max-[575px]:flex-wrap">
+                <span
+                  aria-hidden="true"
+                  className="cta-icon flex h-12 w-12 flex-none items-center justify-center rounded-[12px] bg-[#f9e9e8] text-[#ad5252]"
+                >
+                  <CalendarCtaIcon />
+                </span>
+                <div className="cta-content min-w-0 flex-1">
+                  <h2 className="cta-title m-0 mb-[7px] p-0 text-[16px] leading-[1.3] font-semibold text-[#171717]">
+                    {ctaCard.title}
+                  </h2>
+                  <p className="cta-text m-0 p-0 text-[14px] leading-[1.4] text-[#5c6662]">
+                    {ctaCard.description}
+                  </p>
+                </div>
+                <ButtonLink
+                  className="cta-button max-[575px]:w-full max-[575px]:text-center"
+                  href={ctaCard.ctaHref}
+                  variant="primary"
+                >
+                  {ctaCard.ctaLabel}
+                </ButtonLink>
+              </div>
+            </div>
+          ) : null}
+
           <div
             className={cn(
-              "get-in-touch-wrap mx-auto max-w-[552px]",
-              isBelowContact || isNotFound
-                ? "mt-8 border-t border-[rgba(0,0,0,0.13)] pt-8"
-                : "mt-[27px]",
+              "get-in-touch-wrap mx-auto",
+              isNewYork
+                ? "mt-5 max-w-[704px] border-0 p-0"
+                : cn(
+                    "max-w-[552px]",
+                    isBelowContact || isNotFound
+                      ? "mt-8 border-t border-[rgba(0,0,0,0.13)] pt-8"
+                      : "mt-[27px]",
+                  ),
             )}
           >
             {contactHeading ? (
@@ -177,7 +242,7 @@ export function ThankYouPage({
               </li>
             </ul>
 
-            {isBelowContact && (
+            {isBelowContact && !hideHomeCta && (
               <ButtonLink
                 variant="primary"
                 href={homeCta.href}

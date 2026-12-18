@@ -9,10 +9,12 @@ import type {
   BlockRenderContext,
   CmsSectionBlock,
   BlockServiceHero,
+  BlockPartnerCheckHero,
 } from "@/components/blocks/types";
 
 import { isExternalHttpUrl } from "@/lib/link-utils";
 import { mobileAppSharedCopy } from "@/content/common";
+import { PartnerCheckHeroSection } from "@/components/sections/lp/partner-check-hero-section";
 import { ServiceHeroSection } from "@/components/sections/service-hero-section";
 import { ServiceHeroVideoSection } from "@/components/sections/service-hero-video-section";
 import { CityPageHeroSection } from "@/components/sections/city-page-hero-section";
@@ -776,6 +778,39 @@ export function renderHeroBlock(
                       }
                     : undefined,
                   badges: badges.length > 0 ? badges : undefined,
+                }}
+              />
+            );
+          }
+
+          case "partner-check-hero": {
+            const pchBlock = block as BlockPartnerCheckHero;
+            return (
+              <PartnerCheckHeroSection
+                key={blockKey}
+                content={{
+                  eyebrow: pchBlock.eyebrow,
+                  title: pchBlock.title,
+                  titleHighlight: pchBlock.titleHighlight || "",
+                  subtitle: pchBlock.subtitle,
+                  lead: pchBlock.lead,
+                  ctaLabel: pchBlock.ctaLabel,
+                  ctaHref: pchBlock.ctaHref,
+                  ctaNote: pchBlock.ctaNote || "",
+                  cardHeaderLeft: pchBlock.cardHeaderLeft,
+                  cardHeaderRight: pchBlock.cardHeaderRight,
+                  scrollTargetId: pchBlock.scrollTargetId,
+                  checks: (pchBlock.checks ?? []).map((item) => ({
+                    eyebrow: item.eyebrow,
+                    badge: item.badge || undefined,
+                    titlePrefix: item.titlePrefix,
+                    titleAccent: item.titleAccent || undefined,
+                    titleSuffix: item.titleSuffix || undefined,
+                    linkLabel: item.linkLabel,
+                    href: item.href,
+                    ariaLabel: item.ariaLabel || undefined,
+                    interactive: Boolean(item.interactive),
+                  })),
                 }}
               />
             );

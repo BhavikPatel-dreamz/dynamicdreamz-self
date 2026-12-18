@@ -256,8 +256,15 @@ async function CmsTestimonialsCarousel({
       id={block.sectionId || undefined}
       eyebrow={block.eyebrow || undefined}
       heading={parseTextOrArray(block.heading) || undefined}
+      headingHighlight={block.headingHighlight || undefined}
       description={parseTextOrArray(block.description) || undefined}
-      variant={block.variant === "client-stories" ? "client-stories" : undefined}
+      variant={
+        block.variant === "client-stories"
+          ? "client-stories"
+          : block.variant === "founder-stories"
+            ? "founder-stories"
+            : undefined
+      }
       hasTopPadding={block.hasTopPadding || block.variant === "home"}
       items={items}
     />

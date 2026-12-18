@@ -8,6 +8,16 @@ export const ThankYouBlock: Block = {
   },
   fields: [
     {
+      name: "variant",
+      type: "select",
+      defaultValue: "thank-you",
+      options: [
+        { label: "Default Thank You", value: "thank-you" },
+        { label: "New York Landing Thank You", value: "newyork" },
+      ],
+      label: "Layout Variant",
+    },
+    {
       name: "buttonPlacement",
       type: "select",
       defaultValue: "above-contact",
@@ -18,6 +28,23 @@ export const ThankYouBlock: Block = {
       ],
     },
     { name: "heading", type: "text", required: true, label: "Heading (H1)" },
+    {
+      name: "hideHomeCta",
+      type: "checkbox",
+      defaultValue: false,
+      label: "Hide Back Home CTA Button",
+    },
+    {
+      name: "ctaCard",
+      type: "group",
+      label: "Discovery CTA Card (Optional)",
+      fields: [
+        { name: "title", type: "text", label: "Card Title" },
+        { name: "description", type: "text", label: "Card Description" },
+        { name: "ctaLabel", type: "text", label: "CTA Label" },
+        { name: "ctaHref", type: "text", label: "CTA Link" },
+      ],
+    },
     { name: "descriptionLine1", type: "text", required: true, label: "Description Line 1" },
     { name: "descriptionLine2", type: "text", required: true, label: "Description Line 2" },
     {

@@ -19,6 +19,11 @@ export const TestimonialsCarouselBlock: Block = {
       label: "Heading",
     },
     {
+      name: "headingHighlight",
+      type: "text",
+      label: "Heading Highlighted Phrase",
+    },
+    {
       name: "description",
       type: "textarea",
       label: "Description",
@@ -30,6 +35,7 @@ export const TestimonialsCarouselBlock: Block = {
       options: [
         { label: "Video Testimonials Carousel (Default)", value: "classic" },
         { label: "Client Stories (White Background)", value: "client-stories" },
+        { label: "Founder Stories (White Background, Highlighted Heading)", value: "founder-stories" },
         { label: "Home Testimonials (Slider)", value: "home" },
       ],
     },

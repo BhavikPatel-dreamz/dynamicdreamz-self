@@ -21,6 +21,7 @@ export type EyebrowProps<T extends ElementType = "p"> = {
    * rendered inline inside a surrounding line box.
    */
   linePosition?: "flow" | "overlay";
+  hideLine?: boolean;
   tone?: "ink" | "muted" | "inverse";
   unstyled?: boolean;
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
@@ -34,6 +35,7 @@ export function Eyebrow<T extends ElementType = "p">({
   lineThickness = "regular",
   lineWidth = "responsive",
   linePosition = "flow",
+  hideLine = false,
   tone = "muted",
   unstyled = false,
   ...props
@@ -43,19 +45,21 @@ export function Eyebrow<T extends ElementType = "p">({
   return (
     <Component
       className={cn(
-        !unstyled && "items-center text-[14px] leading-[1.2] font-semibold uppercase before:block before:shrink-0 before:bg-brand-red before:content-[''] max-[1200px]:text-[12px] max-[768px]:text-[10px]",
+        !unstyled && "items-center text-[14px] leading-[1.2] font-semibold uppercase max-[1200px]:text-[12px] max-[768px]:text-[10px]",
+        !unstyled && !hideLine && "before:block before:shrink-0 before:bg-brand-red before:content-['']",
         !unstyled && Boolean(items && items.length > 1) && "max-[768px]:flex-wrap",
         !unstyled && (Component === "span" ? "inline-flex" : "flex"),
         !unstyled && align === "center" && "justify-center",
         !unstyled && align === "responsive-center" && "justify-start max-[1200px]:justify-center",
-        !unstyled && linePosition === "flow" && "before:mr-3 max-[768px]:before:mr-2.5",
+        !unstyled && !hideLine && linePosition === "flow" && "before:mr-3 max-[768px]:before:mr-2.5",
         !unstyled &&
+          !hideLine &&
           linePosition === "overlay" &&
           "relative pl-10 before:absolute before:left-0 before:top-[7px] max-[768px]:pl-6 max-[1200px]:before:top-[6px] max-[768px]:before:top-[4px]",
-        !unstyled && lineThickness === "regular" && "before:h-0.5",
-        !unstyled && lineThickness === "thin" && "before:h-[2px]",
-        !unstyled && lineWidth === "fixed" && "before:w-[30px]",
-        !unstyled && lineWidth === "responsive" && "before:w-[30px] max-[768px]:before:w-[15px]",
+        !unstyled && !hideLine && lineThickness === "regular" && "before:h-0.5",
+        !unstyled && !hideLine && lineThickness === "thin" && "before:h-[2px]",
+        !unstyled && !hideLine && lineWidth === "fixed" && "before:w-[30px]",
+        !unstyled && !hideLine && lineWidth === "responsive" && "before:w-[30px] max-[768px]:before:w-[15px]",
         !unstyled && (tone === "inverse" ? "text-white" : "text-[#535353]"),
         className,
       )}

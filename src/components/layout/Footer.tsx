@@ -287,7 +287,7 @@ export function SiteFooter({
   const effectiveCopyright = copyrightText;
 
   return (
-    <footer className="bg-cream text-ink pt-15 max-[1200px]:pt-10 max-[992px]:pt-[22px] max-[768px]:pb-[70px] [body:has(main[data-page=not-found])_&]:hidden">
+    <footer className="bg-cream text-ink pt-15 max-[1200px]:pt-10 max-[992px]:pt-[22px] max-[768px]:pb-[70px] [body:has(main[data-page=not-found])_&]:hidden [body:has(main[data-page^='lp/shopify-plus-experts-new-york'])_&]:hidden">
       <Container>
         {/* Desktop (1200px+) and Tablet (992px - 1199px) */}
         <div className="hidden min-[992px]:flex min-[992px]:flex-wrap min-[992px]:justify-between">

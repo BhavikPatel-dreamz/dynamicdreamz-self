@@ -4182,6 +4182,67 @@ export const pageSeo = {
       priority: 0.8,
     },
   },
+  lpShopifyPlusExpertsNewYork: {
+    path: "/lp/shopify-plus-experts-new-york/",
+    title: "Shopify Plus Experts for New York Brands | Dynamic Dreamz",
+    description:
+      "Senior Shopify Plus development team for New York brands at 38-42% agency rates. Overlap during EST hours. Start with one fixed-price sample task.",
+    socialTitle:
+      "Shopify Plus Experts for New York Brands - Shopify Plus Agency & Shopify Platinum Partner | Dynamic Dreamz",
+    keywords: [
+      "Shopify Plus experts New York",
+      "Shopify Plus agency New York",
+      "Shopify Platinum Partner",
+      "hire Shopify Plus developers New York",
+      "Dynamic Dreamz",
+    ],
+    openGraphType: "article",
+    publishedTime: "2026-12-17T05:43:18+00:00",
+    modifiedTime: "2026-12-17T05:43:18+00:00",
+    image: {
+      path: "/assets/og/homepage.png",
+      width: 1200,
+      height: 630,
+      alt: "Shopify Plus Experts for New York Brands | Dynamic Dreamz",
+    },
+    sitemap: {
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    robots: {
+      index: false,
+      follow: false,
+    },
+  },
+  lpShopifyPlusExpertsNewYorkThankYou: {
+    path: "/lp/shopify-plus-experts-new-york/thank-you/",
+    title: "Thank You | Dynamic Dreamz",
+    description:
+      "Thank you for sending your sample task to Dynamic Dreamz. Our Shopify Plus engineering team will reply with a fixed price within one business day.",
+    socialTitle: "Thank You | Dynamic Dreamz",
+    keywords: [
+      "Dynamic Dreamz enquiry",
+      "Shopify Plus sample task thank you",
+      "Shopify Plus experts New York",
+    ],
+    openGraphType: "article",
+    publishedTime: "2026-12-17T07:46:42+00:00",
+    modifiedTime: "2026-12-17T07:46:42+00:00",
+    image: {
+      path: "/assets/og/dynamic-dreamz-company.png",
+      width: 1200,
+      height: 630,
+      alt: "Thank You — Dynamic Dreamz",
+    },
+    sitemap: {
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    robots: {
+      index: false,
+      follow: false,
+    },
+  },
 } satisfies Record<string, PageSeoConfig>;
 
 export type PageSeoKey = keyof typeof pageSeo;

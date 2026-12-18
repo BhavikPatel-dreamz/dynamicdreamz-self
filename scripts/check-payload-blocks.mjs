@@ -263,6 +263,7 @@ function runCheck() {
     { slug: "our-work-case-studies", mediaFields: ["image"] },
     { slug: "our-work-projects", mediaFields: ["image", "icon"] },
     { slug: "partner-directory-proof", mediaFields: ["image"] },
+    { slug: "portfolio-marquee", mediaFields: ["image"] },
     { slug: "portfolio-showcase", mediaFields: ["image"] },
     { slug: "proof-stats", mediaFields: ["icon"] },
     { slug: "request-quote-hero", mediaFields: ["logo", "avatar"] },

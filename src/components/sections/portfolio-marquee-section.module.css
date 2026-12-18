@@ -1,0 +1,33 @@
+.portfolioTrack {
+  width: var(--marquee-w);
+}
+
+@media (min-width: 1600px) {
+  .portfolioTrack {
+    width: var(--marquee-w-xl);
+  }
+}
+
+.portfolioTrackMotion {
+  animation: portfolioMarqueeScroll 96s linear infinite;
+}
+
+.portfolioTrackMotion:not(:has([data-portfolio-clone="true"])) {
+  animation-play-state: paused;
+}
+
+@keyframes portfolioMarqueeScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .portfolioTrack {
+    width: max-content;
+  }
+
+  .portfolioTrackMotion {
+    animation: none;
+  }
+}

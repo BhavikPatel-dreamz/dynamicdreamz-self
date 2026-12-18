@@ -1,0 +1,53 @@
+@keyframes ddEyebrowPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(173, 81, 81, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(173, 81, 81, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(173, 81, 81, 0);
+  }
+}
+
+@keyframes ddTickIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes ddNudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.eyebrowPulse::before {
+  content: "";
+  display: block;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ad5151;
+  animation: ddEyebrowPulse 2s ease-out infinite;
+}
+
+.tickIn1 {
+  animation: ddTickIn 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.7s both;
+}
+
+.tickIn2 {
+  animation: ddTickIn 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 1.2s both;
+}
+
+.nudgeBadge {
+  animation: ddNudge 2.4s ease-in-out infinite;
+}

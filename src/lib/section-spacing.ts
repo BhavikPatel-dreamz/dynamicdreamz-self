@@ -180,6 +180,11 @@ const INHERENT_SECTION_BACKGROUND_CLASSES: Record<string, string> = {
   "resources-story": "bg-[#e8f9ef]",
   "thank-you": "bg-[#e8f9ef]",
   "national-locations": "bg-[#f7f4e9]",
+  "portfolio-marquee": "bg-[#1b221b]",
+  "partner-tier-comparison": "bg-[#fafaf7]",
+  "timezone-tradeoffs": "bg-[#f7f4e9]",
+  "fixed-price-capabilities": "bg-[#192019]",
+  "sample-task": "bg-[#fbf7ed]",
 };
 
 /**
@@ -214,7 +219,8 @@ export function isHeroBlock(blockOrType?: unknown): boolean {
     norm === "industry-hero" ||
     norm === "contact-hero" ||
     norm === "request-quote-hero" ||
-    norm === "mobile-app-hero"
+    norm === "mobile-app-hero" ||
+    norm === "partner-check-hero"
   );
 }
 
@@ -473,7 +479,7 @@ export function getBlockBackgroundCategory(
 
     if (normType === "testimonials-carousel") {
       const tcVariant = variantOrTheme || obj.variant;
-      if (tcVariant === "client-stories") {
+      if (tcVariant === "client-stories" || tcVariant === "founder-stories") {
         return "white";
       }
     }

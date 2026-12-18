@@ -364,6 +364,7 @@ export function renderCompanyArchiveBlock(
             return (
               <ThankYouPage
                 key={blockKey}
+                variant={tyBlock.variant || "thank-you"}
                 buttonPlacement={tyBlock.buttonPlacement || "above-contact"}
                 content={{
                   heading: tyBlock.heading || "",
@@ -373,6 +374,19 @@ export function renderCompanyArchiveBlock(
                     label: tyBlock.homeCta?.label || "",
                     href: tyBlock.homeCta?.href || "/",
                   },
+                  hideHomeCta: Boolean(tyBlock.hideHomeCta),
+                  ctaCard:
+                    tyBlock.ctaCard?.title &&
+                    tyBlock.ctaCard?.description &&
+                    tyBlock.ctaCard?.ctaLabel &&
+                    tyBlock.ctaCard?.ctaHref
+                      ? {
+                          title: tyBlock.ctaCard.title,
+                          description: tyBlock.ctaCard.description,
+                          ctaLabel: tyBlock.ctaCard.ctaLabel,
+                          ctaHref: tyBlock.ctaCard.ctaHref,
+                        }
+                      : undefined,
                   contact: {
                     phone: {
                       label: tyBlock.contactPhone?.label || "",

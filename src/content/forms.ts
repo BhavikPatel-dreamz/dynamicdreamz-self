@@ -171,3 +171,24 @@ export const cmsFormCopy = {
     message: "Share your questions or comments here",
   },
 } as const;
+
+export const sampleTaskFormCopy = {
+  ariaLabel: "Contact form",
+  labels: {
+    email: "Work Email",
+    storeUrl: "Store URL",
+    task: "One task you'd like us to try",
+  },
+  placeholders: {
+    email: "you@brand.com",
+    storeUrl: "yourbrand.com",
+    task: "e.g. Our bundle discount breaks at checkout",
+  },
+  submit: "Get my task priced",
+  sending: "Submitting...",
+  status: {
+    ...sharedFormStatusCopy,
+    unavailable: formValidationCopy.serverError,
+  },
+  validation: formValidationCopy,
+} as const;

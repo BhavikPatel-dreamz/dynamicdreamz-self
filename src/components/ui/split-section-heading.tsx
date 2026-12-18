@@ -4,11 +4,13 @@ import { formatBrText } from "@/lib/text-formatting";
 
 export type SplitSectionHeadingProps = {
   heading: string | readonly string[];
+  headingAccent?: string;
   description?: string | readonly string[];
   paragraphs?: readonly string[];
   headingId?: string;
   eyebrow?: string;
   eyebrowClassName?: string;
+  eyebrowHideLine?: boolean;
   className?: string;
   titleClassName?: string;
   titleColumnClassName?: string;
@@ -29,11 +31,13 @@ function removeBreakTags(text: string | readonly string[]) {
 
 export function SplitSectionHeading({
   heading,
+  headingAccent,
   description,
   paragraphs,
   headingId,
   eyebrow,
   eyebrowClassName,
+  eyebrowHideLine = false,
   className,
   titleClassName,
   titleColumnClassName,
@@ -134,6 +138,7 @@ export function SplitSectionHeading({
             // eyebrow 4189px at 1440px). Live margin-bottom is 16px.
             as="span"
             className={cn("mb-4", eyebrowClassName)}
+            hideLine={eyebrowHideLine}
             lineThickness="thin"
             tone={dark ? "inverse" : undefined}
           >
@@ -151,6 +156,12 @@ export function SplitSectionHeading({
             shouldPreserve ? heading : removeBreakTags(heading),
             brClass || undefined,
           )}
+          {headingAccent ? (
+            <>
+              {" "}
+              <span className="text-brand-red">{headingAccent}</span>
+            </>
+          ) : null}
         </h2>
       </div>
       {body.length > 0 ? (

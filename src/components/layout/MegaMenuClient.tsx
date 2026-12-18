@@ -429,7 +429,7 @@ export function MobileNavigation({
   }
 
   return (
-    <div className="hidden w-[30px] shrink-0 max-[1200px]:block mr-3 max-[768px]:mr-0">
+    <div className="hidden w-[30px] shrink-0 max-[1200px]:block [body:has(main[data-page^='lp/shopify-plus-experts-new-york'])_&]:hidden mr-3 max-[768px]:mr-0">
       <button
         className="h-[30px] w-[30px] cursor-pointer border-0 bg-transparent p-0 shrink-0"
         ref={toggleRef}

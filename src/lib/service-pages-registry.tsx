@@ -2,6 +2,7 @@ import type { ServicePageEntry } from "./registry/types";
 import { companyPagesRegistry } from "./registry/company-pages";
 import { coreServicesRegistry } from "./registry/core-services";
 import { industriesRegistry } from "./registry/industries";
+import { lpPagesRegistry } from "./registry/lp";
 import { mobileAppsRegistry } from "./registry/mobile-apps";
 import { shopifyCitiesRegistry } from "./registry/shopify-cities";
 import { shopifyMigrationsRegistry } from "./registry/shopify-migrations";
@@ -19,6 +20,7 @@ const allEntries: readonly ServicePageEntry[] = [
   ...wordpressThemesRegistry,
   ...shopifyMigrationsRegistry,
   ...industriesRegistry,
+  ...lpPagesRegistry,
   ...mobileAppsRegistry,
   ...thankYouRegistry,
 ];

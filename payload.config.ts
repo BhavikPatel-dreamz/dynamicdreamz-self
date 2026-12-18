@@ -58,6 +58,21 @@ const defaultEmailSender = resolveDefaultEmailSender(
   process.env.RESEND_FROM_NAME || process.env.EMAIL_FROM_NAME,
 );
 
+function safePostgresAdapter(args: Parameters<typeof postgresAdapter>[0]) {
+  const baseAdapterObj = postgresAdapter(args);
+  return {
+    ...baseAdapterObj,
+    init: ({ payload }: Parameters<typeof baseAdapterObj.init>[0]) => {
+      const adapter = baseAdapterObj.init({ payload });
+      // Prevent @payloadcms/db-postgres rejectInitializing() (called with undefined when DB
+      // connection fails before adapter.initializing is awaited) from emitting Node/Next
+      // `unhandledRejection: undefined` across SSR and NotFound renders.
+      adapter.initializing.catch(() => {});
+      return adapter;
+    },
+  };
+}
+
 export default buildConfig({
   admin: {
     user: "users",
@@ -493,7 +508,7 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, "src/types/payload-types.ts"),
   },
-  db: postgresAdapter({
+  db: safePostgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URI || "",
       max: Number(process.env.DATABASE_POOL_MAX) || 10,

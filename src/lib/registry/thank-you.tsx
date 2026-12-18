@@ -1,9 +1,11 @@
 import type { ServicePageEntry } from "./types";
 import { ThankYouPage } from "@/components/sections/thank-you-page";
+import { shopifyPlusExpertsNewYorkThankYouContent } from "@/content/shopify-plus-experts-new-york";
 import { thankYouForApplyingContent } from "@/content/thank-you-for-applying";
 import { thankYouForEnquiryContent } from "@/content/thank-you-for-enquiry";
 import { pageMetadata } from "@/data/seo";
 import {
+  createShopifyPlusExpertsNewYorkThankYouPageSchema,
   createThankYouForApplyingPageSchema,
   createThankYouForEnquiryPageSchema,
   createThankYouForShopifyPlusEnquiryPageSchema,
@@ -40,6 +42,17 @@ export const thankYouRegistry: readonly ServicePageEntry[] = [
       <ThankYouPage
         buttonPlacement="above-contact"
         content={thankYouForEnquiryContent}
+      />
+    ),
+  },
+  {
+    slug: "lp/shopify-plus-experts-new-york/thank-you",
+    metadata: pageMetadata.lpShopifyPlusExpertsNewYorkThankYou,
+    getSchema: createShopifyPlusExpertsNewYorkThankYouPageSchema,
+    render: () => (
+      <ThankYouPage
+        content={shopifyPlusExpertsNewYorkThankYouContent}
+        variant="newyork"
       />
     ),
   },

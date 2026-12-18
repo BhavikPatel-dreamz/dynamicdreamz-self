@@ -1158,8 +1158,9 @@ export interface Page {
         | {
             eyebrow?: string | null;
             heading?: string | null;
+            headingHighlight?: string | null;
             description?: string | null;
-            variant?: ('classic' | 'client-stories' | 'home') | null;
+            variant?: ('classic' | 'client-stories' | 'founder-stories' | 'home') | null;
             hasTopPadding?: boolean | null;
             sectionId?: string | null;
             /**
@@ -3085,8 +3086,16 @@ export interface Page {
             blockType: 'terms-of-service';
           }
         | {
+            variant?: ('thank-you' | 'newyork') | null;
             buttonPlacement: 'above-contact' | 'below-contact';
             heading: string;
+            hideHomeCta?: boolean | null;
+            ctaCard?: {
+              title?: string | null;
+              description?: string | null;
+              ctaLabel?: string | null;
+              ctaHref?: string | null;
+            };
             descriptionLine1: string;
             descriptionLine2: string;
             homeCta: {
@@ -3139,6 +3148,166 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'national-locations';
+          }
+        | {
+            eyebrow: string;
+            title: string;
+            titleHighlight?: string | null;
+            subtitle: string;
+            lead: string;
+            ctaLabel: string;
+            ctaHref: string;
+            ctaNote?: string | null;
+            cardHeaderLeft: string;
+            cardHeaderRight: string;
+            scrollTargetId: string;
+            checks?:
+              | {
+                  eyebrow: string;
+                  badge?: string | null;
+                  titlePrefix: string;
+                  titleAccent?: string | null;
+                  titleSuffix?: string | null;
+                  linkLabel: string;
+                  href: string;
+                  ariaLabel?: string | null;
+                  interactive?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'partner-check-hero';
+          }
+        | {
+            sectionId?: string | null;
+            eyebrow: string;
+            heading: string;
+            description: string;
+            ctaLabel: string;
+            ctaHref: string;
+            items?:
+              | {
+                  name: string;
+                  technology: string;
+                  location: string;
+                  highlightLocation?: boolean | null;
+                  href: string;
+                  image?: (number | null) | Media;
+                  imageSrc?: string | null;
+                  imageAlt: string;
+                  width?: number | null;
+                  height?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'portfolio-marquee';
+          }
+        | {
+            sectionId: string;
+            eyebrow: string;
+            heading: string;
+            headingHighlight?: string | null;
+            subheading: string;
+            subheadingHighlight?: string | null;
+            descriptionParts: {
+              beforeBold1: string;
+              bold1: string;
+              between: string;
+              bold2: string;
+              afterBold2: string;
+            };
+            rows?:
+              | {
+                  metricPrefix?: string | null;
+                  metricValue?: string | null;
+                  countTo?: number | null;
+                  metricSuffix?: string | null;
+                  label?: string | null;
+                  sublabel?: string | null;
+                  accent?: boolean | null;
+                  isFeatured?: boolean | null;
+                  featuredName?: string | null;
+                  featuredBadge?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            note: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'partner-tier-comparison';
+          }
+        | {
+            sectionId: string;
+            eyebrow: string;
+            heading: string;
+            headingHighlight?: string | null;
+            description: string;
+            giveUpColumnLabel: string;
+            insteadColumnLabel: string;
+            rows?:
+              | {
+                  giveUp: string;
+                  insteadTitle: string;
+                  insteadDescription: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'timezone-tradeoffs';
+          }
+        | {
+            sectionId: string;
+            eyebrow: string;
+            heading: string;
+            headingHighlight?: string | null;
+            chips?:
+              | {
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            descriptionParts: {
+              beforeBold: string;
+              bold: string;
+              afterBold: string;
+            };
+            ctaLabel: string;
+            ctaHref: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'fixed-price-capabilities';
+          }
+        | {
+            sectionId: string;
+            eyebrow: string;
+            headingLine1: string;
+            headingHighlight?: string | null;
+            steps?:
+              | {
+                  number: string;
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            trustPoints?:
+              | {
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            cardTitle: string;
+            thankYouHeading: string;
+            thankYouDescription: string;
+            redirectHref: string;
+            pageName: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'sample-task';
           }
       )[]
     | null;
@@ -4525,6 +4694,7 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               eyebrow?: T;
               heading?: T;
+              headingHighlight?: T;
               description?: T;
               variant?: T;
               hasTopPadding?: T;
@@ -6576,8 +6746,18 @@ export interface PagesSelect<T extends boolean = true> {
         'thank-you'?:
           | T
           | {
+              variant?: T;
               buttonPlacement?: T;
               heading?: T;
+              hideHomeCta?: T;
+              ctaCard?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                  };
               descriptionLine1?: T;
               descriptionLine2?: T;
               homeCta?:
@@ -6635,6 +6815,176 @@ export interface PagesSelect<T extends boolean = true> {
                     href?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        'partner-check-hero'?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              titleHighlight?: T;
+              subtitle?: T;
+              lead?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              ctaNote?: T;
+              cardHeaderLeft?: T;
+              cardHeaderRight?: T;
+              scrollTargetId?: T;
+              checks?:
+                | T
+                | {
+                    eyebrow?: T;
+                    badge?: T;
+                    titlePrefix?: T;
+                    titleAccent?: T;
+                    titleSuffix?: T;
+                    linkLabel?: T;
+                    href?: T;
+                    ariaLabel?: T;
+                    interactive?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'portfolio-marquee'?:
+          | T
+          | {
+              sectionId?: T;
+              eyebrow?: T;
+              heading?: T;
+              description?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    technology?: T;
+                    location?: T;
+                    highlightLocation?: T;
+                    href?: T;
+                    image?: T;
+                    imageSrc?: T;
+                    imageAlt?: T;
+                    width?: T;
+                    height?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'partner-tier-comparison'?:
+          | T
+          | {
+              sectionId?: T;
+              eyebrow?: T;
+              heading?: T;
+              headingHighlight?: T;
+              subheading?: T;
+              subheadingHighlight?: T;
+              descriptionParts?:
+                | T
+                | {
+                    beforeBold1?: T;
+                    bold1?: T;
+                    between?: T;
+                    bold2?: T;
+                    afterBold2?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    metricPrefix?: T;
+                    metricValue?: T;
+                    countTo?: T;
+                    metricSuffix?: T;
+                    label?: T;
+                    sublabel?: T;
+                    accent?: T;
+                    isFeatured?: T;
+                    featuredName?: T;
+                    featuredBadge?: T;
+                    id?: T;
+                  };
+              note?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'timezone-tradeoffs'?:
+          | T
+          | {
+              sectionId?: T;
+              eyebrow?: T;
+              heading?: T;
+              headingHighlight?: T;
+              description?: T;
+              giveUpColumnLabel?: T;
+              insteadColumnLabel?: T;
+              rows?:
+                | T
+                | {
+                    giveUp?: T;
+                    insteadTitle?: T;
+                    insteadDescription?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'fixed-price-capabilities'?:
+          | T
+          | {
+              sectionId?: T;
+              eyebrow?: T;
+              heading?: T;
+              headingHighlight?: T;
+              chips?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              descriptionParts?:
+                | T
+                | {
+                    beforeBold?: T;
+                    bold?: T;
+                    afterBold?: T;
+                  };
+              ctaLabel?: T;
+              ctaHref?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'sample-task'?:
+          | T
+          | {
+              sectionId?: T;
+              eyebrow?: T;
+              headingLine1?: T;
+              headingHighlight?: T;
+              steps?:
+                | T
+                | {
+                    number?: T;
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              trustPoints?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              cardTitle?: T;
+              thankYouHeading?: T;
+              thankYouDescription?: T;
+              redirectHref?: T;
+              pageName?: T;
               id?: T;
               blockName?: T;
             };
@@ -7389,8 +7739,9 @@ export interface CaseStudiesPage {
         | {
             eyebrow?: string | null;
             heading?: string | null;
+            headingHighlight?: string | null;
             description?: string | null;
-            variant?: ('classic' | 'client-stories' | 'home') | null;
+            variant?: ('classic' | 'client-stories' | 'founder-stories' | 'home') | null;
             hasTopPadding?: boolean | null;
             sectionId?: string | null;
             /**
@@ -7826,8 +8177,9 @@ export interface BlogsPage {
         | {
             eyebrow?: string | null;
             heading?: string | null;
+            headingHighlight?: string | null;
             description?: string | null;
-            variant?: ('classic' | 'client-stories' | 'home') | null;
+            variant?: ('classic' | 'client-stories' | 'founder-stories' | 'home') | null;
             hasTopPadding?: boolean | null;
             sectionId?: string | null;
             /**
@@ -8515,6 +8867,7 @@ export interface CaseStudiesPageSelect<T extends boolean = true> {
           | {
               eyebrow?: T;
               heading?: T;
+              headingHighlight?: T;
               description?: T;
               variant?: T;
               hasTopPadding?: T;
@@ -8949,6 +9302,7 @@ export interface BlogsPageSelect<T extends boolean = true> {
           | {
               eyebrow?: T;
               heading?: T;
+              headingHighlight?: T;
               description?: T;
               variant?: T;
               hasTopPadding?: T;

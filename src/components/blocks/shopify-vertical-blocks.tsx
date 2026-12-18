@@ -39,6 +39,11 @@ import type {
   BlockShopifyCroEngagement,
   BlockShopifyTeamBehindIt,
   BlockHowAgenciesUse,
+  BlockPortfolioMarquee,
+  BlockPartnerTierComparison,
+  BlockTimezoneTradeoffs,
+  BlockFixedPriceCapabilities,
+  BlockSampleTask,
 } from "@/components/blocks/types";
 
 import { mobileAppSharedCopy } from "@/content/common";
@@ -185,6 +190,31 @@ const ShopifyTeamBehindItSection = dynamic(() =>
 const HowAgenciesUseSection = dynamic(() =>
   import("@/components/sections/white-label-shopify/how-agencies-use-section").then(
     (m) => m.HowAgenciesUseSection,
+  ),
+);
+const PortfolioMarqueeSection = dynamic(() =>
+  import("@/components/sections/portfolio-marquee-section").then(
+    (m) => m.PortfolioMarqueeSection,
+  ),
+);
+const PartnerTierComparisonSection = dynamic(() =>
+  import("@/components/sections/lp/partner-tier-comparison-section").then(
+    (m) => m.PartnerTierComparisonSection,
+  ),
+);
+const TimezoneTradeoffsSection = dynamic(() =>
+  import("@/components/sections/lp/timezone-tradeoffs-section").then(
+    (m) => m.TimezoneTradeoffsSection,
+  ),
+);
+const FixedPriceCapabilitiesSection = dynamic(() =>
+  import("@/components/sections/lp/fixed-price-capabilities-section").then(
+    (m) => m.FixedPriceCapabilitiesSection,
+  ),
+);
+const SampleTaskSection = dynamic(() =>
+  import("@/components/sections/lp/sample-task-section").then(
+    (m) => m.SampleTaskSection,
   ),
 );
 
@@ -1033,6 +1063,148 @@ export function renderShopifyVerticalBlock(
                     ctaLabel: c.ctaLabel,
                     ctaHref: c.ctaHref,
                   })),
+                }}
+              />
+            );
+          }
+
+          case "portfolio-marquee": {
+            const pmBlock = block as BlockPortfolioMarquee;
+            return (
+              <PortfolioMarqueeSection
+                key={blockKey}
+                sectionId={pmBlock.sectionId || undefined}
+                content={{
+                  eyebrow: pmBlock.eyebrow,
+                  heading: pmBlock.heading,
+                  description: pmBlock.description,
+                  ctaLabel: pmBlock.ctaLabel,
+                  ctaHref: pmBlock.ctaHref,
+                  items: (pmBlock.items ?? []).map((item) => ({
+                    name: item.name,
+                    technology: item.technology,
+                    location: item.location,
+                    highlightLocation: Boolean(item.highlightLocation),
+                    href: item.href,
+                    image: resolveMediaUrl(item.image) || item.imageSrc || "",
+                    imageAlt:
+                      item.imageAlt || resolveMediaAlt(item.image, item.name),
+                    width: item.width || 793,
+                    height: item.height || 446,
+                  })),
+                }}
+              />
+            );
+          }
+
+          case "partner-tier-comparison": {
+            const ptcBlock = block as BlockPartnerTierComparison;
+            return (
+              <PartnerTierComparisonSection
+                key={blockKey}
+                content={{
+                  sectionId: ptcBlock.sectionId,
+                  eyebrow: ptcBlock.eyebrow,
+                  heading: ptcBlock.heading,
+                  headingHighlight: ptcBlock.headingHighlight || "",
+                  subheading: ptcBlock.subheading,
+                  subheadingHighlight: ptcBlock.subheadingHighlight || "",
+                  descriptionParts: {
+                    beforeBold1: ptcBlock.descriptionParts?.beforeBold1 || "",
+                    bold1: ptcBlock.descriptionParts?.bold1 || "",
+                    between: ptcBlock.descriptionParts?.between || "",
+                    bold2: ptcBlock.descriptionParts?.bold2 || "",
+                    afterBold2: ptcBlock.descriptionParts?.afterBold2 || "",
+                  },
+                  rows: (ptcBlock.rows ?? []).map((r) => ({
+                    metricPrefix: r.metricPrefix || undefined,
+                    metricValue: r.metricValue || undefined,
+                    countTo: r.countTo ?? undefined,
+                    metricSuffix: r.metricSuffix || undefined,
+                    label: r.label || undefined,
+                    sublabel: r.sublabel || undefined,
+                    accent: Boolean(r.accent),
+                    isFeatured: Boolean(r.isFeatured),
+                    featuredName: r.featuredName || undefined,
+                    featuredBadge: r.featuredBadge || undefined,
+                  })),
+                  note: ptcBlock.note,
+                }}
+              />
+            );
+          }
+
+          case "timezone-tradeoffs": {
+            const ttBlock = block as BlockTimezoneTradeoffs;
+            return (
+              <TimezoneTradeoffsSection
+                key={blockKey}
+                content={{
+                  sectionId: ttBlock.sectionId,
+                  eyebrow: ttBlock.eyebrow,
+                  heading: ttBlock.heading,
+                  headingHighlight: ttBlock.headingHighlight || "",
+                  description: ttBlock.description,
+                  giveUpColumnLabel: ttBlock.giveUpColumnLabel,
+                  insteadColumnLabel: ttBlock.insteadColumnLabel,
+                  rows: (ttBlock.rows ?? []).map((r) => ({
+                    giveUp: r.giveUp,
+                    insteadTitle: r.insteadTitle,
+                    insteadDescription: r.insteadDescription,
+                  })),
+                }}
+              />
+            );
+          }
+
+          case "fixed-price-capabilities": {
+            const fpcBlock = block as BlockFixedPriceCapabilities;
+            return (
+              <FixedPriceCapabilitiesSection
+                key={blockKey}
+                content={{
+                  sectionId: fpcBlock.sectionId,
+                  eyebrow: fpcBlock.eyebrow,
+                  heading: fpcBlock.heading,
+                  headingHighlight: fpcBlock.headingHighlight || "",
+                  chips: (fpcBlock.chips ?? [])
+                    .map((c) => (typeof c === "string" ? c : c.label))
+                    .filter(Boolean),
+                  descriptionParts: {
+                    beforeBold: fpcBlock.descriptionParts?.beforeBold || "",
+                    bold: fpcBlock.descriptionParts?.bold || "",
+                    afterBold: fpcBlock.descriptionParts?.afterBold || "",
+                  },
+                  ctaLabel: fpcBlock.ctaLabel,
+                  ctaHref: fpcBlock.ctaHref,
+                }}
+              />
+            );
+          }
+
+          case "sample-task": {
+            const stBlock = block as BlockSampleTask;
+            return (
+              <SampleTaskSection
+                key={blockKey}
+                content={{
+                  sectionId: stBlock.sectionId,
+                  eyebrow: stBlock.eyebrow,
+                  headingLine1: stBlock.headingLine1,
+                  headingHighlight: stBlock.headingHighlight || "",
+                  steps: (stBlock.steps ?? []).map((s) => ({
+                    number: s.number,
+                    title: s.title,
+                    description: s.description,
+                  })),
+                  trustPoints: (stBlock.trustPoints ?? [])
+                    .map((p) => (typeof p === "string" ? p : p.label))
+                    .filter(Boolean),
+                  cardTitle: stBlock.cardTitle,
+                  thankYouHeading: stBlock.thankYouHeading,
+                  thankYouDescription: stBlock.thankYouDescription,
+                  redirectHref: stBlock.redirectHref,
+                  pageName: stBlock.pageName,
                 }}
               />
             );

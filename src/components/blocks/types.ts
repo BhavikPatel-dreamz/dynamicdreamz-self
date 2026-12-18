@@ -405,8 +405,9 @@ export interface BlockTestimonialsCarousel {
   id?: string | number;
   eyebrow?: string;
   heading?: string;
+  headingHighlight?: string;
   description?: string;
-  variant?: "classic" | "client-stories" | "home";
+  variant?: "classic" | "client-stories" | "founder-stories" | "home";
   hasTopPadding?: boolean;
   sectionId?: string;
   items?: readonly {
@@ -1847,6 +1848,7 @@ export interface BlockThankYou {
   __component?: string;
   blockType?: "thank-you";
   id?: string | number;
+  variant?: "thank-you" | "newyork";
   buttonPlacement?: "above-contact" | "below-contact";
   heading: string;
   descriptionLine1: string;
@@ -1854,6 +1856,13 @@ export interface BlockThankYou {
   homeCta?: {
     label?: string;
     href?: string;
+  };
+  hideHomeCta?: boolean;
+  ctaCard?: {
+    title?: string;
+    description?: string;
+    ctaLabel?: string;
+    ctaHref?: string;
   };
   contactPhone?: {
     label?: string;
@@ -1884,6 +1893,147 @@ export interface BlockNationalLocations {
     label: string;
     href: string;
   }[];
+}
+
+export interface BlockPartnerCheckHero {
+  __component?: string;
+  blockType?: string;
+  id?: string | number;
+  eyebrow: string;
+  title: string;
+  titleHighlight?: string;
+  subtitle: string;
+  lead: string;
+  ctaLabel: string;
+  ctaHref: string;
+  ctaNote?: string;
+  cardHeaderLeft: string;
+  cardHeaderRight: string;
+  scrollTargetId: string;
+  checks?: readonly {
+    eyebrow: string;
+    badge?: string;
+    titlePrefix: string;
+    titleAccent?: string;
+    titleSuffix?: string;
+    linkLabel: string;
+    href: string;
+    ariaLabel?: string;
+    interactive?: boolean;
+  }[];
+}
+
+export interface BlockPortfolioMarquee {
+  __component?: string;
+  blockType?: string;
+  id?: string | number;
+  sectionId?: string;
+  eyebrow: string;
+  heading: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref: string;
+  items?: readonly {
+    name: string;
+    technology: string;
+    location: string;
+    highlightLocation?: boolean;
+    href: string;
+    image?: CmsMedia;
+    imageSrc?: string;
+    imageAlt: string;
+    width?: number;
+    height?: number;
+  }[];
+}
+
+export interface BlockPartnerTierComparison {
+  __component?: string;
+  blockType?: string;
+  id?: string | number;
+  sectionId: string;
+  eyebrow: string;
+  heading: string;
+  headingHighlight?: string;
+  subheading: string;
+  subheadingHighlight?: string;
+  descriptionParts: {
+    beforeBold1: string;
+    bold1: string;
+    between: string;
+    bold2: string;
+    afterBold2: string;
+  };
+  rows?: readonly {
+    metricPrefix?: string;
+    metricValue?: string;
+    countTo?: number;
+    metricSuffix?: string;
+    label?: string;
+    sublabel?: string;
+    accent?: boolean;
+    isFeatured?: boolean;
+    featuredName?: string;
+    featuredBadge?: string;
+  }[];
+  note: string;
+}
+
+export interface BlockTimezoneTradeoffs {
+  __component?: string;
+  blockType?: string;
+  id?: string | number;
+  sectionId: string;
+  eyebrow: string;
+  heading: string;
+  headingHighlight?: string;
+  description: string;
+  giveUpColumnLabel: string;
+  insteadColumnLabel: string;
+  rows?: readonly {
+    giveUp: string;
+    insteadTitle: string;
+    insteadDescription: string;
+  }[];
+}
+
+export interface BlockFixedPriceCapabilities {
+  __component?: string;
+  blockType?: string;
+  id?: string | number;
+  sectionId: string;
+  eyebrow: string;
+  heading: string;
+  headingHighlight?: string;
+  chips?: readonly (string | { label: string })[];
+  descriptionParts: {
+    beforeBold: string;
+    bold: string;
+    afterBold: string;
+  };
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface BlockSampleTask {
+  __component?: string;
+  blockType?: string;
+  id?: string | number;
+  sectionId: string;
+  eyebrow: string;
+  headingLine1: string;
+  headingHighlight?: string;
+  steps?: readonly {
+    number: string;
+    title: string;
+    description: string;
+  }[];
+  trustPoints?: readonly (string | { label: string })[];
+  cardTitle: string;
+  thankYouHeading: string;
+  thankYouDescription: string;
+  redirectHref: string;
+  pageName: string;
 }
 
 export type CmsSectionBlock =
@@ -1970,6 +2120,12 @@ export type CmsSectionBlock =
   | BlockTermsOfService
   | BlockThankYou
   | BlockNationalLocations
+  | BlockPartnerCheckHero
+  | BlockPortfolioMarquee
+  | BlockPartnerTierComparison
+  | BlockTimezoneTradeoffs
+  | BlockFixedPriceCapabilities
+  | BlockSampleTask
   | BlockCaseStudiesArchive
   | BlockBlogsArchive;
 

@@ -24,6 +24,7 @@ import { CtaBannerBlock } from "./CtaBannerBlock";
 import { DesignReasonsBlock } from "./DesignReasonsBlock";
 import { EvaluationFrameworkBlock } from "./EvaluationFrameworkBlock";
 import { FaqAccordionBlock } from "./FaqAccordionBlock";
+import { FixedPriceCapabilitiesBlock } from "./FixedPriceCapabilitiesBlock";
 import { FormBlock } from "./FormBlock";
 import { HoursComparisonBlock } from "./HoursComparisonBlock";
 import { HowAgenciesUseBlock } from "./HowAgenciesUseBlock";
@@ -37,7 +38,10 @@ import { MobileAppWorkBlock } from "./MobileAppWorkBlock";
 import { NationalLocationsBlock } from "./NationalLocationsBlock";
 import { OurWorkCaseStudiesBlock } from "./OurWorkCaseStudiesBlock";
 import { OurWorkProjectsBlock } from "./OurWorkProjectsBlock";
+import { PartnerCheckHeroBlock } from "./PartnerCheckHeroBlock";
 import { PartnerDirectoryProofBlock } from "./PartnerDirectoryProofBlock";
+import { PartnerTierComparisonBlock } from "./PartnerTierComparisonBlock";
+import { PortfolioMarqueeBlock } from "./PortfolioMarqueeBlock";
 import { PortfolioShowcaseBlock } from "./PortfolioShowcaseBlock";
 import { PricingTableBlock } from "./PricingTableBlock";
 import { PrivacyPolicyBlock } from "./PrivacyPolicyBlock";
@@ -49,6 +53,7 @@ import { ResourcesHubBlock } from "./ResourcesHubBlock";
 import { ResourcesStoryBlock } from "./ResourcesStoryBlock";
 import { ResourcesTrustBlock } from "./ResourcesTrustBlock";
 import { RisksShopifyTopicsBlock } from "./RisksShopifyTopicsBlock";
+import { SampleTaskBlock } from "./SampleTaskBlock";
 import { SelectedWorkVideoBlock } from "./SelectedWorkVideoBlock";
 import { SeoSafeMigrationBlock } from "./SeoSafeMigrationBlock";
 import { ServiceHeroBlock } from "./ServiceHeroBlock";
@@ -74,6 +79,7 @@ import { TermsOfServiceBlock } from "./TermsOfServiceBlock";
 import { TestimonialsCarouselBlock } from "./TestimonialsCarouselBlock";
 import { TextBoxBlock } from "./TextBoxBlock";
 import { ThankYouBlock } from "./ThankYouBlock";
+import { TimezoneTradeoffsBlock } from "./TimezoneTradeoffsBlock";
 import { ThemeCustomizationApproachBlock } from "./ThemeCustomizationApproachBlock";
 import { ThemeFeaturesBannerBlock } from "./ThemeFeaturesBannerBlock";
 import { VerifiedKnowledgeBlock } from "./VerifiedKnowledgeBlock";
@@ -167,4 +173,10 @@ export const PAGE_BLOCKS = [
   ThankYouBlock,
   CityContactCtaBlock,
   NationalLocationsBlock,
+  PartnerCheckHeroBlock,
+  PortfolioMarqueeBlock,
+  PartnerTierComparisonBlock,
+  TimezoneTradeoffsBlock,
+  FixedPriceCapabilitiesBlock,
+  SampleTaskBlock,
 ];
