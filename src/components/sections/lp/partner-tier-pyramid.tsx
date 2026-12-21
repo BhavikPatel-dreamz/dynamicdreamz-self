@@ -108,17 +108,17 @@ export function PartnerTierPyramid({ rows, note }: PartnerTierPyramidProps) {
     >
       {rows.map((row, idx) => {
         const widthClass = ROW_WIDTH_CLASSES[idx] ?? "w-[85%]";
-        const delayClass = ROW_DELAY_CLASSES[idx] ?? "";
+        const delayClass = revealed ? (ROW_DELAY_CLASSES[idx] ?? "") : "";
         const motionClass = revealed
-          ? "opacity-100 translate-x-0"
-          : "opacity-0 translate-x-[40px]";
+          ? "opacity-100 [transform:none]"
+          : "opacity-0 [transform:translateX(40px)]";
 
         if (row.isFeatured) {
           return (
             <div
               key={`${row.featuredName ?? idx}-${idx}`}
               className={cn(
-                "row r4 mx-auto flex h-[104px] items-center justify-between gap-[30px] rounded-[20px] bg-[#ad5151] px-7 text-white shadow-[0_18px_40px_rgba(173,81,81,0.28)] transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.2,0.7,0.2,1)] max-[768px]:gap-0 max-[768px]:rounded-[12px] max-[768px]:px-[15px]",
+                "row r4 mx-auto flex h-[104px] items-center justify-between gap-[30px] rounded-[20px] bg-[#ad5151] px-7 text-white shadow-[0_18px_40px_rgba(173,81,81,0.28)] [transition-property:opacity,transform] [transition-duration:600ms] [transition-timing-function:ease,cubic-bezier(0.2,0.7,0.2,1)] max-[768px]:gap-0 max-[768px]:rounded-[12px] max-[768px]:px-[15px]",
                 widthClass,
                 delayClass,
                 motionClass,
@@ -145,7 +145,7 @@ export function PartnerTierPyramid({ rows, note }: PartnerTierPyramidProps) {
           <div
             key={`${row.label ?? idx}-${idx}`}
             className={cn(
-              "row mx-auto flex h-[104px] items-center gap-[30px] rounded-[20px] bg-white px-7 text-[#282828] shadow-[0_14px_34px_rgba(25,32,25,0.08),0_1px_3px_rgba(25,32,25,0.06)] transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.2,0.7,0.2,1)] max-[768px]:gap-2.5 max-[768px]:rounded-[12px] max-[768px]:px-[15px]",
+              "row mx-auto flex h-[104px] items-center gap-[30px] rounded-[20px] bg-white px-7 text-[#282828] shadow-[0_14px_34px_rgba(25,32,25,0.08),0_1px_3px_rgba(25,32,25,0.06)] [transition-property:opacity,transform] [transition-duration:600ms] [transition-timing-function:ease,cubic-bezier(0.2,0.7,0.2,1)] max-[768px]:gap-2.5 max-[768px]:rounded-[12px] max-[768px]:px-[15px]",
               widthClass,
               delayClass,
               motionClass,

@@ -5,6 +5,7 @@ import { sampleTaskFormCopy } from "@/content/forms";
 import { ATTRIBUTION_FIELDS, resolveServerAttribution } from "@/lib/attribution";
 import { buildWebhookAttribution, deliverFormWebhook } from "@/lib/actions/webhook";
 import { getPayloadFormByKeyOrTitle } from "@/lib/payload";
+import { absoluteUrl } from "@/lib/seo";
 
 export type SampleTaskFormState = {
   status: "idle" | "success" | "error";
@@ -66,7 +67,7 @@ export async function submitSampleTaskForm(
   let cmsSubmitted = false;
   let remoteIp = "";
   let cityState = fieldValue(formData, "citystate");
-  let pageUrl = `https://www.dynamicdreamz.com/lp/${pageName}/`;
+  let pageUrl = absoluteUrl(`/lp/${pageName}/`);
 
   try {
     const headerList = await headers();

@@ -35,6 +35,16 @@ function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
+function getElementAbsTop(el: HTMLElement): number {
+  let absTop = 0;
+  let cursor: HTMLElement | null = el;
+  while (cursor) {
+    absTop += cursor.offsetTop;
+    cursor = cursor.offsetParent as HTMLElement | null;
+  }
+  return absTop;
+}
+
 function smoothScrollToTarget(targetId: string) {
   const target = document.getElementById(targetId);
   if (!target) return;
@@ -48,15 +58,8 @@ function smoothScrollToTarget(targetId: string) {
     return;
   }
 
-  let absTop = 0;
-  let cursor: HTMLElement | null = target;
-  while (cursor) {
-    absTop += cursor.offsetTop;
-    cursor = cursor.offsetParent as HTMLElement | null;
-  }
-
   const startY = window.scrollY;
-  const dist = Math.max(0, absTop) - startY;
+  const dist = Math.max(0, getElementAbsTop(target)) - startY;
   if (Math.abs(dist) < 2) return;
 
   const duration = Math.min(1500, Math.max(800, Math.abs(dist) * 0.55));
@@ -91,6 +94,10 @@ function smoothScrollToTarget(targetId: string) {
       requestAnimationFrame(step);
       return;
     }
+    const finalTop = Math.max(0, getElementAbsTop(target));
+    if (Math.abs(finalTop - window.scrollY) > 2) {
+      window.scrollTo(0, finalTop);
+    }
     finish();
   };
   requestAnimationFrame(step);
@@ -112,9 +119,10 @@ export function PartnerCheckCard({
     };
   }, []);
 
-  const handleInteractiveCheck = () => {
+  const handleInteractiveCheck = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (busyRef.current) return;
     busyRef.current = true;
+    event.currentTarget.blur();
     setDone(true);
 
     timerRef.current = setTimeout(() => {
@@ -142,7 +150,7 @@ export function PartnerCheckCard({
             <div
               key={`${item.eyebrow}-${idx}`}
               className={cn(
-                "partner_check_item flex items-start gap-[18px] border-t border-dashed border-[#d9d3c0] px-[26px] py-6 transition-colors duration-400 max-[768px]:gap-3 max-[768px]:px-4 max-[768px]:py-5",
+                "partner_check_item flex items-start gap-[18px] border-t border-dashed border-[#d9d3c0] px-[26px] py-6 transition-colors duration-400 [transition-timing-function:ease] max-[768px]:gap-3 max-[768px]:px-4 max-[768px]:py-5",
                 isInteractive && !isDone && "active bg-[#fbf3f3]",
                 isDone && "active done bg-[#eef6ee]",
               )}
@@ -154,7 +162,7 @@ export function PartnerCheckCard({
                   aria-pressed={isDone}
                   onClick={handleInteractiveCheck}
                   className={cn(
-                    "check_box flex h-[34px] w-[34px] flex-none cursor-pointer items-center justify-center rounded-[10px] border-2 transition-[background-color,border-color] duration-400",
+                    "check_box flex h-[34px] w-[34px] flex-none cursor-pointer items-center justify-center rounded-[10px] border-2 transition-[background-color,border-color] duration-400 [transition-timing-function:ease]",
                     isDone
                       ? "border-solid border-[#2f7a3d] bg-[#2f7a3d]"
                       : "border-dashed border-[#ad5151] bg-white",
@@ -162,7 +170,7 @@ export function PartnerCheckCard({
                 >
                   <CheckMarkIcon
                     className={cn(
-                      "transition-opacity duration-300",
+                      "transition-opacity duration-300 [transition-timing-function:ease]",
                       isDone ? "opacity-100" : "opacity-0",
                     )}
                   />
@@ -189,7 +197,7 @@ export function PartnerCheckCard({
                   {item.badge ? (
                     <span
                       className={cn(
-                        "ml-2 inline-block rounded-[20px] bg-[#ad5151] leading-[14px] px-2.5 py-1 text-[11px] text-white transition-opacity duration-300 max-[768px]:my-[7px_3px] max-[768px]:ml-0 max-[768px]:px-2.5 max-[768px]:py-[3px]",
+                        "ml-2 inline-block rounded-[20px] bg-[#ad5151] leading-[14px] px-2.5 py-1 text-[11px] text-white transition-opacity duration-300 [transition-timing-function:ease] max-[768px]:my-[7px_3px] max-[768px]:ml-0 max-[768px]:px-2.5 max-[768px]:py-[3px]",
                         styles.nudgeBadge,
                         isDone && "opacity-0",
                       )}
