@@ -55,6 +55,7 @@ function CalendarCtaIcon() {
   return (
     <svg
       aria-hidden="true"
+      className="h-6 w-6 max-[768px]:h-auto max-[768px]:w-5"
       fill="none"
       height="24"
       stroke="currentColor"
@@ -95,21 +96,30 @@ export function ThankYouPage({
     <section
       className={cn(
         "thankyou-sec flex items-center justify-center bg-[linear-gradient(97.18deg,#e8f9ef_28.5%,#e6fafd_91.82%)] pt-[90px] max-[992px]:pt-[70px]",
-        isNotFound ? "error-404 not-found h-dvh pb-0" : "min-h-dvh pb-10",
+        isNotFound || isNewYork ? "pb-0" : "pb-10",
+        isNotFound ? "error-404 not-found h-dvh" : "min-h-dvh",
         isNewYork && "newyork",
         className,
       )}
       aria-labelledby="thank-you-title"
     >
       <Container>
-        <div className="thankyou-content mx-auto max-w-[800px] text-center">
+        <div
+          className={cn(
+            "thankyou-content text-center",
+            !isNewYork && "mx-auto max-w-[800px]",
+          )}
+        >
           <h1
             id="thank-you-title"
             className={cn(
               "font-montreal-medium font-normal tracking-normal text-ink",
               isNotFound
                 ? "mb-[30px] text-[24px] leading-normal max-[768px]:text-[22px]"
-                : "text-[35px] leading-[49px] max-[768px]:text-[24px] max-[768px]:leading-[31.2px]",
+                : cn(
+                    "text-[35px] leading-[49px] max-[768px]:text-[24px] max-[768px]:leading-[31.2px]",
+                    isNewYork && "mb-3",
+                  ),
             )}
           >
             {heading}
@@ -128,10 +138,12 @@ export function ThankYouPage({
             className={cn(
               isNotFound
                 ? "mt-[15px] mb-0 font-sans text-base font-medium text-[#090909] max-[768px]:text-sm"
-                : cn(
-                    "mt-4 text-sm font-small leading-[24px] text-[#535353] max-[768px]:mt-3",
-                    isBelowContact || isNewYork ? "mb-0" : "mb-6 max-[768px]:mb-5",
-                  ),
+                : isNewYork
+                  ? "m-0 mb-[15px] font-sans text-sm leading-[24px] font-normal text-[#535353]"
+                  : cn(
+                      "mt-4 text-sm leading-[24px] text-[#535353] max-[768px]:mt-3",
+                      isBelowContact ? "mb-0" : "mb-6 max-[768px]:mb-5",
+                    ),
             )}
           >
             {descriptionLine1}
@@ -160,15 +172,15 @@ export function ThankYouPage({
 
           {ctaCard ? (
             <div className="cta-banner mx-auto mt-5 max-w-[704px] text-left">
-              <div className="cta-card flex items-center gap-3 rounded-[14px] border border-[#cfeadb] bg-white p-4 max-[576px]:flex-wrap">
+              <div className="cta-card flex items-center gap-3 rounded-[14px] border border-[#cfeadb] bg-white p-4 max-[768px]:flex-col max-[768px]:flex-wrap max-[768px]:justify-center max-[768px]:text-center">
                 <span
                   aria-hidden="true"
-                  className="cta-icon flex h-12 w-12 flex-none items-center justify-center rounded-[12px] bg-[#f9e9e8] text-[#ad5252]"
+                  className="cta-icon flex h-12 w-12 flex-[0_0_48px] items-center justify-center rounded-[12px] bg-[#f9e9e8] text-[#ad5252] max-[768px]:h-[35px] max-[768px]:w-[35px] max-[768px]:flex-[0_0_35px] max-[768px]:rounded-[6px]"
                 >
                   <CalendarCtaIcon />
                 </span>
                 <div className="cta-content min-w-0 flex-1">
-                  <h2 className="cta-title m-0 mb-[7px] p-0 text-[16px] leading-[1.3] font-semibold text-[#171717]">
+                  <h2 className="cta-title m-0 mb-[7px] p-0 font-montreal-medium text-[16px] leading-[1.3] font-normal text-[#171717]">
                     {ctaCard.title}
                   </h2>
                   <p className="cta-text m-0 p-0 text-[14px] leading-[1.4] text-[#5c6662]">
@@ -176,7 +188,7 @@ export function ThankYouPage({
                   </p>
                 </div>
                 <ButtonLink
-                  className="cta-button max-[576px]:w-full max-[576px]:text-center"
+                  className="max-[992px]:h-[42px]! max-[992px]:min-h-[42px]!"
                   href={ctaCard.ctaHref}
                   variant="primary"
                 >
@@ -207,13 +219,21 @@ export function ThankYouPage({
             <ul
               className={cn(
                 "flex flex-wrap items-center justify-center rounded-[20px] border border-[rgba(0,0,0,0.12)] py-[23px] mx-auto max-[768px]:flex-col max-[768px]:items-center max-[768px]:gap-2.5",
-                isNotFound ? "max-[768px]:py-[23px]" : "max-[768px]:py-4",
+                !isNotFound && !isNewYork && "max-[768px]:py-4",
               )}
             >
-              <li className="mr-[38px] last:mr-0 max-[768px]:mr-0 max-[768px]:min-w-[268px] max-[321px]:min-w-[250px]">
+              <li
+                className={cn(
+                  "mr-[38px] last:mr-0 max-[768px]:mr-0 max-[768px]:min-w-[268px] max-[321px]:min-w-[250px]",
+                  isNewYork && "leading-normal",
+                )}
+              >
                 <a
                   href={contact.phone.href}
-                  className="flex items-center font-sans text-base font-bold leading-[23.28px] text-ink transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red max-[321px]:text-sm"
+                  className={cn(
+                    "flex items-center font-sans text-base font-bold leading-[23.28px] transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red max-[321px]:text-sm",
+                    isNewYork ? "text-[#252c15]" : "text-ink",
+                  )}
                 >
                   <Image
                     src={contact.phone.icon}
@@ -225,10 +245,18 @@ export function ThankYouPage({
                   {contact.phone.label}
                 </a>
               </li>
-              <li className="max-[768px]:min-w-[268px] max-[321px]:min-w-[250px]">
+              <li
+                className={cn(
+                  "max-[768px]:min-w-[268px] max-[321px]:min-w-[250px]",
+                  isNewYork && "leading-normal",
+                )}
+              >
                 <a
                   href={contact.email.href}
-                  className="flex items-center font-sans text-base font-bold leading-[23.28px] text-ink transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red max-[321px]:text-sm"
+                  className={cn(
+                    "flex items-center font-sans text-base font-bold leading-[23.28px] transition-colors duration-300 hover:text-brand-red focus-visible:text-brand-red max-[321px]:text-sm",
+                    isNewYork ? "text-[#252c15]" : "text-ink",
+                  )}
                 >
                   <Image
                     src={contact.email.icon}
