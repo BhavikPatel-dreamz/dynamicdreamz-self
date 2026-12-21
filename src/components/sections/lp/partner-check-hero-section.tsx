@@ -21,7 +21,7 @@ export function PartnerCheckHeroSection({
         className,
       )}
     >
-      <Container variant="fullBleedTablet">
+      <Container variant="compactMobile" className="max-[576px]:!px-0">
         <div className="wrapper flex flex-wrap items-center justify-between">
           <div className="left-col flex w-[51%] flex-col items-start justify-center py-[60px] max-[1400px]:w-1/2 max-[1200px]:w-full max-[1200px]:pb-[30px] max-[1200px]:text-center max-[992px]:px-[calc((100%-680px)/2)] max-[992px]:py-10 max-[768px]:px-[calc((100%-500px)/2)] max-[576px]:px-5">
             <div className="hero-content max-w-[600px] max-[1200px]:mx-auto max-[992px]:mx-10 max-[1200px]:max-w-[620px] max-[768px]:mx-0 max-[768px]:text-left">
